@@ -30,6 +30,7 @@ public class ExternalJsonClient {
     public enum Operation {
         WEATHER("https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst"),
         AIR("https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty"),
+        AIR_STATIONS("https://apis.data.go.kr/B552584/MsrstnInfoInqireSvc/getMsrstnList"),
         LOCAL("https://dapi.kakao.com/v2/local/search/keyword.json");
 
         private final String url;
@@ -64,8 +65,11 @@ public class ExternalJsonClient {
                                 "외부 공급원 호출 한도에 도달했습니다.");
                     }
                     if (status >= 500 && attempt == 0) continue;
+                    if (status == 401 || status == 403) {
+                        throw new AuthenticationFailure(status, error.getResponseBodyAsString());
+                    }
                     throw new ApiFailure(HttpStatus.BAD_GATEWAY,
-                            status == 401 || status == 403 ? "EXTERNAL_AUTH_ERROR" : "EXTERNAL_HTTP_ERROR",
+                            "EXTERNAL_HTTP_ERROR",
                             "외부 공급원 요청을 완료하지 못했습니다.");
                 }
                 if (reason instanceof ResourceAccessException error) {
@@ -83,6 +87,24 @@ public class ExternalJsonClient {
             }
         }
         throw timeout();
+    }
+
+    /** Diagnostic metadata contains fixed identifiers only; never retains the upstream body/cause. */
+    public static final class AuthenticationFailure extends ApiFailure {
+        private final int upstreamStatus;
+        private final String providerReason;
+
+        private AuthenticationFailure(int upstreamStatus, String body) {
+            super(HttpStatus.BAD_GATEWAY, "EXTERNAL_AUTH_ERROR", "외부 공급원 요청을 완료하지 못했습니다.");
+            this.upstreamStatus = upstreamStatus;
+            this.providerReason = java.util.List.of("SERVICE_KEY_IS_NOT_REGISTERED_ERROR",
+                    "SERVICE_ACCESS_DENIED_ERROR", "DEADLINE_HAS_EXPIRED_ERROR",
+                    "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR", "IP_BLOCKED")
+                    .stream().filter(body::contains).findFirst().orElse("UNCLASSIFIED_AUTH_RESPONSE");
+        }
+
+        public int upstreamStatus() { return upstreamStatus; }
+        public String providerReason() { return providerReason; }
     }
 
     private JsonNode read(Operation operation, Map<String, String> parameters, String authorization, long remaining) {

@@ -47,4 +47,14 @@ public final class ForecastTime {
         // AirKorea reports the end of a day as 24:00. Other invalid hours/minutes remain rejected.
         return parse(value.substring(0, 10).replace("-", ""), value.substring(11).replace(":", ""));
     }
+
+    public static boolean qualitativeForecast(Instant issuedAt, Instant validAt) {
+        var issued = issuedAt.atZone(KST);
+        Instant effective = LocalDate.of(2024, 11, 28).atTime(14, 0).atZone(KST).toInstant();
+        if (issuedAt.isBefore(effective)) return false;
+        // The preceding quantitative period includes midnight; extended slots start after it.
+        Instant cutoff = issued.toLocalDate().plusDays(issued.getHour() < 17 ? 3 : 4)
+                .atStartOfDay(KST).toInstant();
+        return validAt.isAfter(cutoff);
+    }
 }

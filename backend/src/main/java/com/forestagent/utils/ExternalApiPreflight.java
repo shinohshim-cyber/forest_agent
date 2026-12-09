@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.forestagent.ForestAgentApplication;
 import com.forestagent.client.AirQualityClient;
 import com.forestagent.client.ExternalJsonClient;
+import com.forestagent.client.StationMetadataClient;
 import com.forestagent.client.WeatherClient;
 import com.forestagent.config.ExternalApiProperties;
 import com.forestagent.config.ForestSources;
@@ -17,6 +18,8 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 
 /** Manual provider probe using official documentation examples; no forest mapping or DB writes. */
 public final class ExternalApiPreflight {
+    private static final ObjectMapper JSON = com.fasterxml.jackson.databind.json.JsonMapper.builder()
+            .enable(com.fasterxml.jackson.core.json.JsonWriteFeature.ESCAPE_NON_ASCII).build();
     private ExternalApiPreflight() {}
 
     public static void main(String[] args) throws Exception {
@@ -29,6 +32,61 @@ public final class ExternalApiPreflight {
             var config = context.getBean(ExternalApiProperties.class);
             report.put("weatherKeyConfigured", !config.weatherKey().isBlank());
             report.put("airKeyConfigured", !config.airKey().isBlank());
+            if (args.length == 1 && "--station-evidence".equals(args[0])) {
+                Map<String, Object> cities = new LinkedHashMap<>();
+                for (String city : java.util.List.of("수원", "안산")) {
+                    try {
+                        var result = context.getBean(StationMetadataClient.class).fetch(city);
+                        cities.put(city, Map.of("status", "PARSED", "stations", result.stations(),
+                                "returnedCount", result.returnedCount(), "excludedCityCount", result.excludedCityCount()));
+                    } catch (ApiFailure error) {
+                        Map<String, Object> failure = new LinkedHashMap<>();
+                        failure.put("status", "FAILED");
+                        failure.put("code", error.getCode());
+                        if (error instanceof ExternalJsonClient.AuthenticationFailure authentication) {
+                            failure.put("upstreamStatus", authentication.upstreamStatus());
+                            failure.put("providerReason", authentication.providerReason());
+                        }
+                        cities.put(city, failure);
+                    }
+                }
+                report.put("stationEvidence", cities);
+                report.put("source", "https://www.data.go.kr/data/15073877/openapi.do");
+                report.put("checkedAt", Instant.now().toString());
+                System.out.println(JSON.writeValueAsString(report));
+                return;
+            }
+            if (args.length == 1 && "--weather-diagnostic".equals(args[0])) {
+                Instant issue = ForecastTime.latestIssue(Instant.now().minus(Duration.ofHours(3)), 0);
+                var issued = issue.atZone(ForecastTime.KST);
+                String date = java.time.format.DateTimeFormatter.BASIC_ISO_DATE.format(issued.toLocalDate());
+                String time = java.time.format.DateTimeFormatter.ofPattern("HHmm").format(issued);
+                try {
+                    var response = context.getBean(ExternalJsonClient.class).get(ExternalJsonClient.Operation.WEATHER,
+                            Map.of("serviceKey", config.weatherKey(), "dataType", "JSON", "pageNo", "1",
+                                    "numOfRows", "1000", "base_date", date, "base_time", time, "nx", "55", "ny", "127"),
+                            null, ExternalJsonClient.deadline()).path("response");
+                    var evidence = new java.util.ArrayList<Map<String, String>>();
+                    for (var item : response.path("body").path("items").path("item")) {
+                        String category = item.path("category").asText();
+                        if (!java.util.Set.of("WSD", "PCP").contains(category)) continue;
+                        String day = item.path("fcstDate").asText();
+                        String hour = item.path("fcstTime").asText();
+                        String value = item.path("fcstValue").asText();
+                        if (day.matches("[0-9]{8}") && hour.matches("[0-9]{4}")) {
+                            evidence.add(Map.of("category", category, "date", day, "time", hour,
+                                    "valueKind", ForecastTime.qualitativeForecast(issue, ForecastTime.parse(day, hour))
+                                            ? "QUALITATIVE_RANGE" : "QUANTITATIVE",
+                                    "value", value.matches("[0-9. ~mM미만이상강수없음]{1,30}") ? value : "NON_NUMERIC_OR_RANGE"));
+                        }
+                    }
+                    report.put("issuedAt", issue.toString());
+                    report.put("firstPageEvidence", evidence);
+                } catch (ApiFailure error) { report.put("code", error.getCode()); }
+                report.put("checkedAt", Instant.now().toString());
+                System.out.println(JSON.writeValueAsString(report));
+                return;
+            }
             if (args.length == 1 && "--air-diagnostic".equals(args[0])) {
                 try {
                     var response = context.getBean(ExternalJsonClient.class).get(ExternalJsonClient.Operation.AIR,
@@ -53,7 +111,7 @@ public final class ExternalApiPreflight {
                     report.put("airDiagnostic", Map.of("code", error.getCode()));
                 }
                 report.put("checkedAt", Instant.now().toString());
-                System.out.println(new ObjectMapper().writeValueAsString(report));
+                System.out.println(JSON.writeValueAsString(report));
                 return;
             }
             Map<String, Object> weather = new LinkedHashMap<>();
@@ -75,6 +133,8 @@ public final class ExternalApiPreflight {
                     weather.put("windCount", slots.stream().filter(s -> s.wind() != null).count());
                     weather.put("rainCount", slots.stream().filter(s -> s.rain() != null).count());
                     weather.put("probabilityCount", slots.stream().filter(s -> s.probability() != null).count());
+                    weather.put("qualitativeSlotCount", slots.stream().filter(s ->
+                            "QUALITATIVE_RANGE".equals(s.evidence().path("valueKind").asText())).count());
                 }
             } catch (ApiFailure error) {
                 weather.put("status", "FAILED");
@@ -101,6 +161,6 @@ public final class ExternalApiPreflight {
             report.put("status", "PROBE_SETUP_FAILED");
         }
         report.put("checkedAt", Instant.now().toString());
-        System.out.println(new ObjectMapper().writeValueAsString(report));
+        System.out.println(JSON.writeValueAsString(report));
     }
 }

@@ -1,0 +1,123 @@
+{
+  "status": "ADMINISTRATIVE_REFERENCE_ONLY_NOT_FOREST_MAPPING",
+  "checkedOn": "2026-12-09",
+  "sourcePage": "https://apihub.kma.go.kr/apiList.do?seqApi=10",
+  "sourceFileName": "동네예보지점좌표(위경도)_260701.xlsx",
+  "sourceSha256": "746b5e5be10430106abccc795a16c16d0f1fd0f081e8ab2765d0adc983a003c1",
+  "sourceSheet": "최종 업데이트 파일_20260701",
+  "sourceColumns": "B:O",
+  "forestCoordinatesConfirmed": false,
+  "runtimeMappingUpdated": false,
+  "rows": [
+    {
+      "sheetRow": 1606,
+      "areaCode": "4111156000",
+      "cityDistrict": "수원시장안구",
+      "administrativeDong": "파장동",
+      "nx": 60,
+      "ny": 121,
+      "administrativeLongitude": "126.996886111111",
+      "administrativeLatitude": "37.3055833333333"
+    },
+    {
+      "sheetRow": 1612,
+      "areaCode": "4111159100",
+      "cityDistrict": "수원시장안구",
+      "administrativeDong": "송죽동",
+      "nx": 60,
+      "ny": 121,
+      "administrativeLongitude": "127.009175",
+      "administrativeLatitude": "37.2976666666666"
+    },
+    {
+      "sheetRow": 1613,
+      "areaCode": "4111159700",
+      "cityDistrict": "수원시장안구",
+      "administrativeDong": "조원1동",
+      "nx": 61,
+      "ny": 121,
+      "administrativeLongitude": "127.018497222222",
+      "administrativeLatitude": "37.2989861111111"
+    },
+    {
+      "sheetRow": 1614,
+      "areaCode": "4111159800",
+      "cityDistrict": "수원시장안구",
+      "administrativeDong": "조원2동",
+      "nx": 60,
+      "ny": 121,
+      "administrativeLongitude": "127.011819444444",
+      "administrativeLatitude": "37.3027888888888"
+    },
+    {
+      "sheetRow": 1620,
+      "areaCode": "4111355000",
+      "cityDistrict": "수원시권선구",
+      "administrativeDong": "평동",
+      "nx": 60,
+      "ny": 120,
+      "administrativeLongitude": "126.996133333333",
+      "administrativeLatitude": "37.2551666666666"
+    },
+    {
+      "sheetRow": 1623,
+      "areaCode": "4111366200",
+      "cityDistrict": "수원시권선구",
+      "administrativeDong": "금곡동",
+      "nx": 59,
+      "ny": 120,
+      "administrativeLongitude": "126.9521816",
+      "administrativeLatitude": "37.2727402"
+    },
+    {
+      "sheetRow": 1624,
+      "areaCode": "4111366400",
+      "cityDistrict": "수원시권선구",
+      "administrativeDong": "호매실동",
+      "nx": 60,
+      "ny": 120,
+      "administrativeLongitude": "126.9570883",
+      "administrativeLatitude": "37.2662253"
+    },
+    {
+      "sheetRow": 1628,
+      "areaCode": "4111370000",
+      "cityDistrict": "수원시권선구",
+      "administrativeDong": "입북동",
+      "nx": 60,
+      "ny": 121,
+      "administrativeLongitude": "126.961730555555",
+      "administrativeLatitude": "37.2904222222222"
+    },
+    {
+      "sheetRow": 1859,
+      "areaCode": "4127157000",
+      "cityDistrict": "안산시상록구",
+      "administrativeDong": "부곡동",
+      "nx": 58,
+      "ny": 122,
+      "administrativeLongitude": "126.863177777777",
+      "administrativeLatitude": "37.3291361111111"
+    },
+    {
+      "sheetRow": 1861,
+      "areaCode": "4127159000",
+      "cityDistrict": "안산시상록구",
+      "administrativeDong": "성포동",
+      "nx": 58,
+      "ny": 121,
+      "administrativeLongitude": "126.851519444444",
+      "administrativeLatitude": "37.3179"
+    },
+    {
+      "sheetRow": 1876,
+      "areaCode": "4127361000",
+      "cityDistrict": "안산시단원구",
+      "administrativeDong": "대부동",
+      "nx": 53,
+      "ny": 120,
+      "administrativeLongitude": "126.587286111111",
+      "administrativeLatitude": "37.2408805555555"
+    }
+  ]
+}

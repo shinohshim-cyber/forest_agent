@@ -76,4 +76,6 @@ Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개
 
 빌드한 JAR로 `./scripts/Invoke-ExternalApiPreflight.ps1 -EnvFile .env`를 실행하면 DB 없이 공식 문서 예제 격자/관측소로 기존 Spring Client의 키·응답 파싱을 확인한다. 키는 명시적으로만 임시 주입하며 출력하지 않는다. `-AirDiagnostic`은 고정 관측소의 응답 코드·시각 형식만 확인한다. 이 도구는 산림별 격자/관측소 매핑이나 환경 저장을 수행하지 않는다.
 
+`-StationEvidence`는 같은 AIRKOREA_API_KEY로 별도 측정소정보 서비스의 수원·안산 후보를 조회한다. 대기오염정보(ArpltnInforInqireSvc)와 측정소정보(MsrstnInfoInqireSvc)는 구분한다. 승인 후 각각8곳을 확인했으며 좌표 결측/지역 외 검색 결과를 구분한다. `-WeatherDiagnostic`은 첫 페이지의 풍속·강수 구간 형식을 확인한다. 연장 예보의 정성 코드를 물리량으로 변환하지 않고 풍속·강수량을 null로 보존한다. 최신 수동 확인은 VERIFICATION.md를 따른다.
+
 기상청69시각과 에어코리아 관측의 실제 파싱을 확인했고24:00 표기를 보완했다. 초기5곳은 사용자 선택으로 범위만 확정됐으며 대표 좌표/기상 격자/대기 관측소/수종은 대기다. [등록 전 검토](docs/FOREST_SEED_REVIEW.md)를 참고한다. Kakao 응답 좌표를 seed 파일이나 DB로 복사하지 않는다.

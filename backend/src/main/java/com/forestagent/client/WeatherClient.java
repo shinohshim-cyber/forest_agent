@@ -84,13 +84,17 @@ public class WeatherClient {
             ObjectNode evidence = JsonNodeFactory.instance.objectNode();
             evidence.put("source", SOURCE);
             String rain = values.get("PCP");
+            String wind = values.get("WSD");
+            boolean qualitative = ForecastTime.qualitativeForecast(issuedAt, validAt);
+            evidence.put("valueKind", qualitative ? "QUALITATIVE_RANGE" : "QUANTITATIVE");
+            evidence.put("windText", wind != null && wind.matches("[0-9.]{1,20}") ? wind : "MISSING_OR_UNRECOGNIZED");
             evidence.put("rainText", rain != null && rain.matches("[0-9. ~mM미만이상강수없음]{1,30}")
                     ? rain : "MISSING_OR_UNRECOGNIZED");
             slots.add(new Slot(issuedAt, validAt,
                     SourceNumbers.number(values.get("TMP"), new BigDecimal("-9999.99"), new BigDecimal("9999.99")),
                     SourceNumbers.number(values.get("REH"), BigDecimal.ZERO, new BigDecimal("100")),
-                    SourceNumbers.number(values.get("WSD"), BigDecimal.ZERO, new BigDecimal("99999.99")),
-                    SourceNumbers.rain(rain),
+                    qualitative ? null : SourceNumbers.number(wind, BigDecimal.ZERO, new BigDecimal("99999.99")),
+                    qualitative ? null : SourceNumbers.rain(rain),
                     SourceNumbers.number(values.get("POP"), BigDecimal.ZERO, new BigDecimal("100")),
                     mapping.nx() + "," + mapping.ny(), evidence));
         });

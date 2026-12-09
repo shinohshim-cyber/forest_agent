@@ -44,3 +44,12 @@ forest_sources.yml은 아직 빈 매핑이다. 실제 forestId별 nx/ny/stationN
 사용자는 광교산·부곡·대부도 산림욕장3곳과 칠보산/노적봉공원을 포함하는5곳을 선택했다. [경기도2026.1.1 현황](https://www.gg.go.kr/opendata/openDataContent.do?decodeIdx=5228&gg_content_idx=11297) 첨부 표로 부곡 후보를 추가했으며 기존 수암봉은 이번 초기5곳에 포함하지 않는다. 상세 주소 차이·좌표/격자/관측소/수종 결측은 [등록 전 검토](FOREST_SEED_REVIEW.md)와 검토용 JSON을 따른다.
 
 [Kakao 공식 안내](https://devtalk.kakao.com/t/faq-api/125610)에 따라 Kakao 검색 응답의 좌표·주소를 DB seed/설정 파일에 저장하는 방식은 사용하지 않는다. 실시간 검색 API는 유지한다. 독립 공공 좌표 원본을 확보하기 전 seed SQL이나 forest_sources.yml 매핑을 임의 완성하지 않는다.
+
+## 2026-12-09 최신 — 정성 예보 보완 및 측정소정보 성공
+
+기상청 연장 구간의 풍속/강수 숫자는 물리량이 아닌 정성 코드다. [공식 활용 안내](https://data.kma.go.kr/community/nuriLovePopup.do)에 따라 해당 구간을 구분하도록 보완했다. 수정 후 동일 발표69시각 중 풍속61/숫자 강수44/정성8시각을 확인했다. 위 풍속69/강수52 기록은 수정 전 결과로, 현재 사용 수치가 아니다. 경계 자정과 이후3시간 정성 구간을 실제 응답으로 대조했다. 정성 값을 평균·범위 중간값이나1m/s·0mm로 변환하지 않는다.
+
+- 대기오염정보: 사용자가 제공한 https://apis.data.go.kr/B552584/ArpltnInforInqireSvc 의 getMsrstnAcctoRltmMesureDnsty 사용. 기존 실제 관측 파싱 성공 상태다.
+- 측정소정보: https://apis.data.go.kr/B552584/MsrstnInfoInqireSvc 의 getMsrstnList 사용. [별도 서비스 명세](https://www.data.go.kr/data/15073877/openapi.do)를 확인했다. 초기 인증 오류 이후 사용자가 승인 완료를 알려 같은 AIRKOREA_API_KEY로 재조회했고 수원8/안산8후보를 확인했다. 별도 키 환경변수는 추가하지 않았다.
+- 검색 결과는 시 이름 토큰을 검증하고 지역 외 항목의 제외 개수를 남긴다. 측정망·항목·주소는 확인했지만 파싱된 위경도는 모두 null이다. 공식 명세의 dmX는 위도/dmY는 경도 예시이며 이름만 보고 축을 바꾸지 않는다. 산림별 가까운 관측소·대표성은 아직 미확인이다.
+- 공식 기상청 격자표 관련11행은 grid_evidence_review.json에 행정동 대표점 근거로만 기록했다. 좌표/실제 매핑 상태는 FOREST_SEED_REVIEW.md를 따른다. 실제 데이터 INSERT/신선도 정책 확정·자동 수집은 수행하지 않았다.
