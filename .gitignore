@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.gradle/
+build/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.idea/
+*.log
+data/raw/
+data/processed/
+*.zip

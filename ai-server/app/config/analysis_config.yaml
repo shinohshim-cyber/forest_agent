@@ -1,0 +1,16 @@
+phytoncide:
+  model_version: research-2021-v1
+  normalization:
+    reference_max: 1500
+    provisional: true
+visit_score:
+  policy_version: visit-v1
+  default_profile: BALANCED
+  profiles:
+    BALANCED: {phytoncide: 0.5, rainfall: 0.3, air_quality: 0.2}
+    PHYTONCIDE: {phytoncide: 0.7, rainfall: 0.15, air_quality: 0.15}
+    WEATHER: {phytoncide: 0.3, rainfall: 0.5, air_quality: 0.2}
+    AIR_QUALITY: {phytoncide: 0.3, rainfall: 0.2, air_quality: 0.5}
+  air_quality_scores: {good: 100, moderate: 75, bad: 25, very_bad: 0}
+  safety_override: true
+  require_visit_time_air_quality: true
