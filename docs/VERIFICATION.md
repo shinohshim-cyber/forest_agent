@@ -53,3 +53,12 @@
 수동 API/화면 확인은 KST 11:57~11:59에 수행했다. 브라우저 네트워크 패널의 직접 캡처는 미수행이며 요청 경계는 소스와 HTTP 프록시 응답으로 확인했다. 작은 현재 뷰포트에서 화면 배치를 확인했으며 모든 화면 크기 검증은 미수행이다.
 
 DB 접속/DDL/SSL/권한/PostGIS/JPA 엔티티 검증, 실제 외부 API·Kakao 지도·LLM 추론·계산 엔진·Agent·일정/모니터링은 미확인이다. STEP 10의 프로세스 정상 상태를 이 기능들의 완료로 보지 않는다. 원래 기능 확인 표는 DB/외부 API/엔진/Agent 항목의 미확인을 유지한다.
+
+### STEP 10 저장 및 종료 확인
+
+- git diff --cached --check 이상 없음. .editorconfig SHA256 원본 일치 및 후보 텍스트 CRLF 파일 없음 확인. git archive에는 실제 .env/가상환경/의존성/빌드/런타임 파일 없음 확인.
+- 구현 커밋 bf973a0dffbb5660efadc2a4198492f4e58116f2의 push 성공. git ls-remote origin refs/heads/main 결과와 로컬 구현 커밋 일치 확인.
+- Drive 백업 ID 18_bEQKt7GWwvwLJ0uEbCM_HKFbBPcLjO의 metadata 재조회: forest_agent_step10_bf973a0.zip, application/zip, 159654 bytes, 승인된 07_소스코드_백업 부모 폴더 일치. 원격 MD5=933cdf83233cac02ed07a5aa365f650d.
+- 검증용 세 프로세스 종료 후 Get-NetTCPConnection에서 5173/8080/8000 수신 결과 없음. 실행 환경은 종료 상태로 인계하며 README 명령으로 재실행한다.
+- 이 문서의 저장 기록은 구현 커밋 이후 문서 변경이다. 후속 문서 커밋/백업 결과는 작업 종료 응답에서 별도로 제공한다.
+- 추가 종료 상태 확인: FastAPI에 빈 INTERNAL_API_TOKEN으로 uvicorn 기동 시 종료 3 및 필수 설정 오류 확인. 로컬 백업 MD5도 933cdf83233cac02ed07a5aa365f650d로 Drive metadata와 일치한다.

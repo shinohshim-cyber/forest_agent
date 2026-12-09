@@ -20,3 +20,12 @@
 - README 실행법, 의존성 고정/호환 근거, API 보완 문서를 작성했다. .editorconfig, v1.1 원본 설계 및 SQL/YAML 정책은 보존했다. 세부 실행 결과와 미확인은 VERIFICATION.md 참조.
 - STEP 11(신규 DB 생성·JPA/조회·외부 API)은 시작하지 않았다. 기존 계획의 DB/연구 승인/좌표 API/독립 위험 알림/세션 분리/캐시 보완 등 미결은 유지한다.
 - 구현 커밋·push·Drive 백업 최종 결과는 아래 저장 기록에 후속 기록한다. 이 항목만으로 업로드 성공을 의미하지 않는다.
+
+### STEP 10 저장 기록
+
+- 기준본: 6a5a58e. 구현 커밋: bf973a0dffbb5660efadc2a4198492f4e58116f2. git push -u origin main 성공, 원격 refs/heads/main과 구현 커밋 일치 확인.
+- 소스 백업: [forest_agent_step10_bf973a0.zip](https://drive.google.com/file/d/18_bEQKt7GWwvwLJ0uEbCM_HKFbBPcLjO/view?usp=drivesdk), 07_소스코드_백업 폴더. 업로드 후 metadata 재조회로 이름/부모/159654 bytes 확인.
+- git archive의 커밋 메타데이터가 위 구현 커밋과 일치한다. .env 실제 파일·가상환경·node_modules·빌드/런타임 로그가 없는지 목록 확인. 로컬 SHA256: 61D2B75E3DE4632E1958F4E7BD1A22B1E3A54201C01FE1500B4328876253AEBD.
+- 검증용 Spring/FastAPI/Vite 프로세스만 식별 후 종료했고 5173/8080/8000 수신 결과 없음을 확인했다. Ollama 기존 프로세스는 유지했다. 재실행 방법은 README 참조.
+- 이 저장 기록은 구현 이후의 문서 갱신이며 구현 커밋에는 포함되지 않는다. 후속 문서 커밋과 해당 스냅샷의 백업 결과는 작업 종료 응답에 기록한다.
+- STEP 10 구현·수동 실행 확인 완료. STEP 11 계획 및 DB 실행은 별도 승인 후 진행한다.
