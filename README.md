@@ -1,12 +1,12 @@
 # Forest Agent — Harness v1.4
-연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP 10 React·Spring MVC·FastAPI 실행 기반 구현. 현재는 서비스 연결 상태만 제공하며 DB·지도·계산·추천·일정 기능은 후속 승인 단계다.
+연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP 10 실행 기반과 STEP 11 DB/조회 API를 구현했고, 승인된 실제 장소2곳을 등록·조회 확인했다. 지도·계산·추천·일정 화면과 남은 데이터 연결은 후속 작업이다.
 ## 시작
 작업 전 AGENTS.md, docs/PLAN.md, PROGRESS.md, DECISIONS.md를 읽고 단계 승인을 받는다. 기존 파일을 무조건 덮어쓰지 않는다. Spring/Python은 .env를 자동으로 읽지 않는다. 루트 .env.example은 사용자 변경으로 삭제됐으며 재생성하지 않는다. 비밀값은 환경변수로 주입하고 GitHub/Drive/로그에 기록하지 않는다.
 ## 저장소
 GitHub: https://github.com/shinohshim-cyber/forest_agent.git
 Drive: https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z
 ## 문서
-설계 v1.1 원본, API v1.2, Agent v1.3, 최신 정책 DECISIONS.md. database/ SQL은 신규 DB용이며 실행 미검증. 자동 테스트 및 스타일 검사 제외.
+설계 v1.1 원본, API v1.2, Agent v1.3, 최신 정책 DECISIONS.md. 승인된 스키마·모델/장소 SQL 적용 상태는 DATABASE_STEP11/VERIFICATION을 따른다. 자동 테스트 및 스타일 검사 제외.
 
 ## 로컬 실행 (PowerShell)
 
@@ -59,7 +59,7 @@ health는 프로세스 상태와 LLM 설정 여부만 제공한다. providerConf
 
 ## STEP 11 현재 상태
 
-JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에어코리아·Kakao Client, 승인용 SQL을 준비했다. DB 프로필의 실제 조회·저장과 JPA validate는 아직 확인하지 못했다. bootstrap 모드에서 DB 기능은 503으로 구분하며 지도 검색은 Kakao REST 키 설정 시 사용할 수 있다. API 상세는 [STEP 11 보완](docs/API_SPEC_STEP11.md) 참조.
+JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에어코리아·Kakao Client를 구현했다. DB 프로필/JPA validate와 실제 장소2곳의 목록·상세/샘플 분리·내부 인증을 확인했다. 환경 수집·저장은 미확인이다. bootstrap 모드의 DB 기능은503으로 구분한다. API 상세는 [STEP 11 보완](docs/API_SPEC_STEP11.md) 참조.
 
 Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개인 시연용 명시 disable 예외를 승인했다. 사용자가 만든 forest_agent에 접속하고, 별도 승인받은 SQL4개로13테이블·인덱스·제약과 DRAFT 모델1건을 적용했다. 후속 사용자 지시로 신규 앱 계정을 만들지 않고 기존 .env 계정으로 JPA validate·산림 빈 목록/입력/인증 경계를 확인했다. 실데이터/기상·대기질 실제 저장은 대기다. [DB 적용 기록](docs/DATABASE_STEP11.md)과 [수원·안산 후보/공급원 상태](docs/DATA_SOURCES_STEP11.md)를 참고한다.
 
@@ -80,4 +80,4 @@ Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개
 
 기상청69시각과 에어코리아 관측의 실제 파싱을 확인했고24:00 표기를 보완했다. 초기5곳은 사용자 선택으로 범위만 확정됐으며 대표 좌표/기상 격자/대기 관측소/수종은 대기다. [등록 전 검토](docs/FOREST_SEED_REVIEW.md)를 참고한다. Kakao 응답 좌표를 seed 파일이나 DB로 복사하지 않는다.
 
-독립 공식 WGS84 원본2곳(광교산 산림욕장·노적봉공원)을 확보해 [우선 등록 승인안](docs/PLACE_INSERT_REVIEW.md)과 SQL08/해시를 준비했다. 아직 사용자 대표점 선택/SQL 승인 전이며 DB 미등록이다. 나머지3곳과 기상/대기 매핑은 대기다.
+독립 공식 WGS84 원본2곳(광교산 산림욕장 ID1·노적봉공원 ID2)을 사용자 승인 후 SQL08로 등록했다. [등록 결과](docs/PLACE_INSERT_REVIEW.md)와 VERIFICATION을 따른다. SQL08/스키마 적용 옵션은 재실행하지 않는다. 읽기 확인은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectPlaces`로 수행한다. 나머지3곳과 기상/대기 매핑·수종·운영/안전은 대기다.

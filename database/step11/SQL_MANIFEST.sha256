@@ -11,5 +11,5 @@ e000c1012e712b3144e0830a49cad127c3923ddac548f40a029958c83df5f041  database/step1
 ba92d7ba40aef1a87fbecdbd3ccadd0e096dd6ce1021a1ea533809dce9d02599  database/step11/06_grants.psql
 # App role SQL WITHDRAWN by user: NOT EXECUTED. Preserve for historical review only.
 4b404f0179bac2fc61671175484133712d7bff6588ef2a4163b83afe55e87e50  database/step11/07_create_app_role.sql
-# Two source representative points PROPOSED ONLY: NOT APPROVED / NOT EXECUTED.
+# SQL08 approved and APPLIED_AND_VERIFIED 2026-12-09 16:50:41 KST. Do not rerun. SQL file preserved unchanged.
 d211b6cb52f2d03463d437ea36b51dc2cafaa88ac11deca229954c135ca23248  database/step11/08_insert_verified_places.sql

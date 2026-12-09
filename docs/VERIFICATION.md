@@ -275,3 +275,25 @@ PDF SHA256은85a5576a670d264f5d9de1845bcee9fee69e2e9113f54b07a8bca04bef32535d이
 |SQL 검토|SQL08 대상 DB/기존 테이블·빈 forests 검사/잠금/INSERT2행/RETURNING/단일 트랜잭션을 파일로 준비|SQL 문법·실행/실제2행·API·화면은 미확인. DB 변경0건|
 
 원본3개 크기·SHA256은 coordinate_evidence_review.json에 기록했고 원본은 .runtime에만 보관한다. SQL08 해시는 SQL_MANIFEST.sha256을 따른다. 런타임 코드 변경이 없어 빌드를 반복하지 않았으며 자동 테스트/스타일 검사·기상/대기 API 재호출·환경 저장·새 단계 개발은 수행하지 않았다.
+
+## 2026-12-09 — SQL08 실제2곳 등록 및 읽기 API 확인
+
+|직접 확인|실제 결과|한계|
+|---|---|---|
+|승인 범위|직전2곳 대표점/SQL08 승인 요청 후 사용자 '다음 작업 진행해주세요' 지시|나머지3곳/환경 매핑·수집·STEP12 승인으로 확대하지 않음|
+|사전 읽기|16:50:30 KST INSPECTED/forest_agent/SSLfalse/모델DRAFT, forests0·모델1·나머지11테이블0|기존 .env 계정과 명시 disable 예외 유지|
+|고정 SQL 확인|SHA256 d211b6cb52f2d03463d437ea36b51dc2cafaa88ac11deca229954c135ca23248 일치|SQL08 원문/기존 스키마 실행기 변경 없음|
+|단일 실행|16:50:41 KST APPLIED_AND_VERIFIED, scriptCompleted=true|BEGIN/검사·잠금/INSERT2행/COMMIT 전체 파일 실행. 재실행 없음|
+|새 DB 연결 검증|ID1 광교산 산림욕장·ID2 노적봉공원, 승인 주소·좌표/source_url 일치/is_sample=false/운영·원본 갱신시각NULL|나머지 테이블 행 수 유지, 모델1/DRAFT·수종/환경/기타11테이블0|
+|Spring/JPA|db 프로필/ddl-auto=validate 기동 성공|관리자 개발 계정 확인이며 최소권한/공개 배포 검증 아님|
+|실제 목록/상세|GET /api/forests?isSample=false →200/total2, /1·/2 상세200|수종 비율4종·버전·반경·출처/운영정보·원본 갱신시각null 유지|
+|샘플 분리|isSample=true 목록200/total0, 실제ID1·2의 샘플 상세404|샘플 산림/수종/환경 미등록|
+|내부 인증|무토큰 목록401, 정상 토큰 실제 목록2행·상세1/2 각각200, 샘플 목록빈200|임시 토큰은 메모리에만 생성, 저장/출력 없음|
+|입력 경계|page=-1 및 내부 size=11 각각400|확인한 입력만 기록|
+|기상 결측|공개/내부 forestId1 요청200/UNAVAILABLE/WEATHER_MAPPING_MISSING|기상 격자·신선도 미확정, 외부 호출/INSERT 없음|
+|대기 결측|공개/내부 forestId2 요청200/UNAVAILABLE/AIR_STATION_MAPPING_MISSING|실제 관측소 매핑/외부 호출/INSERT 없음|
+|health|200 UP/databaseStatus NOT_CHECKED|기존 health는 DB 실시간 probe 아님. DB 검증은 JPA/조회 결과|
+|종료|serverReady=true, 검증 Java만 종료/port8080Released=true|화면·FastAPI/Vite·사용자 프로세스 변경 없음|
+|최종 보완 확인|중복 이름/무응답 실패 처리 보완 후 bootJar -x test --no-daemon 성공,16:52:28 KST -InspectPlaces 성공/2행 및 다른 행 수 유지|보완 후 SQL 재실행 없음. 임의 파일/잘못된 대상/중복 실행 실패는 고의 DB 쓰기로 재현하지 않음|
+
+정제된 로컬 결과는 .runtime/places-apply.json·places-inspect.json·registered-places-api-check.json에만 보관한다. 공급원·DB 비밀값/요청 인증 토큰·원문 로그는 저장하지 않았다. 자동 테스트/스타일 검사/CI/CD·새 의존성 설치는 하지 않았으며 수동 API 확인을 수행했다. 실제 화면/계산/추천·일정·기상/대기 실제 저장은 미확인이다.

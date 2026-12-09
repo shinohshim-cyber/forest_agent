@@ -45,3 +45,5 @@ id는 양의 십진 Long 범위 문자열, 시각은 Instant의 ISO8601 offset(Z
 ## 실제 확인 범위
 
 bootstrap health 200, DB 경로 503, 인증 누락401/정상 토큰 통과 후503, 지도 query 누락·공백400, 키 누락503, POST 산림405를 확인했다. 실제 Kakao Local 조회는 200의 빈 결과 및 15개 후보/total19 결과를 확인했다. DB/JPA validate·저장·페이지 조회, 기상·대기질 실제 응답, 외부 timeout/429 경로는 미확인이다. /analysis·/forecast·/map/route·/internal/travel-time 및 일정/Agent 기능은 구현하지 않았다.
+
+2026-12-09 최신: 위 미확인은 초기 기록이다. 사용자 승인 SQL08로 광교산 산림욕장 ID1·노적봉공원 ID2를 등록한 후 db 프로필/JPA validate·실제 목록/상세200, 샘플 빈 목록/샘플 모드 실제ID404, 내부 인증401/정상 토큰200을 확인했다. 기상은 WEATHER_MAPPING_MISSING, 대기질은 AIR_STATION_MAPPING_MISSING의200 UNAVAILABLE을 공개·내부 경로에서 확인했다. 수종/운영/원본 갱신시각은null이다. 환경 실제 응답의 별도 Client 점검과 산림별 저장은 구분하며, 환경 저장/timeout·429/화면은 미확인이다. API 계약 변경은 없다.

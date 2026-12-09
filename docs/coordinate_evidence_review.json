@@ -32,8 +32,10 @@
       "latitude": "37.3014583000",
       "longitude": "127.0236043000",
       "coordinateSystem": "WGS84",
-      "status": "SOURCE_POINT_VERIFIED_USER_SELECTION_PENDING",
-      "runtimeSelected": false
+      "status": "REGISTERED_SOURCE_POINT_MAPPING_PENDING",
+      "runtimeSelected": false,
+      "registeredForestId": "1",
+      "representativePointApproved": true
     },
     {
       "sourceName": "부곡동",
@@ -71,8 +73,10 @@
       "latitude": "37.3203400252",
       "longitude": "126.8524196293",
       "coordinateSystem": "WGS84",
-      "status": "SOURCE_POINT_VERIFIED_USER_SELECTION_PENDING",
-      "runtimeSelected": false
+      "status": "REGISTERED_SOURCE_POINT_MAPPING_PENDING",
+      "runtimeSelected": false,
+      "registeredForestId": "2",
+      "representativePointApproved": true
     },
     {
       "sourceName": "칠보산",
@@ -86,5 +90,16 @@
       "runtimeSelected": false
     }
   ],
-  "coordinateEncoding": "Decimal degree strings preserving source text; null means unavailable"
+  "coordinateEncoding": "Decimal degree strings preserving source text; null means unavailable",
+  "databaseRegistration": {
+    "status": "APPLIED_AND_VERIFIED",
+    "sqlFile": "database/step11/08_insert_verified_places.sql",
+    "sha256": "d211b6cb52f2d03463d437ea36b51dc2cafaa88ac11deca229954c135ca23248",
+    "checkedAt": "2026-12-09T07:50:41.172248600Z",
+    "registeredIds": [
+      "1",
+      "2"
+    ]
+  },
+  "runtimeSelectionMeaning": "runtimeSelected refers to forest_sources.yml mappings, which remain empty"
 }

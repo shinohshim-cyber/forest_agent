@@ -4,7 +4,9 @@ param(
   [ValidateSet('require', 'verify-ca', 'verify-full', 'disable')]
   [string]$SslMode,
   [switch]$Jdbc,
-  [switch]$ApplyApprovedSchema
+  [switch]$ApplyApprovedSchema,
+  [switch]$InspectPlaces,
+  [switch]$ApplyApprovedPlaces
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +16,12 @@ $allowedNames = $requiredNames + @('DB_SSL_ROOT_CERT', 'DB_MAINTENANCE_NAME')
 $previous = @{}
 $previousPg = @{}
 try {
+  if ((@($ApplyApprovedSchema, $InspectPlaces, $ApplyApprovedPlaces) | Where-Object { $_ }).Count -gt 1) {
+    throw 'Choose one explicit DB operation. No connection attempted.'
+  }
+  if (($InspectPlaces -or $ApplyApprovedPlaces) -and -not $Jdbc) {
+    throw 'Place inspection/registration requires -Jdbc. No connection attempted.'
+  }
   # Opt-in only. Literal values; no interpolation, evaluation, or automatic .env loading.
   if ($EnvFile) {
     $resolvedFile = (Resolve-Path -LiteralPath $EnvFile).Path
@@ -55,7 +63,10 @@ try {
   if ($Jdbc) {
     $jar = Join-Path $workspacePath 'backend/build/libs/forest-agent-0.1.0.jar'
     if (-not (Test-Path -LiteralPath $jar)) { throw 'Build the backend JAR first.' }
-    if ($ApplyApprovedSchema) {
+    if ($InspectPlaces -or $ApplyApprovedPlaces) {
+      $modeArgument = if ($ApplyApprovedPlaces) { '--approved-two-places' } else { '--inspect-places' }
+      $result = & java '-Dloader.main=com.forestagent.utils.PlaceRegistration' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher $modeArgument $workspacePath 2>$null
+    } elseif ($ApplyApprovedSchema) {
       $result = & java '-Dloader.main=com.forestagent.utils.DatabaseSchemaApply' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher '--approved-step11-schema' $workspacePath 2>$null
     } else {
       $result = & java '-Dloader.main=com.forestagent.utils.DatabasePreflight' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
@@ -84,10 +95,20 @@ try {
   }
   $processExit = $LASTEXITCODE
   if (-not $result) {
+    if ($ApplyApprovedPlaces) { throw 'Place runner returned no report. Outcome unknown; inspect before any retry.' }
     if ($ApplyApprovedSchema) { throw 'Schema runner returned no report. Outcome unknown; inspect database before any retry.' }
     throw 'Read-only DB preflight failed. No SQL changes were made.'
   }
   $report = ($result -join [Environment]::NewLine) | ConvertFrom-Json
+  if ($InspectPlaces -or $ApplyApprovedPlaces) {
+    $runtimePath = Join-Path $workspacePath '.runtime'
+    New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
+    $reportName = if ($ApplyApprovedPlaces) { 'places-apply.json' } else { 'places-inspect.json' }
+    $report | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $runtimePath $reportName)
+    $report | ConvertTo-Json -Depth 12
+    if ($processExit -ne 0) { throw 'Place operation stopped. Inspect sanitized report before any retry.' }
+    return
+  }
   if ($ApplyApprovedSchema) {
     $runtimePath = Join-Path $workspacePath '.runtime'
     New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
