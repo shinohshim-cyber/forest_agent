@@ -18,14 +18,9 @@ public final class DatabasePreflight {
         String user = System.getenv("DB_USERNAME");
         String password = System.getenv("DB_PASSWORD");
         if (!"svc.sel3.cloudtype.app".equals(host) || !"31579".equals(port) || !"forest_agent".equals(name)
-                || mode == null || !Set.of("require", "verify-ca", "verify-full").contains(mode)
+                || mode == null || !Set.of("require", "verify-ca", "verify-full", "disable").contains(mode)
                 || user == null || user.isBlank() || password == null || password.isBlank()) {
             System.out.println("{\"status\":\"CONFIGURATION_REQUIRED\",\"mutationsExecuted\":false}");
-            System.exit(2);
-        }
-        String maintenance = System.getenv().getOrDefault("DB_MAINTENANCE_NAME", "postgres");
-        if (!maintenance.matches("[A-Za-z_][A-Za-z0-9_]{0,62}")) {
-            System.out.println("{\"status\":\"INVALID_MAINTENANCE_DATABASE\",\"mutationsExecuted\":false}");
             System.exit(2);
         }
         Properties properties = new Properties();
@@ -37,7 +32,10 @@ public final class DatabasePreflight {
         String certificate = System.getenv("DB_SSL_ROOT_CERT");
         if (certificate != null && !certificate.isBlank()) properties.setProperty("sslrootcert", certificate);
         try (Connection connection = DriverManager.getConnection(
-                "jdbc:postgresql://" + host + ":" + port + "/" + maintenance, properties)) {
+                "jdbc:postgresql://" + host + ":" + port + "/forest_agent", properties)) {
+            if (!"forest_agent".equals(connection.getCatalog())) {
+                throw new SQLException("Unexpected database", "3D000");
+            }
             connection.setReadOnly(true);
             connection.setAutoCommit(false);
             try (Statement statement = connection.createStatement()) {
@@ -46,7 +44,23 @@ public final class DatabasePreflight {
                         SELECT json_build_object(
                           'status', 'CHECKED',
                           'serverVersion', current_setting('server_version'),
-                          'maintenanceDatabase', current_database(),
+                          'database', current_database(),
+                          'encoding', current_setting('server_encoding'),
+                          'timezone', current_setting('TimeZone'),
+                          'databaseOwner', (SELECT pg_get_userbyid(datdba) = current_user
+                            FROM pg_database WHERE datname = current_database()),
+                          'publicSchemaOwner', (SELECT pg_get_userbyid(nspowner) = current_user
+                            OR (pg_get_userbyid(nspowner) = 'pg_database_owner' AND
+                              (SELECT pg_get_userbyid(datdba) = current_user FROM pg_database
+                                WHERE datname = current_database()))
+                            FROM pg_namespace WHERE nspname = 'public'),
+                          'tableNames', COALESCE((SELECT json_agg(c.relname ORDER BY c.relname)
+                            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                            WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p')), '[]'::json),
+                          'otherUserTableCount', (SELECT count(*)
+                            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                            WHERE n.nspname NOT IN ('public', 'information_schema')
+                              AND n.nspname NOT LIKE 'pg_%' AND c.relkind IN ('r', 'p')),
                           'canCreateDatabase', COALESCE((SELECT rolcreatedb OR rolsuper
                             FROM pg_roles WHERE rolname = current_user), false),
                           'privilegedRole', COALESCE((SELECT rolsuper OR rolcreatedb OR rolcreaterole
@@ -69,7 +83,7 @@ public final class DatabasePreflight {
                     : message.contains("password authentication failed") ? "AUTHENTICATION_FAILED"
                     : message.contains("no pg_hba.conf") ? "ACCESS_RULE_REJECTED"
                     : message.contains("certificate") ? "TLS_CERTIFICATE_ERROR"
-                    : message.contains("does not exist") ? "MAINTENANCE_DATABASE_UNAVAILABLE"
+                    : message.contains("does not exist") ? "TARGET_DATABASE_UNAVAILABLE"
                     : "CONNECTION_REJECTED";
             System.out.println("{\"status\":\"CONNECTION_FAILED\",\"sqlState\":\"" + state
                     + "\",\"reason\":\"" + reason + "\",\"mutationsExecuted\":false}");

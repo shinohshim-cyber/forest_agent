@@ -1,6 +1,8 @@
 param(
   [string]$PsqlPath = 'psql',
   [string]$EnvFile,
+  [ValidateSet('require', 'verify-ca', 'verify-full', 'disable')]
+  [string]$SslMode,
   [switch]$Jdbc
 )
 
@@ -32,6 +34,12 @@ try {
       [Environment]::SetEnvironmentVariable($variableName, $value, 'Process')
     }
   }
+  if ($SslMode) {
+    if (-not $previous.ContainsKey('DB_SSL_MODE')) {
+      $previous['DB_SSL_MODE'] = [Environment]::GetEnvironmentVariable('DB_SSL_MODE', 'Process')
+    }
+    [Environment]::SetEnvironmentVariable('DB_SSL_MODE', $SslMode, 'Process')
+  }
   foreach ($variableName in $requiredNames) {
     if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($variableName, 'Process'))) {
       throw "Missing environment variable: $variableName. No database connection attempted."
@@ -40,7 +48,7 @@ try {
   if ($env:DB_HOST -ne 'svc.sel3.cloudtype.app' -or $env:DB_PORT -ne '31579' -or $env:DB_NAME -ne 'forest_agent') {
     throw 'Unexpected dedicated database target. No connection attempted.'
   }
-  if ($env:DB_SSL_MODE -notin @('require', 'verify-ca', 'verify-full')) {
+  if ($env:DB_SSL_MODE -notin @('require', 'verify-ca', 'verify-full', 'disable')) {
     throw 'An approved SSL mode is required. No connection attempted.'
   }
   if ($Jdbc) {
@@ -48,6 +56,9 @@ try {
     if (-not (Test-Path -LiteralPath $jar)) { throw 'Build the backend JAR first.' }
     $result = & java '-Dloader.main=com.forestagent.utils.DatabasePreflight' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
   } else {
+    if ($env:DB_SSL_MODE -eq 'disable') {
+      throw 'Use -Jdbc for the approved non-TLS forest_agent-only inspection. No connection attempted.'
+    }
     $psqlCommand = Get-Command $PsqlPath -ErrorAction Stop
     $variables = @{
       PGHOST = $env:DB_HOST
@@ -72,6 +83,13 @@ try {
     status = $(if ($processExit -eq 0) { 'CHECKED' } else { 'CONNECTION_FAILED' })
     serverVersion = $report.serverVersion
     maintenanceDatabase = $report.maintenanceDatabase
+    database = $report.database
+    encoding = $report.encoding
+    timezone = $report.timezone
+    databaseOwner = $report.databaseOwner
+    publicSchemaOwner = $report.publicSchemaOwner
+    tableNames = $report.tableNames
+    otherUserTableCount = $report.otherUserTableCount
     canCreateDatabase = $report.canCreateDatabase
     privilegedRole = $report.privilegedRole
     targetExists = $report.targetExists

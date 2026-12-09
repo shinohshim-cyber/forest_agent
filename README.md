@@ -68,4 +68,6 @@ JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에�
 ./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc
 ```
 
+후속 사용자 확인: forest_agent는 DBeaver에서 생성됐고 비어 있는 DB임을 직접 조회했다. 개인 시연용 지정 대상에 한해 사용자가 명시 승인한 비암호화 접속 예외는 [최신 결정](docs/DECISIONS.md)을 따른다. 기본 SSL 모드는 require로 유지하며 자동 전환하지 않는다. 승인된 예외 점검은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable`로 실행한다. 앱 실행도 해당 터미널에서 DB_SSL_MODE=disable을 명시해야 하며 루트 .env를 수정하거나 자동 로딩하지 않는다. 현재 사용자 테이블이 없어 DB 스키마 적용 승인 전에는 db 프로필의 JPA validate 성공을 기대할 수 없다. 지원팀 문의는 진행하지 않는다.
+
 서버 실행에는 DB_HOST/DB_PORT/DB_NAME/DB_USERNAME/DB_PASSWORD/DB_SSL_MODE, 선택 DB_SSL_ROOT_CERT, INTERNAL_API_TOKEN을 OS/IDE에서 주입한다. 실제 앱 계정은 관리자와 분리해야 한다. 외부 API는 KMA_API_KEY/AIRKOREA_API_KEY/KAKAO_REST_API_KEY, 검증된 forest_sources.yml과 신선도/발표 지연 정책이 필요하다. 공공 API 키는 포털의 Decoding 키를 환경변수로 제공하며 URI 인코딩은 Client가 한 번 수행한다. API 키/URI 원문 logging을 활성화하지 않는다.

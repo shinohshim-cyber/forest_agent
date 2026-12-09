@@ -41,6 +41,36 @@ SQL 실행은 TLS·권한·이름 중복 확인 결과와 실제 앱 역할을 �
 
 13개 Entity를 SQL의 identity/bigint, numeric 정밀도, timestamptz, JSONB, FK 관계와 문자열 enum에 매핑했다. visit_plans.version은 @Version, ChatSession.isSample은 JPA update 제외다. 일정·대화·알림 Entity의 읽기 구조만 준비했으며 관련 쓰기 API를 추가하지 않았다. 실제 validate는 DB 미연결로 미확인이다.
 
+## 후속: 기존 forest_agent 및 승인된 개발용 접속 예외
+
+사용자는 DBeaver에서 forest_agent 생성 완료/SSL 미사용을 확인하고 개인 시연용 비암호화 접속 예외를 명시 승인했다. 최신 정책은 DECISIONS의 해당 항목을 따른다. 위의 TLS 실패/미생성 전제는 과거 점검 기록이며 DB 생성 래퍼는 재실행하지 않는다. 공개/운영 배포에서 이 예외를 사용하지 않는다.
+
+```powershell
+# 사용자 .env는 수정하지 않고 이번 읽기 점검 프로세스에서만 승인된 모드 선택
+./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable
+```
+
+JDBC 점검은 maintenance DB 대신 기존 forest_agent에 직접 접속해 이름/UTF-8/시간대/DB·public 소유권 여부/현재 역할의 관리자 권한 여부/public 테이블 이름/타 사용자 스키마 테이블 개수/SSL을 조회하고 rollback한다. 이름 불일치 시 중단한다. 비밀값·계정명·접속 문자열은 보고서에 기록하지 않는다. psql 점검 분기는 비암호화 예외를 지원하지 않으며 -Jdbc 사용을 요구한다.
+
+Spring db 프로필도 지정 대상과 명시 DB_SSL_MODE=disable만 허용하도록 보완했다. 기본 require, 대상 제한/public/ddl-auto=validate/sql.init.mode=never/타임아웃은 유지한다. 이 변경은 서버 SSL을 끄거나 DB 객체를 생성하지 않는다. 실제 앱 기동은 기존 스키마 확인 후 수행하며 ddl-auto=create/update로 대체하지 않는다. 변경 SQL은 현 스키마와 앱 역할 확인 후 별도 승인 대상이다.
+
+## 14:22 KST 직접 확인 및 다음 SQL 승인 범위
+
+읽기 점검 결과: PostgreSQL 16.16, database=forest_agent, encoding=UTF8, timezone=Asia/Seoul, DB/public 소유권=true, public 테이블=[], 다른 사용자 스키마 테이블=0, ssl=false. 현재 접속 역할은 privilegedRole=true이므로 앱 최소권한 계정으로 간주하지 않는다. 비밀값·계정명은 기록하지 않았다. 변경 SQL은 0건이다.
+
+다음 승인 대상은 기존 빈 forest_agent/public에 아래 파일만 순서대로 적용하는 것이다. DB 생성/삭제 및 앱 역할 생성/권한 부여는 포함하지 않는다. 원본 SQL과 해시는 변경하지 않았다.
+
+|순서|파일|SHA256|효과|
+|---|---|---|---|
+|1|database/02_create_tables.sql|128966f261628fa75f21a1fb059788a9c4f022008234d41c801d0873dcd48bd8|13개 테이블·PK/FK/CHECK 생성|
+|2|database/03_create_indexes.sql|e01e3e798b12b845641017c8dc0d1ff374c9713201172d6fb5e391bf672db43e|조회·가용 결과 유일 인덱스 생성|
+|3|database/04_insert_initial_data.sql|634141d63c11694342d01ae38bea07569bb48acc69acc6c8a490dfed396e22ee|research-2021-v1 DRAFT 모델 1건 등록, 산림/환경 seed 없음|
+|4|database/step11/05_policy_constraints.sql|8b334a269c9870604603d41cd57f33c31e4a028fe8f744689254026fa2d68334|UNSAFE score=null CHECK와 chat_sessions.is_sample 추가|
+
+실행 승인을 받으면 기존 JDBC 드라이버를 활용하는 고정 파일 전용 실행기를 준비한다. 임의 SQL/URL 입력, 다른 DB 접속, 재시도는 허용하지 않는다. 실제 실행 직전 대상/소유권/인코딩/시간대/빈 스키마 및 위 해시를 재검사하며, 명시 disable 예외를 그대로 표시한다. public search_path 고정 후 원본 파일의 BEGIN/COMMIT 경계로 순서 적용한다. 각 파일이 별도 트랜잭션이므로 뒤 파일 실패 시 앞 단계가 남을 수 있으며, 결과를 기록하고 자동 재실행/삭제하지 않는다. psql 설치나 기존 TLS 전용 래퍼 수정은 이 실행안에 필요하지 않다.
+
+사후 확인은 public 테이블 수/구조/인덱스/보완 제약/모델 DRAFT 등록을 읽기 조회한다. 샘플/실제 산림·예보·관측은 등록하지 않는다. 최소권한 앱 역할 준비·GRANT는 별도 확인/승인 후 진행하고, 관리자 계정으로 앱 서버를 실행하지 않는다. 최종 JPA validate와 조회 API 확인은 앱 역할 준비 후 수행한다.
+
 DedicatedDatabaseConfig는 고정 호스트/포트/DB만 허용하고 public 스키마, require/verify-ca/verify-full만 사용한다. CA 경로는 DB_SSL_ROOT_CERT로 선택 전달한다. 드라이버 연결·소켓 timeout=5초, pool 최대3, ddl-auto=validate/open-in-view=false/sql.init.mode=never 유지. bootstrap에서는 DB 계층이 비활성화된다.
 
 외부 HTTP는 DB 트랜잭션 밖이며, EnvironmentStore의 짧은 별도 트랜잭션에서만 INSERT한다. 실제/샘플 조회 조건을 분리하고 실제 응답을 sample 산림에 저장하지 않는다. 동일 입력의 정정 수치는 기존 행을 덮어쓰지 않고 충돌 사유로 반환한다. 정책별 점수 캐시와 운영 모델 승인, 연구 공식·SI·가중치는 변경하지 않았다.

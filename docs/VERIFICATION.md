@@ -133,3 +133,29 @@ DB 성공 연결/JPA validate/실제 Repository 쿼리·스냅샷 INSERT·중복
 |후속 준비|TLS 절차/인증서/기존 DB 영향/복구/대체 보안 경로에 관한 문의 초안 작성|지원팀 전송 및 답변 확인은 미수행|
 
 이번에는 관리 화면 읽기와 문서 갱신만 수행했다. 이미 실패한 JDBC 점검을 변경 없이 반복하지 않았으며 빌드·자동 테스트·스타일 검사도 실행하지 않았다. STEP 11 DB 연결·JPA 검증은 대기다. 커밋·원격·백업의 실제 결과는 종료 응답/백업 manifest에 기록한다.
+
+## 2026-12-09 — 사용자 생성 DB 재점검
+
+|항목|결과|증거 범위|
+|---|---|---|
+|DB 생성|사용자: DBeaver에서 forest_agent 생성 완료, SSL 미사용|사용자 확인. Codex 카탈로그 조회 아님|
+|JDBC TLS 읽기 재점검|14:19:08 KST, CONNECTION_FAILED/08004/TLS_NOT_SUPPORTED, mutationsExecuted=false|SELECT 미도달. targetExists/ssl/역할/버전은 null|
+|지원팀 문의|사용자 요청에 따라 미전송 유지|추가 지원팀 접촉 없음|
+|접속 예외|DB_TLS_CHECKLIST.md에 개발용 disable 명시 선택 제안|사용자 승인 전 코드·설정 변경/비암호화 접속 없음|
+|기존 보존|생성 SQL 재실행/DDL/GRANT/seed/서비스 재배포 없음|기존 사용자 .gitignore 변경 보존|
+
+계획 검토 중 문서의 7월 T=25/H=65 샘플 산술을 Python Decimal로 직접 확인했다: MCC=1060.16537150, MCD=262.26000000, 70:30 가중합=820.793760050, 1500 기준 지수=54.719584003333… . 문서 공식의 산술 확인이며 계산 엔진 구현·원문 표 검증·실제 농도 검증이 아니다. STEP 12 파일 생성/소스 개발, 자동 테스트/스타일 검사/빌드는 수행하지 않았다.
+
+## 2026-12-09 — 승인 후 비암호화 JDBC 읽기 점검
+
+|항목|실제 결과|한계|
+|---|---|---|
+|승인|사용자 '개발용 비암호화 접속 예외 승인' 명시|개인 시연용 지정 대상만. DDL·GRANT·서버 변경 승인 아님|
+|JAR 빌드|bootJar -x test --no-daemon BUILD SUCCESSFUL|sandbox Gradle 캐시 잠금 권한 실패 후 허가된 실행으로 성공. 자동 테스트 없음|
+|명시 모드 점검|Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable → CHECKED, checkedAt=2026-12-09T05:22:05Z|.env 변경 없이 임시 Process 환경 주입. TLS 자동 fallback 아님|
+|DB 속성|forest_agent, PostgreSQL16.16, UTF8, Asia/Seoul, targetExists=true, ssl=false|비암호화 연결이며 공개/운영 준비 완료 아님|
+|스키마|DB/public 소유권=true, tableNames=[], otherUserTableCount=0|현재 빈 DB라 JPA validate/Repository 조회는 미수행|
+|권한|privilegedRole=true, canCreateDatabase=true|앱 최소권한 계정 분리 미완료, 관리자 앱 실행 없음|
+|DB 변경|mutationsExecuted=false, SELECT 후 rollback|CREATE/ALTER/INSERT/GRANT/서버 설정 변경 없음|
+
+실행 승인 대상을 DATABASE_STEP11.md에 4개 고정 SQL/해시로 정리했다. 기존 SQL·manifest/AGENTS/.editorconfig/.env와 사용자 .gitignore 변경은 보존한다. frontend/LLM/공공 API 회귀 실행은 이번 변경에서 수행하지 않았다. 앱 기동/JPA validate는 스키마 적용과 앱 역할 준비 후 별도 확인한다.

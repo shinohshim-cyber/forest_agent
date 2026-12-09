@@ -18,7 +18,8 @@ public class DedicatedDatabaseConfig {
         if (!"svc.sel3.cloudtype.app".equals(host) || !"31579".equals(port) || !"forest_agent".equals(database)) {
             throw new IllegalArgumentException("Only the dedicated forest_agent database endpoint is allowed");
         }
-        if (!java.util.Set.of("require", "verify-ca", "verify-full").contains(sslMode)
+        // Explicitly approved personal-demo exception; never fall back after TLS failure.
+        if (!java.util.Set.of("require", "verify-ca", "verify-full", "disable").contains(sslMode)
                 || username.isBlank() || password.isBlank()) {
             throw new IllegalArgumentException("Database credentials and approved SSL mode are required");
         }

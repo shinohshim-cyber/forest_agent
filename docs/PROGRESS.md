@@ -66,3 +66,17 @@
 - DB_TLS_CHECKLIST.md에 실제 확인과 지원팀 문의 초안(미전송)을 추가했다. 지원 답변으로 절차/기존 DB 영향/복구안을 구체화한 뒤 변경 승인을 받는다.
 - 설정 입력·배포·재시작·시크릿 공개·SQL 실행 없음. DB 권한/존재 여부/JPA validate는 여전히 미확인이고 STEP 11 전체 완료 및 STEP 12 진행은 아니다. 사용자 .gitignore 변경과 .editorconfig를 보존했다.
 - 이번 문서 커밋·push와 비밀값 제외 Drive 백업 결과는 종료 응답 및 백업 manifest에 기록한다.
+
+## 2026-12-09 — 사용자 DB 생성 및 연결 방식 확인
+
+- 사용자는 지원팀 문의를 원하지 않았으므로 문의하지 않는다. 다음 작업 후보 검토 중 forest_agent DB를 DBeaver에서 생성 완료했고 SSL은 사용하지 않았다고 확인했다. 생성 완료는 사용자 확인이며 Codex 직접 조회와 구분한다.
+- 14:19 KST 기존 TLS JDBC 점검은 08004/TLS_NOT_SUPPORTED로 SELECT 전에 실패했다. DB 생성 스크립트는 재실행하지 않는다. STEP 12 계획/소스는 아직 작성·개발하지 않았다.
+- DB_TLS_CHECKLIST.md에 지정 대상의 개인 시연용 명시적 비암호화 접속 예외안과 연결 후 기존 스키마 조회 절차를 정리했다. 현 AGENTS의 SSL 경계를 바꾸려면 사용자 승인이 필요하며 아직 코드/환경변수/서버 설정은 변경하지 않았다.
+- 다음 순서는 접속 예외 여부 결정 → 기존 forest_agent 읽기 점검 → 스키마/앱 역할 확인 → 필요한 SQL만 별도 승인이다. STEP 11 전체 검증은 대기다.
+
+## 2026-12-09 — 승인된 접속 예외 및 기존 DB 직접 확인 완료
+
+- 사용자가 개발용 비암호화 접속 예외를 명시 승인했다. DECISIONS에 지정 엔드포인트/개인 시연/명시 disable/자동 전환 금지 경계를 기록하고 Spring DataSource·JDBC 점검·PowerShell 임시 모드 옵션에 반영했다. AGENTS 원문/.env/기존 SQL은 보존했다.
+- bootJar -x test --no-daemon 빌드 성공. 14:22 KST 읽기 점검 성공: forest_agent/PostgreSQL16.16/UTF8/Asia-Seoul/소유권true/SSLfalse/public 테이블0/기타 사용자 테이블0. 사용자가 생성한 DB 존재를 직접 확인했다. 생성 SQL은 재실행하지 않았다.
+- 현재 역할은 관리자 권한이 있어 앱 역할 분리 필요. DB 변경 SQL0건, 서버 설정/재배포/시크릿 공개 없음. DATABASE_STEP11.md에 기존 빈 DB용 테이블·인덱스·DRAFT 모델·보완 제약의 정확한 파일/해시/검증/부분 실패 처리안을 작성했다.
+- 다음은 해당 4개 파일의 SQL 실행 승인이다. 앱 계정 생성·GRANT·산림 seed 및 STEP 12 개발은 별도다. 소스/문서 변경의 GitHub·Drive 저장 결과와 커밋 ID는 종료 응답/manifest에 기록한다.
