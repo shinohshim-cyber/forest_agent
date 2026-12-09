@@ -50,3 +50,11 @@
 - Kakao Local은 로컬 키를 환경변수로만 주입해 실제200 빈 결과 및 후보15/total19를 확인했다. 첫 결과 자동 확정/DB 저장/개인 출발지 저장 없음. KMA/AIRKOREA 키는 로컬 설정에서 비어 있어 실제 호출 미수행이다.
 - 승인용 SQL 5개와 원본 포함 해시 manifest, DB/API/공급원 보완 문서, 읽기 점검 스크립트를 준비했다. TLS 접속 방식 해결 → 사전 점검 → 실제 역할/SQL 승인 → 신규 DB 생성·검증 순서로 이어간다. 현재 STEP 11은 DB 연결 조건 해결 대기이며 STEP 12는 진행하지 않는다.
 - 이번 준비분의 commit ID·push·Drive 백업 결과는 종료 응답 및 백업 manifest에 기록한다. 실제 확인은 VERIFICATION.md를 기준으로 한다.
+
+## 2026-12-09 — STEP 11 TLS 연결 후속 확인
+
+- 다음 작업 진행 요청에 따라 현재 DB 연결 차단 해소를 이어갔다. 13:43 KST JDBC 재점검에서도 TLS_NOT_SUPPORTED/08004가 재현됐으며 SQL 변경은 실행하지 않았다.
+- Cloudtype 공식 DB/TCP·도메인 SSL·관리 터미널·CLI 문서를 확인했다. 도메인 인증서 안내를 PostgreSQL TCP TLS 지원 근거로 사용하지 않는다. 외부 TCP 허용의 배포환경 전체 영향도 확인했다.
+- plugin-management 스킬로 Cloudtype 관리 연결을 검색했으나 검색 결과 없음. ctype 명령/확인한 일반 설정 경로에 기존 CLI 연결도 없었다. 추가 플러그인 설치나 새 토큰 생성 없음.
+- 관리 앱은 로그인 화면으로 열렸다. 사용자 인증을 위해 브라우저 제어를 넘겼으며 대상 서비스 설정 조회는 로그인 완료 대기다.
+- [DB_TLS_CHECKLIST.md](DB_TLS_CHECKLIST.md)에 읽기 전용 확인 항목·지원팀 문의 근거·기존 DB 영향 검토 및 승인 순서를 정리했다. 서비스 설정·재배포·DB·SSL 모드 변경 없음. .gitignore 사용자 변경 보존.
