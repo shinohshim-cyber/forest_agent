@@ -27,3 +27,29 @@
 |Drive 폴더|조회 성공|프로젝트 루트에 하위 폴더 10개. 04_Harness_Engineering/07_소스코드_백업/08_개발_진행_이력 직접 자식 검색은 빈 결과. 업로드·쓰기 권한 확인 안 함|
 
 소스 구현, 패키지 호환성 확인/설치/빌드, React/Spring/FastAPI 기동, API/화면, DB/SSL/SQL, 외부 API, 실제 LLM·계산 엔진은 수행하지 않았다. 위 기존 기능 확인 항목은 미확인 상태를 유지한다. 이번 작업에서 커밋/push/Drive 업로드는 하지 않았고 commit ID가 없다. 승인 후 실행할 수동 확인 절차는 [STEP10_PLAN.md](STEP10_PLAN.md)에 별도로 기록했다.
+
+## 2026-12-09 — STEP 10 승인 후 실제 수행 결과
+
+아래는 위 사전 확인 이후 실행한 결과다. 자동 테스트·스타일 검사는 추가하거나 실행하지 않았다.
+
+|항목|실행 방법|실제 결과|
+|---|---|---|
+|Frontend 설치/빌드|npm install, npm run build, npm ls --depth=0|111개 패키지 설치, TypeScript 및 Vite 빌드 성공, 최상위 의존성 충돌 없음. 타입 버전까지 고정 후 lock 갱신|
+|Python 설치/검증|python -m venv, 가상환경 pip install -r requirements.in, pip check 및 핵심 import|설치 성공, No broken requirements found, FastAPI/Pydantic/LangGraph/LangChain/Groq/Ollama import 성공. 전체 버전 requirements.txt 생성|
+|Spring 빌드|gradlew.bat bootJar -x test --no-daemon|빌드 성공. Spring 기본 requestContextFilter와 사용자 빈 이름 충돌을 실제 기동에서 발견, 고유 빈 이름으로 수정 후 빌드/기동 성공|
+|Wrapper 무결성|공식 checksum과 SHA256 비교|Gradle 8.14.3 Wrapper JAR 일치, 배포 ZIP checksum 설정. DEPENDENCIES.md 참조|
+|서비스 기동|Uvicorn 8000, Java bootstrap 8080, Vite 5173|세 서비스 기동. Get-NetTCPConnection에서 모두 127.0.0.1 바인딩 확인|
+|FastAPI health|GET :8000/health|200 {status:UP,providerConfigured:false}, X-Request-Id 있음|
+|Spring health|GET :8080/api/health|200 {status:UP,databaseStatus:NOT_CONNECTED}, X-Request-Id 있음|
+|Spring → FastAPI|GET :8080/api/health/ai|200 {status:UP,providerConfigured:false}|
+|Vite 프록시|GET :5173/api/health/ai|200, Spring 경유 응답 확인|
+|내부 인증 실패|양쪽 /internal/unimplemented에 토큰 누락 및 잘못된 토큰|모두 401 UNAUTHORIZED, code/message/requestId/details 형태, 실제 토큰 비노출|
+|내부 인증 통과|두 서버에 동일한 메모리 생성 임시 토큰 주입 후 정상 토큰으로 없는 내부 경로 요청|양쪽 404 NOT_FOUND. 인증 경계 통과 확인이며 내부 기능 구현 성공을 의미하지 않음|
+|상류 중단|이번에 기동한 FastAPI만 중지, Spring /api/health/ai 요청|502 AI_SERVER_UNAVAILABLE, 공통 오류 응답 확인|
+|브라우저 정상|인앱 브라우저 :5173 화면 및 스크린샷|서비스/분석 서버 연결됨, LLM 설정 대기, DB 미연결 표시 확인. 정상 상태 콘솔 error/warn 없음|
+|브라우저 실패·복구|FastAPI 중단 중 다시 확인 클릭, 복구 후 다시 확인|분석 서버 연결 실패 문구 표시, 서비스 서버는 연결됨 유지. 복구 후 두 서버 연결됨으로 돌아옴|
+|Spring 필수 설정|토큰 빈 값 및 bootstrap,db 동시 활성으로 각각 java -jar 기동|각각 종료 1, INTERNAL_API_TOKEN must be configured 및 Activate exactly one profile 오류 확인|
+
+수동 API/화면 확인은 KST 11:57~11:59에 수행했다. 브라우저 네트워크 패널의 직접 캡처는 미수행이며 요청 경계는 소스와 HTTP 프록시 응답으로 확인했다. 작은 현재 뷰포트에서 화면 배치를 확인했으며 모든 화면 크기 검증은 미수행이다.
+
+DB 접속/DDL/SSL/권한/PostGIS/JPA 엔티티 검증, 실제 외부 API·Kakao 지도·LLM 추론·계산 엔진·Agent·일정/모니터링은 미확인이다. STEP 10의 프로세스 정상 상태를 이 기능들의 완료로 보지 않는다. 원래 기능 확인 표는 DB/외부 API/엔진/Agent 항목의 미확인을 유지한다.

@@ -1,0 +1,19 @@
+# STEP 10 개발 환경 및 의존성
+
+2026-12-09 KST. 공식 패키지 저장소 조회 후 아래 조합을 설치·빌드했다. 현재 기능은 health까지이며 지도·차트·Agent·Provider 실제 호출은 미확인이다.
+
+|영역|확인 버전|근거|
+|---|---|---|
+|환경|Node 24.22.1, npm 11.19.1, Java/Javac 21.0.13.1, Python 3.12.6|실행 파일 확인|
+|React|React/react-dom/react-is 19.3.1, Router 7.18.7, Axios 1.22.0, Recharts 3.11.3|npm metadata 및 npm ls 정상|
+|Frontend 빌드|Vite 8.4.2, plugin-react 6.3.1, TypeScript 7.0.2, Tailwind 및 @tailwindcss/vite 4.3.5|engines/peerDependencies 확인, npm run build 성공|
+|타입|@types/node 24.19.4, @types/react 19.3.3, @types/react-dom 19.3.0|설치 결과로 직접 버전 고정|
+|Spring|Boot 3.5.16, Gradle Wrapper 8.14.3, toolchain 21|공식 요구사항/Maven metadata, bootJar 성공 및 기동|
+|Python HTTP/검증|FastAPI 0.166.0, Uvicorn 0.56.0, Pydantic 2.14.4, pydantic-settings 2.16.4, HTTPX 0.29.0|설치/health 수동 확인|
+|Agent 기반|LangGraph 1.3.0, LangChain 1.5.3, langchain-core 1.9.2, langchain-groq 1.2.1, langchain-ollama 1.2.0|pip check/import 성공. 그래프/모델 호출 미수행|
+
+npm 전체 의존성은 package-lock.json으로 고정하고 npm ci로 복원한다. Python requirements.in은 입력 목록, requirements.txt는 Python 3.12.6/Windows 가상환경의 전체 설치 버전이다. 다른 OS 설치는 별도 확인해야 한다. Spring 전이 의존성은 고정 Boot BOM에 따른다. LangSmith 등 전이 패키지는 설치됐지만 tracing을 구성하거나 호출하지 않았다.
+
+Gradle Wrapper JAR SHA256은 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172로 공식 checksum과 일치한다. 배포 ZIP SHA256은 bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531이며 Wrapper 설정으로 검증한다. 스크립트는 공식 GitHub v8.14.3에서 받았다. 전역 Gradle 설치는 필요 없다.
+
+출처: [Spring Boot 3.5 요구사항](https://docs.spring.io/spring-boot/3.5/system-requirements.html), [Vite 시작 안내](https://vite.dev/guide/), [LangGraph PyPI](https://pypi.org/project/langgraph/1.3.0/). 실제 npm metadata에서 Vite의 Node ^20.19.0 또는 >=22.12.0, React plugin의 Vite ^8, Tailwind plugin의 Vite ^8 포함, Recharts의 React ^19 포함을 확인했다. 버전 변경 시 다시 설치·빌드·기능 확인을 기록한다.

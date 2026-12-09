@@ -13,3 +13,5 @@ dist/
 data/raw/
 data/processed/
 *.zip
+backups/
+.runtime/
