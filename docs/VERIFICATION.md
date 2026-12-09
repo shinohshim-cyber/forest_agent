@@ -62,3 +62,18 @@ DB 접속/DDL/SSL/권한/PostGIS/JPA 엔티티 검증, 실제 외부 API·Kakao 
 - 검증용 세 프로세스 종료 후 Get-NetTCPConnection에서 5173/8080/8000 수신 결과 없음. 실행 환경은 종료 상태로 인계하며 README 명령으로 재실행한다.
 - 이 문서의 저장 기록은 구현 커밋 이후 문서 변경이다. 후속 문서 커밋/백업 결과는 작업 종료 응답에서 별도로 제공한다.
 - 추가 종료 상태 확인: FastAPI에 빈 INTERNAL_API_TOKEN으로 uvicorn 기동 시 종료 3 및 필수 설정 오류 확인. 로컬 백업 MD5도 933cdf83233cac02ed07a5aa365f650d로 Drive metadata와 일치한다.
+
+## 2026-12-09 — STEP 11 계획 사전 확인
+
+|항목|실제 결과|한계|
+|---|---|---|
+|규칙·설계·구현·SQL 읽기|AGENTS/README/PLAN/PROGRESS/DECISIONS/VERIFICATION, DATABASE/API/ARCHITECTURE/AGENT/DATA_SOURCES, 원본 SQL 및 현재 설정 확인|소스 구현·SQL 변경 없음|
+|Git 시작 상태|로컬 7b4158c, .env.example 삭제와 .gitignore 수정 존재|사용자 변경으로 취급|
+|원격 확인|sandbox 네트워크 실패 후 허용된 git ls-remote/fetch 성공. 원격 77ffa555d53b63e795290fdea63812b4f82f77f5는 루트 .env.example 삭제|새로운 DB/API 기능 없음|
+|기준 동기화|git merge --ff-only origin/main 성공. 루트 예시 삭제 반영, .gitignore 수정 유지|사용자 .gitignore는 이번 stage/commit 제외|
+|환경변수 존재 확인|DB_HOST/PORT/NAME/USERNAME/PASSWORD/SSL_MODE, INTERNAL_API_TOKEN, KMA/AIRKOREA/KAKAO REST/Mobility 변수는 현재 process에서 모두 미설정|값은 출력하지 않음. 다른 터미널/IDE 설정은 미확인|
+|DB 도구|Get-Command psql 결과 없음|설치·연결·SSL/권한 조회 미수행|
+|원본 설정|.editorconfig SHA256 6F5DF5B29B1149EB14E13B8260332EBEEF9E5DC9ED5CB7103B6D6F47EDBDF0C4|수정하지 않음|
+|공식 문서|PostgreSQL CREATE DATABASE, pgJDBC SSL, 기상청/에어코리아 포털 및 Kakao Local 가이드 조회|실제 서비스키 호출·Cloudtype 서버 동작 검증은 아님|
+
+이번 계획 작성에서 DB 접속/CREATE/DDL/GRANT/seed, 외부 API 실제 호출, 소스 구현/빌드/서비스 실행/화면 검증은 수행하지 않았다. 따라서 STEP 11 기능은 모두 미확인이다. 승인 후 실행할 절차는 STEP11_PLAN.md에 계획으로 기록했다. 문서 저장/백업 결과는 종료 응답과 별도 manifest에 기록한다.
