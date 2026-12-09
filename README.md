@@ -79,3 +79,5 @@ Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개
 `-StationEvidence`는 같은 AIRKOREA_API_KEY로 별도 측정소정보 서비스의 수원·안산 후보를 조회한다. 대기오염정보(ArpltnInforInqireSvc)와 측정소정보(MsrstnInfoInqireSvc)는 구분한다. 좌표 정밀도 파서 보완 후 각각8곳/총16곳의 위경도를 확인했고 지역 외 검색 결과1곳은 제외했다. 산림별 매핑은 [대표점 검토](docs/FOREST_MAPPING_REVIEW.md)를 따른다. `-WeatherDiagnostic`은 첫 페이지의 풍속·강수 구간 형식을 확인한다. 연장 예보의 정성 코드를 물리량으로 변환하지 않고 풍속·강수량을 null로 보존한다. 최신 수동 확인은 VERIFICATION.md를 따른다.
 
 기상청69시각과 에어코리아 관측의 실제 파싱을 확인했고24:00 표기를 보완했다. 초기5곳은 사용자 선택으로 범위만 확정됐으며 대표 좌표/기상 격자/대기 관측소/수종은 대기다. [등록 전 검토](docs/FOREST_SEED_REVIEW.md)를 참고한다. Kakao 응답 좌표를 seed 파일이나 DB로 복사하지 않는다.
+
+독립 공식 WGS84 원본2곳(광교산 산림욕장·노적봉공원)을 확보해 [우선 등록 승인안](docs/PLACE_INSERT_REVIEW.md)과 SQL08/해시를 준비했다. 아직 사용자 대표점 선택/SQL 승인 전이며 DB 미등록이다. 나머지3곳과 기상/대기 매핑은 대기다.

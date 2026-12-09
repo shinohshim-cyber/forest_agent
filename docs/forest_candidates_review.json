@@ -17,7 +17,7 @@
       "weatherGrid": null,
       "airStation": null,
       "speciesVersion": null,
-      "blockers": ["대표 분석지점/경계 선택", "독립 공공 좌표 확보", "주소·면적 근거 대조"]
+      "blockers": ["공식 산림욕장 자료의 대표점 선택 승인", "주소·면적 근거 대조"]
     },
     {
       "candidateKey": "ansan-bugok-bath",
@@ -56,7 +56,7 @@
       "weatherGrid": null,
       "airStation": null,
       "speciesVersion": null,
-      "blockers": ["산림욕장 이외 산림 포함 여부", "화성 경계와 분석지점 선택", "독립 공공 좌표 확보"]
+      "blockers": ["화성 경계와 분석지점 선택", "공식 관광 대표점 좌표계와 의미 확인"]
     },
     {
       "candidateKey": "ansan-nojeokbong-park",
@@ -69,7 +69,7 @@
       "weatherGrid": null,
       "airStation": null,
       "speciesVersion": null,
-      "blockers": ["도시공원 포함 여부", "독립 공공 좌표와 대표점 확보"]
+      "blockers": ["공식 원본 산33과 기존 산39-1 주소 차이 검토", "제공자 대표점 선택 승인"]
     }
   ]
 }

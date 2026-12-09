@@ -57,3 +57,9 @@ forest_sources.yml은 아직 빈 매핑이다. 실제 forestId별 nx/ny/stationN
 ## 2026-12-09 후속 — 관측소 좌표 정정
 
 위 '파싱된 위경도 모두 null'은 수정 전 기록이다. 환경 수치 파서의 소수2자리 제한을 좌표에 적용했던 원인을 수정하고15:44:48 KST 재조회에서16곳 모두 소수 정밀도를 유지한 WGS84 위경도를 확인했다. 응답 자체의 결측이 아니다. 현재 근거는 [관측소 검토 자료](station_evidence_review.json)이며 산림 매핑은 미확정이다. 공식 수원 관광 안내서의 칠보산 대표 좌표와 나머지5곳 대조 상태는 [산림 매핑 검토](FOREST_MAPPING_REVIEW.md)에 기록했다.
+
+## 2026-12-09 후속 — 독립 산림/공원 좌표 원본
+
+경기데이터드림의 DmhllfrtMtst 공개 API와 CityPark 실제 Sheet/JSON 내보내기로 광교산 산림욕장·노적봉공원 WGS84 대표점2곳을 확보했다. 자료 페이지의 상업적 이용/콘텐츠 변경 허용을 확인했고 원본/해시는 검토 JSON에 기록했다. 산림욕장 안산 응답은 부곡·대부도 위경도가 실제NULL이다. CityPark 메타 기준일과 노적봉 개별 행 기준일·기존 관광 안내 주소 차이를 구분했다. API 원본 조회는 자료 조사이며 새 런타임 수집 Client/자동 수집을 추가한 것이 아니다.
+
+현재 근거/제한은 [좌표 검토 JSON](coordinate_evidence_review.json)과 [매핑 검토](FOREST_MAPPING_REVIEW.md), 승인할2곳/SQL은 [등록 제안](PLACE_INSERT_REVIEW.md)을 따른다. 대표점 선택·DB 등록·기상 격자/대기 관측소 매핑은 아직 실행하지 않았다. 초기5곳 목표와 연구 DRAFT/운영·안전 UNKNOWN을 유지한다.

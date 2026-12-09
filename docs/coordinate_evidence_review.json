@@ -1,0 +1,90 @@
+{
+  "status": "REVIEW_ONLY_NOT_DATABASE_SEED",
+  "checkedOn": "2026-12-09",
+  "pointCount": 5,
+  "runtimeMappingUpdated": false,
+  "licenseObserved": "GG dataset pages: commercial use and content modification allowed",
+  "sources": [
+    {
+      "localFile": "gg_forest_0.json",
+      "bytes": 573,
+      "sha256": "EB3FECA6A8ADEC2CD27E9E42FA44121885473CB2690EA8A53D566B6C9D770DD1"
+    },
+    {
+      "localFile": "gg_forest_1.json",
+      "bytes": 1367,
+      "sha256": "133CFEB0A1C3FD265FC2C1194AE427585339B8A709F7705AFC6B0972EA78390B"
+    },
+    {
+      "localFile": "nojeokbong_citypark_source.json",
+      "bytes": 514,
+      "sha256": "0B6E00162D126D1EFB2F1F57B905B3EAE46018DFE652D6BEA99AA7941B829707"
+    }
+  ],
+  "points": [
+    {
+      "sourceName": "광교산",
+      "city": "수원시",
+      "sourceUrl": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=AEK78MSKB8I21H1AUJDP15191069&infSeq=3",
+      "sourceDatasetDate": "2026-11-13",
+      "sourceRowDate": null,
+      "address": "경기도 수원시 장안구 조원동 산32",
+      "latitude": "37.3014583000",
+      "longitude": "127.0236043000",
+      "coordinateSystem": "WGS84",
+      "status": "SOURCE_POINT_VERIFIED_USER_SELECTION_PENDING",
+      "runtimeSelected": false
+    },
+    {
+      "sourceName": "부곡동",
+      "city": "안산시",
+      "sourceUrl": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=AEK78MSKB8I21H1AUJDP15191069&infSeq=3",
+      "sourceDatasetDate": "2026-11-13",
+      "sourceRowDate": null,
+      "address": "경기도 안산시 상록구 부곡동 산51-1외2",
+      "latitude": null,
+      "longitude": null,
+      "coordinateSystem": "WGS84",
+      "status": "SOURCE_COORDINATES_NULL",
+      "runtimeSelected": false
+    },
+    {
+      "sourceName": "대부도",
+      "city": "안산시",
+      "sourceUrl": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=AEK78MSKB8I21H1AUJDP15191069&infSeq=3",
+      "sourceDatasetDate": "2026-11-13",
+      "sourceRowDate": null,
+      "address": "경기도 안산시 단원구 대부북동 산191-7외2",
+      "latitude": null,
+      "longitude": null,
+      "coordinateSystem": "WGS84",
+      "status": "SOURCE_COORDINATES_NULL",
+      "runtimeSelected": false
+    },
+    {
+      "sourceName": "노적봉공원",
+      "city": "안산시",
+      "sourceUrl": "https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=4QS969262YM8X8SU2HT912679931&infSeq=1",
+      "sourceDatasetDate": "2024-03-05",
+      "sourceRowDate": "2026-04-06",
+      "address": "경기도 안산시 상록구 성포동 산33번지",
+      "latitude": "37.3203400252",
+      "longitude": "126.8524196293",
+      "coordinateSystem": "WGS84",
+      "status": "SOURCE_POINT_VERIFIED_USER_SELECTION_PENDING",
+      "runtimeSelected": false
+    },
+    {
+      "sourceName": "칠보산",
+      "city": "수원시",
+      "sourceUrl": "https://www.suwon.go.kr/webcontent/ckeditor/2022/7/18/59ea7803-2adb-4b2b-982f-4610e1e3e41e.pdf",
+      "sourceRowDate": null,
+      "latitude": "37.263416",
+      "longitude": "126.942737",
+      "coordinateSystem": null,
+      "status": "TOURISM_POINT_CRS_AND_ROLE_UNCONFIRMED",
+      "runtimeSelected": false
+    }
+  ],
+  "coordinateEncoding": "Decimal degree strings preserving source text; null means unavailable"
+}
