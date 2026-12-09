@@ -90,3 +90,7 @@ DedicatedDatabaseConfig는 고정 호스트/포트/DB만 허용하고 public 스
 정제된 상세 보고서는 로컬 .runtime/schema-apply.json에만 보관한다. 원본05의 NOT EXECUTED 주석과 이전 문서 문구는 실행 전 기록이며 현재 상태는 이 절과 VERIFICATION의 최신 기록을 따른다. SQL_MANIFEST는 해시를 보존하고 실행 상태 주석만 갱신했다. DB 재생성/삭제, 역할 생성·GRANT, 산림/환경 seed, 서버 설정·배포는 실행하지 않았다.
 
 앱 최소권한 역할은 아직 준비하지 않았다. 관리자 계정으로 앱 서버를 실행하지 않았으므로 JPA validate와 실제 Repository/API 확인은 미수행이다. 다음은 앱 역할·권한의 구체 계획/별도 승인 후 이 검증을 진행하는 것이다. 이번 승인으로 STEP 12를 시작하지 않는다.
+
+## 앱 역할 실행안 작성
+
+사용자가 루트 .env를 참고해 진행하도록 요청했다. 지정 파일로 접속했으나 계정은 관리자이고 forest_agent_app은 없으며 별도 앱 비밀번호도 미준비다. [APP_DATABASE_PLAN.md](APP_DATABASE_PLAN.md)에 역할 생성·권한·비밀값 전달·JPA/API 확인안을 구체화하고 [07_create_app_role.sql](../database/step11/07_create_app_role.sql)을 별도 작성했다. SQL_MANIFEST에 승인용 해시를 추가했으며 아직 실행하지 않았다. 계정 생성은 클러스터 범위 변경이고 forest_agent PUBLIC 접속 제한도 포함하므로 구체 실행 승인을 먼저 받는다. 실제 값은 채팅으로 받지 않는다.

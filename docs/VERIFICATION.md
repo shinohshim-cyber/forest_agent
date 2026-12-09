@@ -175,3 +175,15 @@ DB 성공 연결/JPA validate/실제 Repository 쿼리·스냅샷 INSERT·중복
 |보존|.editorconfig SHA256 6f5df5b29b1149eb14e13b8260332ebeef9e5dc9ed5cb7103b6d6f47edbdf0c4 유지, 사용자 .gitignore SHA256 ad61a990ba79086a7460ce86daebfbdd6910fb9b5f13399cce9f2e3e36673ea7 유지|사용자 변경은 커밋 제외, .env 값/원문 오류 공개 없음|
 
 실행 상세는 정제된 .runtime/schema-apply.json(로컬 전용)에 기록했다. 서버를 기동하거나 관리자 계정으로 앱을 실행하지 않았다. 따라서 JPA validate/Repository/API·최소권한 앱 실행, 공공 API/LLM/화면 회귀는 이번에 미확인이다. SQL_MANIFEST의 해시는 그대로이고 실행 상태 주석만 변경했다. 다음 역할·GRANT 실행에는 별도 구체 승인이 필요하다.
+
+## 2026-12-09 — 지정 .env와 앱 역할 읽기 확인
+
+|항목|실제 결과|한계|
+|---|---|---|
+|로컬 DB 설정|D:/Projects/forest_agent/.env의 DB 기본6항목 비어 있지 않음, DB_APP/DB_ADMIN 별도4항목 미준비|값/계정명/파일 내용 출력·수정 없음|
+|기존 접속|14:33 KST CHECKED, forest_agent/13테이블, privilegedRole=true|관리자 앱 실행 없음|
+|보완 빌드|DatabasePreflight/PowerShell에 역할/PUBLIC 메타데이터 boolean 추가 후 bootJar -x test 성공|자동 테스트/스타일 검사 없음|
+|실제 역할 조회|14:35:33 KST CHECKED, appRoleExists=false/canCreateRole=true/publicSchemaCreateForPublic=false/publicDatabaseConnect=true|SELECT만 수행, mutationsExecuted=false|
+|다음 SQL 준비|07_create_app_role.sql 및 APP_DATABASE_PLAN.md 작성|역할 생성/GRANT·앱 비밀번호 처리·JPA/API 실행은 미수행|
+
+기존13테이블은 유지되며 다른 사용자 스키마 테이블0, DB/public 소유권true/SSLfalse를 확인했다. 신규 SQL은 계획용이고 실제 문법/권한 적용 검증은 아직 미수행이다. 비밀값은 환경변수만 사용하며 원문 오류/자격증명은 보고서에 포함하지 않았다.

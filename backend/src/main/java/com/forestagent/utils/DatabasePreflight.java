@@ -66,6 +66,15 @@ public final class DatabasePreflight {
                           'privilegedRole', COALESCE((SELECT rolsuper OR rolcreatedb OR rolcreaterole
                             OR rolreplication OR rolbypassrls FROM pg_roles WHERE rolname = current_user), true),
                           'targetExists', EXISTS (SELECT 1 FROM pg_database WHERE datname = 'forest_agent'),
+                          'appRoleExists', EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'forest_agent_app'),
+                          'canCreateRole', COALESCE((SELECT rolsuper OR rolcreaterole
+                            FROM pg_roles WHERE rolname = current_user), false),
+                          'publicSchemaCreateForPublic', EXISTS (SELECT 1 FROM pg_namespace n,
+                            LATERAL aclexplode(COALESCE(n.nspacl, acldefault('n', n.nspowner))) a
+                            WHERE n.nspname='public' AND a.grantee=0 AND a.privilege_type='CREATE'),
+                          'publicDatabaseConnect', EXISTS (SELECT 1 FROM pg_database d,
+                            LATERAL aclexplode(COALESCE(d.datacl, acldefault('d', d.datdba))) a
+                            WHERE d.datname=current_database() AND a.grantee=0 AND a.privilege_type='CONNECT'),
                           'ssl', COALESCE((SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()), false),
                           'mutationsExecuted', false
                         )::text

@@ -87,3 +87,10 @@
 - 14:27:59 KST 기존 forest_agent/public에 원본02→03→04→step11/05를 모두 적용했다. 13테이블/PK13/FK21/CHECK29/인덱스29(추가10 포함), sample 컬럼/위험 CHECK/version 타입, DRAFT 모델1건의 전체 configuration 일치를 확인했다. 나머지12테이블은0행이다.
 - 새 JDBC 읽기 연결(14:28:18 KST)에서도13테이블과 타 사용자 스키마 테이블0을 확인했다. DB 재생성/삭제·계정/권한·실제 또는 샘플 산림/환경 데이터·서버 설정/배포 변경 없음.
 - 다음 미결은 앱 최소권한 계정 분리·권한 적용 및 JPA validate/API 확인이다. 관리자 앱 실행은 하지 않았고 STEP 11 전체 완료/STEP 12 착수로 표시하지 않는다. 이번 커밋·GitHub·Drive 결과는 종료 응답과 백업 manifest에 기록한다.
+
+## 2026-12-09 — 사용자 지정 .env 확인 및 앱 계정 실행안 준비
+
+- 지정 로컬 .env의 DB 변수만 임시 주입해 접속했다. 현재 계정은 여전히 관리자이고 별도 앱 설정은 없다. 14:35 KST 역할 조회에서 forest_agent_app 부재/역할 생성 가능/PUBLIC schema CREATE없음·DB CONNECT있음을 확인했다.
+- 읽기 사전 점검에 해당 boolean 메타데이터를 추가하고 bootJar(-x test) 성공, 실제 조회 성공. 비밀값/계정명/파일 내용은 출력하지 않았다.
+- APP_DATABASE_PLAN.md와 07_create_app_role.sql에 신규 제한 역할·forest_agent 전용 GRANT·PUBLIC 제한·로컬 앱 비밀번호 처리·JPA/API 수동 확인 순서를 구체화했다. 역할/권한 SQL은 별도 승인 전이므로 미실행이고 관리자 앱 실행도 하지 않았다.
+- 다음은 신규 역할/권한 SQL 실행 승인 및 로컬 DB_APP_PASSWORD 준비다. 사용자 .env/.gitignore/.editorconfig·기존 SQL은 보존한다. 저장/백업 커밋 ID는 종료 응답/manifest에 기록한다.

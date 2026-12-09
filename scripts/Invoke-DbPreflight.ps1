@@ -110,6 +110,10 @@ try {
     canCreateDatabase = $report.canCreateDatabase
     privilegedRole = $report.privilegedRole
     targetExists = $report.targetExists
+    appRoleExists = $report.appRoleExists
+    canCreateRole = $report.canCreateRole
+    publicSchemaCreateForPublic = $report.publicSchemaCreateForPublic
+    publicDatabaseConnect = $report.publicDatabaseConnect
     ssl = $report.ssl
     sqlState = $report.sqlState
     reason = $report.reason
