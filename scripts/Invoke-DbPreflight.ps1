@@ -1,0 +1,96 @@
+param(
+  [string]$PsqlPath = 'psql',
+  [string]$EnvFile,
+  [switch]$Jdbc
+)
+
+$ErrorActionPreference = 'Stop'
+$workspacePath = Split-Path -Parent $PSScriptRoot
+$requiredNames = 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USERNAME', 'DB_PASSWORD', 'DB_SSL_MODE'
+$allowedNames = $requiredNames + @('DB_SSL_ROOT_CERT', 'DB_MAINTENANCE_NAME')
+$previous = @{}
+$previousPg = @{}
+try {
+  # Opt-in only. Literal values; no interpolation, evaluation, or automatic .env loading.
+  if ($EnvFile) {
+    $resolvedFile = (Resolve-Path -LiteralPath $EnvFile).Path
+    foreach ($line in [IO.File]::ReadAllLines($resolvedFile, [Text.Encoding]::UTF8)) {
+      if ([string]::IsNullOrWhiteSpace($line) -or $line.TrimStart().StartsWith('#')) { continue }
+      if ($line -notmatch '^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
+        throw 'Unsupported environment file syntax. No values were printed.'
+      }
+      $variableName = $Matches[1]
+      if ($variableName -notin $allowedNames) { continue }
+      $value = $Matches[2].Trim()
+      if ($value.Length -ge 2 -and (($value[0] -eq [char]34 -and $value[-1] -eq [char]34) -or
+          ($value[0] -eq [char]39 -and $value[-1] -eq [char]39))) {
+        $value = $value.Substring(1, $value.Length - 2)
+      }
+      if (-not $previous.ContainsKey($variableName)) {
+        $previous[$variableName] = [Environment]::GetEnvironmentVariable($variableName, 'Process')
+      }
+      [Environment]::SetEnvironmentVariable($variableName, $value, 'Process')
+    }
+  }
+  foreach ($variableName in $requiredNames) {
+    if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($variableName, 'Process'))) {
+      throw "Missing environment variable: $variableName. No database connection attempted."
+    }
+  }
+  if ($env:DB_HOST -ne 'svc.sel3.cloudtype.app' -or $env:DB_PORT -ne '31579' -or $env:DB_NAME -ne 'forest_agent') {
+    throw 'Unexpected dedicated database target. No connection attempted.'
+  }
+  if ($env:DB_SSL_MODE -notin @('require', 'verify-ca', 'verify-full')) {
+    throw 'An approved SSL mode is required. No connection attempted.'
+  }
+  if ($Jdbc) {
+    $jar = Join-Path $workspacePath 'backend/build/libs/forest-agent-0.1.0.jar'
+    if (-not (Test-Path -LiteralPath $jar)) { throw 'Build the backend JAR first.' }
+    $result = & java '-Dloader.main=com.forestagent.utils.DatabasePreflight' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
+  } else {
+    $psqlCommand = Get-Command $PsqlPath -ErrorAction Stop
+    $variables = @{
+      PGHOST = $env:DB_HOST
+      PGPORT = $env:DB_PORT
+      PGDATABASE = $(if ($env:DB_MAINTENANCE_NAME) { $env:DB_MAINTENANCE_NAME } else { 'postgres' })
+      PGUSER = $env:DB_USERNAME
+      PGPASSWORD = $env:DB_PASSWORD
+      PGSSLMODE = $env:DB_SSL_MODE
+      PGCONNECT_TIMEOUT = '5'
+    }
+    if ($env:DB_SSL_ROOT_CERT) { $variables.PGSSLROOTCERT = $env:DB_SSL_ROOT_CERT }
+    foreach ($variableName in $variables.Keys) {
+      $previousPg[$variableName] = [Environment]::GetEnvironmentVariable($variableName, 'Process')
+      [Environment]::SetEnvironmentVariable($variableName, $variables[$variableName], 'Process')
+    }
+    $result = & $psqlCommand.Source -X -w -A -t -f "$workspacePath/database/step11/00_preflight.sql" 2>$null
+  }
+  $processExit = $LASTEXITCODE
+  if (-not $result) { throw 'Read-only DB preflight failed. No SQL changes were made.' }
+  $report = ($result -join [Environment]::NewLine) | ConvertFrom-Json
+  $safeReport = [ordered]@{
+    status = $(if ($processExit -eq 0) { 'CHECKED' } else { 'CONNECTION_FAILED' })
+    serverVersion = $report.serverVersion
+    maintenanceDatabase = $report.maintenanceDatabase
+    canCreateDatabase = $report.canCreateDatabase
+    privilegedRole = $report.privilegedRole
+    targetExists = $report.targetExists
+    ssl = $report.ssl
+    sqlState = $report.sqlState
+    reason = $report.reason
+    checkedAt = [DateTimeOffset]::UtcNow.ToString('o')
+    mutationsExecuted = $false
+  }
+  $runtimePath = Join-Path $workspacePath '.runtime'
+  New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
+  $safeReport | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath (Join-Path $runtimePath 'db-preflight.json')
+  $safeReport | ConvertTo-Json
+  if ($processExit -ne 0) { throw 'Read-only connection failed; inspect the sanitized status/SQLSTATE only.' }
+} finally {
+  foreach ($variableName in $previousPg.Keys) {
+    [Environment]::SetEnvironmentVariable($variableName, $previousPg[$variableName], 'Process')
+  }
+  foreach ($variableName in $previous.Keys) {
+    [Environment]::SetEnvironmentVariable($variableName, $previous[$variableName], 'Process')
+  }
+}

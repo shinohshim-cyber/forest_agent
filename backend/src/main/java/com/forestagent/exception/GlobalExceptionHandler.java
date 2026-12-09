@@ -7,9 +7,41 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.http.ResponseEntity;
+import org.springframework.dao.DataAccessException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    @ExceptionHandler(ApiFailure.class)
+    public ResponseEntity<ApiError> handleApi(ApiFailure error, HttpServletRequest request) {
+        return ResponseEntity.status(error.getStatus()).body(new ApiError(error.getCode(), error.getMessage(),
+                (String) request.getAttribute("requestId"), null));
+    }
+
+    @ExceptionHandler({MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class})
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiError handleInput(Exception error, HttpServletRequest request) {
+        return new ApiError("INVALID_REQUEST", "요청 형식과 필수 조건을 확인해주세요.",
+                (String) request.getAttribute("requestId"), null);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
+    public ApiError handleMethod(Exception error, HttpServletRequest request) {
+        return new ApiError("METHOD_NOT_ALLOWED", "지원하지 않는 요청 방식입니다.",
+                (String) request.getAttribute("requestId"), null);
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public ApiError handleDatabase(Exception error, HttpServletRequest request) {
+        return new ApiError("DATABASE_UNAVAILABLE", "데이터베이스 요청을 완료하지 못했습니다.",
+                (String) request.getAttribute("requestId"), null);
+    }
+
     @ExceptionHandler(NoResourceFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ApiError handleNotFound(NoResourceFoundException error, HttpServletRequest request) {

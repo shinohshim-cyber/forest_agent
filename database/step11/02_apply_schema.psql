@@ -1,0 +1,43 @@
+-- NOT EXECUTED. Fresh, dedicated forest_agent database only.
+\set ON_ERROR_STOP on
+\set ECHO none
+\if :{?approved}
+\else
+  \quit 3
+\endif
+\if :approved
+\else
+  \quit 3
+\endif
+\getenv target_host PGHOST
+\getenv target_port PGPORT
+SELECT :'target_host' = 'svc.sel3.cloudtype.app' AND :'target_port' = '31579'
+       AND current_database() = 'forest_agent'
+       AND (SELECT datdba = (SELECT oid FROM pg_roles WHERE rolname = current_user)
+            FROM pg_database WHERE datname = current_database())
+       AND current_setting('server_encoding') = 'UTF8'
+       AND current_setting('TimeZone') = 'Asia/Seoul' AS target_ok,
+       NOT EXISTS (SELECT 1 FROM pg_tables WHERE schemaname NOT IN ('pg_catalog', 'information_schema')
+                   AND schemaname !~ '^pg_toast') AS empty_schema,
+       COALESCE((SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()), false) AS ssl_ok \gset
+\if :target_ok
+\else
+  \echo 'STOP: database, endpoint, encoding or timezone mismatch.'
+  \quit 3
+\endif
+\if :empty_schema
+\else
+  \echo 'STOP: existing public tables; review partial execution before retrying.'
+  \quit 3
+\endif
+\if :ssl_ok
+\else
+  \quit 3
+\endif
+-- Original files are preserved. Each file has its own transaction.
+SET search_path = public;
+\ir ../02_create_tables.sql
+\ir ../03_create_indexes.sql
+\ir ../04_insert_initial_data.sql
+\ir 05_policy_constraints.sql
+SELECT count(*) AS public_table_count FROM pg_tables WHERE schemaname = 'public';

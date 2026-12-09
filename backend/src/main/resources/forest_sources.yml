@@ -1,0 +1,5 @@
+# Only verified public forest mappings. Real forest IDs and evidence require approval.
+# No coordinates are inferred and no station is selected automatically.
+forest:
+  sources:
+    mappings: {}

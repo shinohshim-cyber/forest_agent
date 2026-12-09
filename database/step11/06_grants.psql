@@ -1,0 +1,47 @@
+-- NOT EXECUTED. Resolve and separately approve the actual existing app role first.
+-- No role is created and no grants are changed in any other database.
+\set ON_ERROR_STOP on
+\set ECHO none
+\if :{?approved}
+\else
+  \quit 3
+\endif
+\if :approved
+\else
+  \quit 3
+\endif
+\if :{?app_role}
+\else
+  \echo 'STOP: reviewed app_role variable required.'
+  \quit 3
+\endif
+\getenv target_host PGHOST
+\getenv target_port PGPORT
+SELECT current_database() = 'forest_agent'
+       AND :'target_host' = 'svc.sel3.cloudtype.app' AND :'target_port' = '31579'
+       AND COALESCE((SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()), false) AS target_ok,
+       EXISTS (
+         SELECT 1 FROM pg_roles r WHERE r.rolname = :'app_role'
+         AND r.rolname <> current_user AND r.rolcanlogin
+         AND NOT r.rolsuper AND NOT r.rolcreatedb AND NOT r.rolcreaterole
+         AND NOT r.rolreplication AND NOT r.rolbypassrls
+         AND NOT EXISTS (SELECT 1 FROM pg_auth_members m WHERE m.member = r.oid)
+       ) AS app_role_ok \gset
+\if :target_ok
+\else
+  \quit 3
+\endif
+\if :app_role_ok
+\else
+  \echo 'STOP: application role is missing, shared, or privileged.'
+  \quit 3
+\endif
+BEGIN;
+REVOKE ALL ON DATABASE forest_agent FROM PUBLIC;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE forest_agent TO :"app_role";
+GRANT USAGE ON SCHEMA public TO :"app_role";
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO :"app_role";
+GRANT INSERT ON TABLE public.weather_forecasts, public.air_quality TO :"app_role";
+GRANT USAGE, SELECT ON SEQUENCE public.weather_forecasts_id_seq, public.air_quality_id_seq TO :"app_role";
+COMMIT;

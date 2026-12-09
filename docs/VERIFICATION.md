@@ -77,3 +77,34 @@ DB 접속/DDL/SSL/권한/PostGIS/JPA 엔티티 검증, 실제 외부 API·Kakao 
 |공식 문서|PostgreSQL CREATE DATABASE, pgJDBC SSL, 기상청/에어코리아 포털 및 Kakao Local 가이드 조회|실제 서비스키 호출·Cloudtype 서버 동작 검증은 아님|
 
 이번 계획 작성에서 DB 접속/CREATE/DDL/GRANT/seed, 외부 API 실제 호출, 소스 구현/빌드/서비스 실행/화면 검증은 수행하지 않았다. 따라서 STEP 11 기능은 모두 미확인이다. 승인 후 실행할 절차는 STEP11_PLAN.md에 계획으로 기록했다. 문서 저장/백업 결과는 종료 응답과 별도 manifest에 기록한다.
+
+## 2026-12-09 — STEP 11 승인 후 실제 수행
+
+아래는 계획 작성 이후의 결과다. 자동 테스트·스타일 검사·로컬 DB를 추가하거나 실행하지 않았다.
+
+|항목|방법|실제 결과/한계|
+|---|---|---|
+|구현 빌드|gradlew.bat bootJar -x test --no-daemon|13 Entity와 조회/Client/사전 점검 코드를 포함해 최종 빌드 성공. 실제 DB의 JPA validate 성공을 뜻하지 않음|
+|의존성|gradlew dependencies --configuration runtimeClasspath|Boot 3.5.16, Hibernate 6.6.53.Final, pgJDBC 42.7.11, HikariCP 6.3.3 확인. 새 외부 패키지 추가 없음|
+|미설정 사전 점검|환경변수 없는 상태의 Invoke-DbPreflight.ps1|DB_HOST 누락 오류로 중단, 연결 시도 없음|
+|전용 대상 검사|가짜 다른 host로 db 프로필 기동|종료1, 전용 forest_agent endpoint만 허용한다는 오류. datasource 생성 전 중단|
+|루트 설정 존재|.env 키 이름/비어 있지 않음만 확인|DB 항목/Kakao 키 있음, KMA/AIRKOREA/INTERNAL 토큰 공란. 비밀값은 출력하지 않음. 파일 변경 없음|
+|실제 DB 접속 사전 점검|Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc|두 차례 종료실패. 최종 status=CONNECTION_FAILED/sqlState=08004/reason=TLS_NOT_SUPPORTED/mutationsExecuted=false. SELECT 도달 전 실패|
+|DB/DDL/권한|대상 SSL 거부 후 중단|이름 중복/계정 권한/서버 버전/앱 계정 분리 모두 미확인. CREATE/ALTER/GRANT/seed 미실행, SSL 끄지 않음|
+|bootstrap health|GET /api/health 및 /api/health/ai|200 UP/NOT_CONNECTED 및 200 UP/providerConfigured=false|
+|DB 미연결 경로|GET /api/forests|503 DATABASE_NOT_CONFIGURED|
+|내부 인증|GET /internal/forests?isSample=false|토큰 없이401 UNAUTHORIZED. 정상 임시 토큰으로 인증 통과 후503 DATABASE_NOT_CONFIGURED|
+|지도 입력|GET /api/map/search, query 공백|각각400 INVALID_REQUEST|
+|지도 키 미설정|정상 query, 키 공란인 로컬 서버|503 FEATURE_NOT_CONFIGURED, 실제 외부 호출 없음|
+|읽기 경계|POST /api/forests|405 METHOD_NOT_ALLOWED|
+|Kakao 실제 빈 결과|로컬 키를 Spring 환경변수에만 주입, 대부도 산림욕장 질의|200/items0/total0/source KAKAO_LOCAL. 장소가 없다고 단정하지 않음|
+|Kakao 실제 후보|수원 칠보산 질의|200/items15/total19. 학교·상점/경계 지역 등도 포함해 자동 첫 후보 선택·DB 저장 없음|
+|파싱 직접 실행|기존 JDK JShell, 절대 클래스 경로|강수없음→0, 1mm 미만/50mm 이상→null, 1.5mm→1.5, 습도101→null. 초기 sandbox prefs 및 local class loader 오류 후 기본 JShell로 확인 성공|
+|화면 회귀|Spring/FastAPI/Vite 기동 후 인앱 브라우저 DOM·스크린샷|서비스/분석 연결됨, LLM 설정 대기, DB 미연결 표시. 콘솔 error/warn 없음. 기존 화면만 확인, 산림/지도 기능 화면 미구현|
+|SQL 준비|원본 보존, 별도 step11 파일 및 SHA256 manifest|SQL 문법/권한/DDL의 실제 PostgreSQL 실행 검증은 미수행|
+
+수동 HTTP/환경·화면 확인은 KST 12:45~13:00 무렵에 수행했다. DB raw 오류를 공개하지 않고 고정 사유 코드만 남겼다. .env 명시 로더는 리터럴 DB whitelist만 임시 주입하고 종료 시 기존 Process 환경을 복원한다. 프레임워크 자동 로딩은 없다.
+
+DB 성공 연결/JPA validate/실제 Repository 쿼리·스냅샷 INSERT·중복 경쟁·실데이터/샘플 분리 실행, 기상청/에어코리아 응답·신선도 정책, 외부429/timeout/인증 거부 재현, 실제 산림 좌표·수종·현재 운영·안전, 연구 계산/Agent/일정은 미확인이다. TLS 해결과 구체 SQL 승인 전에는 STEP 11 전체 완료로 표시하지 않는다. 최신 코드에서 상태/키 오류·Kakao 호출을 재확인했으며 프론트 소스는 변경하지 않았다.
+
+검증용 세 서비스만 PID/실행 명령으로 식별 후 종료했고 5173/8080/8000 수신 결과 없음을 확인했다. 기존 Ollama나 다른 사용자 프로세스는 종료하지 않았다. 프론트/서버는 종료 상태로 인계한다.

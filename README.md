@@ -1,7 +1,7 @@
 # Forest Agent — Harness v1.4
 연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP 10 React·Spring MVC·FastAPI 실행 기반 구현. 현재는 서비스 연결 상태만 제공하며 DB·지도·계산·추천·일정 기능은 후속 승인 단계다.
 ## 시작
-작업 전 AGENTS.md, docs/PLAN.md, PROGRESS.md, DECISIONS.md를 읽고 단계 승인을 받는다. 기존 파일을 무조건 덮어쓰지 않는다. .env.example은 변수 목록만 제공하며 Spring/Python은 .env를 자동으로 읽지 않는다. 비밀값은 환경변수로 주입하고 GitHub/Drive/로그에 기록하지 않는다.
+작업 전 AGENTS.md, docs/PLAN.md, PROGRESS.md, DECISIONS.md를 읽고 단계 승인을 받는다. 기존 파일을 무조건 덮어쓰지 않는다. Spring/Python은 .env를 자동으로 읽지 않는다. 루트 .env.example은 사용자 변경으로 삭제됐으며 재생성하지 않는다. 비밀값은 환경변수로 주입하고 GitHub/Drive/로그에 기록하지 않는다.
 ## 저장소
 GitHub: https://github.com/shinohshim-cyber/forest_agent.git
 Drive: https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z
@@ -55,4 +55,17 @@ Invoke-RestMethod http://127.0.0.1:8080/api/health
 Invoke-RestMethod http://127.0.0.1:8080/api/health/ai
 ```
 
-health는 프로세스 상태와 LLM 설정 여부만 제공한다. providerConfigured=true도 실제 추론 성공을 뜻하지 않는다. 내부 비즈니스 API는 아직 없고 인증 경계만 구성했다. [API 보완](docs/API_SPEC_STEP10.md), [수동 확인 결과](docs/VERIFICATION.md)를 참고한다.
+health는 프로세스 상태와 LLM 설정 여부만 제공한다. providerConfigured=true도 실제 추론 성공을 뜻하지 않는다. STEP 10 상태 조회는 [API 보완](docs/API_SPEC_STEP10.md), STEP 11 내부 읽기 경로는 아래 보완 문서를 참고한다. 실제 결과는 [수동 확인 기록](docs/VERIFICATION.md)에 구분한다.
+
+## STEP 11 현재 상태
+
+JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에어코리아·Kakao Client, 승인용 SQL을 준비했다. DB 프로필의 실제 조회·저장과 JPA validate는 아직 확인하지 못했다. bootstrap 모드에서 DB 기능은 503으로 구분하며 지도 검색은 Kakao REST 키 설정 시 사용할 수 있다. API 상세는 [STEP 11 보완](docs/API_SPEC_STEP11.md) 참조.
+
+현재 Cloudtype 엔드포인트의 SSL 협상은 TLS_NOT_SUPPORTED/08004로 실패했다. DB 생성·DDL·권한·데이터 SQL은 실행하지 않았으며 SSL을 끄지 않았다. 접속 방식 확인과 구체 SQL 별도 승인 후 진행한다. [DB 실행 준비](docs/DATABASE_STEP11.md)와 [수원·안산 후보/공급원 상태](docs/DATA_SOURCES_STEP11.md)를 참고한다.
+
+```powershell
+# 루트에서 명시적으로 DB 변수만 임시 주입하는 읽기 전용 점검. 값은 출력하지 않음.
+./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc
+```
+
+서버 실행에는 DB_HOST/DB_PORT/DB_NAME/DB_USERNAME/DB_PASSWORD/DB_SSL_MODE, 선택 DB_SSL_ROOT_CERT, INTERNAL_API_TOKEN을 OS/IDE에서 주입한다. 실제 앱 계정은 관리자와 분리해야 한다. 외부 API는 KMA_API_KEY/AIRKOREA_API_KEY/KAKAO_REST_API_KEY, 검증된 forest_sources.yml과 신선도/발표 지연 정책이 필요하다. 공공 API 키는 포털의 Decoding 키를 환경변수로 제공하며 URI 인코딩은 Client가 한 번 수행한다. API 키/URI 원문 logging을 활성화하지 않는다.

@@ -17,3 +17,7 @@ npm 전체 의존성은 package-lock.json으로 고정하고 npm ci로 복원한
 Gradle Wrapper JAR SHA256은 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172로 공식 checksum과 일치한다. 배포 ZIP SHA256은 bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531이며 Wrapper 설정으로 검증한다. 스크립트는 공식 GitHub v8.14.3에서 받았다. 전역 Gradle 설치는 필요 없다.
 
 출처: [Spring Boot 3.5 요구사항](https://docs.spring.io/spring-boot/3.5/system-requirements.html), [Vite 시작 안내](https://vite.dev/guide/), [LangGraph PyPI](https://pypi.org/project/langgraph/1.3.0/). 실제 npm metadata에서 Vite의 Node ^20.19.0 또는 >=22.12.0, React plugin의 Vite ^8, Tailwind plugin의 Vite ^8 포함, Recharts의 React ^19 포함을 확인했다. 버전 변경 시 다시 설치·빌드·기능 확인을 기록한다.
+
+## STEP 11 확인
+
+새 패키지를 추가하지 않았다. runtimeClasspath 조회에서 Hibernate ORM 6.6.53.Final, PostgreSQL JDBC 42.7.11, HikariCP 6.3.3을 확인하고 JSONB/시간/enum 매핑 코드를 컴파일했다. JDBC 드라이버로 고정 SELECT 사전 점검 진입점을 실행했지만 엔드포인트 SSL 미지원으로 접속 실패했다. psql은 미설치이며 후속 psql 스크립트 실행 전 호환 클라이언트 준비가 필요하다. 이 버전 확인은 DB 스키마·실제 쿼리 호환성 검증을 대신하지 않는다.

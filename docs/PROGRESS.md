@@ -38,3 +38,15 @@
 - PostgreSQL/pgJDBC/기상청/에어코리아/Kakao Local 공식 문서를 조회했다. 공식 문서 확인과 실제 Cloudtype/API 연결 검증은 구분한다.
 - 이번 변경은 STEP11_PLAN.md와 PLAN/PROGRESS/VERIFICATION 문서뿐이다. DB/SQL/소스/서비스 기동은 수행하지 않았다. 기존 .editorconfig 및 설계/SQL 정책은 유지한다.
 - 다음은 권고안을 포함한 STEP 11 구현 계획 승인이다. 이후 사전 확인·구체 SQL 제시를 마친 뒤 SQL 실행 승인을 별도로 받는다. 커밋·push·백업의 최종 결과는 종료 응답과 백업 manifest에 기록한다.
+
+## 2026-12-09 — STEP 11 구현 준비·사전 점검 (전체 완료 아님)
+
+- 사용자의 진행 승인 후 승인된 JPA/SQL/API 보완안을 코드와 별도 파일로 준비했다. 원본 SQL/설계/.editorconfig 및 연구 모델·SI·가중치는 변경하지 않았다. 로컬 .gitignore 사용자 변경은 보존/커밋 제외한다.
+- 13개 JPA Entity·enum과 산림/환경 Repository·DTO·Service·Controller, 인증 내부 읽기 경로, DB 전용 프로필, 고정 공급원 Client 및 공통 오류를 구현했다. 외부 HTTP와 별도 INSERT 트랜잭션을 분리했다. 실제 DB 연결/validate/조회·저장은 아직 검증하지 못했다.
+- bootstrap 상태200, DB 경로503, 내부 인증401/인증 통과503, 입력400, 키 미설정503, 쓰기405 및 기존 상태 화면을 직접 확인했다. 최종 bootJar(-x test) 빌드 성공. 실제 적용 의존성은 Hibernate 6.6.53.Final/pgJDBC 42.7.11이다.
+- 초기 대상 지역은 사용자 지정 수원·안산으로 조사했다. 산림욕장·일반 산림/공원·조성계획 후보를 구분했으며 실제 좌표·수종·운영·격자/관측소는 미확정이다. seed와 forest_sources.yml 실데이터 등록은 하지 않았다.
+- 처음에는 Process/User/Machine 환경변수가 없었으나, 로컬 .env에 DB/Kakao 설정이 있음을 값 노출 없이 확인했다. 지정 DB 변수만 명시 주입하는 JDBC 읽기 전용 점검을 만들었다. psql 설치 없이 기존 드라이버를 이용했으며 프레임워크 자동 로딩을 추가하지 않았다.
+- 실제 엔드포인트는 TLS_NOT_SUPPORTED/08004를 반환했다. SSL 비활성화 없이 중단했고 DB 버전·생성 권한·forest_agent 존재 여부·앱 역할 분리는 미확인이다. 변경 SQL은 단 한 건도 실행하지 않았다. 원문 오류/비밀값은 로그·커밋·백업에서 제외한다.
+- Kakao Local은 로컬 키를 환경변수로만 주입해 실제200 빈 결과 및 후보15/total19를 확인했다. 첫 결과 자동 확정/DB 저장/개인 출발지 저장 없음. KMA/AIRKOREA 키는 로컬 설정에서 비어 있어 실제 호출 미수행이다.
+- 승인용 SQL 5개와 원본 포함 해시 manifest, DB/API/공급원 보완 문서, 읽기 점검 스크립트를 준비했다. TLS 접속 방식 해결 → 사전 점검 → 실제 역할/SQL 승인 → 신규 DB 생성·검증 순서로 이어간다. 현재 STEP 11은 DB 연결 조건 해결 대기이며 STEP 12는 진행하지 않는다.
+- 이번 준비분의 commit ID·push·Drive 백업 결과는 종료 응답 및 백업 manifest에 기록한다. 실제 확인은 VERIFICATION.md를 기준으로 한다.

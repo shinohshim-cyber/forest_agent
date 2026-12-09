@@ -1,0 +1,40 @@
+-- NOT EXECUTED. Run only after explicit approval of this exact SQL and target.
+\set ON_ERROR_STOP on
+\set ECHO none
+\if :{?approved}
+\else
+  \echo 'STOP: explicit approval variable is required.'
+  \quit 3
+\endif
+\if :approved
+\else
+  \quit 3
+\endif
+\getenv target_host PGHOST
+\getenv target_port PGPORT
+SELECT :'target_host' = 'svc.sel3.cloudtype.app' AND :'target_port' = '31579' AS endpoint_ok \gset
+\if :endpoint_ok
+\else
+  \echo 'STOP: unexpected endpoint.'
+  \quit 3
+\endif
+SELECT COALESCE((SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()), false) AS ssl_ok,
+       EXISTS (SELECT 1 FROM pg_database WHERE datname = 'forest_agent') AS target_exists,
+       COALESCE((SELECT rolcreatedb OR rolsuper FROM pg_roles WHERE rolname = current_user), false) AS can_create \gset
+\if :ssl_ok
+\else
+  \echo 'STOP: encrypted connection required.'
+  \quit 3
+\endif
+\if :target_exists
+  \echo 'STOP: forest_agent already exists; do not reuse automatically.'
+  \quit 3
+\endif
+\if :can_create
+\else
+  \echo 'STOP: database creation privilege unavailable.'
+  \quit 3
+\endif
+-- CREATE DATABASE cannot run in a transaction.
+CREATE DATABASE forest_agent WITH ENCODING 'UTF8' TEMPLATE template0;
+ALTER DATABASE forest_agent SET timezone TO 'Asia/Seoul';
