@@ -2,7 +2,7 @@ package com.forestagent.client;
 
 import com.forestagent.config.ExternalApiProperties;
 import com.forestagent.exception.ApiFailure;
-import com.forestagent.utils.SourceNumbers;
+import com.forestagent.utils.Coordinates;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,8 +53,8 @@ public class StationMetadataClient {
             }
             // Official service dmX is latitude (37...), dmY is longitude (127...).
             stations.add(new Station(name, address, item.path("mangName").asText(), item.path("item").asText(),
-                    SourceNumbers.number(item.path("dmX").asText(), new BigDecimal("-90"), new BigDecimal("90")),
-                    SourceNumbers.number(item.path("dmY").asText(), new BigDecimal("-180"), new BigDecimal("180"))));
+                    Coordinates.latitude(item.path("dmX").asText()),
+                    Coordinates.longitude(item.path("dmY").asText())));
         }
         return new Result(List.copyOf(stations), items.size(), excluded);
     }

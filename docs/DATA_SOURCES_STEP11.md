@@ -53,3 +53,7 @@ forest_sources.yml은 아직 빈 매핑이다. 실제 forestId별 nx/ny/stationN
 - 측정소정보: https://apis.data.go.kr/B552584/MsrstnInfoInqireSvc 의 getMsrstnList 사용. [별도 서비스 명세](https://www.data.go.kr/data/15073877/openapi.do)를 확인했다. 초기 인증 오류 이후 사용자가 승인 완료를 알려 같은 AIRKOREA_API_KEY로 재조회했고 수원8/안산8후보를 확인했다. 별도 키 환경변수는 추가하지 않았다.
 - 검색 결과는 시 이름 토큰을 검증하고 지역 외 항목의 제외 개수를 남긴다. 측정망·항목·주소는 확인했지만 파싱된 위경도는 모두 null이다. 공식 명세의 dmX는 위도/dmY는 경도 예시이며 이름만 보고 축을 바꾸지 않는다. 산림별 가까운 관측소·대표성은 아직 미확인이다.
 - 공식 기상청 격자표 관련11행은 grid_evidence_review.json에 행정동 대표점 근거로만 기록했다. 좌표/실제 매핑 상태는 FOREST_SEED_REVIEW.md를 따른다. 실제 데이터 INSERT/신선도 정책 확정·자동 수집은 수행하지 않았다.
+
+## 2026-12-09 후속 — 관측소 좌표 정정
+
+위 '파싱된 위경도 모두 null'은 수정 전 기록이다. 환경 수치 파서의 소수2자리 제한을 좌표에 적용했던 원인을 수정하고15:44:48 KST 재조회에서16곳 모두 소수 정밀도를 유지한 WGS84 위경도를 확인했다. 응답 자체의 결측이 아니다. 현재 근거는 [관측소 검토 자료](station_evidence_review.json)이며 산림 매핑은 미확정이다. 공식 수원 관광 안내서의 칠보산 대표 좌표와 나머지5곳 대조 상태는 [산림 매핑 검토](FOREST_MAPPING_REVIEW.md)에 기록했다.

@@ -1,0 +1,120 @@
+{
+  "status": "REVIEW_ONLY_NOT_FOREST_MAPPING",
+  "source": "https://www.data.go.kr/data/15073877/openapi.do",
+  "checkedAt": "2026-12-09T06:44:48.897240400Z",
+  "coordinateSystem": "WGS84",
+  "coordinateAxes": "dmX=latitude, dmY=longitude",
+  "runtimeMappingUpdated": false,
+  "cities": [
+    {
+      "city": "수원",
+      "returnedCount": 9,
+      "excludedCityCount": 1,
+      "stations": [
+        {
+          "name": "신풍동",
+          "network": "도시대기",
+          "latitude": 37.283798,
+          "longitude": 127.010472
+        },
+        {
+          "name": "인계동",
+          "network": "도시대기",
+          "latitude": 37.26334,
+          "longitude": 127.02863
+        },
+        {
+          "name": "광교동",
+          "network": "도시대기",
+          "latitude": 37.29083,
+          "longitude": 127.064092
+        },
+        {
+          "name": "영통동",
+          "network": "도시대기",
+          "latitude": 37.246927,
+          "longitude": 127.056315
+        },
+        {
+          "name": "천천동",
+          "network": "도시대기",
+          "latitude": 37.284067,
+          "longitude": 126.979892
+        },
+        {
+          "name": "경수대로(동수원)",
+          "network": "도로변대기",
+          "latitude": 37.2778,
+          "longitude": 127.0306
+        },
+        {
+          "name": "고색동",
+          "network": "도시대기",
+          "latitude": 37.252226,
+          "longitude": 126.976304
+        },
+        {
+          "name": "호매실",
+          "network": "도시대기",
+          "latitude": 37.26894,
+          "longitude": 126.93609
+        }
+      ]
+    },
+    {
+      "city": "안산",
+      "returnedCount": 8,
+      "excludedCityCount": 0,
+      "stations": [
+        {
+          "name": "고잔동",
+          "network": "도시대기",
+          "latitude": 37.3221,
+          "longitude": 126.8305
+        },
+        {
+          "name": "초지동",
+          "network": "도시대기",
+          "latitude": 37.315015,
+          "longitude": 126.755998
+        },
+        {
+          "name": "본오동",
+          "network": "도시대기",
+          "latitude": 37.289237,
+          "longitude": 126.864488
+        },
+        {
+          "name": "원곡동",
+          "network": "도시대기",
+          "latitude": 37.336667,
+          "longitude": 126.794167
+        },
+        {
+          "name": "부곡동1",
+          "network": "도시대기",
+          "latitude": 37.332,
+          "longitude": 126.8611
+        },
+        {
+          "name": "대부동",
+          "network": "도시대기",
+          "latitude": 37.2437,
+          "longitude": 126.5854
+        },
+        {
+          "name": "호수동",
+          "network": "도시대기",
+          "latitude": 37.304889,
+          "longitude": 126.833521
+        },
+        {
+          "name": "중앙대로(고잔동)",
+          "network": "도로변대기",
+          "latitude": 37.316703,
+          "longitude": 126.82792
+        }
+      ]
+    }
+  ]
+}
