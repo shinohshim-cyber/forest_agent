@@ -94,3 +94,10 @@
 - 읽기 사전 점검에 해당 boolean 메타데이터를 추가하고 bootJar(-x test) 성공, 실제 조회 성공. 비밀값/계정명/파일 내용은 출력하지 않았다.
 - APP_DATABASE_PLAN.md와 07_create_app_role.sql에 신규 제한 역할·forest_agent 전용 GRANT·PUBLIC 제한·로컬 앱 비밀번호 처리·JPA/API 수동 확인 순서를 구체화했다. 역할/권한 SQL은 별도 승인 전이므로 미실행이고 관리자 앱 실행도 하지 않았다.
 - 다음은 신규 역할/권한 SQL 실행 승인 및 로컬 DB_APP_PASSWORD 준비다. 사용자 .env/.gitignore/.editorconfig·기존 SQL은 보존한다. 저장/백업 커밋 ID는 종료 응답/manifest에 기록한다.
+
+## 2026-12-09 — 기존 .env 계정 유지 및 JPA/API 확인 완료
+
+- 사용자 명시 지시로 forest_agent_app 생성·권한 적용안을 철회했다. 기존 .env 계정/비밀번호를 변경 없이 사용하고 DECISIONS에 개발용 예외를 기록했다. 신규 역할/GRANT SQL은 실행하지 않았다.
+- 기존 JAR를 db 프로필/ddl-auto=validate로 실제 기동해 JPA 초기화와 산림 조회를 확인했다. 실제·샘플200 빈 목록, 상세404, 입력400, 내부 인증401/정상 토큰200/크기 제한400을 직접 확인했다. 관리자 계정을 사용한 개발 확인이며 최소권한 계정 검증이 아니다.
+- 검증용 Spring 종료/8080 해제 완료. 사후14:42 KST 읽기 조회에서13테이블/앱 역할 없음/권한 변경 없음 확인. 비밀값·원문 로그/내부 토큰 저장 없음. .env/.editorconfig/사용자 .gitignore 및 SQL07 원본 해시는 보존했다.
+- STEP 11의 남은 실데이터/기상·대기질 매핑·키·실제 저장 검증은 대기다. STEP 12/13은 시작하지 않았다. 이전 GitHub push 거절을 유지해 이번에도 푸시를 재시도하지 않는다. 로컬 커밋·Drive 소스 백업 결과는 종료 응답/manifest에 기록한다.

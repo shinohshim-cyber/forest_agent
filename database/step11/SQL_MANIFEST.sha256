@@ -9,5 +9,5 @@ fdaebee9e809bb5e0f6039158f40cc31be39652ab61fb31c0c0695e04fa25f07  database/step1
 e000c1012e712b3144e0830a49cad127c3923ddac548f40a029958c83df5f041  database/step11/02_apply_schema.psql
 8b334a269c9870604603d41cd57f33c31e4a028fe8f744689254026fa2d68334  database/step11/05_policy_constraints.sql
 ba92d7ba40aef1a87fbecdbd3ccadd0e096dd6ce1021a1ea533809dce9d02599  database/step11/06_grants.psql
-# Proposed app role SQL: NOT EXECUTED; separate approval required.
+# App role SQL WITHDRAWN by user: NOT EXECUTED. Preserve for historical review only.
 4b404f0179bac2fc61671175484133712d7bff6588ef2a4163b83afe55e87e50  database/step11/07_create_app_role.sql

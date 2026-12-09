@@ -94,3 +94,11 @@ DedicatedDatabaseConfig는 고정 호스트/포트/DB만 허용하고 public 스
 ## 앱 역할 실행안 작성
 
 사용자가 루트 .env를 참고해 진행하도록 요청했다. 지정 파일로 접속했으나 계정은 관리자이고 forest_agent_app은 없으며 별도 앱 비밀번호도 미준비다. [APP_DATABASE_PLAN.md](APP_DATABASE_PLAN.md)에 역할 생성·권한·비밀값 전달·JPA/API 확인안을 구체화하고 [07_create_app_role.sql](../database/step11/07_create_app_role.sql)을 별도 작성했다. SQL_MANIFEST에 승인용 해시를 추가했으며 아직 실행하지 않았다. 계정 생성은 클러스터 범위 변경이고 forest_agent PUBLIC 접속 제한도 포함하므로 구체 실행 승인을 먼저 받는다. 실제 값은 채팅으로 받지 않는다.
+
+## 사용자 계정 유지 지시 및 JPA/API 확인 완료
+
+사용자가 forest_agent_app 생성을 금지하고 기존 .env 그대로 사용하도록 지시해 역할 생성/GRANT 실행안을 철회했다. 계정·비밀번호·파일은 수정하지 않고 .env의 DB 변수만 메모리 내 자식 프로세스 환경에 명시 주입했다. 신규 역할/권한 SQL은 실행하지 않았다. 기존 계정은 관리자이며 최소권한 확인 완료로 표시하지 않는다. 과거 계정 분리 선행 조건은 이번 사용자 지시로 대체된다.
+
+승인된 프로세스 SSL disable/SPRING_PROFILES_ACTIVE=db/ddl-auto=validate로 Spring을 실제 기동했고 JPA 초기화 및 산림 Repository 조회가 성공했다. 실제·샘플 목록 각각200/빈 목록, 미존재 산림404, 음수 page400, 내부 무토큰401/정상 토큰200/후보크기 초과400을 확인했다. health의 databaseStatus=NOT_CHECKED는 기존 계약 그대로이며, 실제 DB 확인 근거는 JPA 기동과 Repository 응답이다.
+
+서버 출력은 비활성화하고 내부 토큰은 실행 메모리에서만 임시 생성했다. 원문 로그/비밀값은 출력·파일 저장하지 않았다. 검증용 서버를 종료했고8080 해제를 확인했다. 사후14:42:40 KST 조회에서도13테이블/forest_agent_app 없음/PUBLIC 권한 기존 상태를 확인했다. 원본 SQL·모델·데이터 및 연구 정책 변경 없음. 산림·수종 실데이터와 기상/대기질 실제 호출·저장 검증은 아직 대기다.

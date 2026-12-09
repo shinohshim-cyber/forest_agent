@@ -21,3 +21,5 @@
 2026-12-09 후속: 사용자 진행 승인 후 11-A 사전 점검 도구/SQL과 11-C 코드 준비를 수행했다. JAR 빌드·bootstrap/API/기존 화면 및 Kakao Local 실제 호출 일부를 확인했다. Cloudtype SSL 연결은 TLS_NOT_SUPPORTED/08004로 실패해 이름 중복·권한·DDL/JPA 검증은 대기다. 11-B 변경 SQL은 미실행/별도 승인 전이며 STEP 11 전체 완료가 아니다. 상세: DATABASE_STEP11/API_SPEC_STEP11/DATA_SOURCES_STEP11 및 VERIFICATION 참조.
 
 2026-12-09 최신: 사용자가 DBeaver로 forest_agent 생성 및 개발용 명시 disable 예외를 승인했다. 연결 확인 후 구체 SQL4개도 별도 승인받아14:27 KST 적용을 완료했다. 테이블13·인덱스·제약·DRAFT 모델을 확인했으며 앱 최소권한 역할/GRANT/JPA validate/API는 아직 대기다. STEP 11 전체 완료 및 STEP 12 자동 진행은 아니다.
+
+2026-12-09 후속: 사용자가 신규 앱 계정 생성을 금지하고 기존 .env 계정 유지를 지시했다. 계정/권한을 변경하지 않고 기존 계정으로 JPA validate·산림 빈 목록·입력/인증 오류를 직접 확인했다. 계정 분리 계획은 철회됐으며 실데이터/기상·대기질 실제 수집·저장은 여전히 대기다. 새 단계는 별도 승인이다.

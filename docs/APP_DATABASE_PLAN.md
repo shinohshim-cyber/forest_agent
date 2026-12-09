@@ -1,5 +1,7 @@
 # STEP 11 앱 계정 분리 및 JPA 확인 실행안
 
+> 철회됨: 사용자가 forest_agent_app 생성을 금지하고 기존 .env 계정 유지를 지시했다. 아래는 과거 제안이며 실행하지 않는다. SQL07은 미실행이며 JPA/API 확인은 기존 계정으로 완료했다. 최신 정책은 DECISIONS/VERIFICATION을 따른다.
+
 2026-12-09 KST | .env 참고 및 읽기 확인 완료 | 변경 SQL 승인 전
 
 ## 현재 직접 확인

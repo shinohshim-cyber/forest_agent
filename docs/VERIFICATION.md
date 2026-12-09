@@ -187,3 +187,23 @@ DB 성공 연결/JPA validate/실제 Repository 쿼리·스냅샷 INSERT·중복
 |다음 SQL 준비|07_create_app_role.sql 및 APP_DATABASE_PLAN.md 작성|역할 생성/GRANT·앱 비밀번호 처리·JPA/API 실행은 미수행|
 
 기존13테이블은 유지되며 다른 사용자 스키마 테이블0, DB/public 소유권true/SSLfalse를 확인했다. 신규 SQL은 계획용이고 실제 문법/권한 적용 검증은 아직 미수행이다. 비밀값은 환경변수만 사용하며 원문 오류/자격증명은 보고서에 포함하지 않았다.
+
+## 2026-12-09 — 기존 .env 계정으로 JPA/읽기 API 직접 확인
+
+사용자가 신규 계정 생성을 금지하고 .env를 그대로 사용하도록 지시했다. 역할 생성용 SQL의 임시 편집은 실행 전에 원상복구했고 원본 SHA256 4b404f0179bac2fc61671175484133712d7bff6588ef2a4163b83afe55e87e50을 확인했다. 신규 역할/비밀번호 변경/GRANT/REVOKE는0건이다.
+
+|직접 확인|실제 결과|한계|
+|---|---|---|
+|기존 계정 서버 기동|.env의 DB_USERNAME/DB_PASSWORD 그대로 메모리 주입, db 프로필/ddl-auto=validate 기동 성공|계정은 관리자 권한. 최소권한/공개 배포 확인 아님|
+|JPA/Repository|서버 기동 및 실제 DB 산림 목록 질의 성공|전체 테이블 쓰기/동시성·환경 저장은 미수행|
+|GET /api/health|200 UP/databaseStatus NOT_CHECKED|기존 health 계약은 DB 실시간 probe 아님|
+|GET /api/forests|isSample=false 및 true 각각200, items=[]/total0/page0/size20|실제 산림과 샘플 산림 모두 미등록|
+|GET /api/forests/1|isSample=false →404 FOREST_NOT_FOUND|없는 ID 확인, 실제 상세/수종 조회 미확인|
+|GET /api/forests?page=-1|400 INVALID_REQUEST|잘못된 입력 경계|
+|GET /internal/forests|무토큰401 UNAUTHORIZED, 정상 토큰의 실제·샘플 각각200/items[]/size10|내부 토큰은 실행 메모리에서만 임시 생성|
+|내부 size=11|400 INVALID_REQUEST|최대10 경계 확인|
+|응답 인코딩|로컬 UTF8 JSON의 message에 U+FFFD 없음|도구 stdout 표시 일부 깨짐은 응답 데이터 손상과 구분|
+|서버 정리|검증에 띄운 Java만 종료,8080 수신 해제|FastAPI/Vite/기존 사용자 프로세스는 기동·종료하지 않음|
+|사후 JDBC|14:42:40 KST CHECKED,13테이블/appRoleExists=false/privilegedRole=true/PUBLIC CREATEfalse·CONNECTtrue|변경 SQL 없음, mutationsExecuted=false|
+
+검증은14:42 KST 무렵 수행했다. 서버 출력은 비활성화하고 자격증명/원문 로그를 파일에 기록하지 않았다. 정제된 로컬 결과는 .runtime/db-api-check.json에 보관하며 Git/Drive에서 제외한다. 이 작업에서는 새 런타임 소스 변경이 없어 기존 성공 빌드 JAR를 사용했다. 자동 테스트·스타일 검사·새 의존성/CI/CD는 추가·실행하지 않았다. 실제 산림/환경 수집·INSERT·연구 계산/LLM/화면은 이번에 확인하지 않았다.
