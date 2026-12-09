@@ -71,3 +71,9 @@ Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개
 개인 시연용 지정 대상에 한해 사용자가 명시 승인한 비암호화 접속 예외는 [최신 결정](docs/DECISIONS.md)을 따른다. 기본 SSL 모드는 require로 유지하며 자동 전환하지 않는다. 승인된 예외 점검은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable`로 실행한다. 앱 실행도 해당 터미널에서 DB_SSL_MODE=disable을 명시해야 하며 루트 .env를 수정하거나 자동 로딩하지 않는다. 사용자 선택에 따라 기존 관리자 계정을 개발 확인에 사용했으며 최소권한 계정으로 표시하지 않는다. 이미 완료된 스키마 적용 옵션(-ApplyApprovedSchema)이나 철회된 SQL07을 실행하지 않는다. 지원팀 문의는 진행하지 않는다.
 
 서버 실행에는 DB_HOST/DB_PORT/DB_NAME/DB_USERNAME/DB_PASSWORD/DB_SSL_MODE, 선택 DB_SSL_ROOT_CERT, INTERNAL_API_TOKEN을 OS/IDE에서 주입한다. 신규 계정 생성 없이 기존 계정을 유지하라는 사용자 지시를 적용한다. 외부 API는 KMA_API_KEY/AIRKOREA_API_KEY/KAKAO_REST_API_KEY, 검증된 forest_sources.yml과 신선도/발표 지연 정책이 필요하다. 공공 API 키는 포털의 Decoding 키를 환경변수로 제공하며 URI 인코딩은 Client가 한 번 수행한다. API 키/URI 원문 logging을 활성화하지 않는다.
+
+## 외부 공급원 수동 확인
+
+빌드한 JAR로 `./scripts/Invoke-ExternalApiPreflight.ps1 -EnvFile .env`를 실행하면 DB 없이 공식 문서 예제 격자/관측소로 기존 Spring Client의 키·응답 파싱을 확인한다. 키는 명시적으로만 임시 주입하며 출력하지 않는다. `-AirDiagnostic`은 고정 관측소의 응답 코드·시각 형식만 확인한다. 이 도구는 산림별 격자/관측소 매핑이나 환경 저장을 수행하지 않는다.
+
+기상청69시각과 에어코리아 관측의 실제 파싱을 확인했고24:00 표기를 보완했다. 초기5곳은 사용자 선택으로 범위만 확정됐으며 대표 좌표/기상 격자/대기 관측소/수종은 대기다. [등록 전 검토](docs/FOREST_SEED_REVIEW.md)를 참고한다. Kakao 응답 좌표를 seed 파일이나 DB로 복사하지 않는다.

@@ -7,9 +7,6 @@ import com.forestagent.utils.ForecastTime;
 import com.forestagent.utils.SourceNumbers;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.Map;
 import org.springframework.stereotype.Component;
 
@@ -41,14 +38,7 @@ public class AirQualityClient {
         for (JsonNode item : items) {
             String reportedStation = item.path("stationName").asText(stationName);
             if (!stationName.equals(reportedStation)) throw ExternalJsonClient.invalidResponse();
-            Instant observed;
-            try {
-                observed = LocalDateTime.parse(item.path("dataTime").asText(),
-                        DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm").withResolverStyle(
-                                java.time.format.ResolverStyle.STRICT)).atZone(ForecastTime.KST).toInstant();
-            } catch (DateTimeParseException error) {
-                throw ExternalJsonClient.invalidResponse();
-            }
+            Instant observed = ForecastTime.parseObservation(item.path("dataTime").asText());
             BigDecimal pm10 = item.path("pm10Flag").asText("").isBlank()
                     ? SourceNumbers.number(item.path("pm10Value").asText(), BigDecimal.ZERO, new BigDecimal("999999.99")) : null;
             BigDecimal pm25 = item.path("pm25Flag").asText("").isBlank()

@@ -39,4 +39,12 @@ public final class ForecastTime {
             throw ExternalJsonClient.invalidResponse();
         }
     }
+
+    public static Instant parseObservation(String value) {
+        if (!value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}")) {
+            throw ExternalJsonClient.invalidResponse();
+        }
+        // AirKorea reports the end of a day as 24:00. Other invalid hours/minutes remain rejected.
+        return parse(value.substring(0, 10).replace("-", ""), value.substring(11).replace(":", ""));
+    }
 }

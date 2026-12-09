@@ -207,3 +207,21 @@ DB 성공 연결/JPA validate/실제 Repository 쿼리·스냅샷 INSERT·중복
 |사후 JDBC|14:42:40 KST CHECKED,13테이블/appRoleExists=false/privilegedRole=true/PUBLIC CREATEfalse·CONNECTtrue|변경 SQL 없음, mutationsExecuted=false|
 
 검증은14:42 KST 무렵 수행했다. 서버 출력은 비활성화하고 자격증명/원문 로그를 파일에 기록하지 않았다. 정제된 로컬 결과는 .runtime/db-api-check.json에 보관하며 Git/Drive에서 제외한다. 이 작업에서는 새 런타임 소스 변경이 없어 기존 성공 빌드 JAR를 사용했다. 자동 테스트·스타일 검사·새 의존성/CI/CD는 추가·실행하지 않았다. 실제 산림/환경 수집·INSERT·연구 계산/LLM/화면은 이번에 확인하지 않았다.
+
+## 2026-12-09 — 공급원 실제 응답 및 24:00 수정 확인
+
+|직접 확인|실제 결과|한계|
+|---|---|---|
+|키 준비|사용자 로컬 입력 후 weatherKeyConfigured/airKeyConfigured=true|키/원문 환경 파일 출력·수정 없음|
+|최초 실행|기상 PARSED69시각, 대기 EXTERNAL_RESPONSE_INVALID|실제 원인 진단 전 인증 실패로 단정하지 않음|
+|대기 진단|15:09:39 KST 공식 예제 종로구 결과코드00/items23, dataTime에2026-12-08 24:00 존재|키/URL/원문 메시지 대신 검증된 시각 문자열만 출력|
+|수정|ForecastTime.parseObservation 추가, AirQualityClient에서 재사용.24:00→익일00:00 KST|연구식·점수·가중치 변경 없음|
+|최종 빌드|bootJar -x test --no-daemon 성공|자동 테스트/스타일 검사 없음|
+|기상 재호출|15:11:15 KST PARSED, 격자55,127/issuedAt2026-12-09T02:00Z,69시각. TMP/REH/WSD/POP 각69/숫자강수52|유효시각2026-12-09T03:00Z~12-12T15:00Z, 동일 시간 간격 보장 아님. 범주/결측 강수17개는 null|
+|대기 재호출|PARSED, observedAt2026-12-09T06:00Z, pm10Available=true/pm25Available=false|문서 예제 종로구. 산림 매핑/미래 관측·안전 등급으로 사용하지 않음|
+|저장 경계|bootstrap/WebApplicationType.NONE, databaseAccess=false, 서버 포트 미기동|DB/산림 데이터·환경 INSERT 없음|
+|초기 공공자료|경기도2026 현황 원본 HWPX94,549바이트 다운로드/XML 표 확인|공식 명칭/필지 확인일 뿐 실시간 운영·안전·좌표 확인 아님|
+|좌표 CSV/UI|공식 CSV는130바이트 접근 안내 스크립트, 브라우저 상세는 연결 실패|CSV 확보 성공으로 기록하거나 제3자 좌표를 대신 채택하지 않음|
+|후보 JSON|문법 파싱 성공,5개 항목/coordinatesSet0. 사용자5곳 범위 선택 반영|검토 전용/런타임 미사용. INSERT SQL 아님|
+
+수동 도구는 키2항목만 명시 주입하고 내부 토큰은 메모리에서 임시 생성하며 종료 시 Process 환경을 복원한다. .env의 자동 로딩/DB 변수 주입이나 키·상류 URI/원문 오류 저장은 하지 않는다. 정제 결과는 .runtime/external-api-preflight.json과 external-air-diagnostic.json에만 보관한다. 기상·대기질 키 호출 검증은 완료했으나 산림별 격자/측정소/신선도/쿼터·실제 DB 저장·화면은 여전히 미확인이다.

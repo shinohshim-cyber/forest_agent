@@ -1,0 +1,75 @@
+{
+  "status": "REVIEW_ONLY_NOT_DATABASE_SEED",
+  "scopeConfirmedByUser": true,
+  "checkedOn": "2026-12-09",
+  "region": ["수원", "안산"],
+  "currentOperationStatus": "UNKNOWN",
+  "coordinateSource": null,
+  "candidates": [
+    {
+      "candidateKey": "suwon-gwanggyosan-bath",
+      "name": "광교산 산림욕장",
+      "classification": "FOREST_BATH",
+      "addressEvidence": ["수원시 장안구 파장동·송죽동·조원동 산림일원", "장안 조원 산32"],
+      "sourceUrls": ["https://jangan.suwon.go.kr/sub_view.asp?menu_id=sub040901", "https://www.gg.go.kr/opendata/openDataContent.do?decodeIdx=5228&gg_content_idx=11297"],
+      "latitude": null,
+      "longitude": null,
+      "weatherGrid": null,
+      "airStation": null,
+      "speciesVersion": null,
+      "blockers": ["대표 분석지점/경계 선택", "독립 공공 좌표 확보", "주소·면적 근거 대조"]
+    },
+    {
+      "candidateKey": "ansan-bugok-bath",
+      "name": "부곡 산림욕장",
+      "classification": "FOREST_BATH",
+      "addressEvidence": ["안산시 상록 부곡 산51-1 외2", "유아숲체험원: 안산시 상록구 부곡동 산5-1"],
+      "sourceUrls": ["https://www.gg.go.kr/opendata/openDataContent.do?decodeIdx=5228&gg_content_idx=11297", "https://www.ansan.go.kr/www/common/cntnts/deptMngList.do?searchCnd=DEPT_CODE&searchKrwd=A0430", "https://www.greenranger.or.kr/uploads/16/16487880930.pdf"],
+      "latitude": null,
+      "longitude": null,
+      "weatherGrid": null,
+      "airStation": null,
+      "speciesVersion": null,
+      "blockers": ["시설 전체와 유아숲체험원 지점 구분", "주소 근거 대조", "독립 공공 좌표 확보"]
+    },
+    {
+      "candidateKey": "ansan-daebudo-bath",
+      "name": "대부도 산림욕장",
+      "classification": "FOREST_BATH",
+      "addressEvidence": ["안산시 단원구 대부북동 산191-1 일원", "대부북 산191-7 외2"],
+      "sourceUrls": ["https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002088", "https://www.gg.go.kr/opendata/openDataContent.do?decodeIdx=5228&gg_content_idx=11297"],
+      "latitude": null,
+      "longitude": null,
+      "weatherGrid": null,
+      "airStation": null,
+      "speciesVersion": null,
+      "blockers": ["주소/경계와 대표점 대조", "독립 공공 좌표 확보"]
+    },
+    {
+      "candidateKey": "suwon-chilbosan",
+      "name": "칠보산",
+      "classification": "MOUNTAIN_OPTIONAL",
+      "addressEvidence": ["수원시 권선구 호매실동·당수동·오목천동 일원"],
+      "sourceUrls": ["https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-07/sw-visitsuwon-01-07-02/sw-visitsuwon-01-07-02-02.jsp"],
+      "latitude": null,
+      "longitude": null,
+      "weatherGrid": null,
+      "airStation": null,
+      "speciesVersion": null,
+      "blockers": ["산림욕장 이외 산림 포함 여부", "화성 경계와 분석지점 선택", "독립 공공 좌표 확보"]
+    },
+    {
+      "candidateKey": "ansan-nojeokbong-park",
+      "name": "노적봉공원",
+      "classification": "URBAN_PARK_OPTIONAL",
+      "addressEvidence": ["안산시 상록구 성포동 산39-1 일원"],
+      "sourceUrls": ["https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=C0001990"],
+      "latitude": null,
+      "longitude": null,
+      "weatherGrid": null,
+      "airStation": null,
+      "speciesVersion": null,
+      "blockers": ["도시공원 포함 여부", "독립 공공 좌표와 대표점 확보"]
+    }
+  ]
+}
