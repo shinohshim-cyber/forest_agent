@@ -58,3 +58,11 @@
 - plugin-management 스킬로 Cloudtype 관리 연결을 검색했으나 검색 결과 없음. ctype 명령/확인한 일반 설정 경로에 기존 CLI 연결도 없었다. 추가 플러그인 설치나 새 토큰 생성 없음.
 - 관리 앱은 로그인 화면으로 열렸다. 사용자 인증을 위해 브라우저 제어를 넘겼으며 대상 서비스 설정 조회는 로그인 완료 대기다.
 - [DB_TLS_CHECKLIST.md](DB_TLS_CHECKLIST.md)에 읽기 전용 확인 항목·지원팀 문의 근거·기존 DB 영향 검토 및 승인 순서를 정리했다. 서비스 설정·재배포·DB·SSL 모드 변경 없음. .gitignore 사용자 변경 보존.
+
+## 2026-12-09 — Cloudtype 로그인 후 대상 서비스 확인
+
+- 로그인된 기존 Chrome에서 clothes-stain-clean/main/pgvector 연결을 확인했다. 지정 외부 주소 svc.sel3.cloudtype.app:31579가 pgvector:5432 TCP로 연결된다. 템플릿 표시는 pgvector@16, 실행 중 1/1이다.
+- 추가 배포 옵션의 postgresql.conf/Timezone 입력란을 확인했으나 인증서 설치·권한·영속화·TLS 적용 방법은 미확인이다. SSL 전용 제어가 보이지 않았다는 사실을 기능 미지원으로 단정하지 않는다.
+- DB_TLS_CHECKLIST.md에 실제 확인과 지원팀 문의 초안(미전송)을 추가했다. 지원 답변으로 절차/기존 DB 영향/복구안을 구체화한 뒤 변경 승인을 받는다.
+- 설정 입력·배포·재시작·시크릿 공개·SQL 실행 없음. DB 권한/존재 여부/JPA validate는 여전히 미확인이고 STEP 11 전체 완료 및 STEP 12 진행은 아니다. 사용자 .gitignore 변경과 .editorconfig를 보존했다.
+- 이번 문서 커밋·push와 비밀값 제외 Drive 백업 결과는 종료 응답 및 백업 manifest에 기록한다.
