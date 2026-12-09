@@ -159,3 +159,19 @@ DB 성공 연결/JPA validate/실제 Repository 쿼리·스냅샷 INSERT·중복
 |DB 변경|mutationsExecuted=false, SELECT 후 rollback|CREATE/ALTER/INSERT/GRANT/서버 설정 변경 없음|
 
 실행 승인 대상을 DATABASE_STEP11.md에 4개 고정 SQL/해시로 정리했다. 기존 SQL·manifest/AGENTS/.editorconfig/.env와 사용자 .gitignore 변경은 보존한다. frontend/LLM/공공 API 회귀 실행은 이번 변경에서 수행하지 않았다. 앱 기동/JPA validate는 스키마 적용과 앱 역할 준비 후 별도 확인한다.
+
+## 2026-12-09 — 승인 SQL 4개 적용 및 수동 확인
+
+|항목|실제 결과|한계/경계|
+|---|---|---|
+|승인/대상|사용자 '네'로 지정4파일 실행 승인. 직전 forest_agent/UTF8/Asia-Seoul/owner=true/userRelations0/SSLfalse/4개 SHA256 일치|DB 생성·삭제/계정·GRANT는 미승인·미실행|
+|도구 빌드|DatabaseSchemaApply 추가 후 bootJar -x test --no-daemon 성공|자동 테스트/스타일 검사 없음|
+|실행|14:27:59 KST APPLIED_AND_VERIFIED, completedFiles=원본02/03/04/step11/05 전체|파일별 트랜잭션, 실패 재시도 없음. 원본 SQL 변경 없음|
+|테이블/인덱스|public13테이블, PK13/FK21/CHECK29, 총29인덱스와 승인 추가10개 이름 확인|JPA validate 전체 호환성 검증은 아직 미수행|
+|보완 제약|ck_visit_scores_unsafe_null 정의 확인. chat_sessions.is_sample boolean/nullable NO/default false, visit_plans.version bigint|위반 INSERT를 시도하는 수동 쓰기 검사는 수행하지 않음|
+|모델|research-2021-v1 DRAFT1건, source URL 및 configuration JSONB 전체가 원본04와 일치|연구 모델 운영 승인이나 실제 계산 검증 아님|
+|데이터|모델 외 나머지12테이블 모두 count0|산림/수종/기상/대기질·샘플 데이터 미등록|
+|새 연결 재조회|14:28:18 KST CHECKED, tableNames13개/다른 사용자 테이블0/DB·public 소유권true|현재 접속 역할 privileged=true. 앱 역할 검증 미완료|
+|보존|.editorconfig SHA256 6f5df5b29b1149eb14e13b8260332ebeef9e5dc9ed5cb7103b6d6f47edbdf0c4 유지, 사용자 .gitignore SHA256 ad61a990ba79086a7460ce86daebfbdd6910fb9b5f13399cce9f2e3e36673ea7 유지|사용자 변경은 커밋 제외, .env 값/원문 오류 공개 없음|
+
+실행 상세는 정제된 .runtime/schema-apply.json(로컬 전용)에 기록했다. 서버를 기동하거나 관리자 계정으로 앱을 실행하지 않았다. 따라서 JPA validate/Repository/API·최소권한 앱 실행, 공공 API/LLM/화면 회귀는 이번에 미확인이다. SQL_MANIFEST의 해시는 그대로이고 실행 상태 주석만 변경했다. 다음 역할·GRANT 실행에는 별도 구체 승인이 필요하다.

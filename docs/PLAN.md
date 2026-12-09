@@ -19,3 +19,5 @@
 2026-12-09: [STEP11_PLAN.md](STEP11_PLAN.md)에 DB 사전 점검 → 구체 SQL 별도 승인 → JPA/산림·환경 조회 → 외부 Client → 수동 확인 순서를 작성했다. 세션 모드/위험 점수/결측 응답/소스 매핑 보완은 권고안이며 아직 확정·적용하지 않았다. 이번에는 문서만 작성했고 STEP 11 소스 구현·DB 접속·SQL 실행은 승인 대기다.
 
 2026-12-09 후속: 사용자 진행 승인 후 11-A 사전 점검 도구/SQL과 11-C 코드 준비를 수행했다. JAR 빌드·bootstrap/API/기존 화면 및 Kakao Local 실제 호출 일부를 확인했다. Cloudtype SSL 연결은 TLS_NOT_SUPPORTED/08004로 실패해 이름 중복·권한·DDL/JPA 검증은 대기다. 11-B 변경 SQL은 미실행/별도 승인 전이며 STEP 11 전체 완료가 아니다. 상세: DATABASE_STEP11/API_SPEC_STEP11/DATA_SOURCES_STEP11 및 VERIFICATION 참조.
+
+2026-12-09 최신: 사용자가 DBeaver로 forest_agent 생성 및 개발용 명시 disable 예외를 승인했다. 연결 확인 후 구체 SQL4개도 별도 승인받아14:27 KST 적용을 완료했다. 테이블13·인덱스·제약·DRAFT 모델을 확인했으며 앱 최소권한 역할/GRANT/JPA validate/API는 아직 대기다. STEP 11 전체 완료 및 STEP 12 자동 진행은 아니다.

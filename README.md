@@ -61,13 +61,13 @@ health는 프로세스 상태와 LLM 설정 여부만 제공한다. providerConf
 
 JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에어코리아·Kakao Client, 승인용 SQL을 준비했다. DB 프로필의 실제 조회·저장과 JPA validate는 아직 확인하지 못했다. bootstrap 모드에서 DB 기능은 503으로 구분하며 지도 검색은 Kakao REST 키 설정 시 사용할 수 있다. API 상세는 [STEP 11 보완](docs/API_SPEC_STEP11.md) 참조.
 
-현재 Cloudtype 엔드포인트의 SSL 협상은 TLS_NOT_SUPPORTED/08004로 실패했다. DB 생성·DDL·권한·데이터 SQL은 실행하지 않았으며 SSL을 끄지 않았다. 접속 방식 확인과 구체 SQL 별도 승인 후 진행한다. [DB 실행 준비](docs/DATABASE_STEP11.md)와 [수원·안산 후보/공급원 상태](docs/DATA_SOURCES_STEP11.md)를 참고한다.
+Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개인 시연용 명시 disable 예외를 승인했다. 사용자가 만든 forest_agent에 접속하고, 별도 승인받은 SQL4개로13테이블·인덱스·제약과 DRAFT 모델1건을 적용했다. 산림/환경 데이터는 없으며 앱 최소권한 역할·GRANT·JPA validate/API는 대기다. [DB 적용 기록](docs/DATABASE_STEP11.md)과 [수원·안산 후보/공급원 상태](docs/DATA_SOURCES_STEP11.md)를 참고한다.
 
 ```powershell
 # 루트에서 명시적으로 DB 변수만 임시 주입하는 읽기 전용 점검. 값은 출력하지 않음.
 ./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc
 ```
 
-후속 사용자 확인: forest_agent는 DBeaver에서 생성됐고 비어 있는 DB임을 직접 조회했다. 개인 시연용 지정 대상에 한해 사용자가 명시 승인한 비암호화 접속 예외는 [최신 결정](docs/DECISIONS.md)을 따른다. 기본 SSL 모드는 require로 유지하며 자동 전환하지 않는다. 승인된 예외 점검은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable`로 실행한다. 앱 실행도 해당 터미널에서 DB_SSL_MODE=disable을 명시해야 하며 루트 .env를 수정하거나 자동 로딩하지 않는다. 현재 사용자 테이블이 없어 DB 스키마 적용 승인 전에는 db 프로필의 JPA validate 성공을 기대할 수 없다. 지원팀 문의는 진행하지 않는다.
+개인 시연용 지정 대상에 한해 사용자가 명시 승인한 비암호화 접속 예외는 [최신 결정](docs/DECISIONS.md)을 따른다. 기본 SSL 모드는 require로 유지하며 자동 전환하지 않는다. 승인된 예외 점검은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable`로 실행한다. 앱 실행도 해당 터미널에서 DB_SSL_MODE=disable을 명시해야 하며 루트 .env를 수정하거나 자동 로딩하지 않는다. 관리자 계정으로 앱 서버를 실행하지 않고, 앱 역할 준비 후 JPA validate를 확인한다. 이미 완료된 스키마 적용 옵션(-ApplyApprovedSchema)을 재실행하지 않는다. 지원팀 문의는 진행하지 않는다.
 
 서버 실행에는 DB_HOST/DB_PORT/DB_NAME/DB_USERNAME/DB_PASSWORD/DB_SSL_MODE, 선택 DB_SSL_ROOT_CERT, INTERNAL_API_TOKEN을 OS/IDE에서 주입한다. 실제 앱 계정은 관리자와 분리해야 한다. 외부 API는 KMA_API_KEY/AIRKOREA_API_KEY/KAKAO_REST_API_KEY, 검증된 forest_sources.yml과 신선도/발표 지연 정책이 필요하다. 공공 API 키는 포털의 Decoding 키를 환경변수로 제공하며 URI 인코딩은 Client가 한 번 수행한다. API 키/URI 원문 logging을 활성화하지 않는다.

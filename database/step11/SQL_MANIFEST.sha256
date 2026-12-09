@@ -1,4 +1,5 @@
-# STEP 11 SQL review manifest. All mutation files NOT EXECUTED.
+# STEP 11 SQL review manifest. 2026-12-09: original 02/03/04 and step11/05 applied.
+# Database creation and psql wrappers/grants NOT EXECUTED. See docs/VERIFICATION.md.
 c3942d7eca7750cdb93bbc7ff8723997beea58eac90447f76b15b95502836530  database/01_create_database.sql
 128966f261628fa75f21a1fb059788a9c4f022008234d41c801d0873dcd48bd8  database/02_create_tables.sql
 e01e3e798b12b845641017c8dc0d1ff374c9713201172d6fb5e391bf672db43e  database/03_create_indexes.sql

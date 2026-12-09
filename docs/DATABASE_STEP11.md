@@ -74,3 +74,19 @@ Spring db 프로필도 지정 대상과 명시 DB_SSL_MODE=disable만 허용하�
 DedicatedDatabaseConfig는 고정 호스트/포트/DB만 허용하고 public 스키마, require/verify-ca/verify-full만 사용한다. CA 경로는 DB_SSL_ROOT_CERT로 선택 전달한다. 드라이버 연결·소켓 timeout=5초, pool 최대3, ddl-auto=validate/open-in-view=false/sql.init.mode=never 유지. bootstrap에서는 DB 계층이 비활성화된다.
 
 외부 HTTP는 DB 트랜잭션 밖이며, EnvironmentStore의 짧은 별도 트랜잭션에서만 INSERT한다. 실제/샘플 조회 조건을 분리하고 실제 응답을 sample 산림에 저장하지 않는다. 동일 입력의 정정 수치는 기존 행을 덮어쓰지 않고 충돌 사유로 반환한다. 정책별 점수 캐시와 운영 모델 승인, 연구 공식·SI·가중치는 변경하지 않았다.
+
+## 14:27 KST 승인 SQL 적용 완료
+
+사용자가 위 4개 파일의 실행을 승인했고 고정 JDBC 실행기로 모두 적용했다. 실행 전 forest_agent/UTF8/Asia-Seoul/DB 소유권/사용자 relation 0/명시 SSL disable 및 승인 SHA256을 재검사했다. 원본 SQL 파일은 변경하지 않았다. 파일별 BEGIN/COMMIT을 유지했고 네 파일이 모두 성공했다. 실행기는 임의 SQL을 받거나 실패를 자동 재시도하지 않는다.
+
+실행 명령은 아래와 같으며 **이미 완료했으므로 재실행하지 않는다**. 기존 스키마가 있으면 사전 검사에서 중단한다. 기본 점검 명령에는 변경 옵션이 없고 읽기 전용이다.
+
+```powershell
+./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -ApplyApprovedSchema
+```
+
+결과 APPLIED_AND_VERIFIED, 2026-12-09T05:27:59Z(14:27:59 KST). public 테이블13/PK13/FK21/CHECK29/인덱스29(추가10 포함), UNSAFE score=null CHECK, chat_sessions.is_sample boolean NOT NULL DEFAULT false, visit_plans.version bigint를 확인했다. research-2021-v1은 DRAFT 1건이며 URL과 configuration JSONB 전체가 승인된 원본04와 일치한다. 나머지12 테이블은 모두0행이다. 이후 새 연결에서도13 테이블/다른 사용자 스키마 테이블0을 확인했다.
+
+정제된 상세 보고서는 로컬 .runtime/schema-apply.json에만 보관한다. 원본05의 NOT EXECUTED 주석과 이전 문서 문구는 실행 전 기록이며 현재 상태는 이 절과 VERIFICATION의 최신 기록을 따른다. SQL_MANIFEST는 해시를 보존하고 실행 상태 주석만 갱신했다. DB 재생성/삭제, 역할 생성·GRANT, 산림/환경 seed, 서버 설정·배포는 실행하지 않았다.
+
+앱 최소권한 역할은 아직 준비하지 않았다. 관리자 계정으로 앱 서버를 실행하지 않았으므로 JPA validate와 실제 Repository/API 확인은 미수행이다. 다음은 앱 역할·권한의 구체 계획/별도 승인 후 이 검증을 진행하는 것이다. 이번 승인으로 STEP 12를 시작하지 않는다.

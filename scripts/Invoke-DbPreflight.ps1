@@ -3,7 +3,8 @@ param(
   [string]$EnvFile,
   [ValidateSet('require', 'verify-ca', 'verify-full', 'disable')]
   [string]$SslMode,
-  [switch]$Jdbc
+  [switch]$Jdbc,
+  [switch]$ApplyApprovedSchema
 )
 
 $ErrorActionPreference = 'Stop'
@@ -54,8 +55,13 @@ try {
   if ($Jdbc) {
     $jar = Join-Path $workspacePath 'backend/build/libs/forest-agent-0.1.0.jar'
     if (-not (Test-Path -LiteralPath $jar)) { throw 'Build the backend JAR first.' }
-    $result = & java '-Dloader.main=com.forestagent.utils.DatabasePreflight' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
+    if ($ApplyApprovedSchema) {
+      $result = & java '-Dloader.main=com.forestagent.utils.DatabaseSchemaApply' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher '--approved-step11-schema' $workspacePath 2>$null
+    } else {
+      $result = & java '-Dloader.main=com.forestagent.utils.DatabasePreflight' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
+    }
   } else {
+    if ($ApplyApprovedSchema) { throw 'Approved schema application requires -Jdbc. No connection attempted.' }
     if ($env:DB_SSL_MODE -eq 'disable') {
       throw 'Use -Jdbc for the approved non-TLS forest_agent-only inspection. No connection attempted.'
     }
@@ -77,8 +83,19 @@ try {
     $result = & $psqlCommand.Source -X -w -A -t -f "$workspacePath/database/step11/00_preflight.sql" 2>$null
   }
   $processExit = $LASTEXITCODE
-  if (-not $result) { throw 'Read-only DB preflight failed. No SQL changes were made.' }
+  if (-not $result) {
+    if ($ApplyApprovedSchema) { throw 'Schema runner returned no report. Outcome unknown; inspect database before any retry.' }
+    throw 'Read-only DB preflight failed. No SQL changes were made.'
+  }
   $report = ($result -join [Environment]::NewLine) | ConvertFrom-Json
+  if ($ApplyApprovedSchema) {
+    $runtimePath = Join-Path $workspacePath '.runtime'
+    New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
+    $report | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $runtimePath 'schema-apply.json')
+    $report | ConvertTo-Json -Depth 12
+    if ($processExit -ne 0) { throw 'Schema execution stopped. Inspect sanitized report; never retry automatically.' }
+    return
+  }
   $safeReport = [ordered]@{
     status = $(if ($processExit -eq 0) { 'CHECKED' } else { 'CONNECTION_FAILED' })
     serverVersion = $report.serverVersion

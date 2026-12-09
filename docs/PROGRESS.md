@@ -80,3 +80,10 @@
 - bootJar -x test --no-daemon 빌드 성공. 14:22 KST 읽기 점검 성공: forest_agent/PostgreSQL16.16/UTF8/Asia-Seoul/소유권true/SSLfalse/public 테이블0/기타 사용자 테이블0. 사용자가 생성한 DB 존재를 직접 확인했다. 생성 SQL은 재실행하지 않았다.
 - 현재 역할은 관리자 권한이 있어 앱 역할 분리 필요. DB 변경 SQL0건, 서버 설정/재배포/시크릿 공개 없음. DATABASE_STEP11.md에 기존 빈 DB용 테이블·인덱스·DRAFT 모델·보완 제약의 정확한 파일/해시/검증/부분 실패 처리안을 작성했다.
 - 다음은 해당 4개 파일의 SQL 실행 승인이다. 앱 계정 생성·GRANT·산림 seed 및 STEP 12 개발은 별도다. 소스/문서 변경의 GitHub·Drive 저장 결과와 커밋 ID는 종료 응답/manifest에 기록한다.
+
+## 2026-12-09 — STEP 11 승인된 스키마 적용 완료
+
+- 사용자의 SQL 실행 승인 후 고정 파일/해시/대상/빈 DB 검사를 갖춘 DatabaseSchemaApply와 명시 -ApplyApprovedSchema 옵션을 준비하고 bootJar(-x test) 빌드에 성공했다. 자동 테스트/스타일 검사는 수행하지 않았다.
+- 14:27:59 KST 기존 forest_agent/public에 원본02→03→04→step11/05를 모두 적용했다. 13테이블/PK13/FK21/CHECK29/인덱스29(추가10 포함), sample 컬럼/위험 CHECK/version 타입, DRAFT 모델1건의 전체 configuration 일치를 확인했다. 나머지12테이블은0행이다.
+- 새 JDBC 읽기 연결(14:28:18 KST)에서도13테이블과 타 사용자 스키마 테이블0을 확인했다. DB 재생성/삭제·계정/권한·실제 또는 샘플 산림/환경 데이터·서버 설정/배포 변경 없음.
+- 다음 미결은 앱 최소권한 계정 분리·권한 적용 및 JPA validate/API 확인이다. 관리자 앱 실행은 하지 않았고 STEP 11 전체 완료/STEP 12 착수로 표시하지 않는다. 이번 커밋·GitHub·Drive 결과는 종료 응답과 백업 manifest에 기록한다.
