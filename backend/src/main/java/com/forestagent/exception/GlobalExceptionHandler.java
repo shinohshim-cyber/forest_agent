@@ -21,7 +21,8 @@ public class GlobalExceptionHandler {
                 (String) request.getAttribute("requestId"), null));
     }
 
-    @ExceptionHandler({MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler({MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class,
+            org.springframework.http.converter.HttpMessageNotReadableException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiError handleInput(Exception error, HttpServletRequest request) {
         return new ApiError("INVALID_REQUEST", "요청 형식과 필수 조건을 확인해주세요.",

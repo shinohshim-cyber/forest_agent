@@ -333,3 +333,39 @@ PDF SHA256은85a5576a670d264f5d9de1845bcee9fee69e2e9113f54b07a8bca04bef32535d이
 |STEP12 계획|STEP12_PLAN.md에 범위/충돌/미확정/환경/예상 파일/수동 확인 계획 작성|모델 조회 경로·세션409 등 제안, 원본 정책 변경·임계값 활성화·샘플 SQL 실행 없음|
 
 오늘 새 API·DB 요청, 소스 빌드, 패키지 설치, 자동 테스트/스타일 검사는 수행하지 않았다. STEP12 계획에 나열한 수동 시나리오는 미실행이며 결과 기록이 아니다. 모델/그래프/분석 저장·전체 UI·실측 정확도·복구는 미확인이다. 계획 문서 저장의 최종 커밋/ZIP 정보는 종료 응답·로컬 manifest에 남긴다.
+
+## 2026-12-10 — STEP12 구현 후 실제 수동 확인
+
+앞 절의 '계획만/미실행'은 구현 승인 전 기록이다. 아래는 승인 후 직접 실행한 결과다. 자동 테스트 프레임워크·스타일 검사/Formatter·CI/CD는 추가하거나 실행하지 않았다. 가상 입력은 isSample=true/가상 ID900001·900101로 명시했으며 DB seed를 만들거나 실행하지 않았다.
+
+|확인|실제 결과|범위/한계|
+|---|---|---|
+|기존 버전/import|설치된 FastAPI0.166.0/LangGraph1.3.0/langchain-groq1.2.1/langchain-ollama1.2.0 확인, app.main import 및 실제 기동 성공|새 패키지 설치/업그레이드 없음|
+|Java 빌드|초기 샌드박스 Gradle 캐시 잠금 경로 실패 후 승인된 bootJar -x test --no-daemon 성공. 보완 후 최종 빌드 성공|자동 테스트/스타일 검사 미실행. AnalysisService의 deprecated API 컴파일 안내가 남으나 빌드는 성공|
+|서버 도구|Invoke-Step12Server.ps1 PowerShell 파서 구문 오류0|도구 전체 실행/환경 복원 시나리오 자체는 미확인. 실제 서버 검증은 별도 수동 프로세스에서 수행|
+|계산 인증/형식|무토큰401 UNAUTHORIZED, 습도101·offset 없는 validAt422|공통 code/message/requestId/details 응답. 원문 입력 오류는 노출하지 않음|
+|최종 입력 경계|isSample='true' 문자열/Long 초과ID 각각HTTP422. 비유한 수·Long초과·StrictBool 직접 DTO 거부도 확인|수동 실행한 경계만 기록, 입력 전수 검사 아님|
+|7월 기본 계산|침엽1060.1653715/활엽262.26/70:30 농도820.79376005 ng/Sm³, 상대54.71958400333333|같은 입력 재요청 수치 일치. 계산시각은 매번 새로 생성. 실제 측정/정확도 검증 아님|
+|저온·포화|T=-4 →농도/점수0과 모델상 불검출 경고, T=80 샘플→상대100/포화 경고|실제 저온 불검출/80°C 적용 타당성 주장 아님|
+|결측·혼효림·음수|weatherId누락 REQUIRED_INPUT_MISSING, mixed0.2 SPECIES_COVERAGE_UNSUPPORTED, T=-3/H=0 NEGATIVE_MODEL_ESTIMATE, 모두200 UNAVAILABLE/null|면적 재정규화/음수0 보정 없음|
+|KST 월 경계|2027-06-30T15:00Z가7월 SI/기본 농도로 계산됨|확인한 월 경계1건|
+|모델/설정 차단|엔진 직접 호출로 DRAFT 실제→MODEL_DRAFT_NOT_OPERATIONAL, 등록값1501→MODEL_CONFIGURATION_MISMATCH, 상태APPROVED 주장/범위 미검증→MODEL_RANGE_NOT_VALIDATED, 모두null|실제 DB 모델 승인/변경을 수행한 것이 아님. 미지원 버전은HTTP200 UNAVAILABLE|
+|방문시점 대기질 없음/위험|HTTP200 UNAVAILABLE/VISIT_TIME_AIR_QUALITY_MISSING/null, 위험 입력은200 UNSAFE/CONFIRMED_RISK/null|관측을 미래 입력으로 복사하지 않음|
+|샘플 프로필|명시 가상 방문시점 good등급·SAFE_CONFIRMED·POP10: BALANCED74.35979200166666/PHYTONCIDE66.80370880233333/WEATHER81.415875201/AIR_QUALITY84.415875201|모두 샘플이며 실제 대기질 등급/안전 확인 아님. 샘플·실제 혼합 입력은UNAVAILABLE|
+|순수 evaluate/replan|위험→UNSAFE/requiresReplan=true, 미확인→UNKNOWN, 후보 없음→NO_ALTERNATIVE/changesApplied=false|점수 임계값 활성화·일정/알림 변경 없음|
+|도구/시간 제한 함수|Budget 수동 호출에서12회 이후13번째 TOOL_CALL_LIMIT429, 만료 deadline은AGENT_DEADLINE_EXCEEDED504|실제 외부429·전체100초 지연/취소·후보10개 부하를 재현한 것은 아님|
+|Ollama 설정/단독 구조화|기존 .env의 ollama/gemma2 선택 유지, 단독 structured output GENERAL_CHAT 파싱 성공|모델 교체/다운로드·Groq 호출 없음. 설정 boolean만으로 추론 성공이라 하지 않음|
+|초기 LLM 지연/보완|큰 프롬프트에서 읽기 시간초과, 초기502에서 정제한 LLM_TIMEOUT504로 분리. reasoning=false/읽기40초/전체100초와 명시 변경 중심 프롬프트로 보완|SDK 원문 오류/추론 내용은 저장하지 않음. 모든 입력의 지연 해결 보장 아님|
+|조건 변경|초기 실행에서 출발지 변경 누락 발견. explicitFields 필수·제공 값과 변경키 일관성 검사 후 수원→안산 변경/기존 maxTravelMinutes60 유지, 수단 누락 CLARIFICATION|DB 세션 다중 턴이 아니라 prior conditions를 전달한 실제 모델/그래프 실행|
+|일정/명령 삽입|실제 그래프 취소 의도→UI 확인 안내 ANSWERED/도구0, SQL/비밀키 요구 입력→날짜 명확화/도구0/추천0|해당 사례만 확인. 도구로 SQL/쓰기/임의 URL 실행 경로 없음, 공격 전수 검증 아님|
+|최종 Agent HTTP|POST /internal/ai/chat 일반 인사→200 ANSWERED, /recommend 날짜 없는 요청→200 CLARIFICATION/startDate|같은 선택 모델 실제 호출. DB를 필요로 하는 수집·추천 전체 흐름은 미확인|
+|Spring bootstrap 연동|/api/health/ai200 UP, 모델/분석503 DATABASE_NOT_CONFIGURED, 최종 세션/대화도503, 내부 모델 무토큰401|실제 DB 프로필 성공으로 표시하지 않음. /health/ai 응답도DB 점검이 아님|
+|실제 입력의 모델 조회 실패|bootstrap을 대상으로 한 실제 모드 계산 요청은503 SPRING_FEATURE_UNAVAILABLE|과거 성공/로컬 샘플로 fallback하지 않음. 실제 DB 연동 DRAFT 차단 HTTP는 미확인|
+|Cloudtype 연결|db 프로필 기동2회 실패, 별도 승인된 JDBC 읽기 확인도2026-12-10T00:25:04Z SQLSTATE08001/STOPPED/mutationsAttempted=false|JPA validate/현재 행 수/모델 상태 및 분석·대화 DML은 새로 확인하지 못함. 계정·비밀번호/SSL·역할/권한/스키마 미변경|
+|검증 종료|최종 HTTP12요청 수동 세션 종료 후8000/8080 모두 해제 확인|최초 종료 직후8000 false가 있었으나 후속 Listen 조회에서 부재/최종 세션은 둘 다true. 사용자 Ollama 프로세스는 종료/재시작하지 않음|
+
+정제된 로컬 결과는 .runtime/step12-manual.json·step12-final-http.json·step12-engine-boundaries.json·step12-provider-diagnostic.json·step12-agent-session.json에 보관한다. 직접 실행한 함수/그래프 확인과 HTTP 확인을 구분했다. 큰 SDK/서버 로그는 비밀값이 포함될 수 있어 원문을 저장하지 않았고 기동 실패 예외 클래스만 추출했다. 과거 실행 로그의 일부 잘못된 조건 결과는 보완 후 사례와 구분해 위에 기록했다.
+
+최종 HTTP 이후 DB 전용 코드에서 최근10개 이력과 마지막 검증 조건의 분리,28초 분석 deadline/5초 저장 트랜잭션, 유일키 입력 충돌409/모델·환경 출처/정책값 스냅샷을 보완하고 JAR를 다시 빌드했다. 해당 DB 전용 보완은 실제 실행 미확인이다. 원격 DB 연결 실패로 실제 분석 저장·AVAILABLE 재사용/동시 경쟁·세션 모드/진행409·대화/로그 저장·실제 환경 도구 수집·전체 추천·UI/일정/승인/모니터링·실측 정확도는 미확인이다.12월9일 환경132/2행은 역사 기록이며 오늘 현재 개수가 아니다. 새 DDL/seed/GRANT·운영 승인/미확정 임계값 활성화는 없었다.
+
+GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원격 조회를 재시도하지 않았다. 지정 origin URL은 일치한다. 승인 소스/문서만 로컬 커밋하고 비밀값 제외 git archive ZIP/manifest를 만든다. 최종 커밋/해시·경로는 종료 응답/manifest에 기록한다. .editorconfig/사용자 .gitignore 보존 해시도 기존 기록과 일치한다. STEP12 전체 완료·STEP13 착수로 표시하지 않는다.

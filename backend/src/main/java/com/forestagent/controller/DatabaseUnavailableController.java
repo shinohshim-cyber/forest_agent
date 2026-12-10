@@ -4,6 +4,7 @@ import com.forestagent.exception.ApiFailure;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -11,9 +12,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class DatabaseUnavailableController {
     @GetMapping({"/api/forests", "/api/forests/{id}", "/api/forests/{id}/weather",
             "/api/forests/{id}/air-quality", "/internal/forests", "/internal/forests/{id}",
-            "/internal/weather", "/internal/air-quality"})
+            "/internal/weather", "/internal/air-quality", "/internal/phytoncide-models/{version}",
+            "/api/forests/{id}/analysis", "/api/forests/{id}/forecast", "/api/ai/sessions", "/api/ai/sessions/{id}/messages"})
     public Object unavailable() {
         throw new ApiFailure(HttpStatus.SERVICE_UNAVAILABLE, "DATABASE_NOT_CONFIGURED",
                 "현재는 DB 미연결 실행 모드입니다.");
     }
+
+    @PostMapping({"/api/ai/chat", "/api/ai/recommend"})
+    public Object agentUnavailable() { return unavailable(); }
 }

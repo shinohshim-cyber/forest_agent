@@ -158,3 +158,13 @@
 - backups/forest_agent_environment_0b80792.zip과 .manifest.json 생성 완료:314132바이트/240항목/SHA256 a93b6b6c4ff0a075dd47abdcc0ccd0b685c3000ecae81c4895ecfb06fd1c99dd. ZIP의 커밋 주석 일치와 .env/.runtime/빌드·가상환경/백업 디렉터리 제외를 확인했다. GitHub push/Drive 업로드는 이전 사용자 거절에 따라 재시도하지 않았다.
 - 필수 설계·기존 Python 초기 구조/Spring Client·내부 조회·모델/점수 Entity·SQL 인덱스/설정·의존성 기록을 읽고 STEP12_PLAN.md를 작성했다. 계산 엔진/분석 저장·조회/단일 Agent, 충돌·미확정 사항, 예상 파일·환경·수동 시나리오를 제시했다. 실제 Provider 추론·샘플 DB 전체 흐름·연구 운영 승인은 미확인이다.
 - 이번 STEP12 작업은 문서 계획뿐이며 구현 승인 대기다. 모델 읽기 계약/전용 deadline/세션409는 제안이며 임계값·샘플 SQL·운영 모델 승인을 임의 확정하지 않았다. STEP11 남은3곳/수종·운영·위험/미래 대기질도 유지한다. 최종 계획 커밋/백업은 종료 응답과 manifest에 기록한다. STEP13 자동 진행 없음.
+
+## 2026-12-10 — STEP12 승인 후 구현·부분 수동 확인
+
+- 사용자 진행 승인으로12-A~12-C를 구현했다. FastAPI 계산/Agent/평가·재계획 Controller·Pydantic DTO·Service·결정론적 엔진, LangGraph 단일 그래프/제한된 GET 도구·Provider factory를 추가했다. Spring 모델 조회/분석 facade·검증·저장/대화·세션·메시지 조회·실행 이력 및 단일 프로세스 세션409 경계를 구현했다. 아직 실제 DB 연동 검증 완료가 아니다.
+- 계수/SI·1500·research-2021-v1/visit-v1·analysis_config.yaml 가중치는 보존했다. 샘플 계산 농도820.79376005/상대54.71958400333333(7월25°C/65%,침엽70%·활엽30%)를 재현했다. 위험 우선/null·미래 대기질 결측·혼효림/누락/음수/입력 오류·월 경계·포화를 직접 HTTP로 확인했다. DRAFT/등록 설정 불일치/실제 적용 범위 차단은 엔진 직접 호출로도 확인했다.
+- 기존 명시 Ollama/gemma2 설정으로 구조화·일반 대화·추천 날짜 누락 질문·취소 안내·명령 삽입 시 도구 미실행을 확인했다. 초기 큰 프롬프트의 읽기 시간 초과를 정제된 코드로 분리하고 명시 변경만 출력하도록 간결화했다. 변경 키 누락 문제는 필수 explicitFields/일관성 검증으로 보완한 뒤 수원→안산·기존60분 유지 확인. Provider 전환/모델 설치/다운로드·숨은 추론 저장은 하지 않았다. Groq는 실제 호출 미확인이다.
+- Cloudtype db 프로필 기동은 샌드박스/승인된 재실행 모두 실패했고, 별도 읽기 전용 JDBC도 SQLSTATE08001/STOPPED였다(00:25:04Z). 계정·비밀번호·SSL 기본값/예외를 바꾸지 않았다. 실제 분석 INSERT·동일 입력 재사용·세션/메시지·로그/동시409·전체 추천은 미확인이다. 현재 DB 행 수/모델 상태를 새로 확인하지 못했으며12월9일132/2 기록을 오늘 값으로 재표시하지 않는다.
+- DB 없는 Spring bootstrap→FastAPI health200, 모델/분석/대화503, 내부 인증401을 확인했다. 최종 Python HTTP12개 요청에서는 샘플200/StrictBool·bigint 오류422/일반 chat200 ANSWERED/recommend200 CLARIFICATION, 검증8000/8080 해제를 확인했다. 이후 DB 전용 시간/출처·조건 보존 보완은 최종 JAR 빌드로 확인하고 DB 실행은 미확인으로 남겼다.
+- API_SPEC_STEP12/MANUAL_SCENARIOS_STEP12/가상 샘플 요청과 명시 EnvFile 허용 변수 주입·복원 서버 도구를 추가했다. 도구는 PowerShell 구문 확인만 수행했으며 서버 실행 검증은 별도 수동 세션으로 했다. 패키지 설치/자동 테스트/스타일 검사·CI/CD·새 SQL/seed/역할·권한·Frontend/STEP13 작업은 하지 않았다.
+- .env/.editorconfig/사용자 .gitignore/원본 설계·기존 SQL·연구 YAML을 보존한다. 이번 범위만 로컬 커밋·비밀값 제외 소스 ZIP/manifest로 저장한다. 이전 거절에 따라 GitHub push/Drive 업로드를 재시도하지 않는다. 최종 커밋/백업은 종료 응답·manifest 참조. STEP12 전체 완료가 아니며 다음은 DB 연결 복구 후 이 승인 범위의 통합 확인이다.

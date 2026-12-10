@@ -1,0 +1,69 @@
+package com.forestagent.client;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.forestagent.exception.ApiFailure;
+import java.net.SocketTimeoutException;
+import java.time.Duration;
+import java.util.concurrent.*;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
+
+@Component
+public class AiAnalysisClient {
+    private final RestClient client;
+    private final String token;
+    private final ExecutorService executor;
+
+    public AiAnalysisClient(@Qualifier("aiWorkRestClient") RestClient client,
+            @Value("${forest.internal-api-token}") String token,
+            @Qualifier("aiWorkExecutor") ExecutorService executor) {
+        this.client = client;
+        this.token = token;
+        this.executor = executor;
+    }
+
+    public JsonNode post(String operation, JsonNode input, String requestId) {
+        String path = switch (operation) {
+            case "phytoncide" -> "/internal/analysis/phytoncide";
+            case "visit-score" -> "/internal/analysis/visit-score";
+            case "chat" -> "/internal/ai/chat";
+            case "recommend" -> "/internal/ai/recommend";
+            default -> throw ApiFailure.badRequest();
+        };
+        Future<JsonNode> task = executor.submit(() -> client.post().uri(path)
+                .header("X-Internal-Token", token).header("X-Request-Id", requestId)
+                .body(input).retrieve().body(JsonNode.class));
+        try {
+            JsonNode result = task.get(operation.equals("chat") || operation.equals("recommend") ? 110 : 30, TimeUnit.SECONDS);
+            if (result == null || !result.isObject()) throw invalid();
+            return result;
+        } catch (TimeoutException error) {
+            task.cancel(true);
+            throw new ApiFailure(HttpStatus.GATEWAY_TIMEOUT, "AI_TIMEOUT", "분석 응답 시간이 초과되었습니다.");
+        } catch (InterruptedException error) {
+            task.cancel(true);
+            Thread.currentThread().interrupt();
+            throw new ApiFailure(HttpStatus.SERVICE_UNAVAILABLE, "AI_CANCELLED", "요청이 취소되었습니다.");
+        } catch (ExecutionException error) {
+            Throwable cause = error.getCause();
+            if (cause instanceof RestClientResponseException response) {
+                HttpStatus status = switch (response.getStatusCode().value()) {
+                    case 429 -> HttpStatus.TOO_MANY_REQUESTS;
+                    case 503 -> HttpStatus.SERVICE_UNAVAILABLE;
+                    case 504 -> HttpStatus.GATEWAY_TIMEOUT;
+                    default -> HttpStatus.BAD_GATEWAY;
+                };
+                throw new ApiFailure(status, "AI_REQUEST_FAILED", "AI 연동 조건 또는 응답을 확인해주세요.");
+            }
+            throw invalid();
+        }
+    }
+
+    public static ApiFailure invalid() {
+        return new ApiFailure(HttpStatus.BAD_GATEWAY, "AI_RESPONSE_INVALID", "분석 응답을 검증할 수 없습니다.");
+    }
+}

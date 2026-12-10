@@ -1,0 +1,13 @@
+# STEP12 수동 확인 안내
+
+자동 테스트·스타일 검사는 추가하지 않는다. 아래는 운영자가 직접 실행하는 절차이며 실제 실행 기록은 VERIFICATION.md에 따로 남긴다. 샘플 요청의 ID/입력은 가상이며 실제 DB에 등록하지 않는다.
+
+1. 기존 가상환경/requirements.txt를 준비하고 JAR는 backend에서 `./gradlew.bat bootJar -x test --no-daemon`으로 빌드한다. 루트의 .env는 자동 로딩되지 않는다.
+2. 같은 로컬 INTERNAL_API_TOKEN을 두 서버에 제공한다. 별도 터미널에서 루트 기준 `./scripts/Invoke-Step12Server.ps1 -Service Ai -EnvFile .env`, `./scripts/Invoke-Step12Server.ps1 -Service Spring -EnvFile .env -Profile bootstrap`을 실행한다. 비밀값을 출력하거나 채팅에 붙이지 않는다. 기존 포트 소유 프로세스를 강제 종료하지 않는다.
+3. `/health`, Spring `/api/health/ai`와 내부 무토큰401을 확인한다. DB 없는 bootstrap 모델/분석 GET은503이어야 한다. 실제 DB가 복구되면 명시 `-Profile db -SslMode disable -EnvironmentReferencePolicy`로 지정 개발 예외와 승인된10/240/120분 정책을 적용한다. 계정/비밀번호/.env는 변경하지 않는다.
+4. 인증된 `POST http://127.0.0.1:8000/internal/analysis/phytoncide`에 [샘플 요청](samples/phytoncide_request.json)을 전달한다. 7월25°C/65% 침엽1060.16537150/활엽262.26000000,70:30 농도820.79376005/상대54.71958400333333을 대조한다. 같은 요청 재현, -4°C 모델0 경고/습도101·offset 누락422/혼효림·누락·음수 UNAVAILABLE/포화100/KST 월 경계를 확인한다. 샘플은 건강·운영 타당성 검증이 아니다.
+5. VisitInput을 실제 계산 결과로 구성하고 미래 대기질 없음→UNAVAILABLE/null, 위험→UNSAFE/null, 모드/장소/시각 불일치를 확인한다. 가상 방문시점 등급·위험 확인을 명시한 샘플만 프로필4종 산출을 대조한다. 실제 관측으로 미래 등급을 만들지 않는다.
+6. 내부 chat/recommend에 message/history/conditions/now/isSample을 전달한다. 상대 날짜·누락 질문·명시 조건 변경·일정 안내·삽입 명령과 Provider 실패/시간초과를 확인한다. 이전 응답을 최신 환경으로 재사용하지 않는다. 저장/다중 턴은 실제 Spring DB 프로필에서만 검증한다. 샘플 DB 전체 추천은 별도 seed 승인 이후다.
+7. evaluate/replan 스냅샷에 위험/결측/버전 불일치·대안 없음을 입력한다. 위험 우선·UNKNOWN/일정 유지/changesApplied=false를 확인한다. 미승인 임계값을 활성화하지 않는다.
+8. DB 연결이 가능한 경우 공개 analysis/forecast·실제 DRAFT 차단·sample/live 분리·동일 입력 재조회/저장 및 다른 테이블 영향을 확인한다. 세션 모드409/진행 중409/실행 이력·최근10개 조건 유지를 직접 확인한다. 실패 시 성공으로 적지 않는다.
+9. 검증용 프로세스만 종료하고8000/8080 해제를 확인한다. 실제 결과만 PROGRESS/VERIFICATION에 추가하고 소스/문서만 커밋·로컬 ZIP/manifest로 저장한다. 기존 거절에 따라 push/Drive 업로드는 재시도하지 않는다.

@@ -1,0 +1,16 @@
+{
+  "forestId": "900001",
+  "weatherId": "900101",
+  "validAt": "2027-07-10T10:00:00+09:00",
+  "temperatureC": 25,
+  "humidityPct": 65,
+  "speciesRatios": {
+    "conifer": 0.7,
+    "broadleaf": 0.3,
+    "mixed": 0,
+    "unknown": 0
+  },
+  "speciesVersion": "sample-only-not-db-v1",
+  "modelVersion": "research-2021-v1",
+  "isSample": true
+}

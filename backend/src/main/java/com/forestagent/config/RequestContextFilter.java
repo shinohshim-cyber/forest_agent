@@ -32,10 +32,14 @@ public class RequestContextFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
             FilterChain chain) throws ServletException, IOException {
+        String path = request.getServletPath();
         String requestId = UUID.randomUUID().toString();
+        if (path.startsWith("/internal/") && request.getHeader("X-Request-Id") != null) {
+            try { requestId = UUID.fromString(request.getHeader("X-Request-Id")).toString(); }
+            catch (IllegalArgumentException ignored) { /* Generate a fresh ID for malformed input. */ }
+        }
         request.setAttribute("requestId", requestId);
         response.setHeader("X-Request-Id", requestId);
-        String path = request.getServletPath();
         if (path.equals("/internal") || path.startsWith("/internal/")) {
             String supplied = request.getHeader("X-Internal-Token");
             if (supplied == null || !MessageDigest.isEqual(token, supplied.getBytes(StandardCharsets.UTF_8))) {

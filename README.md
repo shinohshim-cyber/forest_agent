@@ -1,5 +1,5 @@
 # Forest Agent — Harness v1.4
-연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP 10 실행 기반과 STEP 11 DB/조회 API를 구현했고, 승인된 실제 장소2곳을 등록·조회 확인했다. 지도·계산·추천·일정 화면과 남은 데이터 연결은 후속 작업이다.
+연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP10 실행 기반/STEP11 조회와 실제2곳 등록·환경 연결, STEP12 샘플 계산 엔진·분석/대화 API·단일 Agent를 구현했다. STEP12 실제 DB 통합 확인은 현재 연결 실패로 대기다. 지도·추천·일정 화면과 남은 데이터 연결은 후속 작업이다.
 ## 시작
 작업 전 AGENTS.md, docs/PLAN.md, PROGRESS.md, DECISIONS.md를 읽고 단계 승인을 받는다. 기존 파일을 무조건 덮어쓰지 않는다. Spring/Python은 .env를 자동으로 읽지 않는다. 루트 .env.example은 사용자 변경으로 삭제됐으며 재생성하지 않는다. 비밀값은 환경변수로 주입하고 GitHub/Drive/로그에 기록하지 않는다.
 ## 저장소
@@ -8,7 +8,9 @@ Drive: https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z
 ## 문서
 설계 v1.1 원본, API v1.2, Agent v1.3, 최신 정책 DECISIONS.md. 승인된 스키마·모델/장소 SQL 적용 상태는 DATABASE_STEP11/VERIFICATION을 따른다. 자동 테스트 및 스타일 검사 제외.
 
-다음 단계의 범위·미확정 사항·환경·변경 파일·수동 확인 기준은 [STEP 12 작업 계획](docs/STEP12_PLAN.md)에 정리했다. 계획 승인 전 STEP 12 소스 구현은 시작하지 않는다.
+승인된 범위·미확정 사항·환경·변경 파일은 [STEP12 작업 계획](docs/STEP12_PLAN.md), 구현 계약은 [STEP12 API](docs/API_SPEC_STEP12.md), 직접 실행 절차는 [수동 확인 안내](docs/MANUAL_SCENARIOS_STEP12.md)에 정리했다. 연구 모델은 운영 범위 미검증으로 실제 계산 UNAVAILABLE, 미래 대기질이 없으면 종합 점수null이다. 샘플 계산 성공을 실제 추천/건강·안전 검증으로 표시하지 않는다.
+
+STEP12 서버는 루트에서 `./scripts/Invoke-Step12Server.ps1 -Service Ai -EnvFile .env`, 다른 터미널에서 `./scripts/Invoke-Step12Server.ps1 -Service Spring -EnvFile .env -SpringProfile bootstrap`으로 명시 주입할 수 있다. 같은 INTERNAL_API_TOKEN이 필요하며 도구가 비밀값을 생성/출력하거나 .env를 수정하지 않는다. DB 연결이 가능한 경우에만 `-SpringProfile db -SslMode disable -EnvironmentReferencePolicy`로 승인된 개인 시연용 설정을 선택한다. 종료 시 프로세스 환경을 복원한다.
 
 ## 로컬 실행 (PowerShell)
 

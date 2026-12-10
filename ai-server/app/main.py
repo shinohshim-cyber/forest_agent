@@ -1,6 +1,11 @@
+import os
 import secrets
 from contextlib import asynccontextmanager
 from uuid import UUID, uuid4
+
+# This personal-demo service never exports prompts, tool data or hidden reasoning to tracing services.
+os.environ["LANGSMITH_TRACING"] = "false"
+os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -9,6 +14,10 @@ from starlette.exceptions import HTTPException
 
 from app.config.settings import get_settings
 from app.controllers.health_controller import router
+from app.controllers.analysis_controller import router as analysis_router
+from app.controllers.agent_controller import router as agent_router
+from app.controllers.plan_controller import router as plan_router
+from app.clients.spring_client import ServiceFailure
 
 
 @asynccontextmanager
@@ -70,4 +79,13 @@ async def validation_error(request: Request, error: RequestValidationError):
     )
 
 
+@app.exception_handler(ServiceFailure)
+async def service_error(request: Request, error: ServiceFailure):
+    return JSONResponse(error_body(error.code, "연동 또는 실행 조건을 확인해주세요.", request.state.request_id),
+                        status_code=error.status)
+
+
 app.include_router(router)
+app.include_router(analysis_router)
+app.include_router(agent_router)
+app.include_router(plan_router)

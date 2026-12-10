@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     groq_model: str = ""
     ollama_base_url: str = ""
     ollama_model: str = ""
+    spring_api_base_url: str = "http://127.0.0.1:8080"
 
     @field_validator("internal_api_token")
     @classmethod

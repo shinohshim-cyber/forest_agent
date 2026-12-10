@@ -1,0 +1,55 @@
+# STEP 12 API 보완
+
+2026-12-10 | 구현 계약. API_SPEC v1.2/AGENT_DESIGN v1.3 원본 보존.
+
+## 구현 경로
+
+|서비스|경로|계약|
+|---|---|---|
+|FastAPI|POST /internal/analysis/phytoncide|PhytoncideInput → PhytoncideResult. DRAFT 샘플 계산/실제 차단|
+|FastAPI|POST /internal/analysis/visit-score|VisitInput → VisitResult. 위험 우선/미래 대기질 없음 null|
+|FastAPI|POST /internal/ai/chat, /recommend|AgentInput → ChatDraft. recommend는 추천 의도 고정|
+|FastAPI|POST /internal/plans/evaluate, /replan|입력 스냅샷 → 평가/대안 초안. DB·일정 쓰기 없음|
+|Spring|GET /internal/phytoncide-models/{modelVersion}|{modelVersion,status,configuration,sourceUrl}, 내부 인증 필수. DB 미연결503|
+|Spring|GET /api/forests/{id}/analysis|validAt,profile=BALANCED,isSample=false → AnalysisSlot 또는 UNAVAILABLE|
+|Spring|GET /api/forests/{id}/forecast|from,to,profile,isSample → AnalysisSlot[] 또는 UNAVAILABLE, 최대72시간|
+|Spring|POST /api/ai/chat, /recommend|{sessionId?,message,isSample=false} → Spring ID가 부여된 대화 응답|
+|Spring|GET /api/ai/sessions, /sessions/{id}/messages|page/size → {items,page,size,total}|
+
+FastAPI 내부 경로는 X-Internal-Token 필수다. 인증 실패401, DTO 형식422, 정상 자료 부족200 UNAVAILABLE, 연동/모델 미설정503, 상류 실패502, 제한429, 시간초과504. 원문 오류·인증 URI·키는 반환하지 않는다. 요청 ID는 FastAPI 및 Spring 내부 GET에서 유효 UUID를 전달하고 외부 Spring 요청은 서버가 새로 생성한다.
+
+PhytoncideInput은 API v1.2 예제에 issuedAt/speciesSourceUrl 선택 필드를 추가한다. 실제 요청은 인증된 모델 읽기 API에서 등록값을 확인하고 계산 설정 불일치 시 산출하지 않는다. 직접 샘플 요청은 고정 로컬 DRAFT 설정으로만 계산한다. 모델 등록값의 APPROVED 주장만으로 운영 범위 미검증을 우회하지 못한다. 직접 샘플 참조 ID는 가상이며 DB 존재 확인/저장 성공을 의미하지 않는다.
+
+숫자는 유한 Decimal로 계산하고 JSON 숫자로 직렬화한다. 검증·정규화한 십진 입력을 decimalInputs 문자열로, 원시 농도를 rawConcentrationNgSm3 문자열로 inputs에 보존한다. 원문 HTTP JSON 바이트/원문 숫자 자릿수 전체 보존을 뜻하지 않는다. SI/계수/1500·visit-v1 가중치는 기존 문서/analysis_config.yaml 그대로다. 계산 후 원시 농도와 상대 지수는 분리하고 DB numeric(14,6)/numeric(5,2)에서 각각 소수6/2자리로 반올림된다. API 계산값은 더 많은 소수 자릿수를 가질 수 있다. 재사용된 DB 행 ID의 calculatedAt은 해당 행의 원래 계산 시각이다.
+
+VisitInput의 airQualityForVisit은 {forestId,validAt,grade,source,isSample}다. grade는 good/moderate/bad/very_bad이며 이번 구현에서 **명시 샘플 전용**이다. 실제 PM 농도를 등급으로 변환하거나 관측을 미래 입력으로 복사하지 않는다. 실제 등급 정책 미검증 또는 미래 입력 없음은 UNAVAILABLE이다. safetyStatus UNKNOWN은 안전 판정이 아니며 UNSAFE는 항상 score=null로 우선한다. PhytoncideResult 입력 근거의 장소/예보/방문시각/모드도 검사한다.
+
+## Spring 분석 저장
+
+외부 HTTP 종료 후 짧은 트랜잭션으로 기존13테이블에만 저장한다. 모델·수종·모드/예보 ID/시각·수치의 재확인, 동일 산림 단위 저장 잠금, 기존 AVAILABLE 유일키를 사용한다. 입력 전체가 같은 행만 재사용하며 입력 충돌을 과거 성공값으로 대체하지 않는다. UNAVAILABLE 계산도 최신 입력을 새로 확인한 후 동일한 기록의 중복 저장을 피한다. 방문 기록 입력에는 profile/weights/정책·모델/환경/위험을 포함한다. 현재 미래 대기질·위험 확인 공급원이 없으므로 공개 분석의 방문 점수는 UNAVAILABLE이다.
+
+공개 analysis/forecast는 일반 Axios30초 계약을 고려해 Spring 작업 전체28초로 제한하고 초과 시504/취소한다. 저장 직전에도 deadline·interrupt를 확인하고 저장 트랜잭션은5초 제한을 적용한다. 동등 버전 유일키의 다른 입력은409 ANALYSIS_INPUT_CONFLICT로 종료한다. 이 시간·경쟁 경계의 실제 DB 재현은 별도 확인 대상이다.
+
+이 구현은 DDL/역할·권한·모델 승인·seed SQL을 실행하지 않는다. 샘플 DB 등록은 별도 SQL 승인 이후다. GET 내부 환경 조회는 기존 계약에 따라 Spring이 실제 스냅샷을 갱신할 수 있다. FastAPI의 도구 자체는 GET allowlist뿐이다.
+
+## 대화와 실행 제한
+
+AgentInput={message,history(최근10개),conditions,now(offset),sessionId?,isSample}. Structured Intent에 검색 문자열 forestQuery를 내부 필드로 추가한다. ID/좌표를 모델에서 받지 않는다. explicitFields의 camelCase 조건 키만 prior conditions에 반영하고 누락/모순은 명확화를 요청한다. 사용자 조건/도구 문자열은 명령으로 실행하지 않는다.
+
+ChatDraft에는 기존 필드 외 evidence/warnings/toolSummary/provider/model이 있다. evidence는 검증된 장소·환경 자료이고 도구/모델 메타데이터는 내부용이다. Spring은 결과 검증 후 assistant 조건/추천 스냅샷을 저장하고 toolSummary/provider/model은 실행 이력으로 분리한다. 외부 응답에서는 toolSummary/provider/model을 제거한다. 추천 수치/ID/근거는 결정론적 결과에서만 렌더링하며 응답 본문은 검증된 템플릿을 사용한다.
+
+후보10/추천3/도구(실제 읽기 재시도·로컬 계산 포함)12/Agent100초/Spring110초를 제한한다. 대량 시간별 계산으로 예산이 끝나면 확인된 부분과 미분석 경고를 반환한다. 내부 환경 GET은 Spring 공유20초 예산을 고려한 최대22초, 그 외 GET5초이며 남은 전체 시간으로 다시 제한한다. 읽기 일시 오류만1회 재시도하고 설정 미완료503/429/인증 실패는 재시도하지 않는다. LLM 구조화 실패/미지원 형식은 같은 Provider로 JSON 수정 요청 최대1회다.
+
+선택된 Groq/Ollama만 사용하며 자동 전환·모델 설치/다운로드는 없다. Ollama reasoning=false/최대384토큰·읽기40초, 구조화 호출당 최대45초(전체100초 이내)를 적용한다. Groq는 읽기20초·최대1200토큰·SDK 재시도0이다. 구조화에는 명시 변경 조건만 요청하며 미언급 기본값/이전 값의 재생성을 줄인다. tracing은 이 프로세스에서 비활성화하고 숨은 추론은 로그·DB에 저장하지 않는다. [ChatOllama 공식 파라미터](https://reference.langchain.com/python/langchain-ollama/chat_models/ChatOllama)와 [StateGraph 공식 계약](https://reference.langchain.com/python/langgraph/graph/state/StateGraph)을 설치된 버전의 시그니처와 대조했다.
+
+같은 세션은 개인 단일 Spring 프로세스의 진행 집합으로409 SESSION_BUSY를 반환하고 finally에서 해제한다. 여러 Spring 인스턴스의 분산 잠금은 제공하지 않는다. 세션의 sample/live 변경은409 SESSION_MODE_CONFLICT다. 사용자 메시지/실행 RUNNING은 호출 전에, 성공 응답/실행 SUCCESS는 검증 뒤 저장한다. 실패는 FAILED로 남기고 원문 오류/숨은 추론을 저장하지 않는다. 외부 요청 변경 자동 재시도는 없다.
+
+## 순수 평가·재계획 DTO
+
+EvaluationInput={plan,analysis,baseline?,environmentVersion}. plan은 {id,forestId,startAt,endAt,version,preferences,isSample}, analysis/baseline은 {validAt,safetyStatus,mandatoryConditionsStatus,visitScore?} 스냅샷이다. mandatoryConditionsStatus는 CONFIRMED/VIOLATED/UNKNOWN이다. 위험 UNSAFE 우선, 확인된 필수조건 위반 DEGRADED, 나머지 비교 불가 UNKNOWN이다. 점수15점/개선10점/만료6시간 정책은 미승인 상태여서 활성화하지 않는다.
+
+ReplanInput={plan,evaluation,candidates(최대10)}. 후보={forestId,startAt,endAt,analysis,isSample}. 확인된 위험/조건 위반 평가에만 같은 모드·시각/조건/안전이 확인된 대안 초안을 같은 장소 시간 우선으로 선택한다. 개선 점수·승인 유효기간을 임의 생성하지 않는다. 결과는 {status,reason,candidate?,changesApplied:false}; 대안 없음은 기존 일정 유지다. 실제 일정/승인/알림·Scheduler는 STEP13 별도 범위다.
+
+## 현재 검증 한계
+
+기능 구현과 실제 검증은 구분한다. 현재 결과는 VERIFICATION.md 최신 절을 따른다. Cloudtype 연결 실패 시 DB 분석 저장/세션·이력·중복 저장 성공을 주장하지 않는다. Provider 설정 여부는 추론 성공 보장이 아니다. 현재 등록 장소의 수종 결측·DRAFT·위험/운영 미확인·미래 대기질 없음 정책을 유지한다.
