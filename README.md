@@ -14,6 +14,8 @@ STEP12 서버는 루트에서 `./scripts/Invoke-Step12Server.ps1 -Service Ai -En
 
 승인된 모델 비교는 Ai 명령에 `-OllamaModel gemma4:e2b`를 명시해 재현한다. 선택된 Provider가 ollama일 때만 EnvFile의 모델보다 우선해 해당 프로세스에 적용하며 다운로드/자동 전환·기본 모델 채택은 수행하지 않는다. `.env`의 내부 토큰이 공란이면 이미 주입한 프로세스 토큰을 유지하고, 양쪽 모두 없으면 기동을 거부한다. 두 서버에 동일 토큰을 제공한다. [비교 결과](docs/step12_recommendation_verification.json)의8.859초는 최종 수동1회 관측이며 첫 실행/응답시간 보장이 아니다.
 
+최신 [반복 확인](docs/step12_stability_verification.json)에서는 `방문일은 2027-07-10입니다. 피톤치드 우선으로 산림을 추천해주세요.`라는 전체 문장이 샘플 참고3개를 반복 반환했다. 짧은 날짜 표현의 startDate 누락과 날짜 보충 후속502는 남아 있어 제한 없는 자연어 안정성은 미완료다. 기본 gemma2는 새 프롬프트에서 재확인하지 않았으며 Groq는 미설정/미실행이다. 실제 연구 계산과 안전 추천의 제한은 유지한다.
+
 연결 문제는 `./scripts/Invoke-DbConnectivity.ps1`로 자격증명 없는 DNS/TCP 점검, 저장 결과는 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectStep12`로 읽기 전용 개수/상태/FK 점검을 할 수 있다. [샘플7행 등록 기록](docs/SAMPLE_DATA_STEP12_REVIEW.md)은 승인 후 적용 완료다. SQL09/ApplyApprovedSample은 재실행하지 않는다. 현재 샘플 확인은 같은 읽기 도구의 `-InspectSample`을 사용한다. 가상 입력/고정2027-07-10 시각과 실제 정보를 구분한다.
 
 ## 로컬 실행 (PowerShell)

@@ -67,3 +67,11 @@ LLM 전용 IntentOutput의 forestQuery는 문자열 또는JSON null/생략이다
 LLM 요청은 동일한 message/priorConditions/history를 공백 없는 JSON으로 전달하고 now의 소수 초만 제거한다. 날짜/초·offset과 이력 개수는 유지한다. 검증 실패 후1회 보정에도 지원되는 구조화 출력 제약을 유지한다. NotImplementedError 또는 첫400/422일 때만 같은 Provider의 일반 JSON 보정으로 전환한다. 최대2회/각45초·잔여100초 및 Ollama40초 읽기 한도는 유지하며 실패를 성공값으로 대체하지 않는다.
 
 Invoke-Step12Server의 선택적 `-OllamaModel`은 Service Ai/LLM_PROVIDER=ollama에서만 EnvFile 이후 프로세스 변수에 명시 적용한다. 미지정 시 기존 선택을 유지하며 .env/기본 모델·Provider를 변경하거나 다운로드하지 않는다. 빈 내부 토큰 파일 항목은 유효한 프로세스 토큰을 지우지 않는다. 둘 다 없으면 기존 필수 토큰 검사로 거부한다. 정상 종료 시 이전 프로세스 환경 복원 경계를 유지한다.
+
+## 2026-12-10 — 조건 타입·보정 정보 보완
+
+IntentOutput.conditions도 기존 Conditions 타입을 공유한다. LLM 생성 제약에서8개 조건 키/타입/범위·추가 필드 금지를 적용하고 canonical Intent의 explicitFields 일관성 검사를 계속 수행한다. `exclude_unset`으로 미지정 기본값은 변경으로 전달하지 않으며 명시 null은 보존한다. 공개 요청/응답 DTO와 연구·방문 정책은 동일하다.
+
+첫 프롬프트에 출력 schema와 형식 예시를 제공한다. 형식 검증된 초안이 canonical 검증에서 거부되면, 해당 구조화 초안과 조건 키/explicitFields 불일치 목록만 메모리에서 다음1회 보정에 제공한다. 원문 SDK 텍스트·오류·숨은 추론은 전달/저장하지 않는다. 보정 성공 후 검증된 결과만 저장하며 한도/오류 코드는 유지한다. Ollama temperature=0 실험은 일관된 개선이 없어 기존0.1로 복원했다.
+
+현재 방문일을 명시한 전체 문장의 샘플 비교는 반복 확인했으나, 날짜로만 시작하는 짧은 문장은 startDate를 누락해 CLARIFICATION이 될 수 있다. 동일 세션의 날짜만 보충한 요청에서도 LLM_OUTPUT_INVALID502를 관측했다. 단순200/로그SUCCESS를 의미상 추천 성공으로 해석하지 않는다. 다른 문장·대화 흐름의 정확성을 보장하지 않는다.

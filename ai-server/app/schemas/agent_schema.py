@@ -25,9 +25,9 @@ ConditionKey = Literal["departureArea", "startDate", "endDate", "transportType",
 
 
 class IntentOutput(ApiModel):
-    """Compact provider schema. Full Conditions validation remains mandatory after extraction."""
+    """Provider schema shares condition types; explicit-change validation remains mandatory."""
     intent: IntentName
-    conditions: dict[str, str | int | bool | None] = Field(max_length=8, description="Only current explicit changes; otherwise {}.")
+    conditions: Conditions = Field(description="Only current explicit changes; otherwise {}.")
     explicit_fields: list[ConditionKey] = Field(max_length=8)
     missing_fields: list[str] = Field(default_factory=list, max_length=10)
     forest_query: str | None = Field(default=None, max_length=100)

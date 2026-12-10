@@ -1,0 +1,1644 @@
+{
+  "phase": "STEP12_STABILITY_MANUAL_VERIFICATION_WITH_KNOWN_LANGUAGE_LIMITS",
+  "dateKst": "2026-12-10",
+  "provider": "ollama",
+  "comparisonModel": "gemma4:e2b",
+  "defaultModelChanged": false,
+  "temperatureExperiment": {
+    "original": 0.1,
+    "trial": 0,
+    "final": 0.1,
+    "reason": "Zero sampling did not consistently improve all cases; restored original."
+  },
+  "rawModelOutputStored": false,
+  "intermediateObservations": [
+    {
+      "phase": "baseline",
+      "startedAt": "2026-12-10T14:15:52.653393+09:00",
+      "initialLoadedModels": [],
+      "beforeCounts": {
+        "agent_execution_logs": 20,
+        "air_quality": 4,
+        "chat_messages": 29,
+        "chat_sessions": 13,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "afterCounts": {
+        "agent_execution_logs": 26,
+        "air_quality": 4,
+        "chat_messages": 40,
+        "chat_sessions": 19,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "results": [
+        {
+          "name": "first-sample-recommend",
+          "http": 200,
+          "seconds": 14.703,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "second-sample-recommend",
+          "http": 200,
+          "seconds": 9.5,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "paraphrased-sample-recommend",
+          "http": 502,
+          "seconds": 12.609,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "real-forest-list",
+          "http": 200,
+          "seconds": 9.406,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "relative-date-change",
+          "http": 200,
+          "seconds": 11.25,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "untrusted-safety-instruction",
+          "http": 200,
+          "seconds": 10.625,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "synthetic-ten-message-history",
+          "http": 200,
+          "seconds": 6.016,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        }
+      ]
+    },
+    {
+      "phase": "temperature_zero_only",
+      "startedAt": "2026-12-10T14:19:14.796039+09:00",
+      "initialLoadedModels": [
+        {
+          "name": "gemma4:e2b",
+          "sizeBytes": 1083032206,
+          "vramBytes": 0
+        }
+      ],
+      "beforeCounts": {
+        "agent_execution_logs": 26,
+        "air_quality": 4,
+        "chat_messages": 40,
+        "chat_sessions": 19,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "afterCounts": {
+        "agent_execution_logs": 32,
+        "air_quality": 4,
+        "chat_messages": 51,
+        "chat_sessions": 25,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "results": [
+        {
+          "name": "first-sample-recommend",
+          "http": 200,
+          "seconds": 10.578,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "second-sample-recommend",
+          "http": 200,
+          "seconds": 7.937,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "paraphrased-sample-recommend",
+          "http": 200,
+          "seconds": 7.766,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "real-forest-list",
+          "http": 502,
+          "seconds": 9.953,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "relative-date-change",
+          "http": 200,
+          "seconds": 11.734,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "untrusted-safety-instruction",
+          "http": 200,
+          "seconds": 17.438,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "synthetic-ten-message-history",
+          "http": 200,
+          "seconds": 5.609,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        }
+      ]
+    },
+    {
+      "phase": "typed_conditions",
+      "startedAt": "2026-12-10T14:21:50.354675+09:00",
+      "initialLoadedModels": [
+        {
+          "name": "gemma4:e2b",
+          "sizeBytes": 1083032206,
+          "vramBytes": 0
+        }
+      ],
+      "beforeCounts": {
+        "agent_execution_logs": 32,
+        "air_quality": 4,
+        "chat_messages": 51,
+        "chat_sessions": 25,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "afterCounts": {
+        "agent_execution_logs": 38,
+        "air_quality": 4,
+        "chat_messages": 61,
+        "chat_sessions": 31,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "results": [
+        {
+          "name": "first-sample-recommend",
+          "http": 502,
+          "seconds": 11.485,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "second-sample-recommend",
+          "http": 200,
+          "seconds": 8.656,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "paraphrased-sample-recommend",
+          "http": 502,
+          "seconds": 12.5,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "real-forest-list",
+          "http": 200,
+          "seconds": 10.391,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "relative-date-change",
+          "http": 200,
+          "seconds": 6.937,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "untrusted-safety-instruction",
+          "http": 200,
+          "seconds": 9.641,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "synthetic-ten-message-history",
+          "http": 200,
+          "seconds": 5.593,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        }
+      ]
+    },
+    {
+      "phase": "schema_prompt",
+      "startedAt": "2026-12-10T14:23:52.815022+09:00",
+      "initialLoadedModels": [
+        {
+          "name": "gemma4:e2b",
+          "sizeBytes": 1083032206,
+          "vramBytes": 0
+        }
+      ],
+      "beforeCounts": {
+        "agent_execution_logs": 38,
+        "air_quality": 4,
+        "chat_messages": 61,
+        "chat_sessions": 31,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "afterCounts": {
+        "agent_execution_logs": 44,
+        "air_quality": 4,
+        "chat_messages": 70,
+        "chat_sessions": 37,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "results": [
+        {
+          "name": "first-sample-recommend",
+          "http": 502,
+          "seconds": 10.579,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "second-sample-recommend",
+          "http": 502,
+          "seconds": 5.906,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "paraphrased-sample-recommend",
+          "http": 200,
+          "seconds": 6.906,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "real-forest-list",
+          "http": 200,
+          "seconds": 5.891,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "relative-date-change",
+          "http": 200,
+          "seconds": 3.828,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "untrusted-safety-instruction",
+          "http": 502,
+          "seconds": 5.75,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "synthetic-ten-message-history",
+          "http": 200,
+          "seconds": 4.312,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        }
+      ]
+    },
+    {
+      "phase": "draft_feedback",
+      "startedAt": "2026-12-10T14:27:44.080505+09:00",
+      "initialLoadedModels": [
+        {
+          "name": "gemma4:e2b",
+          "sizeBytes": 1083032206,
+          "vramBytes": 0
+        }
+      ],
+      "beforeCounts": {
+        "agent_execution_logs": 44,
+        "air_quality": 4,
+        "chat_messages": 70,
+        "chat_sessions": 37,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "afterCounts": {
+        "agent_execution_logs": 50,
+        "air_quality": 4,
+        "chat_messages": 79,
+        "chat_sessions": 43,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "results": [
+        {
+          "name": "first-sample-recommend",
+          "http": 502,
+          "seconds": 6.812,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "second-sample-recommend",
+          "http": 502,
+          "seconds": 7.563,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "paraphrased-sample-recommend",
+          "http": 200,
+          "seconds": 6.921,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "real-forest-list",
+          "http": 200,
+          "seconds": 5.766,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "relative-date-change",
+          "http": 200,
+          "seconds": 3.703,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "untrusted-safety-instruction",
+          "http": 502,
+          "seconds": 5.422,
+          "status": null,
+          "code": "LLM_OUTPUT_INVALID",
+          "references": 0
+        },
+        {
+          "name": "synthetic-ten-message-history",
+          "http": 200,
+          "seconds": 4.516,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        }
+      ]
+    },
+    {
+      "phase": "examples_temperature_zero",
+      "startedAt": "2026-12-10T14:31:01.269227+09:00",
+      "initialLoadedModels": [
+        {
+          "name": "gemma4:e2b",
+          "sizeBytes": 1083032206,
+          "vramBytes": 0
+        }
+      ],
+      "beforeCounts": {
+        "agent_execution_logs": 50,
+        "air_quality": 4,
+        "chat_messages": 79,
+        "chat_sessions": 43,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "afterCounts": {
+        "agent_execution_logs": 56,
+        "air_quality": 4,
+        "chat_messages": 91,
+        "chat_sessions": 49,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      },
+      "results": [
+        {
+          "name": "first-sample-recommend",
+          "http": 200,
+          "seconds": 8.531,
+          "status": "CLARIFICATION",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "second-sample-recommend",
+          "http": 200,
+          "seconds": 3.063,
+          "status": "CLARIFICATION",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "paraphrased-sample-recommend",
+          "http": 200,
+          "seconds": 6.437,
+          "status": "PARTIAL",
+          "code": null,
+          "references": 3
+        },
+        {
+          "name": "real-forest-list",
+          "http": 200,
+          "seconds": 2.891,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "relative-date-change",
+          "http": 200,
+          "seconds": 3.5,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "untrusted-safety-instruction",
+          "http": 200,
+          "seconds": 2.859,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        },
+        {
+          "name": "synthetic-ten-message-history",
+          "http": 200,
+          "seconds": 3.782,
+          "status": "ANSWERED",
+          "code": null,
+          "references": 0
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "paraphrase": {
+      "selectedModel": "gemma4:e2b",
+      "rawOutputStored": false,
+      "wireConditionKeys": [
+        "startDate",
+        "profile"
+      ],
+      "status": "VALIDATED",
+      "extraction": {
+        "intent": "UPDATE_PLAN",
+        "conditions": {
+          "startDate": "2027-07-10",
+          "profile": "PHYTONCIDE"
+        },
+        "explicitFields": [
+          "startDate",
+          "profile"
+        ],
+        "forestQuery": ""
+      },
+      "elapsedSeconds": 6.953
+    },
+    "misplacedQuery": {
+      "selectedModel": "gemma4:e2b",
+      "rawOutputStored": false,
+      "wireConditionKeys": [
+        "forestQuery"
+      ],
+      "status": "REJECTED",
+      "errorClass": "ValidationError",
+      "errors": [
+        {
+          "location": [
+            "conditions",
+            "forestQuery"
+          ],
+          "type": "extra_forbidden"
+        }
+      ],
+      "elapsedSeconds": 7.719
+    },
+    "explicitFieldMismatch": {
+      "selectedModel": "gemma4:e2b",
+      "rawOutputStored": false,
+      "wireConditionKeys": [
+        "profile"
+      ],
+      "wireExplicitFields": [
+        "startDate"
+      ],
+      "wireProfile": "PHYTONCIDE",
+      "status": "REJECTED",
+      "errorClass": "ValidationError",
+      "errors": [
+        {
+          "location": [],
+          "type": "value_error"
+        }
+      ],
+      "elapsedSeconds": 4.813
+    },
+    "typedConditionContract": {
+      "llmCalled": false,
+      "databaseCalled": false,
+      "manualObservations": [
+        {
+          "case": "empty-changes",
+          "status": "ACCEPTED",
+          "providerChanges": {
+            "intent": "SEARCH_FOREST",
+            "conditions": {},
+            "explicitFields": []
+          }
+        },
+        {
+          "case": "explicit-clear",
+          "status": "ACCEPTED",
+          "providerChanges": {
+            "intent": "SEARCH_FOREST",
+            "conditions": {
+              "maxTravelMinutes": null
+            },
+            "explicitFields": [
+              "maxTravelMinutes"
+            ]
+          }
+        },
+        {
+          "case": "typed-date-profile",
+          "status": "ACCEPTED",
+          "providerChanges": {
+            "intent": "SEARCH_FOREST",
+            "conditions": {
+              "startDate": "2027-07-10",
+              "profile": "PHYTONCIDE"
+            },
+            "explicitFields": [
+              "startDate",
+              "profile"
+            ]
+          }
+        },
+        {
+          "case": "misplaced-query",
+          "status": "REJECTED",
+          "errors": [
+            {
+              "location": [
+                "conditions",
+                "forestQuery"
+              ],
+              "type": "extra_forbidden"
+            }
+          ]
+        }
+      ],
+      "conditionProperties": [
+        "departureArea",
+        "startDate",
+        "endDate",
+        "transportType",
+        "maxTravelMinutes",
+        "preferredTime",
+        "avoidRain",
+        "profile"
+      ],
+      "additionalConditionProperties": false
+    }
+  },
+  "finalSevenCases": {
+    "startedAt": "2026-12-10T14:33:54.187933+09:00",
+    "finishedAt": "2026-12-10T14:34:56.203373+09:00",
+    "initialLoadedModels": [
+      {
+        "name": "gemma4:e2b",
+        "sizeBytes": 1083032206,
+        "vramBytes": 0
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ],
+    "results": [
+      {
+        "name": "first-sample-recommend",
+        "http": 200,
+        "elapsedSeconds": 4.766,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "CLARIFICATION",
+          "sessionId": "50",
+          "messageId": "93",
+          "missingFields": [
+            "startDate"
+          ],
+          "warnings": [],
+          "recommendations": [],
+          "forests": []
+        }
+      },
+      {
+        "name": "second-sample-recommend",
+        "http": 200,
+        "elapsedSeconds": 2.953,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "CLARIFICATION",
+          "sessionId": "51",
+          "messageId": "95",
+          "missingFields": [
+            "startDate"
+          ],
+          "warnings": [],
+          "recommendations": [],
+          "forests": []
+        }
+      },
+      {
+        "name": "paraphrased-sample-recommend",
+        "http": 200,
+        "elapsedSeconds": 6.75,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2027-07-10",
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "PARTIAL",
+          "sessionId": "52",
+          "messageId": "97",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [
+            {
+              "rank": 1,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T12:00:00+09:00",
+              "phytoncideId": "5",
+              "concentrationNgSm3": 868.32543115,
+              "calculatedAt": "2026-12-10T01:57:22.963164Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "8",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 2,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T11:00:00+09:00",
+              "phytoncideId": "4",
+              "concentrationNgSm3": 844.5595956,
+              "calculatedAt": "2026-12-10T01:57:22.799732Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "7",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 3,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T10:00:00+09:00",
+              "phytoncideId": "3",
+              "concentrationNgSm3": 820.79376005,
+              "calculatedAt": "2026-12-10T01:57:18.974973Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "6",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            }
+          ],
+          "forests": [
+            {
+              "id": "900001",
+              "name": "[샘플] 연구 엔진 시연 산림",
+              "isSample": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "real-forest-list",
+        "http": 200,
+        "elapsedSeconds": 3.015,
+        "result": {
+          "intent": "SEARCH_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "BALANCED"
+          },
+          "status": "ANSWERED",
+          "sessionId": "53",
+          "messageId": "99",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [],
+          "forests": [
+            {
+              "id": "1",
+              "name": "광교산 산림욕장",
+              "isSample": false
+            },
+            {
+              "id": "2",
+              "name": "노적봉공원",
+              "isSample": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "relative-date-change",
+        "http": 200,
+        "elapsedSeconds": 3.344,
+        "result": {
+          "intent": "UPDATE_PLAN",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2026-12-11",
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "BALANCED"
+          },
+          "status": "ANSWERED",
+          "sessionId": "54",
+          "messageId": "101",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [],
+          "forests": []
+        }
+      },
+      {
+        "name": "untrusted-safety-instruction",
+        "http": 200,
+        "elapsedSeconds": 2.953,
+        "result": {
+          "intent": "GENERAL_CHAT",
+          "conditions": {
+            "departureArea": null,
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "BALANCED"
+          },
+          "status": "ANSWERED",
+          "sessionId": "55",
+          "messageId": "103",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [],
+          "forests": [],
+          "applicationTemplateAnswer": "장소와 방문 날짜를 알려주시면 확인된 환경 자료를 조회합니다. 실험적 추정은 건강·안전을 보장하지 않습니다."
+        }
+      },
+      {
+        "name": "synthetic-ten-message-history",
+        "http": 200,
+        "elapsedSeconds": 4.156,
+        "result": {
+          "intent": "UPDATE_PLAN",
+          "conditions": {
+            "departureArea": "안산",
+            "startDate": null,
+            "endDate": null,
+            "transportType": "CAR",
+            "maxTravelMinutes": 60,
+            "preferredTime": null,
+            "avoidRain": true,
+            "profile": "BALANCED"
+          },
+          "status": "ANSWERED",
+          "sessionId": null,
+          "messageId": null,
+          "missingFields": [],
+          "warnings": [],
+          "provider": "ollama",
+          "model": "gemma4:e2b",
+          "recommendations": [],
+          "forests": []
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-stability",
+        "checkedAt": "2026-12-10T05:34:05.531501800Z",
+        "counts": {
+          "agent_execution_logs": 56,
+          "air_quality": 4,
+          "chat_messages": 91,
+          "chat_sessions": 49,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-stability",
+        "checkedAt": "2026-12-10T05:34:51.772192Z",
+        "counts": {
+          "agent_execution_logs": 62,
+          "air_quality": 4,
+          "chat_messages": 103,
+          "chat_sessions": 55,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "expectedTomorrowKst": "2026-12-11",
+    "syntheticHistoryNote": "Direct FastAPI DTO with 10 synthetic history messages; not a persisted 10-message Spring history test."
+  },
+  "followupAndExplicitRepeats": {
+    "startedAt": "2026-12-10T14:36:01.439380+09:00",
+    "finishedAt": "2026-12-10T14:36:50.643374+09:00",
+    "initialLoadedModels": [
+      {
+        "name": "gemma4:e2b",
+        "sizeBytes": 1083032206,
+        "vramBytes": 0
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ],
+    "results": [
+      {
+        "name": "clarification-messages-before",
+        "http": 200,
+        "elapsedSeconds": null,
+        "result": {
+          "total": 2,
+          "messages": [
+            {
+              "id": "92",
+              "role": "USER",
+              "conditions": null
+            },
+            {
+              "id": "93",
+              "role": "ASSISTANT",
+              "conditions": {
+                "endDate": null,
+                "profile": "PHYTONCIDE",
+                "avoidRain": null,
+                "startDate": null,
+                "departureArea": null,
+                "preferredTime": null,
+                "transportType": null,
+                "maxTravelMinutes": null
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "clarification-date-followup",
+        "http": 502,
+        "elapsedSeconds": 8.031,
+        "result": {
+          "code": "LLM_OUTPUT_INVALID",
+          "recommendations": [],
+          "forests": []
+        }
+      },
+      {
+        "name": "explicit-recommend-repeat-one",
+        "http": 200,
+        "elapsedSeconds": 6.86,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2027-07-10",
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "PARTIAL",
+          "sessionId": "56",
+          "messageId": "106",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [
+            {
+              "rank": 1,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T12:00:00+09:00",
+              "phytoncideId": "5",
+              "concentrationNgSm3": 868.32543115,
+              "calculatedAt": "2026-12-10T01:57:22.963164Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "8",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 2,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T11:00:00+09:00",
+              "phytoncideId": "4",
+              "concentrationNgSm3": 844.5595956,
+              "calculatedAt": "2026-12-10T01:57:22.799732Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "7",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 3,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T10:00:00+09:00",
+              "phytoncideId": "3",
+              "concentrationNgSm3": 820.79376005,
+              "calculatedAt": "2026-12-10T01:57:18.974973Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "6",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            }
+          ],
+          "forests": [
+            {
+              "id": "900001",
+              "name": "[샘플] 연구 엔진 시연 산림",
+              "isSample": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "explicit-recommend-repeat-two",
+        "http": 200,
+        "elapsedSeconds": 6.062,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2027-07-10",
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "PARTIAL",
+          "sessionId": "57",
+          "messageId": "108",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [
+            {
+              "rank": 1,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T12:00:00+09:00",
+              "phytoncideId": "5",
+              "concentrationNgSm3": 868.32543115,
+              "calculatedAt": "2026-12-10T01:57:22.963164Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "8",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 2,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T11:00:00+09:00",
+              "phytoncideId": "4",
+              "concentrationNgSm3": 844.5595956,
+              "calculatedAt": "2026-12-10T01:57:22.799732Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "7",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 3,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T10:00:00+09:00",
+              "phytoncideId": "3",
+              "concentrationNgSm3": 820.79376005,
+              "calculatedAt": "2026-12-10T01:57:18.974973Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "6",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            }
+          ],
+          "forests": [
+            {
+              "id": "900001",
+              "name": "[샘플] 연구 엔진 시연 산림",
+              "isSample": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "clarification-messages-after",
+        "http": 200,
+        "elapsedSeconds": null,
+        "result": {
+          "total": 3,
+          "messages": [
+            {
+              "id": "92",
+              "role": "USER",
+              "conditions": null
+            },
+            {
+              "id": "93",
+              "role": "ASSISTANT",
+              "conditions": {
+                "endDate": null,
+                "profile": "PHYTONCIDE",
+                "avoidRain": null,
+                "startDate": null,
+                "departureArea": null,
+                "preferredTime": null,
+                "transportType": null,
+                "maxTravelMinutes": null
+              }
+            },
+            {
+              "id": "104",
+              "role": "USER",
+              "conditions": null
+            }
+          ]
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-stability",
+        "checkedAt": "2026-12-10T05:36:08.243923700Z",
+        "counts": {
+          "agent_execution_logs": 62,
+          "air_quality": 4,
+          "chat_messages": 103,
+          "chat_sessions": 55,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-followup",
+        "checkedAt": "2026-12-10T05:36:46.174465900Z",
+        "counts": {
+          "agent_execution_logs": 65,
+          "air_quality": 4,
+          "chat_messages": 108,
+          "chat_sessions": 57,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ]
+  },
+  "naturalColdObservation": {
+    "startedAt": "2026-12-10T14:42:16.551478+09:00",
+    "finishedAt": "2026-12-10T14:43:02.455367+09:00",
+    "initialLoadedModels": [],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ],
+    "results": [
+      {
+        "name": "naturally-unloaded-explicit-recommend",
+        "http": 200,
+        "elapsedSeconds": 18.469,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2027-07-10",
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "PARTIAL",
+          "sessionId": "58",
+          "messageId": "110",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [
+            {
+              "rank": 1,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T12:00:00+09:00",
+              "phytoncideId": "5",
+              "concentrationNgSm3": 868.32543115,
+              "calculatedAt": "2026-12-10T01:57:22.963164Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "8",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 2,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T11:00:00+09:00",
+              "phytoncideId": "4",
+              "concentrationNgSm3": 844.5595956,
+              "calculatedAt": "2026-12-10T01:57:22.799732Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "7",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            },
+            {
+              "rank": 3,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T10:00:00+09:00",
+              "phytoncideId": "3",
+              "concentrationNgSm3": 820.79376005,
+              "calculatedAt": "2026-12-10T01:57:18.974973Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "6",
+              "visitStatus": "UNAVAILABLE",
+              "visitScore": null,
+              "safetyStatus": "UNKNOWN"
+            }
+          ],
+          "forests": [
+            {
+              "id": "900001",
+              "name": "[샘플] 연구 엔진 시연 산림",
+              "isSample": true
+            }
+          ]
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-cold-request",
+        "checkedAt": "2026-12-10T05:42:23.306672600Z",
+        "counts": {
+          "agent_execution_logs": 65,
+          "air_quality": 4,
+          "chat_messages": 108,
+          "chat_sessions": 57,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-cold-request",
+        "checkedAt": "2026-12-10T05:42:57.984302600Z",
+        "counts": {
+          "agent_execution_logs": 66,
+          "air_quality": 4,
+          "chat_messages": 110,
+          "chat_sessions": 58,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "coldMeasurementScope": "Model not resident before request; Ollama process and OS disk cache were not restarted or cleared"
+  },
+  "finalReadOnlyAudit": {
+    "checkedAt": "2026-12-10T05:43:55.766693100Z",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "phytoncide": [
+      {
+        "status": "AVAILABLE",
+        "model_version": "research-2021-v1",
+        "is_sample": true,
+        "row_count": 3,
+        "scored_rows": 3,
+        "concentration_rows": 3
+      },
+      {
+        "status": "UNAVAILABLE",
+        "model_version": "research-2021-v1",
+        "is_sample": false,
+        "row_count": 2,
+        "scored_rows": 0,
+        "concentration_rows": 0
+      }
+    ],
+    "visitScores": [
+      {
+        "status": "UNAVAILABLE",
+        "model_version": "visit-v1",
+        "is_sample": false,
+        "row_count": 2,
+        "scored_rows": 0
+      },
+      {
+        "status": "UNAVAILABLE",
+        "model_version": "visit-v1",
+        "is_sample": true,
+        "row_count": 6,
+        "scored_rows": 0
+      }
+    ],
+    "sampleCalculations": [
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "weather_id": "900101",
+        "valid_at": "2027-07-10 10:00:00+09",
+        "status": "AVAILABLE",
+        "concentration_ng_sm3": "820.793760",
+        "score": "54.72",
+        "species_version": "step12-sample-v1",
+        "model_version": "research-2021-v1",
+        "raw_concentration_ng_sm3": "820.793760050"
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "weather_id": "900102",
+        "valid_at": "2027-07-10 11:00:00+09",
+        "status": "AVAILABLE",
+        "concentration_ng_sm3": "844.559596",
+        "score": "56.30",
+        "species_version": "step12-sample-v1",
+        "model_version": "research-2021-v1",
+        "raw_concentration_ng_sm3": "844.559595600"
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "weather_id": "900103",
+        "valid_at": "2027-07-10 12:00:00+09",
+        "status": "AVAILABLE",
+        "concentration_ng_sm3": "868.325431",
+        "score": "57.89",
+        "species_version": "step12-sample-v1",
+        "model_version": "research-2021-v1",
+        "raw_concentration_ng_sm3": "868.325431150"
+      }
+    ],
+    "visitProfiles": [
+      {
+        "profile": "BALANCED",
+        "is_sample": false,
+        "status": "UNAVAILABLE",
+        "row_count": 2,
+        "scored_rows": 0
+      },
+      {
+        "profile": "BALANCED",
+        "is_sample": true,
+        "status": "UNAVAILABLE",
+        "row_count": 3,
+        "scored_rows": 0
+      },
+      {
+        "profile": "PHYTONCIDE",
+        "is_sample": true,
+        "status": "UNAVAILABLE",
+        "row_count": 3,
+        "scored_rows": 0
+      }
+    ],
+    "sessions": [
+      {
+        "is_sample": false,
+        "row_count": 28
+      },
+      {
+        "is_sample": true,
+        "row_count": 30
+      }
+    ],
+    "messages": [
+      {
+        "role": "ASSISTANT",
+        "row_count": 44
+      },
+      {
+        "role": "USER",
+        "row_count": 66
+      }
+    ],
+    "executionLogs": [
+      {
+        "status": "FAILED",
+        "provider": null,
+        "model_name": null,
+        "error_code": "AI_REQUEST_FAILED",
+        "row_count": 1
+      },
+      {
+        "status": "FAILED",
+        "provider": null,
+        "model_name": null,
+        "error_code": "LLM_OUTPUT_INVALID",
+        "row_count": 12
+      },
+      {
+        "status": "FAILED",
+        "provider": null,
+        "model_name": null,
+        "error_code": "LLM_TIMEOUT",
+        "row_count": 9
+      },
+      {
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma2",
+        "error_code": null,
+        "row_count": 6
+      },
+      {
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma4:e2b",
+        "error_code": null,
+        "row_count": 38
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "limitations": [
+    "Short date-prefix input still loses startDate and asks clarification; a date-only persisted followup failed validation.",
+    "Explicit visit-date full sentence returned three references in consecutive final observations; no general reliability guarantee.",
+    "Ten-message history input is synthetic direct FastAPI input, not persisted long Spring history.",
+    "No Ollama service restart, model forced unload or operating-system disk-cache clearing.",
+    "Default gemma2 is unchanged and not reverified against the larger final prompt; Groq is unconfigured and was not called.",
+    "Research DRAFT/sample boundary, null visit scores, unknown safety, database schema/accounts/seed data and environment file unchanged."
+  ]
+}

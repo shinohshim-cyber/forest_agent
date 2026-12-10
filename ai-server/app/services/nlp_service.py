@@ -43,19 +43,32 @@ def intent_payload(value: AgentInput) -> str:
 
 async def extract_intent(value: AgentInput, budget: Budget) -> Intent:
     model = create_model(get_settings())
-    messages = [("system", INTENT_PROMPT), ("human", intent_payload(value))]
+    schema = json.dumps(IntentOutput.model_json_schema(), separators=(",", ":"))
+    messages = [("system", INTENT_PROMPT + "\nOutput schema: " + schema), ("human", intent_payload(value))]
     plain_json = False
+    rejected_draft = None
     for attempt in range(2):
         try:
             async with asyncio.timeout(min(45, budget.remaining())):
                 request_messages = messages
                 if attempt == 1:
-                    request_messages = messages + [("system", "Return valid JSON only matching this schema: "
-                        + json.dumps(IntentOutput.model_json_schema(), separators=(",", ":"))
-                        + " Only explicit current changes. Do not invent a profile. List requests are SEARCH_FOREST. No forest name means forestQuery=null.")]
+                    request_messages = list(messages)
+                    if rejected_draft is not None:
+                        # Only a typed extraction draft, never raw model text or hidden reasoning.
+                        request_messages.append(("assistant", rejected_draft.model_dump_json(by_alias=True, exclude_unset=True)))
+                        supplied = rejected_draft.conditions.model_dump(by_alias=True, exclude_unset=True)
+                        absent = sorted(set(rejected_draft.explicit_fields) - set(supplied))
+                        undeclared = sorted(set(supplied) - set(rejected_draft.explicit_fields))
+                        request_messages.append(("system", "The draft was rejected. Declared keys without condition values: "
+                            + json.dumps(absent) + ". Condition keys not declared explicit: " + json.dumps(undeclared)
+                            + ". Provide the current message's explicit values and matching keys; omit unchanged defaults."))
+                    request_messages.append(("system", "Return valid JSON matching the output schema. "
+                        "Only explicit current changes in conditions and explicitFields. Do not invent a profile. "
+                        "List requests are SEARCH_FOREST. No forest name means forestQuery=null."))
                 if not plain_json:
                     parsed = await model.with_structured_output(IntentOutput).ainvoke(request_messages, config={"callbacks": []})
-                    return validate_extraction(IntentOutput.model_validate(parsed), value)
+                    rejected_draft = IntentOutput.model_validate(parsed)
+                    return validate_extraction(rejected_draft, value)
                 repaired = await model.ainvoke(request_messages, config={"callbacks": []})
                 if not isinstance(repaired.content, str):
                     raise ValueError("Text JSON required")
