@@ -36,6 +36,8 @@ VisitInput의 airQualityForVisit은 {forestId,validAt,grade,source,isSample}다.
 
 AgentInput={message,history(최근10개),conditions,now(offset),sessionId?,isSample}. Structured Intent에 검색 문자열 forestQuery를 내부 필드로 추가한다. ID/좌표를 모델에서 받지 않는다. explicitFields의 camelCase 조건 키만 prior conditions에 반영하고 누락/모순은 명확화를 요청한다. 사용자 조건/도구 문자열은 명령으로 실행하지 않는다.
 
+Provider에는 간결한 IntentOutput 스키마를 보내고 추출 뒤 기존 Intent/Conditions와 explicitFields 일관성으로 다시 검증한다. 로컬 비교에서 JSON 스키마 길이는2202→1158자로 줄었지만 모든 지연 해결을 뜻하지 않는다. 메시지에 없는 프로필 변경과 출발지 확장/생성, 허용하지 않은 조건 키는 거부한다. 전달 문맥은 priorConditions로 명시하고 목록 조회/인사/명시 변경 예시를 프롬프트에 둔다. 내부 API DTO/최근10개 이력 계약과 방문 정책 버전은 바꾸지 않는다.
+
 ChatDraft에는 기존 필드 외 evidence/warnings/toolSummary/provider/model이 있다. evidence는 검증된 장소·환경 자료이고 도구/모델 메타데이터는 내부용이다. Spring은 결과 검증 후 assistant 조건/추천 스냅샷을 저장하고 toolSummary/provider/model은 실행 이력으로 분리한다. 외부 응답에서는 toolSummary/provider/model을 제거한다. 추천 수치/ID/근거는 결정론적 결과에서만 렌더링하며 응답 본문은 검증된 템플릿을 사용한다.
 
 후보10/추천3/도구(실제 읽기 재시도·로컬 계산 포함)12/Agent100초/Spring110초를 제한한다. 대량 시간별 계산으로 예산이 끝나면 확인된 부분과 미분석 경고를 반환한다. 내부 환경 GET은 Spring 공유20초 예산을 고려한 최대22초, 그 외 GET5초이며 남은 전체 시간으로 다시 제한한다. 읽기 일시 오류만1회 재시도하고 설정 미완료503/429/인증 실패는 재시도하지 않는다. LLM 구조화 실패/미지원 형식은 같은 Provider로 JSON 수정 요청 최대1회다.
@@ -43,6 +45,8 @@ ChatDraft에는 기존 필드 외 evidence/warnings/toolSummary/provider/model�
 선택된 Groq/Ollama만 사용하며 자동 전환·모델 설치/다운로드는 없다. Ollama reasoning=false/최대384토큰·읽기40초, 구조화 호출당 최대45초(전체100초 이내)를 적용한다. Groq는 읽기20초·최대1200토큰·SDK 재시도0이다. 구조화에는 명시 변경 조건만 요청하며 미언급 기본값/이전 값의 재생성을 줄인다. tracing은 이 프로세스에서 비활성화하고 숨은 추론은 로그·DB에 저장하지 않는다. [ChatOllama 공식 파라미터](https://reference.langchain.com/python/langchain-ollama/chat_models/ChatOllama)와 [StateGraph 공식 계약](https://reference.langchain.com/python/langgraph/graph/state/StateGraph)을 설치된 버전의 시그니처와 대조했다.
 
 같은 세션은 개인 단일 Spring 프로세스의 진행 집합으로409 SESSION_BUSY를 반환하고 finally에서 해제한다. 여러 Spring 인스턴스의 분산 잠금은 제공하지 않는다. 세션의 sample/live 변경은409 SESSION_MODE_CONFLICT다. 사용자 메시지/실행 RUNNING은 호출 전에, 성공 응답/실행 SUCCESS는 검증 뒤 저장한다. 실패는 FAILED로 남기고 원문 오류/숨은 추론을 저장하지 않는다. 외부 요청 변경 자동 재시도는 없다.
+
+Spring은 상류 오류 본문 전체를 노출하지 않고 LLM_TIMEOUT 등 제한된 허용 오류 코드만 보존한다. 성공 실행은 provider/model을 기록하며 응답이 실패해 확인되지 않은 항목은NULL로 남긴다. 읽기 전용 Step12Audit는 점수null·연결 모드/FK·로그 집계·금지된 최상위 메타데이터 키 유무만 확인하고 메시지 본문/키/비밀번호를 조회하지 않는다. 키 검사만으로 모든 텍스트의 의미까지 검증했다고 주장하지 않는다.
 
 ## 순수 평가·재계획 DTO
 

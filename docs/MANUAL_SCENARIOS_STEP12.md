@@ -11,3 +11,5 @@
 7. evaluate/replan 스냅샷에 위험/결측/버전 불일치·대안 없음을 입력한다. 위험 우선·UNKNOWN/일정 유지/changesApplied=false를 확인한다. 미승인 임계값을 활성화하지 않는다.
 8. DB 연결이 가능한 경우 공개 analysis/forecast·실제 DRAFT 차단·sample/live 분리·동일 입력 재조회/저장 및 다른 테이블 영향을 확인한다. 세션 모드409/진행 중409/실행 이력·최근10개 조건 유지를 직접 확인한다. 실패 시 성공으로 적지 않는다.
 9. 검증용 프로세스만 종료하고8000/8080 해제를 확인한다. 실제 결과만 PROGRESS/VERIFICATION에 추가하고 소스/문서만 커밋·로컬 ZIP/manifest로 저장한다. 기존 거절에 따라 push/Drive 업로드는 재시도하지 않는다.
+
+후속 읽기 확인: `./scripts/Invoke-DbConnectivity.ps1`은 고정 주소의 DNS/TCP만 확인하며 자격증명/SQL/DB 프로토콜을 보내지 않는다. `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectStep12`는 새 read-only 트랜잭션으로 분석·메시지/세션·실행 상태 개수·FK/모드 불일치·금지 키 존재 여부를 확인한다. 미승인 [샘플 등록 SQL](SAMPLE_DATA_STEP12_REVIEW.md)은 이 도구로 실행할 수 없다.

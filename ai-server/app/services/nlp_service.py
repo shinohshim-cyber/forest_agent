@@ -8,13 +8,27 @@ from app.agents.prompts.intent_prompt import INTENT_PROMPT
 from app.clients.spring_client import Budget, ServiceFailure
 from app.config.settings import get_settings
 from app.llm.factory import create_model
-from app.schemas.agent_schema import AgentInput, Intent
+from app.schemas.agent_schema import AgentInput, Intent, IntentOutput
+
+
+def validate_extraction(parsed: IntentOutput, value: AgentInput) -> Intent:
+    result = Intent.model_validate(parsed.model_dump(by_alias=True, exclude_unset=True))
+    message = value.message.casefold()
+    if "profile" in result.explicit_fields:
+        words = {"BALANCED": ("균형", "밸런스", "balanced"), "PHYTONCIDE": ("피톤치드", "phytoncide"),
+                 "WEATHER": ("날씨", "기상", "weather"), "AIR_QUALITY": ("대기", "공기", "미세먼지", "air_quality")}
+        if not any(word in message for word in words[result.conditions.profile]):
+            raise ValueError("Unmentioned profile change")
+    if "departureArea" in result.explicit_fields and result.conditions.departure_area is not None:
+        if "".join(result.conditions.departure_area.casefold().split()) not in "".join(message.split()):
+            raise ValueError("Departure area must be explicit, not expanded or invented")
+    return result
 
 
 async def extract_intent(value: AgentInput, budget: Budget) -> Intent:
     model = create_model(get_settings())
     payload = {"message": value.message, "now": value.now.isoformat(),
-               "conditions": value.conditions.model_dump(mode="json", by_alias=True, exclude_none=True, exclude_defaults=True)}
+               "priorConditions": value.conditions.model_dump(mode="json", by_alias=True, exclude_none=True, exclude_defaults=True)}
     if value.history:
         payload["history"] = [row.model_dump(by_alias=True) for row in value.history]
     messages = [("system", INTENT_PROMPT), ("human", json.dumps(payload, ensure_ascii=False))]
@@ -22,13 +36,14 @@ async def extract_intent(value: AgentInput, budget: Budget) -> Intent:
         try:
             async with asyncio.timeout(min(45, budget.remaining())):
                 if attempt == 0:
-                    parsed = await model.with_structured_output(Intent).ainvoke(messages, config={"callbacks": []})
-                    return Intent.model_validate(parsed)
+                    parsed = await model.with_structured_output(IntentOutput).ainvoke(messages, config={"callbacks": []})
+                    return validate_extraction(IntentOutput.model_validate(parsed), value)
                 repaired = await model.ainvoke(messages + [("system", "Return valid JSON only matching this schema: "
-                                                            + json.dumps(Intent.model_json_schema()))], config={"callbacks": []})
+                                                            + json.dumps(IntentOutput.model_json_schema())
+                                                            + " Only explicit current changes. Do not invent a profile. List requests are SEARCH_FOREST.")], config={"callbacks": []})
                 if not isinstance(repaired.content, str):
                     raise ValueError("Text JSON required")
-                return Intent.model_validate_json(repaired.content)
+                return validate_extraction(IntentOutput.model_validate_json(repaired.content), value)
         except (ValidationError, ValueError, NotImplementedError):
             if attempt == 1:
                 raise ServiceFailure("LLM_OUTPUT_INVALID", 502) from None

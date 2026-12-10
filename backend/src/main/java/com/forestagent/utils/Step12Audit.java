@@ -1,0 +1,102 @@
+package com.forestagent.utils;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.sql.*;
+import java.time.Instant;
+import java.util.*;
+
+/** Explicit manual read-only audit; never reads message contents, credentials or raw provider payloads. */
+public final class Step12Audit {
+    private Step12Audit() {}
+
+    public static void main(String[] args) throws Exception {
+        Map<String, Object> report = new LinkedHashMap<>();
+        report.put("checkedAt", Instant.now().toString());
+        report.put("mutationsAttempted", false);
+        int exit = 0;
+        try {
+            if (args.length != 0 || !"svc.sel3.cloudtype.app".equals(System.getenv("DB_HOST"))
+                    || !"31579".equals(System.getenv("DB_PORT")) || !"forest_agent".equals(System.getenv("DB_NAME")))
+                throw new IllegalArgumentException("TARGET_REJECTED");
+            String ssl = System.getenv().getOrDefault("DB_SSL_MODE", "require");
+            if (!Set.of("require", "verify-ca", "verify-full", "disable").contains(ssl))
+                throw new IllegalArgumentException("SSL_MODE_REJECTED");
+            Properties config = new Properties();
+            config.setProperty("user", Objects.requireNonNull(System.getenv("DB_USERNAME")));
+            config.setProperty("password", Objects.requireNonNull(System.getenv("DB_PASSWORD")));
+            config.setProperty("sslmode", ssl);
+            config.setProperty("connectTimeout", "5");
+            config.setProperty("socketTimeout", "5");
+            String certificate = System.getenv("DB_SSL_ROOT_CERT");
+            if (certificate != null && !certificate.isBlank()) config.setProperty("sslrootcert", certificate);
+            try (Connection connection = DriverManager.getConnection("jdbc:postgresql://svc.sel3.cloudtype.app:31579/forest_agent", config)) {
+                connection.setReadOnly(true);
+                connection.setAutoCommit(false);
+                report.put("target", rows(connection, "SELECT current_database() AS database, current_setting('transaction_read_only') AS read_only"));
+                report.put("phytoncide", rows(connection, """
+                        SELECT status,model_version,count(*) AS row_count,count(score) AS scored_rows,
+                        count(concentration_ng_sm3) AS concentration_rows FROM public.phytoncide_indices GROUP BY status,model_version
+                        """));
+                report.put("visitScores", rows(connection, """
+                        SELECT status,model_version,count(*) AS row_count,count(score) AS scored_rows
+                        FROM public.visit_scores GROUP BY status,model_version
+                        """));
+                report.put("sessions", rows(connection, "SELECT is_sample,count(*) AS row_count FROM public.chat_sessions GROUP BY is_sample"));
+                report.put("messages", rows(connection, "SELECT role,count(*) AS row_count FROM public.chat_messages GROUP BY role"));
+                report.put("executionLogs", rows(connection, """
+                        SELECT status,provider,model_name,error_code,count(*) AS row_count
+                        FROM public.agent_execution_logs GROUP BY status,provider,model_name,error_code ORDER BY status,error_code
+                        """));
+                report.put("invalidLinks", rows(connection, """
+                        SELECT 'phytoncide' AS kind,count(*) AS invalid_count
+                        FROM public.phytoncide_indices p JOIN public.forests f ON f.id=p.forest_id
+                        LEFT JOIN public.weather_forecasts w ON w.id=p.weather_id
+                        WHERE p.is_sample<>f.is_sample OR (w.id IS NOT NULL AND
+                          (w.forest_id<>p.forest_id OR w.is_sample<>p.is_sample OR w.valid_at<>p.valid_at))
+                        UNION ALL
+                        SELECT 'visit' AS kind,count(*) AS invalid_count
+                        FROM public.visit_scores v JOIN public.forests f ON f.id=v.forest_id
+                        LEFT JOIN public.phytoncide_indices p ON p.id=v.phytoncide_id
+                        LEFT JOIN public.weather_forecasts w ON w.id=v.weather_id
+                        LEFT JOIN public.air_quality a ON a.id=v.air_quality_id
+                        WHERE v.is_sample<>f.is_sample OR (p.id IS NOT NULL AND
+                          (p.forest_id<>v.forest_id OR p.is_sample<>v.is_sample OR p.valid_at<>v.valid_at))
+                        OR (w.id IS NOT NULL AND (w.forest_id<>v.forest_id OR w.is_sample<>v.is_sample OR w.valid_at<>v.valid_at))
+                        OR (a.id IS NOT NULL AND (a.forest_id<>v.forest_id OR a.is_sample<>v.is_sample))
+                        """));
+                report.put("metadataChecks", rows(connection, """
+                        SELECT
+                        (SELECT count(*) FROM public.chat_messages WHERE jsonb_extract_path(metadata,'hiddenReasoning') IS NOT NULL
+                          OR jsonb_extract_path(metadata,'reasoning_content') IS NOT NULL
+                          OR jsonb_extract_path(metadata,'chainOfThought') IS NOT NULL) AS forbidden_top_level_keys,
+                        (SELECT count(*) FROM public.agent_execution_logs WHERE status='RUNNING') AS running_logs
+                        """));
+                connection.rollback();
+                report.put("status", "INSPECTED_READ_ONLY");
+            }
+        } catch (SQLException error) {
+            report.put("status", "STOPPED"); report.put("code", "READ_INSPECTION_FAILED");
+            report.put("sqlState", error.getSQLState()); exit = 1;
+        } catch (RuntimeException error) {
+            report.put("status", "STOPPED"); report.put("code", "CONFIGURATION_OR_TARGET_REJECTED"); exit = 1;
+        }
+        System.out.println(new ObjectMapper().writeValueAsString(report));
+        if (exit != 0) System.exit(exit);
+    }
+
+    private static List<Map<String, Object>> rows(Connection connection, String sql) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setQueryTimeout(5);
+            try (ResultSet result = statement.executeQuery()) {
+                List<Map<String, Object>> rows = new ArrayList<>();
+                ResultSetMetaData fields = result.getMetaData();
+                while (result.next()) {
+                    Map<String, Object> row = new LinkedHashMap<>();
+                    for (int i = 1; i <= fields.getColumnCount(); i++) row.put(fields.getColumnLabel(i), result.getObject(i));
+                    rows.add(row);
+                }
+                return rows;
+            }
+        }
+    }
+}

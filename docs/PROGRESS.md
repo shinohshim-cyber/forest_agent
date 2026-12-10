@@ -168,3 +168,13 @@
 - DB 없는 Spring bootstrap→FastAPI health200, 모델/분석/대화503, 내부 인증401을 확인했다. 최종 Python HTTP12개 요청에서는 샘플200/StrictBool·bigint 오류422/일반 chat200 ANSWERED/recommend200 CLARIFICATION, 검증8000/8080 해제를 확인했다. 이후 DB 전용 시간/출처·조건 보존 보완은 최종 JAR 빌드로 확인하고 DB 실행은 미확인으로 남겼다.
 - API_SPEC_STEP12/MANUAL_SCENARIOS_STEP12/가상 샘플 요청과 명시 EnvFile 허용 변수 주입·복원 서버 도구를 추가했다. 도구는 PowerShell 구문 확인만 수행했으며 서버 실행 검증은 별도 수동 세션으로 했다. 패키지 설치/자동 테스트/스타일 검사·CI/CD·새 SQL/seed/역할·권한·Frontend/STEP13 작업은 하지 않았다.
 - .env/.editorconfig/사용자 .gitignore/원본 설계·기존 SQL·연구 YAML을 보존한다. 이번 범위만 로컬 커밋·비밀값 제외 소스 ZIP/manifest로 저장한다. 이전 거절에 따라 GitHub push/Drive 업로드를 재시도하지 않는다. 최종 커밋/백업은 종료 응답·manifest 참조. STEP12 전체 완료가 아니며 다음은 DB 연결 복구 후 이 승인 범위의 통합 확인이다.
+
+## 2026-12-10 — 동일 DB 연결 복구·저장/세션 통합 확인
+
+- 사용자 다음 진행 지시에 따라 기존 STEP12 통합 확인을 재개했다. 처음 JDBC08001/TCP 시간초과였으나 사용자가 서비스 실행·주소 동일을 확인한 뒤 같은 주소의 TCP와 JDBC가 복구됐다.10:17:07 KST 새 읽기에서 실제2곳/모델1 DRAFT/기상132·대기2/수종·분석·대화0 확인. 계정·비밀번호/SSL 예외·접속 문자열·서버 설정은 변경하지 않았으며 복구 원인은 확정하지 않는다.
+- db 프로필/JPA validate와 실제 Spring→FastAPI 모델 조회/분석을 확인했다. 첫 실제 분석은 MODEL_DRAFT_NOT_OPERATIONAL/농도·지수null, 방문 점수는 미래 대기질 없음/null로 저장됐다. 재조회도 같은 분석/방문 ID1 및 동일 행 수1/1 유지. 두 시각 forecast 뒤 분석2/방문2, 최신 기상72행·관측1행이 추가돼204/3이 됐다. AVAILABLE 재사용 확인은 아직 아니다.
+- 대화 유효성400·실제ID의 샘플 요청404·모델 무토큰401/정상200·세션 모드409/동시409·finally 잠금 해제 후 새 요청 접수·세션/메시지 조회200을 직접 확인했다. 기존 세션/새 조건 세션에서는 LLM_TIMEOUT504가 이어져 실제 DB 다중 턴 조건 유지 성공은 미확인이다. 새 세션의 산림 목록 요청은 SEARCH_FOREST/ANSWERED200과 실제ID1·2를 반환해 인증된 읽기 도구/검증·응답 저장을 확인했다.
+- 초기 목록 요청 오분류/미언급 프로필 생성을 발견했다. 간결한 IntentOutput→기존 Intent/Conditions 재검증, priorConditions 명시·예시, 프로필/출발지 명시성 검사로 보완했다. Provider JSON 스키마2202→1158자, 미언급 프로필/알 수 없는 조건 키/잘못된 날짜는 수동 함수 호출로 거부 확인. 상류 코드 허용 목록을 적용해 새 실패는 LLM_TIMEOUT으로 기록한다. 지연은 미해결이며 같은 Ollama/gemma2/40초 읽기·100초 전체 한도 유지, 자동 전환/모델 다운로드/시간 한도 확대 없음.
+- Step12Audit/-InspectStep12 읽기 전용 점검과 자격증명 없는 Invoke-DbConnectivity를 추가했다.10:39:42 KST READ ONLY on에서 분석/방문 각각2행·점수/농도 보유0·FK/모드 불일치0·금지 최상위 메타데이터 키0·RUNNING0 확인. 로그9행은 SUCCESS2(초기 오분류 응답1/보완 후 정상 검색1), FAILED7(기존 포괄 오류1/LLM_TIMEOUT6)이다. 의미상 모든 성공을 주장하지 않는다.
+- 10:40:44 KST 최종 새 읽기: forests2/forest_species0/모델1 DRAFT/weather204/air3/indices2/visit_scores2/sessions4/messages11(USER9·ASSISTANT2)/logs9/일정·제안·알림0. 최초 통합/대화/새 조건 세션에서 HTTP24요청을 수동 실행했고8000/8080 해제 확인. 정제된 결과는 step12_database_verification.json/VERIFICATION에 기록했다.
+- 샘플 AVAILABLE 확인용 SQL09/해시13fa04627ea7179f027cadeabdbecc01190f465af4681751749fee46ff1f2b7e·샘플7행·ID900001 매핑 제안을 SAMPLE_DATA_STEP12_REVIEW에 준비했다. SQL 실행·활성 매핑 변경은 하지 않았다. 실제 산림·연구 모델·정책/원본 설계·기존 SQL/.env/.editorconfig·사용자 .gitignore 보존. 새 의존성/자동 테스트/스타일 검사·CI/CD·STEP13 없음. 승인 범위 로컬 커밋·소스 ZIP/manifest만 저장하며 기존 거절에 따라 push/Drive 업로드 재시도 없음.

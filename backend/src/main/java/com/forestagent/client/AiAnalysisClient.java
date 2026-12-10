@@ -5,6 +5,7 @@ import com.forestagent.exception.ApiFailure;
 import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.concurrent.*;
+import java.util.Set;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -57,7 +58,15 @@ public class AiAnalysisClient {
                     case 504 -> HttpStatus.GATEWAY_TIMEOUT;
                     default -> HttpStatus.BAD_GATEWAY;
                 };
-                throw new ApiFailure(status, "AI_REQUEST_FAILED", "AI 연동 조건 또는 응답을 확인해주세요.");
+                String code = "AI_REQUEST_FAILED";
+                try {
+                    JsonNode failure = response.getResponseBodyAs(JsonNode.class);
+                    String candidate = failure == null ? "" : failure.path("code").asText();
+                    if (Set.of("LLM_TIMEOUT", "LLM_NOT_CONFIGURED", "LLM_OUTPUT_INVALID", "LLM_AUTH_FAILED",
+                            "LLM_RATE_LIMIT", "LLM_CONNECTION_FAILED", "LLM_REQUEST_FAILED", "LLM_MODEL_NOT_AVAILABLE",
+                            "SPRING_FEATURE_UNAVAILABLE", "AGENT_DEADLINE_EXCEEDED", "TOOL_CALL_LIMIT", "TOOL_RESPONSE_INVALID").contains(candidate)) code = candidate;
+                } catch (RuntimeException ignored) { /* Never expose an upstream body or error message. */ }
+                throw new ApiFailure(status, code, "AI 연동 조건 또는 응답을 확인해주세요.");
             }
             throw invalid();
         }

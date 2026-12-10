@@ -19,11 +19,24 @@ class Conditions(ApiModel):
     profile: Profile = "BALANCED"
 
 
+IntentName = Literal["RECOMMEND_FOREST", "SEARCH_FOREST", "CHECK_WEATHER", "CHECK_PHYTONCIDE",
+                     "COMPARE_FORESTS", "CREATE_PLAN", "UPDATE_PLAN", "CANCEL_PLAN", "GENERAL_CHAT"]
+ConditionKey = Literal["departureArea", "startDate", "endDate", "transportType", "maxTravelMinutes", "preferredTime", "avoidRain", "profile"]
+
+
+class IntentOutput(ApiModel):
+    """Compact provider schema. Full Conditions validation remains mandatory after extraction."""
+    intent: IntentName
+    conditions: dict[str, str | int | bool | None] = Field(max_length=8, description="Only current explicit changes; otherwise {}.")
+    explicit_fields: list[ConditionKey] = Field(max_length=8)
+    missing_fields: list[str] = Field(default_factory=list, max_length=10)
+    forest_query: str = Field(default="", max_length=100)
+
+
 class Intent(ApiModel):
-    intent: Literal["RECOMMEND_FOREST", "SEARCH_FOREST", "CHECK_WEATHER", "CHECK_PHYTONCIDE",
-                    "COMPARE_FORESTS", "CREATE_PLAN", "UPDATE_PLAN", "CANCEL_PLAN", "GENERAL_CHAT"]
+    intent: IntentName
     conditions: Conditions = Field(description="Only fields explicitly changed in current message; {} for no change.")
-    explicit_fields: list[Literal["departureArea", "startDate", "endDate", "transportType", "maxTravelMinutes", "preferredTime", "avoidRain", "profile"]] = Field(
+    explicit_fields: list[ConditionKey] = Field(
         max_length=10, description="Required list of camelCase keys changed now, e.g. ['departureArea']. Empty only for no changes.")
     missing_fields: list[str] = Field(default_factory=list, max_length=10)
     forest_query: str = Field(default="", max_length=100)

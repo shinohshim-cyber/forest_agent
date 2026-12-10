@@ -1,0 +1,12 @@
+# PROPOSED ONLY; not imported or active. Requires separate approval together with SQL09.
+# Keep the existing real ID1/2 mappings; this is an additional sample-only entry after approval.
+forest:
+  sources:
+    mappings:
+      "900001":
+        nx: null
+        ny: null
+        stationName: null
+        speciesVersion: step12-sample-v1
+        mappingVersion: step12-sample-v1
+        sourceUrl: https://github.com/shinohshim-cyber/forest_agent

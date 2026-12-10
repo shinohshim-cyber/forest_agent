@@ -369,3 +369,36 @@ PDF SHA256은85a5576a670d264f5d9de1845bcee9fee69e2e9113f54b07a8bca04bef32535d이
 최종 HTTP 이후 DB 전용 코드에서 최근10개 이력과 마지막 검증 조건의 분리,28초 분석 deadline/5초 저장 트랜잭션, 유일키 입력 충돌409/모델·환경 출처/정책값 스냅샷을 보완하고 JAR를 다시 빌드했다. 해당 DB 전용 보완은 실제 실행 미확인이다. 원격 DB 연결 실패로 실제 분석 저장·AVAILABLE 재사용/동시 경쟁·세션 모드/진행409·대화/로그 저장·실제 환경 도구 수집·전체 추천·UI/일정/승인/모니터링·실측 정확도는 미확인이다.12월9일 환경132/2행은 역사 기록이며 오늘 현재 개수가 아니다. 새 DDL/seed/GRANT·운영 승인/미확정 임계값 활성화는 없었다.
 
 GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원격 조회를 재시도하지 않았다. 지정 origin URL은 일치한다. 승인 소스/문서만 로컬 커밋하고 비밀값 제외 git archive ZIP/manifest를 만든다. 최종 커밋/해시·경로는 종료 응답/manifest에 기록한다. .editorconfig/사용자 .gitignore 보존 해시도 기존 기록과 일치한다. STEP12 전체 완료·STEP13 착수로 표시하지 않는다.
+
+## 2026-12-10 — STEP12 DB 통합 재개·최종 읽기 확인
+
+앞 절의 DB 미확인은 당시 상태다. 이번에는 같은 지정 DB 접속이 복구돼 아래 범위를 직접 확인했다. 자동 테스트/스타일 검사 없이 실제 HTTP24요청과 고정된 읽기 점검을 수동 실행했다. SQL09는 승인용 파일만 작성했고 실행하지 않았다.
+
+|확인|실제 결과|한계|
+|---|---|---|
+|접속 재점검|초기 JDBC08001/TCP TimedOut, 사용자 서비스 실행·주소 동일 확인 후10:16:48 KST TCPtrue/10:17:07 JDBC INSPECTED|설정·서비스 재시작 없이 같은 주소에서 복구 관측, 원인 미확정|
+|네트워크 도구|고정 호스트 DNS 정상/IPv4 DB31579 연결true, 동일 호스트443은timeout. 최종10:43:22 결과도같음|자격증명 읽기false/DB프로토콜전송false/변경false.443 실패로 DB 연결 실패를 추정하지 않음|
+|기준 읽기|forests2/모델1 DRAFT/weather132/air2/다른9테이블0, is_sample=false 실제2곳 좌표 일치|새 연결로 확인, 스키마/장소 SQL 재실행 없음|
+|JPA/내부 조회|db 프로필 실제 기동·health/ai200, 내부 모델 무토큰401/정상200 DRAFT|health 자체를 DB 검증으로 간주하지 않음. 실제 JPA/조회와 구분|
+|입력/모드|profile=OTHER400, 실제ID1을 sample=true 분석404, 빈 대화400|실행한 입력만 기록|
+|실제 첫 분석|11시KST 예보 분석200, phytoncide ID1 UNAVAILABLE/MODEL_DRAFT_NOT_OPERATIONAL/농도·점수null; visit ID1 UNAVAILABLE/VISIT_TIME_AIR_QUALITY_MISSING/null|실제 연구 계산·안전/방문 추천 성공이 아님|
+|첫 저장/재조회|기상132→204/대기2→3/분석0→1·방문0→1, 재조회 후204/3/1/1 및 같은 ID1 유지|새08시 발표72예보/새 참고 관측1행. UNAVAILABLE 기록의 중복 방지 확인이며 AVAILABLE 유일키 재사용은 미확인|
+|2시각 forecast|200/2슬롯, 분석/방문 각각2행으로 증가|동일 기존11시 + 새12시 입력. 환경204/3 유지|
+|초기 대화 실패/오분류|일반 인사504/AI_REQUEST_FAILED, 목록 요청은잘못된 RECOMMEND_FOREST·AIR_QUALITY/CLARIFICATION200으로 저장됨|오분류를 정상 기능 성공으로 세지 않음. 기존 이력을 삭제/수정하지 않음|
+|추출/오류 보완|Provider 스키마1158자(기존2202)→기존 전체 DTO/변경 키 재검증, priorConditions/예시·명시 프로필/출발지 검사. 새 오류LLM_TIMEOUT504 보존|읽기40초/Agent100초/모델동일. 간결화로 지연을 모두 해결하지 못함|
+|검증 함수|미언급 AIR_QUALITY 프로필/미지원 sql조건키/잘못된 날짜 문자열 거부, 명시 안산 변경은 departureArea만 검증됨|직접 함수 수동 호출. 실제 LLM·DB 다중 턴 조건 유지 성공으로 대체하지 않음|
+|세션 모드/동시성|같은 세션을 sample=true로 변경409 SESSION_MODE_CONFLICT, 진행 중 같은 세션409 SESSION_BUSY, 이후 새 요청은접수 후LLM_TIMEOUT504|finally 잠금 해제 확인. 여러 인스턴스 동시성/성공 응답 지연 보장은 미확인|
+|대화 저장/조회|세션/메시지 GET200. 최종4세션·11메시지(USER9/ASSISTANT2)|실제 수동 검증 메시지·실패 이력이며 가상 센서자료/샘플 산림을 실제 모드로 저장한 것이 아님|
+|보완 후 새 세션 도구|등록 목록 요청→SEARCH_FOREST/ANSWERED200, 실제ID1·2를 evidence로 반환|Spring 인증 GET·응답 ID/장소 검증과 assistant/실행 로그 저장 확인. 다중 턴/추천 전체 성공 아님|
+|조건/이력 지연|기존 세션의 인사·조건 설정/변경·후속 목록과 새 세션 조건 설정은LLM_TIMEOUT504|보완 후 실제 DB 다중 턴 조건 변경 성공은미확인. 새 조건 요청도실패해 이력 길이만이 원인이라고 단정하지 않음|
+|모델 환경 진단|선택된 Ollama모델 로드true/size6275958045 bytes/VRAM0. 별도 메모리 읽기15.9GiB 중 여유3.4GiB|일시적 참고 지표, 지연 원인/필요 하드웨어를 확정하지 않음. 사용자 앱·Ollama를 종료/재시작하지 않음|
+|읽기 전용 저장 감사|10:39:42 KST transaction_read_only=on, 분석2 UNAVAILABLE/농도·점수 보유0, 방문2 UNAVAILABLE/점수 보유0, FK/모드 불일치각0|새 연결/조회 후 rollback, DB 변경false. 정상 샘플 AVAILABLE·충돌 재현은 미확인|
+|실행/메타데이터|SUCCESS2(초기 오분류1+정상 검색1), FAILED7(AI_REQUEST_FAILED1·LLM_TIMEOUT6), RUNNING0. 금지된 최상위 추론 메타데이터 키0|키 유무 집계이며 모든 텍스트의 의미/전체 공격 안전성 증명이 아님. 실패 provider/model은미확인NULL|
+|최종13테이블|10:40:44 KST forests2/species0/model1 DRAFT/weather204/air3/indices2/visit_scores2/sessions4/messages11/logs9, plans/proposals/notifications각0|이 시각 개수. 이후 정상 수집 개수와 구분. 계정/권한/모델·스키마/일정 변경 없음|
+|빌드/도구|최종 bootJar -x test --no-daemon 성공. DB preflight/네트워크 도구 구문 오류0 및 실제 읽기 동작 확인|새 패키지/자동 테스트/스타일 검사 없음. 결합된 DB 작업 옵션은 실행하지 않으며 상호배제 코드 유지|
+|샘플 등록 준비|SQL09/매핑 참고본/검토문/해시 작성,7행1+2+3+1 제안|미승인/미실행, 활성 YAML 변경 없음. SQL 문법·제약/COMMIT·AVAILABLE 저장/샘플 추천 실행은 미확인|
+|종료|각 수동 세션의8000/8080 released=true|검증 자식 프로세스만 종료. 사용자 Ollama 유지|
+
+정제된 증거는 [step12_database_verification.json](step12_database_verification.json)에 집계했다. 원문 메시지/SDK 오류/토큰/DB 자격증명/전체 공급원 응답은 이 공개 문서 JSON에 넣지 않았다. 원본 수동 세션 결과는 .runtime/step12-db-integration.json·step12-chat-integration.json·step12-clean-conditions.json, 별도 집계는 step12-audit.json·places-inspect.json·db-connectivity.json에만 둔다. 비밀값 제외 백업에는 .runtime를 포함하지 않는다.
+
+남은 사항: 샘플 SQL 별도 승인 후 AVAILABLE 저장/재사용·샘플 참고 비교, Ollama 실제 다중 턴/시간 예산 안정성, 실제 수종/운영·위험·미래 대기질 공급원, UI·일정 승인/알림/Scheduler·실측 정확도. STEP12 전체 완료/STEP13 착수로 표시하지 않는다. 이전 거절에 따라 push/Drive 업로드는 재시도하지 않으며 로컬 커밋/소스 ZIP/manifest 상태만 종료 응답에 기록한다.

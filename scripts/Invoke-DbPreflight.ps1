@@ -6,6 +6,7 @@ param(
   [switch]$Jdbc,
   [switch]$ApplyApprovedSchema,
   [switch]$InspectPlaces,
+  [switch]$InspectStep12,
   [switch]$ApplyApprovedPlaces
 )
 
@@ -16,10 +17,10 @@ $allowedNames = $requiredNames + @('DB_SSL_ROOT_CERT', 'DB_MAINTENANCE_NAME')
 $previous = @{}
 $previousPg = @{}
 try {
-  if ((@($ApplyApprovedSchema, $InspectPlaces, $ApplyApprovedPlaces) | Where-Object { $_ }).Count -gt 1) {
+  if ((@($ApplyApprovedSchema, $InspectPlaces, $InspectStep12, $ApplyApprovedPlaces) | Where-Object { $_ }).Count -gt 1) {
     throw 'Choose one explicit DB operation. No connection attempted.'
   }
-  if (($InspectPlaces -or $ApplyApprovedPlaces) -and -not $Jdbc) {
+  if (($InspectPlaces -or $InspectStep12 -or $ApplyApprovedPlaces) -and -not $Jdbc) {
     throw 'Place inspection/registration requires -Jdbc. No connection attempted.'
   }
   # Opt-in only. Literal values; no interpolation, evaluation, or automatic .env loading.
@@ -63,7 +64,9 @@ try {
   if ($Jdbc) {
     $jar = Join-Path $workspacePath 'backend/build/libs/forest-agent-0.1.0.jar'
     if (-not (Test-Path -LiteralPath $jar)) { throw 'Build the backend JAR first.' }
-    if ($InspectPlaces -or $ApplyApprovedPlaces) {
+    if ($InspectStep12) {
+      $result = & java '-Dloader.main=com.forestagent.utils.Step12Audit' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
+    } elseif ($InspectPlaces -or $ApplyApprovedPlaces) {
       $modeArgument = if ($ApplyApprovedPlaces) { '--approved-two-places' } else { '--inspect-places' }
       $result = & java '-Dloader.main=com.forestagent.utils.PlaceRegistration' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher $modeArgument $workspacePath 2>$null
     } elseif ($ApplyApprovedSchema) {
@@ -100,6 +103,14 @@ try {
     throw 'Read-only DB preflight failed. No SQL changes were made.'
   }
   $report = ($result -join [Environment]::NewLine) | ConvertFrom-Json
+  if ($InspectStep12) {
+    $runtimePath = Join-Path $workspacePath '.runtime'
+    New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
+    $report | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $runtimePath 'step12-audit.json')
+    $report | ConvertTo-Json -Depth 12
+    if ($processExit -ne 0) { throw 'Read-only STEP12 inspection stopped. No mutation attempted.' }
+    return
+  }
   if ($InspectPlaces -or $ApplyApprovedPlaces) {
     $runtimePath = Join-Path $workspacePath '.runtime'
     New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
