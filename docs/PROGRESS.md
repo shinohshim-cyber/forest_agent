@@ -218,3 +218,19 @@
 - 14:42 KST 모델의 자연 만료 후 ps 목록0을 확인하고 전체 문장 첫 요청을 실행했다. 강제 unload/사용자 Ollama 재시작·OS 캐시 정리 없이18.469초/PARTIAL/참고3개. 최종 구성의 같은 전체 문장4회가 기존 분석ID5/4/3·방문ID8/7/6과 calculatedAt을 재사용했다. 종합null·안전UNKNOWN/DRAFT샘플 유지이며 응답시간 보장이 아니다.
 - 14:43:55 KST 최종 READ ONLY 감사:원천 forests3/species2/weather207/air4/model1·분석5/방문8 유지, 세션58/메시지110/로그66(SUCCESS44/FAILED22), FK·모드 불일치0/금지 최상위 키0/RUNNING0. 일정/제안/알림각0. 이 작업의 수동 API 기록으로 세션45·USER46/ASSISTANT35·실행46이 증가했으며 SUCCESS를 모두 의미상 추천 성공으로 세지 않는다.
 - README/계획/결정/API/수동 절차·검증/정제 JSON을 갱신한다. 검증 서버8000/8080 해제, 사용자 Ollama 유지. 자동 테스트/스타일 검사·새 의존성/빌드·SQL/모델/계정·권한/.env 변경 없음. .editorconfig/사용자 .gitignore/연구 YAML 보존. 이번11개 파일만 로컬 커밋·비밀값 제외 소스 ZIP/manifest로 저장하며 기존 거절에 따라 push/Drive 업로드는 재시도하지 않는다. .env 기본 gemma2/기본 모델 결정·자유로운 문장/실제 장기 DB 이력은 미확인이고 Groq는 미설정/미실행이다. STEP12 전체 완료/STEP13 자동 진행 아님.
+
+## 2026-12-10 — 시연 범위·다음 계획 승인안 작성
+
+- 사용자의 다음 작업 지시로 모델·입력 범위 결정안을 문서화했다. 기존 비교 승인과 시연 표준 채택/STEP13 계획 승인을 구분해 STEP12_DEMO_SCOPE_REVIEW를 PROPOSED로 작성했다. 명시 gemma4:e2b·방문일 전체 문장·기존 고정 샘플을 권고하며 .env·기본 선택/Provider는 변경하지 않는다.
+- 원본 Agent 설계/최신 STEP12 계약·수동 절차와 ef2c152의 정제 증거를 대조했다. 온간3회+자연 해제1회=4회 표현을 수동 안내에 맞췄으며 새 추론/API/DB/화면 검증 결과로 바꾸지 않았다. 짧은 날짜·후속502, 종합null/안전UNKNOWN·DRAFT·실제 데이터 미결을 유지한다.
+- 이전 소스 ZIP forest_agent_step12_stability_ef2c152.zip의 실제 SHA256과 manifest 일치를 확인했다. .editorconfig/사용자 .gitignore/연구 YAML 지문 유지, 원격 주소 일치·로컬 추적 기준 main15커밋 앞섬을 확인했다. 원격 최신 동기화나 Drive 업로드 확인은 아니다.
+- README/PLAN/수동 안내/진행·검증 기록과 새 검토안6개 문서만 변경한다. .env 재조회/수정·소스/의존성/SQL·모델 호출·빌드/자동 테스트·스타일 검사 없음. 이번 문서만 로컬 커밋·비밀값 제외 백업하며 사용자 .gitignore는 제외한다. 기존 거절에 따라 push/Drive 업로드는 재시도하지 않는다.
+- 다음은 권고 시연 범위 확정과 STEP13 계획 작성 여부에 대한 사용자 결정이다. 승인 전 STEP13 계획/구현을 자동 시작하거나 STEP12 전체 완료로 표시하지 않는다. 최종 커밋/백업 정보는 종료 응답과 manifest에 기록한다.
+
+## 2026-12-10 — 시연 범위 확정 후 STEP13 계획 작성
+
+- 구체 검토안을 확인한 사용자가 권고안 확정·STEP13 계획 작성을 명시 승인했다. STEP12_DEMO_SCOPE_REVIEW를APPROVED로 갱신하고 DECISIONS/README/PLAN에 step12-demo-v1을 반영했다. .env 기본 모델을 바꾸는 승인이 아니라 시연 명시 선택/제한 입력의 표준화다. 자유 대화/후속502·DRAFT 실제 차단·종합null/안전UNKNOWN은 유지한다.
+- PRD/ARCHITECTURE/DATABASE/API_SPEC v1.2/AGENT_DESIGN v1.3/UI_UX·최신 계약·현재 Frontend/Spring/순수 평가 코드를 읽어 STEP13_PLAN을 작성했다. Frontend는health만, 일정/제안/알림은 엔티티만 있고 해당 Controller/Service/Repository/Scheduler가 없음을 구분했다. 계획을 구현 결과로 표시하지 않는다.
+- 우선13-A 기존 API의 화면/지도/차트/비교·제한 샘플 플래너를 제안했다. 13-B에는 forest FK 기반모드·새 DTO·샘플 명시 확인 저장/실제UNKNOWN 거부·중복/버전 정책을 승인안으로 제시했다. 13-C는기본 비활성·신뢰할 위험/대안·주기/임계값/만료 정책과 notification FK 제약을 별도 결정으로 남겼다. 새 API/저장 정책은 아직 적용하지 않았다.
+- 환경·예정 파일·실제/샘플 경계·기존 API/미구현 API·오류/취소·KST·수동 완료 기준을 명시했다. Kakao/Vite 공식 문서에서 JS 키/도메인·VITE_ 노출을 확인했지만 실제 키/도메인·화면은 확인하지 않았다. 기존 고정 의존성만 재사용 제안이며 설치/버전 변경/실행 확인은 하지 않았다.
+- 이번 변경은 문서8개다. .env 읽기/수정·모델 추론·새 API/DB/화면 실행·새 SQL/샘플 등록·소스/빌드·자동 테스트/스타일 검사 없음. 보호 파일/기존 사용자 .gitignore 보존, 해당 문서만 로컬 커밋·비밀값 제외 소스 백업한다. GitHub push/Drive 업로드는 기존 거절을 유지한다. 다음은 STEP13의13-A 소스 구현 별도 승인이다.

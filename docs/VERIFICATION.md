@@ -520,3 +520,35 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 [정제 기록](step12_stability_verification.json)에 중간 실패와 최종·후속·자연 해제 관측을 구분했다. SDK 원문/숨은 추론/비밀값·원문 사용자 메시지는 저장 산출물에 넣지 않았다. 구조화 초안은 요청 내 메모리에서만 보정에 사용하며 graph/대화 metadata/로그에 남기지 않는다. API의 고정 안내문과 검증된 조건/집계만 기록했다. 수동 도구와 원본 API 세션은 `.runtime`에만 두고 소스 ZIP에서 제외한다.
 
 [Ollama 공식 구조화 출력 안내](https://docs.ollama.com/capabilities/structured-outputs)의 schema 제공·검증·샘플링 권고를 참고했다. 실제 관측에서 temperature0이 항상 낫지는 않아 원복했으며 모델 정확성이나 응답시간을 보장하지 않는다. 짧은 날짜 문장의 누락과 날짜 보충 후속502는 남아 있다. .env 기본 모델/다른 Provider 결정·추가 언어 정확성·실제 DB 장기 이력·실데이터 추천은 미확인이다. STEP12 전체 완료/STEP13 착수 아님. 원격 주소만 확인하고 기존 거절에 따라 GitHub push/Drive 업로드는 재시도하지 않는다. 최종 커밋/비밀값 제외 ZIP·manifest는 종료 응답에 기록한다.
+
+## 2026-12-10 — 시연 범위 승인안의 문서 대조(사용자 확정 전)
+
+이번에는 실행 환경을 변경하지 않고 STEP12_DEMO_SCOPE_REVIEW를 작성했다. 아래는 읽기/문서 확인 결과이며 새 API/DB 성공 기록이 아니다.
+
+|확인|실제 결과|한계|
+|---|---|---|
+|규칙·설계 대조|AGENTS/README/PLAN/PROGRESS/DECISIONS·Agent 설계·STEP12 계약/수동 안내 확인|시연 표준 채택/STEP13 계획은 기존 비교 승인과 별개로 사용자 결정 필요|
+|검토안|PROPOSED step12-demo-v1. 명시 e2b·기존 샘플·전체 방문일 문장 권고, 승인 후 변경 문서/후속 계획·수동 확인 명시|승인 전 모델·.env·소스/DB·STEP13_PLAN 변경 없음|
+|반복 기록 정합성|기존 JSON의 온간6.75/6.86/6.062초+자연 해제18.469초, 총4회 참고3개와 수동 안내 대조|현재 추론 재실행·날짜 보충 오류 해결·일반 안정성 검증 아님|
+|기존 백업 무결성|ef2c152 ZIP 실제 SHA256 9df7b75ff37da774e9bde2779af607619b8e907bf368d4dd40d60445923f7c2e, manifest 일치|로컬 소스 ZIP 확인, DB 덤프/Drive 원격 사본 확인 아님|
+|보호 파일|.editorconfig/.gitignore/연구 YAML SHA256 기존 지문 유지|사용자 .gitignore 변경은 스테이징하지 않음|
+|GitHub|origin URL 지정 저장소와 일치, 시작 HEAD ef2c152/main·로컬 추적 기준15커밋 앞섬|fetch/push 미실행. 원격 최신 상태 확인 아님|
+|Google Drive|기존 거절 유지, 업로드 재시도 없음|원격 백업 완료로 표시하지 않음. 로컬 새 ZIP/manifest 경로는 종료 응답 제공|
+
+새 추론·API/DB 요청·화면 실행·빌드/자동 테스트·스타일 검사·의존성 설치·.env 읽기/변경은 수행하지 않았다. 연구/입력 정책·기본 모델의 새 확정도 없다. 변경 문서만 검토·로컬 커밋/비밀값 제외 소스 백업하고 사용자에게 구체 범위 확정을 요청한다. 승인 전 STEP13 계획/소스 개발은 시작하지 않는다.
+
+## 2026-12-10 — 시연 범위 승인·STEP13 계획 대조
+
+위 검토안 작성 후 사용자가 권고안 확정·STEP13 계획 작성을 승인했다. 시연 범위 식별자는 step12-demo-v1이며 실행 때 명시 e2b를 선택하고 .env를 보존한다. 새 정책/소스 구현 승인은 아니다.
+
+|문서·소스 읽기 확인|실제 결과|미수행/승인 대기|
+|---|---|---|
+|Frontend|apiClient30초/healthApi/useHealth/HealthView·기본 라우트만 존재. MVC 폴더와 Vite /api proxy 확인|새 화면/지도·120초 Agent 호출/차트는 계획만 작성|
+|Backend|Forest/Analysis/Agent/Map 기존 Controller 확인. VisitPlan/Proposal/Notification 엔티티와 @Version만 존재, 계획된 계층/스케줄러 미존재|새 CRUD/모니터링·알림 API 구현/실행 없음|
+|스키마 대조|visit_plans는forest FK로 샘플 구분, 상태3종/version·nullable score. 제안 expires_at 필수·중복 유일키, notification 제안 FK 필수|새컬럼/DDL 없이 필요한 Service/DTO 검증을 제안. SQL 재실행/새 제안 등록 없음|
+|미결 정책|샘플 ack/실제UNKNOWN 거부/중복 처리·모드 필터/평가 DTO 보완안, 주기/15·10·6시간/강수20% 미확정 표기|13-B/C 승인 전 적용하지 않음. 현재 자료로 정상 대안 승인 시연을 가정하지 않음|
+|공식 자료|Kakao JS 키/도메인·좌표 순서, Vite VITE_ 노출/실행환경 우선순위 확인|실제 키 값·등록 도메인·SDK 렌더링/새 패키지 호환성은 미확인|
+|계획 파일|STEP13_PLAN에13-A/B/C 승인 경계·화면/MVC·API 차이·환경·예정 파일·수동 확인 명시|구현 승인 대기. 모델/DB/API/브라우저·빌드/자동 테스트/스타일 검사 미실행|
+|문서 저장 전 확인|8개 변경 문서의 로컬 링크 누락0·인증키/개인키 패턴0, UTF-8 LF 저장·보호 파일 지문 유지|.env를 읽어 실제 비밀값과 새로 대조한 검사는 아님. 새 문서는 직접 검토한 승인 범위/계획·공개 참조만 포함|
+
+기존 측정치·DB 개수/연결 상태를 오늘 재실행한 값으로 바꾸지 않았다. 계획의 수동 시나리오는 예정이며 수행 결과가 아니다. .editorconfig/연구 YAML·기존 SQL/원본 설계·.env/사용자 .gitignore를 보존하고 문서8개만 로컬 저장한다. 새 커밋/ZIP·manifest는 종료 응답 제공, GitHub push/Drive 업로드는 기존 거절에 따라 재시도하지 않는다.
