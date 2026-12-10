@@ -34,12 +34,23 @@ public final class Step12Audit {
                 connection.setAutoCommit(false);
                 report.put("target", rows(connection, "SELECT current_database() AS database, current_setting('transaction_read_only') AS read_only"));
                 report.put("phytoncide", rows(connection, """
-                        SELECT status,model_version,count(*) AS row_count,count(score) AS scored_rows,
-                        count(concentration_ng_sm3) AS concentration_rows FROM public.phytoncide_indices GROUP BY status,model_version
+                        SELECT status,model_version,is_sample,count(*) AS row_count,count(score) AS scored_rows,
+                        count(concentration_ng_sm3) AS concentration_rows FROM public.phytoncide_indices GROUP BY status,model_version,is_sample
                         """));
                 report.put("visitScores", rows(connection, """
-                        SELECT status,model_version,count(*) AS row_count,count(score) AS scored_rows
-                        FROM public.visit_scores GROUP BY status,model_version
+                        SELECT status,model_version,is_sample,count(*) AS row_count,count(score) AS scored_rows
+                        FROM public.visit_scores GROUP BY status,model_version,is_sample
+                        """));
+                report.put("sampleCalculations", rows(connection, """
+                        SELECT id::text AS id,forest_id::text AS forest_id,weather_id::text AS weather_id,
+                        valid_at::text AS valid_at,status,concentration_ng_sm3::text AS concentration_ng_sm3,
+                        score::text AS score,species_version,model_version,
+                        inputs->'calculation'->>'rawConcentrationNgSm3' AS raw_concentration_ng_sm3
+                        FROM public.phytoncide_indices WHERE is_sample ORDER BY valid_at,id
+                        """));
+                report.put("visitProfiles", rows(connection, """
+                        SELECT inputs->>'profile' AS profile,is_sample,status,count(*) AS row_count,count(score) AS scored_rows
+                        FROM public.visit_scores GROUP BY inputs->>'profile',is_sample,status ORDER BY is_sample,profile
                         """));
                 report.put("sessions", rows(connection, "SELECT is_sample,count(*) AS row_count FROM public.chat_sessions GROUP BY is_sample"));
                 report.put("messages", rows(connection, "SELECT role,count(*) AS row_count FROM public.chat_messages GROUP BY role"));

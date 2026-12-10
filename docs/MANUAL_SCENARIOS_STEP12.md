@@ -1,5 +1,7 @@
 # STEP12 수동 확인 안내
 
+2026-12-10 후속: 샘플 SQL09와 ID900001 매핑은 별도 승인 후 적용 완료다. 재등록하지 않고 고정2027-07-10 10~13시KST/isSample=true로 확인한다. 읽기 확인은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectSample`을 사용한다. 적용/실제 결과는 DATABASE_STEP12와 VERIFICATION 참조.
+
 자동 테스트·스타일 검사는 추가하지 않는다. 아래는 운영자가 직접 실행하는 절차이며 실제 실행 기록은 VERIFICATION.md에 따로 남긴다. 샘플 요청의 ID/입력은 가상이며 실제 DB에 등록하지 않는다.
 
 1. 기존 가상환경/requirements.txt를 준비하고 JAR는 backend에서 `./gradlew.bat bootJar -x test --no-daemon`으로 빌드한다. 루트의 .env는 자동 로딩되지 않는다.

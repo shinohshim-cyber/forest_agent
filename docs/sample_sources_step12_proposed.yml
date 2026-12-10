@@ -1,5 +1,6 @@
-# PROPOSED ONLY; not imported or active. Requires separate approval together with SQL09.
-# Keep the existing real ID1/2 mappings; this is an additional sample-only entry after approval.
+# Approved and activated on 2026-12-10 after SQL09 APPLIED_AND_VERIFIED.
+# Original review filename retained. Documentation only, not imported by Spring.
+# Existing real ID1/2 mappings are preserved; this is an additional sample-only entry.
 forest:
   sources:
     mappings:

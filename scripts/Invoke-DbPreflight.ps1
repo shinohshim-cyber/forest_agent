@@ -7,6 +7,8 @@ param(
   [switch]$ApplyApprovedSchema,
   [switch]$InspectPlaces,
   [switch]$InspectStep12,
+  [switch]$InspectSample,
+  [switch]$ApplyApprovedSample,
   [switch]$ApplyApprovedPlaces
 )
 
@@ -17,10 +19,10 @@ $allowedNames = $requiredNames + @('DB_SSL_ROOT_CERT', 'DB_MAINTENANCE_NAME')
 $previous = @{}
 $previousPg = @{}
 try {
-  if ((@($ApplyApprovedSchema, $InspectPlaces, $InspectStep12, $ApplyApprovedPlaces) | Where-Object { $_ }).Count -gt 1) {
+  if ((@($ApplyApprovedSchema, $InspectPlaces, $InspectStep12, $InspectSample, $ApplyApprovedSample, $ApplyApprovedPlaces) | Where-Object { $_ }).Count -gt 1) {
     throw 'Choose one explicit DB operation. No connection attempted.'
   }
-  if (($InspectPlaces -or $InspectStep12 -or $ApplyApprovedPlaces) -and -not $Jdbc) {
+  if (($InspectPlaces -or $InspectStep12 -or $InspectSample -or $ApplyApprovedSample -or $ApplyApprovedPlaces) -and -not $Jdbc) {
     throw 'Place inspection/registration requires -Jdbc. No connection attempted.'
   }
   # Opt-in only. Literal values; no interpolation, evaluation, or automatic .env loading.
@@ -64,7 +66,10 @@ try {
   if ($Jdbc) {
     $jar = Join-Path $workspacePath 'backend/build/libs/forest-agent-0.1.0.jar'
     if (-not (Test-Path -LiteralPath $jar)) { throw 'Build the backend JAR first.' }
-    if ($InspectStep12) {
+    if ($InspectSample -or $ApplyApprovedSample) {
+      $sampleMode = if ($ApplyApprovedSample) { '--approved-sample-v1' } else { '--inspect-sample' }
+      $result = & java '-Dloader.main=com.forestagent.utils.SampleRegistration' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher $sampleMode $workspacePath 2>$null
+    } elseif ($InspectStep12) {
       $result = & java '-Dloader.main=com.forestagent.utils.Step12Audit' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher 2>$null
     } elseif ($InspectPlaces -or $ApplyApprovedPlaces) {
       $modeArgument = if ($ApplyApprovedPlaces) { '--approved-two-places' } else { '--inspect-places' }
@@ -98,11 +103,21 @@ try {
   }
   $processExit = $LASTEXITCODE
   if (-not $result) {
+    if ($ApplyApprovedSample) { throw 'Sample runner returned no report. Outcome unknown; inspect before any retry.' }
     if ($ApplyApprovedPlaces) { throw 'Place runner returned no report. Outcome unknown; inspect before any retry.' }
     if ($ApplyApprovedSchema) { throw 'Schema runner returned no report. Outcome unknown; inspect database before any retry.' }
     throw 'Read-only DB preflight failed. No SQL changes were made.'
   }
   $report = ($result -join [Environment]::NewLine) | ConvertFrom-Json
+  if ($InspectSample -or $ApplyApprovedSample) {
+    $runtimePath = Join-Path $workspacePath '.runtime'
+    New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null
+    $reportName = if ($ApplyApprovedSample) { 'sample-apply.json' } else { 'sample-inspect.json' }
+    $report | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $runtimePath $reportName)
+    $report | ConvertTo-Json -Depth 12
+    if ($processExit -ne 0) { throw 'Sample operation stopped. Inspect sanitized outcome; never retry automatically.' }
+    return
+  }
   if ($InspectStep12) {
     $runtimePath = Join-Path $workspacePath '.runtime'
     New-Item -ItemType Directory -Force -Path $runtimePath | Out-Null

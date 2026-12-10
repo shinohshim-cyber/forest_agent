@@ -32,6 +32,8 @@ VisitInput의 airQualityForVisit은 {forestId,validAt,grade,source,isSample}다.
 
 이 구현은 DDL/역할·권한·모델 승인·seed SQL을 실행하지 않는다. 샘플 DB 등록은 별도 SQL 승인 이후다. GET 내부 환경 조회는 기존 계약에 따라 Spring이 실제 스냅샷을 갱신할 수 있다. FastAPI의 도구 자체는 GET allowlist뿐이다.
 
+2026-12-10 후속: 별도 샘플7행/SQL09·매핑 승인 후 등록을 완료했다. 실제2곳과 별도 isSample=true ID900001/step12-sample-v1로 조회하며, AVAILABLE 저장/동일 입력 재사용·BALANCED↔PHYTONCIDE 방문 기록 분리를 확인했다. 연구 DRAFT의 실제 차단·미래 대기질 없음/null·위험UNKNOWN 계약은 유지한다. 원문 SQL 재실행 없이 InspectSample로만 확인한다. 상세 적용/DB 반올림은 DATABASE_STEP12 참조.
+
 ## 대화와 실행 제한
 
 AgentInput={message,history(최근10개),conditions,now(offset),sessionId?,isSample}. Structured Intent에 검색 문자열 forestQuery를 내부 필드로 추가한다. ID/좌표를 모델에서 받지 않는다. explicitFields의 camelCase 조건 키만 prior conditions에 반영하고 누락/모순은 명확화를 요청한다. 사용자 조건/도구 문자열은 명령으로 실행하지 않는다.

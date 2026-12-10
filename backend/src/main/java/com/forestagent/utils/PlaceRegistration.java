@@ -80,7 +80,7 @@ public final class PlaceRegistration {
                         require(before.get(table).equals(after.get(table)), "OTHER_ROW_COUNTS_CHANGED");
                     }
                 }
-                if (after.get("forests") == 2) report.put("places", verifiedPlaces(connection));
+                if (after.get("forests") >= 2) report.put("places", verifiedPlaces(connection));
             }
             report.put("status", apply ? "APPLIED_AND_VERIFIED" : "INSPECTED");
             exit = 0;
@@ -154,7 +154,7 @@ public final class PlaceRegistration {
             statement.setQueryTimeout(10);
             try (var result = statement.executeQuery("""
                     SELECT id, name, address, latitude, longitude, is_sample, operating_info IS NULL,
-                      source_updated_at IS NULL, source_url FROM public.forests ORDER BY name
+                      source_updated_at IS NULL, source_url FROM public.forests WHERE NOT is_sample ORDER BY name
                     """)) {
                 while (result.next()) {
                     String name = result.getString(2);

@@ -178,3 +178,13 @@
 - Step12Audit/-InspectStep12 읽기 전용 점검과 자격증명 없는 Invoke-DbConnectivity를 추가했다.10:39:42 KST READ ONLY on에서 분석/방문 각각2행·점수/농도 보유0·FK/모드 불일치0·금지 최상위 메타데이터 키0·RUNNING0 확인. 로그9행은 SUCCESS2(초기 오분류 응답1/보완 후 정상 검색1), FAILED7(기존 포괄 오류1/LLM_TIMEOUT6)이다. 의미상 모든 성공을 주장하지 않는다.
 - 10:40:44 KST 최종 새 읽기: forests2/forest_species0/모델1 DRAFT/weather204/air3/indices2/visit_scores2/sessions4/messages11(USER9·ASSISTANT2)/logs9/일정·제안·알림0. 최초 통합/대화/새 조건 세션에서 HTTP24요청을 수동 실행했고8000/8080 해제 확인. 정제된 결과는 step12_database_verification.json/VERIFICATION에 기록했다.
 - 샘플 AVAILABLE 확인용 SQL09/해시13fa04627ea7179f027cadeabdbecc01190f465af4681751749fee46ff1f2b7e·샘플7행·ID900001 매핑 제안을 SAMPLE_DATA_STEP12_REVIEW에 준비했다. SQL 실행·활성 매핑 변경은 하지 않았다. 실제 산림·연구 모델·정책/원본 설계·기존 SQL/.env/.editorconfig·사용자 .gitignore 보존. 새 의존성/자동 테스트/스타일 검사·CI/CD·STEP13 없음. 승인 범위 로컬 커밋·소스 ZIP/manifest만 저장하며 기존 거절에 따라 push/Drive 업로드 재시도 없음.
+
+## 2026-12-10 — 승인된 샘플7행 등록·AVAILABLE 재사용 확인
+
+- 직전 구체 등록안/승인 요청 뒤 사용자가 다음 작업 진행을 지시해 해당 SQL09/해시·ID900001 매핑만 승인 범위로 적용했다. 고정 파일/대상/해시·명시 모드·사전 상태/권한 검사와 새 연결 사후 검증을 갖춘 SampleRegistration, InspectSample/ApplyApprovedSample 옵션을 추가했다. 임의 SQL/재시도는 없고 기존 장소 읽기 점검은 샘플을 실제2곳에 섞지 않도록 보완했다.
+- 10:54:33 KST 샘플0/실제2곳·DRAFT 모델 확인 후10:54:48 SQL09를1회 실행했다. APPLIED_AND_VERIFIED:산림1·면적2·예보3·관측1의7행 값/모드/버전·13테이블 증가량 확인. 실제 원천 개수·모델 구성 지문/상태·다른 테이블은 유지됐다. 승인 SQL 원문/해시는 보존하며 재실행하지 않는다. 샘플 수종 매핑만 활성 YAML에 추가하고 재빌드했다.
+- 공공 API 키·실제 환경 신선도 변수 없이 Spring/FastAPI 수동 HTTP15요청을 확인했다. 실제 목록2/샘플1·수종70:30·샘플3시각/관측200·교차404·무토큰401. 첫 샘플 AVAILABLE는 ID3/농도820.79376005/지수54.71958400333333, 재조회 ID3/기존 calculatedAt과 개수3/3 유지.3시각 후 피톤치드 ID3·4·5·전체5행을 유지하며 프로필 변경은 방문 기록만 BALANCED샘플3/PHYTONCIDE샘플3으로 분리했다. 같은 프로필 재조회도 전체5/8행 유지다.
+- 읽기 감사에서 샘플 AVAILABLE3/실제 UNAVAILABLE2, DB 농도820.793760·844.559596·868.325431/점수54.72·56.30·57.89와 원시 문자열 보존을 확인했다. 미래 대기질 없음으로 방문8행 모두UNAVAILABLE/null, 위험UNKNOWN 유지. 실제 연구 운영 승인·정규화/가중치 변경·실제 수종 추가는 없다.
+- 실제 전체 샘플 추천은 같은 Ollama/gemma2에서 LLM_TIMEOUT504였다. 추가 모델 호출 없이 수동 구조화 입력으로 읽기·계산·정렬 노드를 확인해 도구11회/12→11→10시KST 참고 비교3개/PARTIAL을 얻었다. LLM 성공이나 안전·종합 추천 성공으로 표시하지 않으며 다중 턴/지연 안정화는 남아 있다.
+- 최종11:04:19 KST 샘플 값 재검증,11:13:58 실제2곳 좌표·주소 유지 확인:전체 forests3/species2/weather207/air4/model1 DRAFT/indices5/visit_scores8/sessions5/messages12/logs10, 일정·제안·알림각0. FK/모드 불일치0·금지 키0·RUNNING0, 로그SUCCESS2/FAILED8(이번 샘플 실패1 추가).8000/8080 해제 확인.
+- DATABASE_STEP12·샘플 검증 JSON·등록/계획/API/수동 안내·진행/검증 기록을 갱신했다. 최종 bootJar(-x test) 성공, 자동 테스트/스타일 검사·CI/CD·새 의존성 없음. .env/.editorconfig/사용자 .gitignore/연구 YAML·기존 SQL·계정/권한 보존, 승인 범위만 로컬 커밋·소스 ZIP/manifest로 저장한다. 이전 거절에 따라 push/Drive 업로드 재시도 없음. STEP12 전체 완료/STEP13 자동 진행 아님.

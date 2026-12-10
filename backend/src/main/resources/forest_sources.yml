@@ -18,3 +18,11 @@ forest:
         speciesVersion: null
         mappingVersion: public-env-20261209-v1
         sourceUrl: https://www.data.go.kr/data/15084084/openapi.do
+      # Approved fictional fixture; sample=true uses DB rows, never public provider calls.
+      "900001":
+        nx: null
+        ny: null
+        stationName: null
+        speciesVersion: step12-sample-v1
+        mappingVersion: step12-sample-v1
+        sourceUrl: https://github.com/shinohshim-cyber/forest_agent

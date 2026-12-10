@@ -402,3 +402,36 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 정제된 증거는 [step12_database_verification.json](step12_database_verification.json)에 집계했다. 원문 메시지/SDK 오류/토큰/DB 자격증명/전체 공급원 응답은 이 공개 문서 JSON에 넣지 않았다. 원본 수동 세션 결과는 .runtime/step12-db-integration.json·step12-chat-integration.json·step12-clean-conditions.json, 별도 집계는 step12-audit.json·places-inspect.json·db-connectivity.json에만 둔다. 비밀값 제외 백업에는 .runtime를 포함하지 않는다.
 
 남은 사항: 샘플 SQL 별도 승인 후 AVAILABLE 저장/재사용·샘플 참고 비교, Ollama 실제 다중 턴/시간 예산 안정성, 실제 수종/운영·위험·미래 대기질 공급원, UI·일정 승인/알림/Scheduler·실측 정확도. STEP12 전체 완료/STEP13 착수로 표시하지 않는다. 이전 거절에 따라 push/Drive 업로드는 재시도하지 않으며 로컬 커밋/소스 ZIP/manifest 상태만 종료 응답에 기록한다.
+
+## 2026-12-10 — SQL09 승인 적용·샘플 저장/참고 비교 확인
+
+샘플 등록안/SQL09/해시·매핑을 제시한 직후 사용자의 진행 승인으로 아래 범위만 실행했다. SQL09 원문/해시13fa04627ea7179f027cadeabdbecc01190f465af4681751749fee46ff1f2b7e는 보존했다. **샘플 등록 적용 완료, 재실행 금지.** 이 절 이전의 샘플 미승인/미확인 표현은 당시 기록이다.
+
+|직접 확인|실제 결과|한계|
+|---|---|---|
+|실행기/빌드|SampleRegistration·명시 모드/고정SQL·대상/해시·SSL/사전 상태/권한·새 연결 검증 준비. bootJar -x test --no-daemon 성공|자동 테스트/스타일 검사/새 의존성 없음. 기존 SQL08/스키마 실행기는 임의 파일을 받지 않음|
+|사전 새 읽기|10:54:33 KST INSPECTED_EMPTY:실제2곳/모델1 DRAFT/샘플4원천 각0, 전체13테이블 개수 확인|기존 개발 계정/명시 SSL disable, 비밀값·역할명 출력 없음|
+|단일 적용|10:54:48 KST APPLIED_AND_VERIFIED/scriptCompleted=true, 샘플1·2·3·1행/고정ID·값·모드·버전 일치|DB/역할/권한·스키마/시퀀스/모델 수정 없음, 재실행·UPSERT 없음|
+|기존 자료 유지|실제 원천4테이블 개수/모델 구성 지문 유지, 다른9테이블 개수 변화0|등록 파일은 신규7행만 INSERT. 당시 검증 서버8000/8080 없음|
+|매핑|ID900001 speciesVersion/mappingVersion step12-sample-v1 활성화, nx/ny/stationName NULL|실제1/2·public-env-20261209-v1 유지, 샘플을 실제 관측소/격자에 매핑하지 않음|
+|API 실행 조건|공공 API 키·실제 환경 신선도 변수 미주입 상태로 db 프로필/Spring/FastAPI 기동|샘플 DB 분기만 확인. 모든 HTTP 트래픽의 패킷 캡처 증명은 아님|
+|목록/상세|실제200/total2·샘플200/total1, ID900001 샘플 상세200·수종0.7/0.3/mixed0/unknown0·버전일치|가상 산림/위치/자료이며 초기 실제5곳 확보로 세지 않음|
+|모드/인증|샘플ID를 실제 모드404·실제ID1을 샘플 모드404, 내부 샘플 상세 무토큰401/정상200|샘플 ID를 실제 추천/저장 근거로 사용하지 않음|
+|샘플 원천|기상3행200·가상 관측200, 운영정보NULL|공식 관측/미래 대기질/실제 안전 확인 아님|
+|첫 AVAILABLE|샘플10시 분석200, phytoncide ID3/820.79376005/54.71958400333333/isSample=true, visit ID3 UNAVAILABLE/null|모델 DRAFT의 샘플 허용만 확인. 실제 모델 운영 승인 아님|
+|동일 입력 재조회|200/phyto ID3·visit ID3 및 calculatedAt 2026-12-10T01:57:18.974973Z 유지, 전체분석3/방문3행 유지|동일 정상 입력 재사용. 서로 다른 입력의 충돌/동시 경쟁은 미재현|
+|3시각/프로필|BALANCED forecast200/3슬롯→전체분석5/방문5; PHYTONCIDE200/3슬롯→분석5/방문8; 같은 프로필 재조회5/8 유지|피톤치드ID3/4/5 재사용, 샘플 방문3+3 그룹 분리. 다른2프로필의 DB 재사용은 이번 미확인|
+|DB 반올림/원시 문자열|10/11/12시 DB 농도820.793760/844.559596/868.325431, 점수54.72/56.30/57.89. inputs 원시820.793760050/844.559595600/868.325431150|API 원시 숫자·DB 저장 소수6/2자리를 구분. 건강·안전 기준 아님|
+|실제/샘플 상태|샘플 AVAILABLE3/실제 UNAVAILABLE2, 실제 농도·점수 보유0. 방문은 실제2+샘플6 모두UNAVAILABLE/점수 보유0|미래 방문시점 대기질 없음/위험UNKNOWN 유지|
+|전체 자연어 추천|실제 POST /api/ai/recommend 샘플 요청→504 LLM_TIMEOUT|같은 Ollama/gemma2 유지, Provider 전환/모델 다운로드/시간 확대·쓰기 재시도 없음|
+|별도 수동 노드|LLM 없이 명시 조건을 제공해 collect/rank/compose 호출:도구11회, 샘플12→11→10시KST 농도순 참고 비교3개/PARTIAL, 방문null/위험UNKNOWN|databaseWritesRequested=false/llmInvoked=false. LLM 의도 추출·전체 그래프/자연어 추천 성공을 대신하지 않음|
+|저장 감사|11:04:14 KST READ ONLY on, FK/모드 불일치각0·금지 최상위 추론 키0·RUNNING0|키 검사로 전체 문자열의 안전성을 증명하지 않음|
+|후속 샘플 읽기|11:04:19 INSPECTED_REGISTERED/sampleValuesVerified=true,13테이블 전체개수 유지|ApplyApprovedSample 재호출 없음, 고정7행 원천 값 확인만 수행|
+|기존 장소 점검 보완|11:13:58 InspectPlaces 성공/총3행 중 실제2곳의 승인 이름·주소·좌표/운영NULL 유지 확인|WHERE NOT is_sample로 샘플을 실제 목록 검증에 섞지 않음, 실제 대상 추가 없음|
+|최종 전체 개수|forests3/species2/model1 DRAFT/weather207/air4/indices5/visit_scores8/sessions5/messages12/logs10/일정·제안·알림각0|이 시각 개수. 이번 샘플 Agent 실패로 샘플 세션/USER메시지/FAILED로그 각1 증가|
+|로그|SUCCESS2/FAILED8(기존AI_REQUEST_FAILED1+LLM_TIMEOUT7), RUNNING0|기존 SUCCESS2는 초기 오분류 응답1/정상 실제 검색1로, 모두 의미상 성공이라고 주장하지 않음|
+|종료/보존|API15요청 세션8000/8080 해제, 노드 확인8080 해제/최종Listen0. SQL09/.editorconfig/.gitignore/연구 YAML 해시 유지|사용자 .gitignore 변경 미스테이징, .env/계정·비밀번호·권한·원본 연구/가중치 변경 없음|
+
+등록/샘플·모드별 DB 집계·HTTP/노드 결과는 [step12_sample_verification.json](step12_sample_verification.json), 적용/반올림 설명은 DATABASE_STEP12에 있다. 상세 로컬 세션은 .runtime/sample-apply.json·sample-inspect.json·step12-sample-api.json·step12-sample-nodes.json·step12-audit.json·places-inspect.json에만 둔다. 공개 JSON에는 인증/DB 비밀값·원문 메시지·SDK 오류·전체 공급원 응답을 넣지 않는다. 백업 ZIP은 .runtime/.env/빌드 산출물·가상환경을 제외한다.
+
+이번 승인 범위의 샘플 등록·AVAILABLE 저장/재사용 확인은 완료했다. 남은 STEP12는 전체 LLM 추천/다중 턴/지연 안정화다. 연구 운영 검증·실측 정확도·실제 수종/운영/위험/미래 대기질·UI/일정/알림·Scheduler는 미확인/후속 범위다. STEP13은 자동 착수하지 않는다. 이전 사용자 거절에 따라 GitHub push/Drive 업로드는 재시도하지 않고 승인 범위 로컬 커밋·소스 ZIP/manifest만 생성한다. 최종 저장 정보는 종료 응답/manifest를 따른다.

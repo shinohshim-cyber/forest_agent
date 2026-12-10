@@ -1,5 +1,7 @@
 {
   "status": "PARTIAL_MANUAL_VERIFICATION",
+  "historicalRecord": true,
+  "subsequentVerification": "step12_sample_verification.json",
   "dateKst": "2026-12-10",
   "databaseConnection": "RECOVERED_WITHOUT_CONFIGURATION_CHANGES",
   "snapshots": [
