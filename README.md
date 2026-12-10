@@ -8,6 +8,8 @@ Drive: https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z
 ## 문서
 설계 v1.1 원본, API v1.2, Agent v1.3, 최신 정책 DECISIONS.md. 승인된 스키마·모델/장소 SQL 적용 상태는 DATABASE_STEP11/VERIFICATION을 따른다. 자동 테스트 및 스타일 검사 제외.
 
+다음 단계의 범위·미확정 사항·환경·변경 파일·수동 확인 기준은 [STEP 12 작업 계획](docs/STEP12_PLAN.md)에 정리했다. 계획 승인 전 STEP 12 소스 구현은 시작하지 않는다.
+
 ## 로컬 실행 (PowerShell)
 
 Node 24, Java/JDK 21, Python 3.12가 필요하다. 정확한 의존성은 [DEPENDENCIES](docs/DEPENDENCIES.md)를 참고한다. 서버 두 터미널에 동일한 로컬 내부 토큰을 환경변수로 주입한다. 아래 안내용 문자열을 그대로 사용하지 않고 로컬에서 생성한 값을 사용한다. 토큰을 채팅/로그/스크린샷에 출력하지 않는다.

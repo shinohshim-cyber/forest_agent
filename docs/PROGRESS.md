@@ -151,3 +151,10 @@
 - 요청한17~20시 예보는 각3행200, 신풍동·부곡동1 관측도200이었다. 정성 구간8행의 풍속·강수량은null, 실제ID의 샘플 관측 요청은404였다. 검증 Java 종료/8080 해제. forests2/모델1(DRAFT)/나머지9테이블0 유지, 새 DDL·계정·권한·산림 seed 재실행 없음.
 - 승인 YAML·좌표/후보/매핑 검토 JSON과 ENVIRONMENT_MAPPING_REVIEW·VERIFICATION을 갱신했다. 나머지3곳 독립 좌표는 추가 검색에서도 미확보이며 보간·대체하지 않았다. 수종·운영/위험/미래 대기질과 실제 연구 계산은 미확정/UNAVAILABLE이다. STEP11 전체 완료 및 STEP12 착수로 표시하지 않는다.
 - 자동 테스트/스타일 검사·CI/CD·새 의존성은 추가하지 않았다. .editorconfig/.env/사용자 .gitignore/연구 설정 보존. 승인 범위만 로컬 커밋·비밀값 제외 백업하고 기존 거절에 따라 GitHub push/Drive 업로드는 재시도하지 않는다.
+
+## 2026-12-10 — 환경 연결 변경 저장 및 STEP12 계획 작성
+
+- 이전 승인 범위의 환경 연결·수동 확인 기록19개 파일을 로컬 main의 0b8079243dbf9a0b915ff8bfc420e3bca1be4f60으로 커밋했다. 사용자 .gitignore 변경은 제외했다. 12월9일 실제 기상132/대기2행 검증을 오늘 다시 실행한 결과로 바꾸지 않았다. 새 SQL·API/DB 호출·빌드·환경 변경은 하지 않았다.
+- backups/forest_agent_environment_0b80792.zip과 .manifest.json 생성 완료:314132바이트/240항목/SHA256 a93b6b6c4ff0a075dd47abdcc0ccd0b685c3000ecae81c4895ecfb06fd1c99dd. ZIP의 커밋 주석 일치와 .env/.runtime/빌드·가상환경/백업 디렉터리 제외를 확인했다. GitHub push/Drive 업로드는 이전 사용자 거절에 따라 재시도하지 않았다.
+- 필수 설계·기존 Python 초기 구조/Spring Client·내부 조회·모델/점수 Entity·SQL 인덱스/설정·의존성 기록을 읽고 STEP12_PLAN.md를 작성했다. 계산 엔진/분석 저장·조회/단일 Agent, 충돌·미확정 사항, 예상 파일·환경·수동 시나리오를 제시했다. 실제 Provider 추론·샘플 DB 전체 흐름·연구 운영 승인은 미확인이다.
+- 이번 STEP12 작업은 문서 계획뿐이며 구현 승인 대기다. 모델 읽기 계약/전용 deadline/세션409는 제안이며 임계값·샘플 SQL·운영 모델 승인을 임의 확정하지 않았다. STEP11 남은3곳/수종·운영·위험/미래 대기질도 유지한다. 최종 계획 커밋/백업은 종료 응답과 manifest에 기록한다. STEP13 자동 진행 없음.

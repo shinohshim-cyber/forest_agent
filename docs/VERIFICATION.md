@@ -319,3 +319,17 @@ PDF SHA256은85a5576a670d264f5d9de1845bcee9fee69e2e9113f54b07a8bca04bef32535d이
 |최종 새 연결/종료|17:09:42 KST132/2 유지, 서버Ready=true/port8080Released=true|새 DDL·역할/권한·산림 seed 재실행/자동 수집·화면·계산 없음|
 
 정제 결과는 .runtime/environment-store-check.json에 보관하며 키/요청 인증 URI/토큰·원문 로그/전체 공급원 응답은 제외했다. 감사용 개수·시각·ID와 매핑 근거는 docs/environment_mapping_review.json에 정리했다. 기상/대기 Service와 EnvironmentStore는 변경하지 않았고 기존 INSERT/DO NOTHING/짧은 트랜잭션을 실제 확인했다. 동시 요청 경쟁·상류429/timeout·정정 충돌·현재 신선도 상한 초과/미설정 경계는 이번 실제 호출로 재현하지 않았다. 자동 테스트·스타일 검사·CI/CD·새 의존성 설치 없음.
+
+## 2026-12-10 — 저장 상태 및 STEP12 계획 검토
+
+|직접 확인|결과|범위/한계|
+|---|---|---|
+|작업 규칙·기존 상태|AGENTS/README/PLAN/PROGRESS/DECISIONS와 단계 설계·Python/Spring 기존 파일 읽기|STEP12는 health 기반에서 시작. 소스 구현·Provider 추론은 이번에 하지 않음|
+|환경 변경 저장|19파일을 main/0b8079243dbf9a0b915ff8bfc420e3bca1be4f60으로 로컬 커밋|사용자 .gitignore 제외, 12월9일 검증 기록 보존|
+|보존 파일 해시|.editorconfig 6F5DF5B29B1149EB14E13B8260332EBEEF9E5DC9ED5CB7103B6D6F47EDBDF0C4, .gitignore AD61A990BA79086A7460CE86DAEBFBDD6910FB9B5F13399CCE9F2E3E36673EA7, SQL08 D211B6CB52F2D03463D437EA36B51DC2CAFAA88AC11DECA229954C135CA23248|지정 원본과 일치. .env 내용 출력/수정 없음|
+|환경 소스 ZIP|314132바이트/240항목, SHA256 a93b6b6c4ff0a075dd47abdcc0ccd0b685c3000ecae81c4895ecfb06fd1c99dd|커밋 주석 일치/환경 파일·런타임·빌드·가상환경·백업 디렉터리 제외 확인, DB 덤프/복구 검증 아님|
+|GitHub|origin URL이 지정 저장소와 일치, main 확인|이전 push 거절 유지, 원격 fetch/push 미수행·최신 동기화 미확인|
+|Google Drive|로컬 ZIP/manifest 준비|이전 업로드 거절 유지, 원격 폴더 조회·업로드 미수행/백업 완료 주장 없음|
+|STEP12 계획|STEP12_PLAN.md에 범위/충돌/미확정/환경/예상 파일/수동 확인 계획 작성|모델 조회 경로·세션409 등 제안, 원본 정책 변경·임계값 활성화·샘플 SQL 실행 없음|
+
+오늘 새 API·DB 요청, 소스 빌드, 패키지 설치, 자동 테스트/스타일 검사는 수행하지 않았다. STEP12 계획에 나열한 수동 시나리오는 미실행이며 결과 기록이 아니다. 모델/그래프/분석 저장·전체 UI·실측 정확도·복구는 미확인이다. 계획 문서 저장의 최종 커밋/ZIP 정보는 종료 응답·로컬 manifest에 남긴다.
