@@ -3,6 +3,7 @@ param(
   [ValidateSet('Ai', 'Spring')]
   [string]$Service,
   [string]$EnvFile,
+  [string]$OllamaModel,
   [ValidateSet('bootstrap', 'db')]
   [Alias('Profile')]
   [string]$SpringProfile = 'bootstrap',
@@ -12,6 +13,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PSBoundParameters.ContainsKey('OllamaModel') -and ($Service -ne 'Ai' -or [string]::IsNullOrWhiteSpace($OllamaModel))) {
+  throw 'An explicit Ollama model requires Service Ai and a nonempty model name.'
+}
 $workspacePath = Split-Path -Parent $PSScriptRoot
 $sharedNames = @('INTERNAL_API_TOKEN')
 $aiNames = @('LLM_PROVIDER', 'GROQ_API_KEY', 'GROQ_MODEL', 'OLLAMA_BASE_URL', 'OLLAMA_MODEL', 'SPRING_API_BASE_URL')
@@ -46,11 +50,18 @@ try {
           ($value[0] -eq [char]39 -and $value[-1] -eq [char]39))) {
         $value = $value.Substring(1, $value.Length - 2)
       }
+      # An empty token placeholder must not erase an explicitly injected process token.
+      if ($variableName -eq 'INTERNAL_API_TOKEN' -and [string]::IsNullOrWhiteSpace($value) -and
+          -not [string]::IsNullOrWhiteSpace($env:INTERNAL_API_TOKEN)) { continue }
       Set-TemporaryVariable $variableName $value
     }
   }
   if ([string]::IsNullOrWhiteSpace($env:INTERNAL_API_TOKEN)) {
     throw 'Set the same INTERNAL_API_TOKEN in both server processes. No values printed.'
+  }
+  if ($PSBoundParameters.ContainsKey('OllamaModel')) {
+    if ($env:LLM_PROVIDER -ne 'ollama') { throw 'An explicit Ollama model requires the selected Ollama provider.' }
+    Set-TemporaryVariable 'OLLAMA_MODEL' $OllamaModel
   }
   if ($Service -eq 'Ai') {
     Push-Location (Join-Path $workspacePath 'ai-server')

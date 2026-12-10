@@ -1,0 +1,843 @@
+{
+  "phase": "STEP12_EXPLICIT_MODEL_COMPARISON_AND_SAMPLE_RECOMMENDATION",
+  "dateKst": "2026-12-10",
+  "approval": {
+    "comparisonModel": "gemma4:e2b",
+    "scope": "PROCESS_ONLY_NO_ENV_FILE_CHANGE_NO_DOWNLOAD",
+    "provider": "ollama"
+  },
+  "rawModelOutputStored": false,
+  "defaultModelChanged": false,
+  "gemma2StreamingDiagnostic": {
+    "selectedProvider": "ollama",
+    "selectedModel": "gemma2",
+    "minimalPrompt": false,
+    "schemaGroundedInPrompt": false,
+    "rawOutputStored": false,
+    "promptChars": 632,
+    "schemaChars": 1158,
+    "chunks": 1,
+    "characters": 2,
+    "firstContentSeconds": 39.703,
+    "status": "FAILED",
+    "errorClass": "TimeoutError",
+    "elapsedSeconds": 40.0,
+    "outputCharacters": 2
+  },
+  "payloadComparisonAndInstalledModels": {
+    "manualPayloadComparison": {
+      "oldChars": 269,
+      "newChars": 245,
+      "messageUnchanged": true,
+      "conditionsUnchanged": true,
+      "historyUnchanged": true,
+      "sameLocalDateAndSecond": true,
+      "offsetPreserved": true
+    },
+    "installedModels": [
+      {
+        "name": "gemma4:e2b",
+        "sizeBytes": 4587156505
+      },
+      {
+        "name": "gemma2:latest",
+        "sizeBytes": 5443152417
+      }
+    ],
+    "loadedModels": [
+      {
+        "name": "gemma2:latest",
+        "sizeBytes": 6275958045,
+        "vramBytes": 0,
+        "contextLength": 4096
+      }
+    ],
+    "selectedProvider": "ollama",
+    "selectedModel": "gemma2",
+    "modelsDownloadedOrSwitched": false
+  },
+  "gemma2PayloadOnlyApi": {
+    "startedAt": "2026-12-10T11:44:42.371279+09:00",
+    "finishedAt": "2026-12-10T11:45:50.238761+09:00",
+    "recommendElapsedSeconds": 42.687,
+    "results": [
+      {
+        "name": "existing-sessions",
+        "http": 200,
+        "result": {
+          "total": 7
+        }
+      },
+      {
+        "name": "sample-full-recommend",
+        "http": 200,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2027-07-10",
+            "endDate": "2027-07-10",
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "NO_MATCH",
+          "sessionId": "8",
+          "messageId": "19",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [],
+          "evidenceCount": 0
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-10T02:44:44.038066100Z",
+        "counts": {
+          "agent_execution_logs": 13,
+          "air_quality": 4,
+          "chat_messages": 17,
+          "chat_sessions": 7,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-recommend",
+        "checkedAt": "2026-12-10T02:45:45.717986200Z",
+        "counts": {
+          "agent_execution_logs": 14,
+          "air_quality": 4,
+          "chat_messages": 19,
+          "chat_sessions": 8,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ]
+  },
+  "gemma2SeparateIntentInspection": {
+    "selectedProvider": "ollama",
+    "selectedModel": "gemma2",
+    "rawOutputStored": false,
+    "productionServiceUsed": true,
+    "status": "VALIDATED",
+    "extraction": {
+      "intent": "SEARCH_FOREST",
+      "conditions": {
+        "profile": "PHYTONCIDE"
+      },
+      "explicitFields": [
+        "profile"
+      ],
+      "forestQuery": "null"
+    },
+    "elapsedSeconds": 33.937
+  },
+  "manualQueryContract": {
+    "manualContractObservations": [
+      {
+        "case": "json-null",
+        "result": "ACCEPTED",
+        "canonicalQuery": ""
+      },
+      {
+        "case": "explicit-name",
+        "result": "ACCEPTED",
+        "canonicalQuery": "광교산"
+      },
+      {
+        "case": "historical-name",
+        "result": "ACCEPTED",
+        "canonicalQuery": "광교산"
+      },
+      {
+        "case": "literal-null-not-mentioned",
+        "result": "REJECTED"
+      },
+      {
+        "case": "invented-name",
+        "result": "REJECTED"
+      }
+    ],
+    "llmCalled": false,
+    "databaseCalled": false
+  },
+  "gemma2NullableQueryApi": {
+    "startedAt": "2026-12-10T11:47:48.064114+09:00",
+    "finishedAt": "2026-12-10T11:48:52.530411+09:00",
+    "recommendElapsedSeconds": 42.157,
+    "results": [
+      {
+        "name": "existing-sessions",
+        "http": 200,
+        "result": {
+          "total": 8
+        }
+      },
+      {
+        "name": "sample-full-recommend",
+        "http": 200,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "CLARIFICATION",
+          "sessionId": "9",
+          "messageId": "21",
+          "missingFields": [
+            "startDate"
+          ],
+          "warnings": [],
+          "recommendations": [],
+          "evidenceCount": 0
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-10T02:47:49.492601800Z",
+        "counts": {
+          "agent_execution_logs": 14,
+          "air_quality": 4,
+          "chat_messages": 19,
+          "chat_sessions": 8,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-recommend",
+        "checkedAt": "2026-12-10T02:48:48.028212200Z",
+        "counts": {
+          "agent_execution_logs": 15,
+          "air_quality": 4,
+          "chat_messages": 21,
+          "chat_sessions": 9,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ]
+  },
+  "e2bBeforeRepairChange": {
+    "startedAt": "2026-12-10T11:50:10.192875+09:00",
+    "finishedAt": "2026-12-10T11:52:05.282643+09:00",
+    "recommendElapsedSeconds": 41.438,
+    "results": [
+      {
+        "name": "existing-sessions",
+        "http": 200,
+        "result": {
+          "total": 9
+        }
+      },
+      {
+        "name": "e2b-sample-full-recommend",
+        "http": 504,
+        "result": {
+          "code": "LLM_TIMEOUT"
+        }
+      },
+      {
+        "name": "clean-conditions-set",
+        "http": 502,
+        "result": {
+          "code": "LLM_OUTPUT_INVALID"
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-10T02:50:14.579686600Z",
+        "counts": {
+          "agent_execution_logs": 15,
+          "air_quality": 4,
+          "chat_messages": 21,
+          "chat_sessions": 9,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-clean-conditions",
+        "checkedAt": "2026-12-10T02:52:00.780006200Z",
+        "counts": {
+          "agent_execution_logs": 17,
+          "air_quality": 4,
+          "chat_messages": 23,
+          "chat_sessions": 11,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ]
+  },
+  "e2bWarmSdkDiagnostic": {
+    "selectedProvider": "ollama",
+    "selectedModel": "gemma4:e2b",
+    "minimalPrompt": false,
+    "schemaGroundedInPrompt": false,
+    "rawOutputStored": false,
+    "promptChars": 678,
+    "schemaChars": 1191,
+    "chunks": 68,
+    "characters": 179,
+    "firstContentSeconds": 2.031,
+    "firstValidObjectSeconds": 6.031,
+    "done_reason": "stop",
+    "load_duration": 20987200,
+    "prompt_eval_count": 236,
+    "prompt_eval_duration": 1374800000,
+    "eval_count": 68,
+    "eval_duration": 3982462000,
+    "status": "VALIDATED",
+    "intent": "SEARCH_FOREST",
+    "explicitFields": [
+      "departureArea",
+      "maxTravelMinutes"
+    ],
+    "conditions": {
+      "departureArea": "수원",
+      "maxTravelMinutes": 60
+    },
+    "elapsedSeconds": 6.031,
+    "outputCharacters": 179
+  },
+  "e2bFinalApi": {
+    "startedAt": "2026-12-10T11:54:27.162543+09:00",
+    "finishedAt": "2026-12-10T11:55:19.731923+09:00",
+    "recommendElapsedSeconds": 8.859,
+    "results": [
+      {
+        "name": "existing-sessions",
+        "http": 200,
+        "result": {
+          "total": 11
+        }
+      },
+      {
+        "name": "e2b-sample-full-recommend",
+        "http": 200,
+        "result": {
+          "intent": "RECOMMEND_FOREST",
+          "conditions": {
+            "departureArea": null,
+            "startDate": "2027-07-10",
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": null,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "PHYTONCIDE"
+          },
+          "status": "PARTIAL",
+          "sessionId": "12",
+          "messageId": "25",
+          "missingFields": [],
+          "warnings": [],
+          "recommendations": [
+            {
+              "rank": 1,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T12:00:00+09:00",
+              "phytoncideId": "5",
+              "weatherId": "900103",
+              "concentrationNgSm3": 868.32543115,
+              "phytoncideScore": 57.88836207666667,
+              "calculatedAt": "2026-12-10T01:57:22.963164Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "8",
+              "visitScore": null,
+              "visitStatus": "UNAVAILABLE",
+              "safetyStatus": "UNKNOWN",
+              "travelStatus": "UNAVAILABLE"
+            },
+            {
+              "rank": 2,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T11:00:00+09:00",
+              "phytoncideId": "4",
+              "weatherId": "900102",
+              "concentrationNgSm3": 844.5595956,
+              "phytoncideScore": 56.30397304,
+              "calculatedAt": "2026-12-10T01:57:22.799732Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "7",
+              "visitScore": null,
+              "visitStatus": "UNAVAILABLE",
+              "safetyStatus": "UNKNOWN",
+              "travelStatus": "UNAVAILABLE"
+            },
+            {
+              "rank": 3,
+              "forestId": "900001",
+              "startAtKst": "2027-07-10T10:00:00+09:00",
+              "phytoncideId": "3",
+              "weatherId": "900101",
+              "concentrationNgSm3": 820.79376005,
+              "phytoncideScore": 54.71958400333333,
+              "calculatedAt": "2026-12-10T01:57:18.974973Z",
+              "modelStatus": "DRAFT",
+              "isSample": true,
+              "visitId": "6",
+              "visitScore": null,
+              "visitStatus": "UNAVAILABLE",
+              "safetyStatus": "UNKNOWN",
+              "travelStatus": "UNAVAILABLE"
+            }
+          ],
+          "evidenceCount": 1
+        }
+      },
+      {
+        "name": "clean-conditions-set",
+        "http": 200,
+        "result": {
+          "intent": "UPDATE_PLAN",
+          "conditions": {
+            "departureArea": "수원",
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": 60,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "BALANCED"
+          },
+          "status": "CLARIFICATION",
+          "sessionId": "13",
+          "messageId": "27",
+          "missingFields": [
+            "departureAreaAndTransportType"
+          ],
+          "warnings": [],
+          "recommendations": [],
+          "evidenceCount": 0
+        }
+      },
+      {
+        "name": "clean-conditions-change",
+        "http": 200,
+        "result": {
+          "intent": "UPDATE_PLAN",
+          "conditions": {
+            "departureArea": "안산",
+            "startDate": null,
+            "endDate": null,
+            "transportType": null,
+            "maxTravelMinutes": 60,
+            "preferredTime": null,
+            "avoidRain": null,
+            "profile": "BALANCED"
+          },
+          "status": "CLARIFICATION",
+          "sessionId": "13",
+          "messageId": "29",
+          "missingFields": [
+            "departureAreaAndTransportType"
+          ],
+          "warnings": [],
+          "recommendations": [],
+          "evidenceCount": 0
+        }
+      },
+      {
+        "name": "clean-messages-read",
+        "http": 200,
+        "result": {
+          "total": 4,
+          "messages": [
+            {
+              "id": "26",
+              "role": "USER",
+              "conditions": null
+            },
+            {
+              "id": "27",
+              "role": "ASSISTANT",
+              "conditions": {
+                "endDate": null,
+                "profile": "BALANCED",
+                "avoidRain": null,
+                "startDate": null,
+                "departureArea": "수원",
+                "preferredTime": null,
+                "transportType": null,
+                "maxTravelMinutes": 60
+              }
+            },
+            {
+              "id": "28",
+              "role": "USER",
+              "conditions": null
+            },
+            {
+              "id": "29",
+              "role": "ASSISTANT",
+              "conditions": {
+                "endDate": null,
+                "profile": "BALANCED",
+                "avoidRain": null,
+                "startDate": null,
+                "departureArea": "안산",
+                "preferredTime": null,
+                "transportType": null,
+                "maxTravelMinutes": 60
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-10T02:54:31.598973700Z",
+        "counts": {
+          "agent_execution_logs": 17,
+          "air_quality": 4,
+          "chat_messages": 23,
+          "chat_sessions": 11,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-clean-conditions",
+        "checkedAt": "2026-12-10T02:55:15.307134600Z",
+        "counts": {
+          "agent_execution_logs": 20,
+          "air_quality": 4,
+          "chat_messages": 29,
+          "chat_sessions": 13,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 8000,
+        "released": true
+      }
+    ]
+  },
+  "finalReadOnlyAudit": {
+    "checkedAt": "2026-12-10T05:04:06.930388100Z",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "phytoncide": [
+      {
+        "status": "AVAILABLE",
+        "model_version": "research-2021-v1",
+        "is_sample": true,
+        "row_count": 3,
+        "scored_rows": 3,
+        "concentration_rows": 3
+      },
+      {
+        "status": "UNAVAILABLE",
+        "model_version": "research-2021-v1",
+        "is_sample": false,
+        "row_count": 2,
+        "scored_rows": 0,
+        "concentration_rows": 0
+      }
+    ],
+    "visitScores": [
+      {
+        "status": "UNAVAILABLE",
+        "model_version": "visit-v1",
+        "is_sample": false,
+        "row_count": 2,
+        "scored_rows": 0
+      },
+      {
+        "status": "UNAVAILABLE",
+        "model_version": "visit-v1",
+        "is_sample": true,
+        "row_count": 6,
+        "scored_rows": 0
+      }
+    ],
+    "sampleCalculations": [
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "weather_id": "900101",
+        "valid_at": "2027-07-10 10:00:00+09",
+        "status": "AVAILABLE",
+        "concentration_ng_sm3": "820.793760",
+        "score": "54.72",
+        "species_version": "step12-sample-v1",
+        "model_version": "research-2021-v1",
+        "raw_concentration_ng_sm3": "820.793760050"
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "weather_id": "900102",
+        "valid_at": "2027-07-10 11:00:00+09",
+        "status": "AVAILABLE",
+        "concentration_ng_sm3": "844.559596",
+        "score": "56.30",
+        "species_version": "step12-sample-v1",
+        "model_version": "research-2021-v1",
+        "raw_concentration_ng_sm3": "844.559595600"
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "weather_id": "900103",
+        "valid_at": "2027-07-10 12:00:00+09",
+        "status": "AVAILABLE",
+        "concentration_ng_sm3": "868.325431",
+        "score": "57.89",
+        "species_version": "step12-sample-v1",
+        "model_version": "research-2021-v1",
+        "raw_concentration_ng_sm3": "868.325431150"
+      }
+    ],
+    "visitProfiles": [
+      {
+        "profile": "BALANCED",
+        "is_sample": false,
+        "status": "UNAVAILABLE",
+        "row_count": 2,
+        "scored_rows": 0
+      },
+      {
+        "profile": "BALANCED",
+        "is_sample": true,
+        "status": "UNAVAILABLE",
+        "row_count": 3,
+        "scored_rows": 0
+      },
+      {
+        "profile": "PHYTONCIDE",
+        "is_sample": true,
+        "status": "UNAVAILABLE",
+        "row_count": 3,
+        "scored_rows": 0
+      }
+    ],
+    "sessions": [
+      {
+        "is_sample": false,
+        "row_count": 7
+      },
+      {
+        "is_sample": true,
+        "row_count": 6
+      }
+    ],
+    "messages": [
+      {
+        "role": "ASSISTANT",
+        "row_count": 9
+      },
+      {
+        "role": "USER",
+        "row_count": 20
+      }
+    ],
+    "executionLogs": [
+      {
+        "status": "FAILED",
+        "provider": null,
+        "model_name": null,
+        "error_code": "AI_REQUEST_FAILED",
+        "row_count": 1
+      },
+      {
+        "status": "FAILED",
+        "provider": null,
+        "model_name": null,
+        "error_code": "LLM_OUTPUT_INVALID",
+        "row_count": 1
+      },
+      {
+        "status": "FAILED",
+        "provider": null,
+        "model_name": null,
+        "error_code": "LLM_TIMEOUT",
+        "row_count": 9
+      },
+      {
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma2",
+        "error_code": null,
+        "row_count": 6
+      },
+      {
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma4:e2b",
+        "error_code": null,
+        "row_count": 3
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "launcher": {
+    "startedAt": "2026-12-10T14:05:48.929036+09:00",
+    "results": [],
+    "greeting": {
+      "http": 200,
+      "provider": "ollama",
+      "model": "gemma4:e2b",
+      "intent": "GENERAL_CHAT",
+      "status": "ANSWERED",
+      "code": null
+    },
+    "cleanup": [
+      {
+        "port": 8000,
+        "released": true
+      }
+    ],
+    "finishedAt": "2026-12-10T14:06:30.159406+09:00"
+  },
+  "launcherNegativeChecks": {
+    "springModelOverride": "REJECTED_BEFORE_START",
+    "missingInternalToken": "REJECTED_BEFORE_START"
+  },
+  "limitations": [
+    "Single final successful full recommendation; not a repeat or cold-start latency guarantee.",
+    "Earlier e2b first request timed out and one condition-setting request failed validation; no cause attributed conclusively.",
+    "Nullable forest query fixes a separately observed literal-null output; the original NO_MATCH call did not record its query.",
+    "Successful result is a synthetic sample conditional comparison, not a live-data or safety recommendation.",
+    "Default .env model remains gemma2; adopting another default model is not included in comparison approval.",
+    "Groq, other phrasings, long history, relative dates and broad regression are unverified with this final prompt.",
+    "No changes to schema, accounts, permissions, research configuration, seed data, plans or notifications."
+  ]
+}

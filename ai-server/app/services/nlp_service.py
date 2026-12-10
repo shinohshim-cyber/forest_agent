@@ -12,7 +12,15 @@ from app.schemas.agent_schema import AgentInput, Intent, IntentOutput
 
 
 def validate_extraction(parsed: IntentOutput, value: AgentInput) -> Intent:
-    result = Intent.model_validate(parsed.model_dump(by_alias=True, exclude_unset=True))
+    fields = parsed.model_dump(by_alias=True, exclude_unset=True)
+    if parsed.forest_query is None:
+        fields["forestQuery"] = ""
+    result = Intent.model_validate(fields)
+    if result.forest_query:
+        query = "".join(result.forest_query.casefold().split())
+        sources = [value.message] + [row.content for row in value.history]
+        if not query or not any(query in "".join(source.casefold().split()) for source in sources):
+            raise ValueError("Forest query must occur in the message or history")
     message = value.message.casefold()
     if "profile" in result.explicit_fields:
         words = {"BALANCED": ("균형", "밸런스", "balanced"), "PHYTONCIDE": ("피톤치드", "phytoncide"),
@@ -25,26 +33,38 @@ def validate_extraction(parsed: IntentOutput, value: AgentInput) -> Intent:
     return result
 
 
-async def extract_intent(value: AgentInput, budget: Budget) -> Intent:
-    model = create_model(get_settings())
-    payload = {"message": value.message, "now": value.now.isoformat(),
+def intent_payload(value: AgentInput) -> str:
+    payload = {"message": value.message, "now": value.now.isoformat(timespec="seconds"),
                "priorConditions": value.conditions.model_dump(mode="json", by_alias=True, exclude_none=True, exclude_defaults=True)}
     if value.history:
         payload["history"] = [row.model_dump(by_alias=True) for row in value.history]
-    messages = [("system", INTENT_PROMPT), ("human", json.dumps(payload, ensure_ascii=False))]
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
+async def extract_intent(value: AgentInput, budget: Budget) -> Intent:
+    model = create_model(get_settings())
+    messages = [("system", INTENT_PROMPT), ("human", intent_payload(value))]
+    plain_json = False
     for attempt in range(2):
         try:
             async with asyncio.timeout(min(45, budget.remaining())):
-                if attempt == 0:
-                    parsed = await model.with_structured_output(IntentOutput).ainvoke(messages, config={"callbacks": []})
+                request_messages = messages
+                if attempt == 1:
+                    request_messages = messages + [("system", "Return valid JSON only matching this schema: "
+                        + json.dumps(IntentOutput.model_json_schema(), separators=(",", ":"))
+                        + " Only explicit current changes. Do not invent a profile. List requests are SEARCH_FOREST. No forest name means forestQuery=null.")]
+                if not plain_json:
+                    parsed = await model.with_structured_output(IntentOutput).ainvoke(request_messages, config={"callbacks": []})
                     return validate_extraction(IntentOutput.model_validate(parsed), value)
-                repaired = await model.ainvoke(messages + [("system", "Return valid JSON only matching this schema: "
-                                                            + json.dumps(IntentOutput.model_json_schema())
-                                                            + " Only explicit current changes. Do not invent a profile. List requests are SEARCH_FOREST.")], config={"callbacks": []})
+                repaired = await model.ainvoke(request_messages, config={"callbacks": []})
                 if not isinstance(repaired.content, str):
                     raise ValueError("Text JSON required")
                 return validate_extraction(IntentOutput.model_validate_json(repaired.content), value)
-        except (ValidationError, ValueError, NotImplementedError):
+        except NotImplementedError:
+            if attempt == 1:
+                raise ServiceFailure("LLM_OUTPUT_INVALID", 502) from None
+            plain_json = True
+        except (ValidationError, ValueError):
             if attempt == 1:
                 raise ServiceFailure("LLM_OUTPUT_INVALID", 502) from None
         except (TimeoutError, asyncio.TimeoutError, httpx.TimeoutException):
@@ -52,6 +72,7 @@ async def extract_intent(value: AgentInput, budget: Budget) -> Intent:
         except Exception as error:
             status = getattr(error, "status_code", None)
             if status in {400, 422} and attempt == 0:
+                plain_json = True
                 continue  # Provider may not support structured output; one validated JSON attempt only.
             if status in {401, 403}:
                 raise ServiceFailure("LLM_AUTH_FAILED", 502) from None

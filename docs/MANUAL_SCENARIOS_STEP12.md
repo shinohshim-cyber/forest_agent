@@ -17,3 +17,7 @@
 후속 읽기 확인: `./scripts/Invoke-DbConnectivity.ps1`은 고정 주소의 DNS/TCP만 확인하며 자격증명/SQL/DB 프로토콜을 보내지 않는다. `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectStep12`는 새 read-only 트랜잭션으로 분석·메시지/세션·실행 상태 개수·FK/모드 불일치·금지 키 존재 여부를 확인한다. 미승인 [샘플 등록 SQL](SAMPLE_DATA_STEP12_REVIEW.md)은 이 도구로 실행할 수 없다.
 
 2026-12-10 다중 턴 확인 기록: 실제 Spring `/api/ai/chat`에 새 실제 모드 세션으로 `출발지는 수원이고 최대 이동시간은 60분으로 설정해주세요`를 보낸 뒤 반환된 sessionId로 `출발지만 안산으로 변경해주세요`를 보냈다. 두 응답200/CLARIFICATION, 최대60분 유지·출발지만 변경 및 messages 조회4건을 확인했다. 일정 변경은0건이다. 같은 프롬프트의 샘플 `/api/ai/recommend`는504 LLM_TIMEOUT이므로 전체 추천 성공으로 해석하지 않는다. 새 프롬프트의 목록/상대 날짜/삽입 명령·장기 이력 회귀는 미확인이다. 상세 결과는 [지연 확인 JSON](step12_ollama_verification.json)을 따른다.
+
+2026-12-10 명시 승인 비교: 양쪽 프로세스에 같은 내부 토큰을 주입하고 Ai 명령에 `-OllamaModel gemma4:e2b`를 추가한다. Spring은 `-SpringProfile db -SslMode disable`로 지정 DB를 사용한다. 공공 API 키/실제 환경 신선도 설정 없이 승인된 샘플만 조회할 수 있다. 실제/샘플 시연을 섞지 않고 SQL09는 재실행하지 않는다. 이 옵션은 .env를 수정하지 않으며 기본 모델 채택과 구분한다.
+
+`POST /api/ai/recommend`에 `{ "message": "2027-07-10 피톤치드를 우선해서 추천해주세요", "isSample": true }`를 전달했다. 최종1회200/PARTIAL·8.859초, ID900001의12→11→10시KST 참고3개를 반환했고 Spring 재검증 후 기존 피톤치드ID5/4/3·방문ID8/7/6을 재사용했다. 종합 점수null/안전UNKNOWN이며 실제 안전 추천이 아니다. 이어 새 실제 모드 세션의 수원/60분→출발지만 안산 변경200과4메시지 저장을 확인했다. [추천 비교 기록](step12_recommendation_verification.json)에 초기 실패·제한도 함께 보존했다. 첫 실행이나 다른 표현의 성공을 보장하지 않는다.

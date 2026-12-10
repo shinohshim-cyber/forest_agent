@@ -30,7 +30,7 @@ class IntentOutput(ApiModel):
     conditions: dict[str, str | int | bool | None] = Field(max_length=8, description="Only current explicit changes; otherwise {}.")
     explicit_fields: list[ConditionKey] = Field(max_length=8)
     missing_fields: list[str] = Field(default_factory=list, max_length=10)
-    forest_query: str = Field(default="", max_length=100)
+    forest_query: str | None = Field(default=None, max_length=100)
 
 
 class Intent(ApiModel):

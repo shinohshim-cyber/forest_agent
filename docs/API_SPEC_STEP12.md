@@ -59,3 +59,11 @@ ReplanInput={plan,evaluation,candidates(최대10)}. 후보={forestId,startAt,end
 ## 현재 검증 한계
 
 기능 구현과 실제 검증은 구분한다. 현재 결과는 VERIFICATION.md 최신 절을 따른다. Cloudtype 연결 실패 시 DB 분석 저장/세션·이력·중복 저장 성공을 주장하지 않는다. Provider 설정 여부는 추론 성공 보장이 아니다. 현재 등록 장소의 수종 결측·DRAFT·위험/운영 미확인·미래 대기질 없음 정책을 유지한다.
+
+## 2026-12-10 — NLP 출력 보정·명시 모델 비교
+
+LLM 전용 IntentOutput의 forestQuery는 문자열 또는JSON null/생략이다. 이름 없음은 canonical Intent의 빈 문자열로 변환하며, 문자열 검색어는 현재 메시지 또는 제공된 최근10개 이력에 공백/대소문자 정규화 후 실제 포함돼야 한다. 문자열 "null"을 임의로 빈 값으로 바꾸거나 없는 이름을 생성해 검색하지 않는다. 포함 여부만으로 장소명 의미가 검증되는 것은 아니다. 전체 Conditions/explicitFields·미언급 프로필/출발지 검증은 유지한다.
+
+LLM 요청은 동일한 message/priorConditions/history를 공백 없는 JSON으로 전달하고 now의 소수 초만 제거한다. 날짜/초·offset과 이력 개수는 유지한다. 검증 실패 후1회 보정에도 지원되는 구조화 출력 제약을 유지한다. NotImplementedError 또는 첫400/422일 때만 같은 Provider의 일반 JSON 보정으로 전환한다. 최대2회/각45초·잔여100초 및 Ollama40초 읽기 한도는 유지하며 실패를 성공값으로 대체하지 않는다.
+
+Invoke-Step12Server의 선택적 `-OllamaModel`은 Service Ai/LLM_PROVIDER=ollama에서만 EnvFile 이후 프로세스 변수에 명시 적용한다. 미지정 시 기존 선택을 유지하며 .env/기본 모델·Provider를 변경하거나 다운로드하지 않는다. 빈 내부 토큰 파일 항목은 유효한 프로세스 토큰을 지우지 않는다. 둘 다 없으면 기존 필수 토큰 검사로 거부한다. 정상 종료 시 이전 프로세스 환경 복원 경계를 유지한다.

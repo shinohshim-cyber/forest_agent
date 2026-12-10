@@ -1,5 +1,5 @@
 # Forest Agent — Harness v1.4
-연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP10 실행 기반/STEP11 실제2곳·환경 연결, STEP12 계산·분석/대화 API·단일 Agent를 구현했다. 승인된 가상 샘플1곳/원천7행을 별도 등록했고 샘플 AVAILABLE 저장·재사용/프로필 분리와 실제 DRAFT 차단을 확인했다. Ollama 프롬프트 보완 후 두 턴의 조건 유지·변경/저장을 확인했으며 전체 추천 시간 초과와 반복 안정성은 남아 있다. 지도·추천·일정 화면과 남은 데이터 연결은 후속 작업이다.
+연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP10 실행 기반/STEP11 실제2곳·환경 연결, STEP12 계산·분석/대화 API·단일 Agent를 구현했다. 승인된 가상 샘플1곳/원천7행을 별도 등록했고 샘플 AVAILABLE 저장·재사용/프로필 분리와 실제 DRAFT 차단을 확인했다. 명시 승인한 gemma4:e2b 비교에서 전체 샘플 참고 비교3개와 두 턴 조건 유지·변경/저장을 확인했다. 기본 gemma2의 추출·지연 문제, 콜드 스타트·반복 안정성과 기본 모델 확정은 남아 있다. 지도·추천·일정 화면과 남은 데이터 연결은 후속 작업이다.
 ## 시작
 작업 전 AGENTS.md, docs/PLAN.md, PROGRESS.md, DECISIONS.md를 읽고 단계 승인을 받는다. 기존 파일을 무조건 덮어쓰지 않는다. Spring/Python은 .env를 자동으로 읽지 않는다. 루트 .env.example은 사용자 변경으로 삭제됐으며 재생성하지 않는다. 비밀값은 환경변수로 주입하고 GitHub/Drive/로그에 기록하지 않는다.
 ## 저장소
@@ -11,6 +11,8 @@ Drive: https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z
 승인된 범위·미확정 사항·환경·변경 파일은 [STEP12 작업 계획](docs/STEP12_PLAN.md), 구현 계약은 [STEP12 API](docs/API_SPEC_STEP12.md), 직접 실행 절차는 [수동 확인 안내](docs/MANUAL_SCENARIOS_STEP12.md)에 정리했다. 연구 모델은 운영 범위 미검증으로 실제 계산 UNAVAILABLE, 미래 대기질이 없으면 종합 점수null이다. 샘플 계산 성공을 실제 추천/건강·안전 검증으로 표시하지 않는다.
 
 STEP12 서버는 루트에서 `./scripts/Invoke-Step12Server.ps1 -Service Ai -EnvFile .env`, 다른 터미널에서 `./scripts/Invoke-Step12Server.ps1 -Service Spring -EnvFile .env -SpringProfile bootstrap`으로 명시 주입할 수 있다. 같은 INTERNAL_API_TOKEN이 필요하며 도구가 비밀값을 생성/출력하거나 .env를 수정하지 않는다. DB 연결이 가능한 경우에만 `-SpringProfile db -SslMode disable -EnvironmentReferencePolicy`로 승인된 개인 시연용 설정을 선택한다. 종료 시 프로세스 환경을 복원한다.
+
+승인된 모델 비교는 Ai 명령에 `-OllamaModel gemma4:e2b`를 명시해 재현한다. 선택된 Provider가 ollama일 때만 EnvFile의 모델보다 우선해 해당 프로세스에 적용하며 다운로드/자동 전환·기본 모델 채택은 수행하지 않는다. `.env`의 내부 토큰이 공란이면 이미 주입한 프로세스 토큰을 유지하고, 양쪽 모두 없으면 기동을 거부한다. 두 서버에 동일 토큰을 제공한다. [비교 결과](docs/step12_recommendation_verification.json)의8.859초는 최종 수동1회 관측이며 첫 실행/응답시간 보장이 아니다.
 
 연결 문제는 `./scripts/Invoke-DbConnectivity.ps1`로 자격증명 없는 DNS/TCP 점검, 저장 결과는 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectStep12`로 읽기 전용 개수/상태/FK 점검을 할 수 있다. [샘플7행 등록 기록](docs/SAMPLE_DATA_STEP12_REVIEW.md)은 승인 후 적용 완료다. SQL09/ApplyApprovedSample은 재실행하지 않는다. 현재 샘플 확인은 같은 읽기 도구의 `-InspectSample`을 사용한다. 가상 입력/고정2027-07-10 시각과 실제 정보를 구분한다.
 

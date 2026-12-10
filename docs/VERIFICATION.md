@@ -458,3 +458,35 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 정제한 증거는 [step12_ollama_verification.json](step12_ollama_verification.json)에 있다. 실제 도시/조건 스칼라·집계/오류 필드명만 담고 원문 메시지/SDK 출력/비밀값/추론은 제외했다. `.runtime` 진단·실행 도구는 백업/커밋에서 제외한다. 공식 [Ollama Chat API](https://docs.ollama.com/api/chat)의 스트리밍/처리 구간 지표를 참조했으며, 전후 숫자는 같은 실행의 짝지은 성능 벤치마크가 아니다.
 
 새 프롬프트의 목록/상대 날짜·삽입 명령/장기 이력 회귀와 전체 추천 반복 안정성은 미확인이다. STEP12 전체 완료/STEP13 착수 아님. 모델/Provider·예산 변경은 별도 결정이 필요하다. GitHub 원격 주소만 기존 저장소와 일치 확인했으며 원격 최신 동기화/Drive 업로드는 기존 사용자 거절에 따라 재시도하지 않는다. 최종 커밋과 비밀값 제외 소스 ZIP/manifest는 종료 응답에 기록한다.
+
+## 2026-12-10 — 승인된 gemma4:e2b 비교·자연어 샘플 참고 추천
+
+사용자가 설치된 gemma4:e2b를 검증 프로세스에서만 선택하는 비교를 명시 승인했다. 기본 .env의 gemma2/Provider·시간 한도·연구/방문 정책은 변경하지 않았다. 최종 성공과 앞선 실패는 아래처럼 구분한다. 근거는 [step12_recommendation_verification.json](step12_recommendation_verification.json)이며 원문 모델 출력·숨은 추론/비밀값은 포함하지 않는다.
+
+|직접 확인|실제 결과|한계|
+|---|---|---|
+|gemma2 SDK|첫 출력39.703초/2문자,40초 제한 실패|첫 출력 지연 원인 단정 불가. 모델 원문 저장 없음|
+|환경 관측|RAM15.92GiB/여유4.28GiB, CPU54%/4코어·8스레드. 당시 로딩 gemma2 VRAM0/context4096|단일 관측이며 CPU/메모리만으로 인과 확정 불가. 사용자 프로세스 종료/서버 설정 변경 없음|
+|요청 직렬화 수동 비교|269→245자, message/conditions/history·날짜/초/offset 유지|실제 의미 필드 불변, 소수 초만 절삭. 수동 예시의 문자 수이며 처리시간 개선 인과 증명 아님|
+|gemma2 payload-only API|42.687초/200 NO_MATCH/날짜·PHYTONCIDE 추출|추천 후보/근거0. 성공 추천으로 세지 않음|
+|별도 NLP 추출|33.937초/검증 스키마/SEARCH_FOREST·profile만·forestQuery="null"|다른 요청 관측이다. 원래 NO_MATCH 검색어 직접 추적 아님. recommend endpoint의 의도 고정은 유지|
+|검색어 계약 수동 확인|JSON null→빈 문자열, 현재/이력의 광교산 수용. 미언급 문자열null/없는산 거부|문자열 포함 검사만으로 모든 명사의 의미/안전 검증을 보장하지 않음. LLM 호출 없는 계약 확인|
+|gemma2 nullable-query API|42.157초/200 CLARIFICATION/startDate 결측|전체 추천 도달 실패. 빈 날짜를 임의로 만들어 채우지 않음|
+|초기 e2b API 비교|추천504 LLM_TIMEOUT, 조건 설정502 LLM_OUTPUT_INVALID|설정 실패로 sessionId가 없어 후속 변경 요청은 미실행. 로딩 비용만의 문제로 단정하지 않음|
+|별도 로딩 후 e2b SDK|첫 출력2.031초/JSON 검증6.031초. 수원·60분/명시 필드 검증, SEARCH_FOREST 오분류|SDK와 실제 LangChain API는 별도 실행. 스키마 통과만으로 의미상 성공 아님|
+|보정 경로 수정|검증 실패 보정1회에도 같은 구조화 schema 유지. 첫NotImplemented/400·422만 같은 Provider 일반JSON|최대2회·45초/잔여100초·Ollama40초 유지. 미지원 Provider 분기는 실제 미재현|
+|최종 실제 전체 추천|11:54~11:55 KST,8.859초/200 PARTIAL/session12/message25,2027-07-10·PHYTONCIDE/근거1곳·참고3개|고정 가상 샘플. 미래 방문 대기질/운영/위험·이동 확인 없음. 마지막1회 성공이며 첫 실행/반복 지연 보장 아님|
+|정렬·저장 재사용|ID900001의12→11→10시KST. 분석ID5/4/3,농도868.32543115/844.5595956/820.79376005·기존 calculatedAt 유지. 방문ID8/7/6|Spring 재검증/같은 입력 재사용. 종합 점수null·안전UNKNOWN·이동UNAVAILABLE·DRAFT샘플 허용 유지|
+|최종 두 턴|session13:수원/60분 설정→출발지만 안산 변경, 둘 다200 UPDATE_PLAN/CLARIFICATION·60분/BALANCED 유지|교통수단 결측 질문. 일정 실제 변경 없음|
+|저장 조회|session13/messages200/4건(USER26/ASSISTANT27/USER28/ASSISTANT29), metadata 조건 일치|장기 이력·다른 조건/상대 날짜 회귀는 이번 미확인|
+|DB 증감|이 작업 시작7세션/17메시지/13로그→최종13/29/20. forests3/species2/weather207/air4/model1/indices5/visit_scores8 유지|일정·제안·알림각0. seed SQL/권한/스키마/모델·실제 원천 변경 없음|
+|최종 읽기 감사|14:04:06 KST READ ONLY on. 샘플AVAILABLE3/실제UNAVAILABLE2·방문8모두null, FK·모드 불일치0·금지 최상위 키0·RUNNING0|금지 키 검사로 모든 문자열 의미/안전 입증 불가|
+|실행 로그|SUCCESS9(gemma2=6/e2b=3),FAILED11(기존 일반1+출력검증1+시간초과9)|SUCCESS에는 과거 오분류·NO_MATCH/CLARIFICATION 포함.9건 전체를 추천 성공이라 하지 않음|
+|실행기 첫 확인|공란 파일 토큰이 프로세스 토큰을 덮어써 기동 중단|비밀값/파일 변경 없이 공란 처리 보완. 처음 기동 성공으로 기록하지 않음|
+|실행기 최종 확인|14:05~14:06 KST -OllamaModel gemma4:e2b 기동·인사200 GENERAL_CHAT/ANSWERED,provider/model 일치|인사 요청 포함 전체 실행 구간41.23초는 단일 API 지연 측정 아님. -EnvFile 공란 토큰보다 프로세스 토큰 유지|
+|기동 거부|Service Spring 모델 옵션 거부, 프로세스/파일 모두 토큰 없음 거부|일반 종료의 환경 복원 분기 전체를 수동 확인한 것은 아님|
+|종료·보존|각 비교8000/8080 해제·실행기8000 해제, 사용자 Ollama 유지. .editorconfig/.gitignore/연구 YAML 해시 유지|.env/default model 수정·다운로드/Provider 전환 없음. 자동 테스트·스타일 검사·새 의존성/Java 빌드 없음|
+
+최종 프롬프트는 날짜·조건 변경 의도와 forestQuery null을 명확히 했다. [Ollama 구조화 출력 안내](https://docs.ollama.com/capabilities/structured-outputs)의 format schema/검증 방식과 [gemma4:e2b 공식 모델 안내](https://ollama.com/library/gemma4:e2b)를 확인했으나 특정 하드웨어의 성능 보장은 아니다. 변경을 묶어 확인한 결과이므로 모델/보정/프롬프트 각각의 효과를 분리한 벤치마크로 주장하지 않는다.
+
+미결은 기본 모델의 명시 선택, 콜드 스타트·반복 안정성, 최종 프롬프트의 다른 한국어 표현/상대 날짜·장기 이력·삽입 명령/실제 데이터 추천이다. Groq는 미실행이며 실제 연구 모델/수종·운영·위험·미래 대기질 미결은 유지한다. STEP12 전체 완료/STEP13 착수 아님. GitHub 원격 주소와 로컬 상태만 확인하고, 기존 거절에 따라 push/Drive 업로드를 재시도하지 않는다. 로컬 커밋/비밀값 제외 ZIP·manifest는 종료 응답에 기록한다.
