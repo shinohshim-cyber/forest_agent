@@ -23,15 +23,19 @@
       ],
       "latitude": 37.3014583,
       "longitude": 127.0236043,
-      "weatherGrid": null,
-      "airStation": null,
+      "weatherGrid": {
+        "nx": 61,
+        "ny": 121
+      },
+      "airStation": "신풍동",
       "speciesVersion": null,
       "blockers": [
-        "기상 격자/관측소 대표성 및 신선도 정책 확정",
+        "관측소의 산림 내부 대표성 미확인",
         "수종/운영·위험정보 미확정"
       ],
       "databaseId": "1",
-      "representativePointApproved": true
+      "representativePointApproved": true,
+      "environmentMappingVersion": "public-env-20261209-v1"
     },
     {
       "candidateKey": "ansan-bugok-bath",
@@ -111,15 +115,19 @@
       ],
       "latitude": 37.3203400252,
       "longitude": 126.8524196293,
-      "weatherGrid": null,
-      "airStation": null,
+      "weatherGrid": {
+        "nx": 58,
+        "ny": 121
+      },
+      "airStation": "부곡동1",
       "speciesVersion": null,
       "blockers": [
-        "기상 격자/관측소 대표성 및 신선도 정책 확정",
+        "관측소의 산림 내부 대표성 미확인",
         "수종/운영·위험정보 미확정"
       ],
       "databaseId": "2",
-      "representativePointApproved": true
+      "representativePointApproved": true,
+      "environmentMappingVersion": "public-env-20261209-v1"
     }
   ]
 }

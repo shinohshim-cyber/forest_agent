@@ -2,7 +2,7 @@
   "status": "REVIEW_ONLY_NOT_DATABASE_SEED",
   "checkedOn": "2026-12-09",
   "pointCount": 5,
-  "runtimeMappingUpdated": false,
+  "runtimeMappingUpdated": true,
   "licenseObserved": "GG dataset pages: commercial use and content modification allowed",
   "sources": [
     {
@@ -32,8 +32,8 @@
       "latitude": "37.3014583000",
       "longitude": "127.0236043000",
       "coordinateSystem": "WGS84",
-      "status": "REGISTERED_SOURCE_POINT_MAPPING_PENDING",
-      "runtimeSelected": false,
+      "status": "REGISTERED_AND_ENVIRONMENT_MAPPING_ACTIVE",
+      "runtimeSelected": true,
       "registeredForestId": "1",
       "representativePointApproved": true
     },
@@ -73,8 +73,8 @@
       "latitude": "37.3203400252",
       "longitude": "126.8524196293",
       "coordinateSystem": "WGS84",
-      "status": "REGISTERED_SOURCE_POINT_MAPPING_PENDING",
-      "runtimeSelected": false,
+      "status": "REGISTERED_AND_ENVIRONMENT_MAPPING_ACTIVE",
+      "runtimeSelected": true,
       "registeredForestId": "2",
       "representativePointApproved": true
     },
@@ -101,5 +101,6 @@
       "2"
     ]
   },
-  "runtimeSelectionMeaning": "runtimeSelected refers to forest_sources.yml mappings, which remain empty"
+  "runtimeSelectionMeaning": "runtimeSelected refers to forest_sources.yml mappings, which remain empty",
+  "environmentMappingVersion": "public-env-20261209-v1"
 }

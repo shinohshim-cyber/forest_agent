@@ -1,0 +1,19 @@
+# APPROVED 2026-12-09 reference copy. Spring imports backend/src/main/resources/forest_sources.yml.
+# Corresponding process-only age settings: publication delay 10m, weather age 240m, air age 120m.
+forest:
+  sources:
+    mappings:
+      "1":
+        nx: 61
+        ny: 121
+        stationName: 신풍동
+        speciesVersion: null
+        mappingVersion: public-env-20261209-v1
+        sourceUrl: https://www.data.go.kr/data/15084084/openapi.do
+      "2":
+        nx: 58
+        ny: 121
+        stationName: 부곡동1
+        speciesVersion: null
+        mappingVersion: public-env-20261209-v1
+        sourceUrl: https://www.data.go.kr/data/15084084/openapi.do

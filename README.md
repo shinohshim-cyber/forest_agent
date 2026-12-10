@@ -59,9 +59,9 @@ health는 프로세스 상태와 LLM 설정 여부만 제공한다. providerConf
 
 ## STEP 11 현재 상태
 
-JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에어코리아·Kakao Client를 구현했다. DB 프로필/JPA validate와 실제 장소2곳의 목록·상세/샘플 분리·내부 인증을 확인했다. 환경 수집·저장은 미확인이다. bootstrap 모드의 DB 기능은503으로 구분한다. API 상세는 [STEP 11 보완](docs/API_SPEC_STEP11.md) 참조.
+JPA 13개 테이블과 산림·환경 조회/내부 읽기 API, 기상청·에어코리아·Kakao Client를 구현했다. DB 프로필/JPA validate와 실제 장소2곳의 목록·상세/샘플 분리·내부 인증을 확인했다. 두 장소의 승인된 환경 연결·첫 저장/중복 방지도 확인했다. bootstrap 모드의 DB 기능은503으로 구분한다. API 상세는 [STEP 11 보완](docs/API_SPEC_STEP11.md) 참조.
 
-Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개인 시연용 명시 disable 예외를 승인했다. 사용자가 만든 forest_agent에 접속하고, 별도 승인받은 SQL4개로13테이블·인덱스·제약과 DRAFT 모델1건을 적용했다. 후속 사용자 지시로 신규 앱 계정을 만들지 않고 기존 .env 계정으로 JPA validate·산림 빈 목록/입력/인증 경계를 확인했다. 실데이터/기상·대기질 실제 저장은 대기다. [DB 적용 기록](docs/DATABASE_STEP11.md)과 [수원·안산 후보/공급원 상태](docs/DATA_SOURCES_STEP11.md)를 참고한다.
+Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개인 시연용 명시 disable 예외를 승인했다. 사용자가 만든 forest_agent에 승인된 스키마·DRAFT 모델을 적용하고 기존 .env 계정으로 JPA/API를 확인했다. 후속 승인으로 실제 장소2곳과 기상/대기 스냅샷을 저장했다. [DB 적용 기록](docs/DATABASE_STEP11.md)과 [수원·안산 후보/공급원 상태](docs/DATA_SOURCES_STEP11.md)를 참고한다.
 
 ```powershell
 # 루트에서 명시적으로 DB 변수만 임시 주입하는 읽기 전용 점검. 값은 출력하지 않음.
@@ -80,4 +80,14 @@ Cloudtype 엔드포인트의 TLS_NOT_SUPPORTED/08004 확인 후 사용자가 개
 
 기상청69시각과 에어코리아 관측의 실제 파싱을 확인했고24:00 표기를 보완했다. 초기5곳은 사용자 선택으로 범위만 확정됐으며 대표 좌표/기상 격자/대기 관측소/수종은 대기다. [등록 전 검토](docs/FOREST_SEED_REVIEW.md)를 참고한다. Kakao 응답 좌표를 seed 파일이나 DB로 복사하지 않는다.
 
-독립 공식 WGS84 원본2곳(광교산 산림욕장 ID1·노적봉공원 ID2)을 사용자 승인 후 SQL08로 등록했다. [등록 결과](docs/PLACE_INSERT_REVIEW.md)와 VERIFICATION을 따른다. SQL08/스키마 적용 옵션은 재실행하지 않는다. 읽기 확인은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectPlaces`로 수행한다. 나머지3곳과 기상/대기 매핑·수종·운영/안전은 대기다.
+독립 공식 WGS84 원본2곳(광교산 산림욕장 ID1·노적봉공원 ID2)을 사용자 승인 후 SQL08로 등록했다. SQL08/스키마 적용 옵션은 재실행하지 않는다. 읽기 확인은 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectPlaces`로 수행한다. 승인된 환경 매핑으로 기상132행·대기2행의 최초 저장/재조회 중복 방지를 확인했다. [환경 연결 근거/한계](docs/ENVIRONMENT_MAPPING_REVIEW.md)와 VERIFICATION을 따른다. 나머지3곳·수종·운영/안전·미래 대기질은 대기다.
+
+환경 조회용 db 서버는 기존 DB/API/내부 토큰 외에 승인된 정책값을 같은 실행 프로세스에 명시 주입한다. 정책 버전은 public-env-20261209-v1이며 .env 자동 로딩이나 영구 환경 변경은 없다. 미설정이면 환경 조회는 UNAVAILABLE이다.
+
+```powershell
+$env:WEATHER_PUBLICATION_DELAY_MINUTES = '10'
+$env:WEATHER_MAX_AGE_MINUTES = '240'
+$env:AIR_MAX_AGE_MINUTES = '120'
+```
+
+오프라인 매핑 근거 대조는 `python scripts/review_environment_mapping.py`, DB 없는 공급원 읽기 확인은 `./scripts/Invoke-ExternalApiPreflight.ps1 -EnvFile .env -MappingEvidence`다. 실제 On-Demand 환경 API는 스냅샷을 저장하므로 단순 공급원 진단과 구분한다. 검증용 서버는 확인 후 종료했다.

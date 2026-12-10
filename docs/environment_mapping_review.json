@@ -1,0 +1,678 @@
+{
+  "status": "APPROVED_ACTIVE_MAPPING_VERIFIED",
+  "activeMappingWritten": true,
+  "projectionGuideSource": "https://www.data.go.kr/data/15084084/openapi.do",
+  "projectionGuideZipSha256": "9dfd7dc2d422318154d3484fb00142afa3c5271fc14d079adf997043a14b86ba",
+  "referencePoints": [
+    {
+      "sheetRow": 1606,
+      "name": "파장동",
+      "expected": {
+        "nx": 60,
+        "ny": 121
+      },
+      "calculated": {
+        "nx": 60,
+        "ny": 121
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1612,
+      "name": "송죽동",
+      "expected": {
+        "nx": 60,
+        "ny": 121
+      },
+      "calculated": {
+        "nx": 60,
+        "ny": 121
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1613,
+      "name": "조원1동",
+      "expected": {
+        "nx": 61,
+        "ny": 121
+      },
+      "calculated": {
+        "nx": 61,
+        "ny": 121
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1614,
+      "name": "조원2동",
+      "expected": {
+        "nx": 60,
+        "ny": 121
+      },
+      "calculated": {
+        "nx": 60,
+        "ny": 121
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1620,
+      "name": "평동",
+      "expected": {
+        "nx": 60,
+        "ny": 120
+      },
+      "calculated": {
+        "nx": 60,
+        "ny": 120
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1623,
+      "name": "금곡동",
+      "expected": {
+        "nx": 59,
+        "ny": 120
+      },
+      "calculated": {
+        "nx": 59,
+        "ny": 120
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1624,
+      "name": "호매실동",
+      "expected": {
+        "nx": 60,
+        "ny": 120
+      },
+      "calculated": {
+        "nx": 60,
+        "ny": 120
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1628,
+      "name": "입북동",
+      "expected": {
+        "nx": 60,
+        "ny": 121
+      },
+      "calculated": {
+        "nx": 60,
+        "ny": 121
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1859,
+      "name": "부곡동",
+      "expected": {
+        "nx": 58,
+        "ny": 122
+      },
+      "calculated": {
+        "nx": 58,
+        "ny": 122
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1861,
+      "name": "성포동",
+      "expected": {
+        "nx": 58,
+        "ny": 121
+      },
+      "calculated": {
+        "nx": 58,
+        "ny": 121
+      },
+      "matches": true
+    },
+    {
+      "sheetRow": 1876,
+      "name": "대부동",
+      "expected": {
+        "nx": 53,
+        "ny": 120
+      },
+      "calculated": {
+        "nx": 53,
+        "ny": 120
+      },
+      "matches": true
+    }
+  ],
+  "referenceMatched": 11,
+  "guideExample": {
+    "latitude": 37.488201,
+    "longitude": 126.92981,
+    "grid": {
+      "nx": 59,
+      "ny": 125
+    }
+  },
+  "distanceMethod": "HAVERSINE_SPHERE_APPROXIMATION",
+  "radiusKm": 6371.00877,
+  "stationSource": "https://www.data.go.kr/data/15073877/openapi.do",
+  "stationCheckedAt": "2026-12-09T06:44:48.897240400Z",
+  "proposals": [
+    {
+      "forestId": "1",
+      "name": "광교산 산림욕장",
+      "latitude": 37.3014583,
+      "longitude": 127.0236043,
+      "weatherGridCandidate": {
+        "nx": 61,
+        "ny": 121
+      },
+      "nearestUrbanStationCandidate": {
+        "name": "신풍동",
+        "network": "도시대기",
+        "distanceKmApprox": 2.282,
+        "distanceKmUnrounded": 2.281626530641405
+      },
+      "cityStationsByDistance": [
+        {
+          "name": "신풍동",
+          "network": "도시대기",
+          "distanceKmApprox": 2.282,
+          "distanceKmUnrounded": 2.281626530641405
+        },
+        {
+          "name": "경수대로(동수원)",
+          "network": "도로변대기",
+          "distanceKmApprox": 2.703,
+          "distanceKmUnrounded": 2.7025019735777973
+        },
+        {
+          "name": "광교동",
+          "network": "도시대기",
+          "distanceKmApprox": 3.771,
+          "distanceKmUnrounded": 3.771383966055028
+        },
+        {
+          "name": "인계동",
+          "network": "도시대기",
+          "distanceKmApprox": 4.262,
+          "distanceKmUnrounded": 4.261825805825407
+        },
+        {
+          "name": "천천동",
+          "network": "도시대기",
+          "distanceKmApprox": 4.323,
+          "distanceKmUnrounded": 4.323444629395261
+        },
+        {
+          "name": "영통동",
+          "network": "도시대기",
+          "distanceKmApprox": 6.719,
+          "distanceKmUnrounded": 6.718974305681434
+        },
+        {
+          "name": "고색동",
+          "network": "도시대기",
+          "distanceKmApprox": 6.891,
+          "distanceKmUnrounded": 6.890881006987462
+        },
+        {
+          "name": "호매실",
+          "network": "도시대기",
+          "distanceKmApprox": 8.545,
+          "distanceKmUnrounded": 8.545135375056796
+        }
+      ],
+      "representativeness": "UNCONFIRMED",
+      "approvedForRuntime": true
+    },
+    {
+      "forestId": "2",
+      "name": "노적봉공원",
+      "latitude": 37.3203400252,
+      "longitude": 126.8524196293,
+      "weatherGridCandidate": {
+        "nx": 58,
+        "ny": 121
+      },
+      "nearestUrbanStationCandidate": {
+        "name": "부곡동1",
+        "network": "도시대기",
+        "distanceKmApprox": 1.507,
+        "distanceKmUnrounded": 1.5066868365050154
+      },
+      "cityStationsByDistance": [
+        {
+          "name": "부곡동1",
+          "network": "도시대기",
+          "distanceKmApprox": 1.507,
+          "distanceKmUnrounded": 1.5066868365050154
+        },
+        {
+          "name": "고잔동",
+          "network": "도시대기",
+          "distanceKmApprox": 1.948,
+          "distanceKmUnrounded": 1.948158432682215
+        },
+        {
+          "name": "중앙대로(고잔동)",
+          "network": "도로변대기",
+          "distanceKmApprox": 2.204,
+          "distanceKmUnrounded": 2.2039482027069166
+        },
+        {
+          "name": "호수동",
+          "network": "도시대기",
+          "distanceKmApprox": 2.397,
+          "distanceKmUnrounded": 2.3969187912672454
+        },
+        {
+          "name": "본오동",
+          "network": "도시대기",
+          "distanceKmApprox": 3.619,
+          "distanceKmUnrounded": 3.6194771449252072
+        },
+        {
+          "name": "원곡동",
+          "network": "도시대기",
+          "distanceKmApprox": 5.461,
+          "distanceKmUnrounded": 5.461242607599264
+        },
+        {
+          "name": "초지동",
+          "network": "도시대기",
+          "distanceKmApprox": 8.547,
+          "distanceKmUnrounded": 8.547285888117932
+        },
+        {
+          "name": "대부동",
+          "network": "도시대기",
+          "distanceKmApprox": 25.114,
+          "distanceKmUnrounded": 25.11432939068156
+        }
+      ],
+      "representativeness": "UNCONFIRMED",
+      "approvedForRuntime": true
+    }
+  ],
+  "candidateScope": "Same municipality stations in recorded metadata only; not nationwide nearest station",
+  "providerProbe": {
+    "checkedAt": "2026-12-09T08:02:50.117586800Z",
+    "databaseAccess": false,
+    "activeMappingChanged": false,
+    "checks": [
+      {
+        "forestId": "1",
+        "purpose": "UNAPPROVED_MAPPING_CANDIDATE_READ_ONLY",
+        "grid": "61,121",
+        "station": "신풍동",
+        "issuedAt": "2026-12-09T05:00:00Z",
+        "weatherStatus": "PARSED",
+        "weatherSlotCount": 66,
+        "qualitativeSlotCount": 8,
+        "airStatus": "PARSED",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      },
+      {
+        "forestId": "2",
+        "purpose": "UNAPPROVED_MAPPING_CANDIDATE_READ_ONLY",
+        "grid": "58,121",
+        "station": "부곡동1",
+        "issuedAt": "2026-12-09T05:00:00Z",
+        "weatherStatus": "PARSED",
+        "weatherSlotCount": 66,
+        "qualitativeSlotCount": 8,
+        "airStatus": "PARSED",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      }
+    ]
+  },
+  "approvedEnvironmentPolicy": {
+    "version": "public-env-20261209-v1",
+    "approvalStatus": "APPROVED",
+    "weatherPublicationDelayMinutes": 10,
+    "weatherMaxAgeMinutes": 240,
+    "airMaxAgeMinutes": 120,
+    "ageLimitsAreProjectProposals": true,
+    "approvedOn": "2026-12-09"
+  },
+  "activation": {
+    "policyVersion": "public-env-20261209-v1",
+    "serverReady": true,
+    "port8080Released": true,
+    "snapshots": [
+      {
+        "label": "before",
+        "checkedAt": "2026-12-09T08:09:22.334238400Z",
+        "counts": {
+          "agent_execution_logs": 0,
+          "air_quality": 0,
+          "chat_messages": 0,
+          "chat_sessions": 0,
+          "forest_species": 0,
+          "forests": 2,
+          "notifications": 0,
+          "phytoncide_indices": 0,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 0,
+          "weather_forecasts": 0
+        }
+      },
+      {
+        "label": "after_first",
+        "checkedAt": "2026-12-09T08:09:35.136902400Z",
+        "counts": {
+          "agent_execution_logs": 0,
+          "air_quality": 2,
+          "chat_messages": 0,
+          "chat_sessions": 0,
+          "forest_species": 0,
+          "forests": 2,
+          "notifications": 0,
+          "phytoncide_indices": 0,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 0,
+          "weather_forecasts": 132
+        }
+      },
+      {
+        "label": "after_repeat",
+        "checkedAt": "2026-12-09T08:09:38.952997500Z",
+        "counts": {
+          "agent_execution_logs": 0,
+          "air_quality": 2,
+          "chat_messages": 0,
+          "chat_sessions": 0,
+          "forest_species": 0,
+          "forests": 2,
+          "notifications": 0,
+          "phytoncide_indices": 0,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 0,
+          "weather_forecasts": 132
+        }
+      },
+      {
+        "label": "after_internal_and_qualitative",
+        "checkedAt": "2026-12-09T08:09:42.721936800Z",
+        "counts": {
+          "agent_execution_logs": 0,
+          "air_quality": 2,
+          "chat_messages": 0,
+          "chat_sessions": 0,
+          "forest_species": 0,
+          "forests": 2,
+          "notifications": 0,
+          "phytoncide_indices": 0,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 0,
+          "visit_scores": 0,
+          "weather_forecasts": 132
+        }
+      }
+    ],
+    "apiChecks": [
+      {
+        "label": "first",
+        "path": "/api/forests/1/weather?from=2026-12-09T08:00:00Z&to=2026-12-09T11:00:00Z&isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "WEATHER",
+        "count": 3,
+        "ids": [
+          "3",
+          "4",
+          "5"
+        ],
+        "issuedAt": [
+          "2026-12-09T05:00:00Z"
+        ],
+        "validAt": [
+          "2026-12-09T08:00:00Z",
+          "2026-12-09T09:00:00Z",
+          "2026-12-09T10:00:00Z"
+        ],
+        "locationCodes": [
+          "61,121"
+        ],
+        "nullWindCount": 0,
+        "nullRainCount": 2
+      },
+      {
+        "label": "first",
+        "path": "/api/forests/1/air-quality?isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "AIR",
+        "id": "1",
+        "station": "신풍동",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      },
+      {
+        "label": "first",
+        "path": "/api/forests/2/weather?from=2026-12-09T08:00:00Z&to=2026-12-09T11:00:00Z&isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "WEATHER",
+        "count": 3,
+        "ids": [
+          "69",
+          "70",
+          "71"
+        ],
+        "issuedAt": [
+          "2026-12-09T05:00:00Z"
+        ],
+        "validAt": [
+          "2026-12-09T08:00:00Z",
+          "2026-12-09T09:00:00Z",
+          "2026-12-09T10:00:00Z"
+        ],
+        "locationCodes": [
+          "58,121"
+        ],
+        "nullWindCount": 0,
+        "nullRainCount": 2
+      },
+      {
+        "label": "first",
+        "path": "/api/forests/2/air-quality?isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "AIR",
+        "id": "2",
+        "station": "부곡동1",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      },
+      {
+        "label": "repeat",
+        "path": "/api/forests/1/weather?from=2026-12-09T08:00:00Z&to=2026-12-09T11:00:00Z&isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "WEATHER",
+        "count": 3,
+        "ids": [
+          "3",
+          "4",
+          "5"
+        ],
+        "issuedAt": [
+          "2026-12-09T05:00:00Z"
+        ],
+        "validAt": [
+          "2026-12-09T08:00:00Z",
+          "2026-12-09T09:00:00Z",
+          "2026-12-09T10:00:00Z"
+        ],
+        "locationCodes": [
+          "61,121"
+        ],
+        "nullWindCount": 0,
+        "nullRainCount": 2
+      },
+      {
+        "label": "repeat",
+        "path": "/api/forests/1/air-quality?isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "AIR",
+        "id": "1",
+        "station": "신풍동",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      },
+      {
+        "label": "repeat",
+        "path": "/api/forests/2/weather?from=2026-12-09T08:00:00Z&to=2026-12-09T11:00:00Z&isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "WEATHER",
+        "count": 3,
+        "ids": [
+          "69",
+          "70",
+          "71"
+        ],
+        "issuedAt": [
+          "2026-12-09T05:00:00Z"
+        ],
+        "validAt": [
+          "2026-12-09T08:00:00Z",
+          "2026-12-09T09:00:00Z",
+          "2026-12-09T10:00:00Z"
+        ],
+        "locationCodes": [
+          "58,121"
+        ],
+        "nullWindCount": 0,
+        "nullRainCount": 2
+      },
+      {
+        "label": "repeat",
+        "path": "/api/forests/2/air-quality?isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "AIR",
+        "id": "2",
+        "station": "부곡동1",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      },
+      {
+        "label": "internal",
+        "path": "/internal/weather?forestId=1&from=2026-12-09T08:00:00Z&to=2026-12-09T11:00:00Z&isSample=false",
+        "authenticated": true,
+        "httpStatus": 200,
+        "kind": "WEATHER",
+        "count": 3,
+        "ids": [
+          "3",
+          "4",
+          "5"
+        ],
+        "issuedAt": [
+          "2026-12-09T05:00:00Z"
+        ],
+        "validAt": [
+          "2026-12-09T08:00:00Z",
+          "2026-12-09T09:00:00Z",
+          "2026-12-09T10:00:00Z"
+        ],
+        "locationCodes": [
+          "61,121"
+        ],
+        "nullWindCount": 0,
+        "nullRainCount": 2
+      },
+      {
+        "label": "internal",
+        "path": "/internal/air-quality?forestId=2&isSample=false",
+        "authenticated": true,
+        "httpStatus": 200,
+        "kind": "AIR",
+        "id": "2",
+        "station": "부곡동1",
+        "observedAt": "2026-12-09T07:00:00Z",
+        "pm10Available": true,
+        "pm25Available": true
+      },
+      {
+        "label": "sample",
+        "path": "/api/forests/1/air-quality?isSample=true",
+        "authenticated": false,
+        "httpStatus": 404,
+        "kind": "OTHER",
+        "body": {
+          "code": "FOREST_NOT_FOUND",
+          "message": "해당 데이터 모드의 산림을 찾을 수 없습니다.",
+          "requestId": "877b0326-f3b8-4a42-8554-ab0bb3cfe9b8",
+          "details": null
+        }
+      },
+      {
+        "label": "qualitative",
+        "path": "/api/forests/1/weather?from=2026-12-11T16:00:00Z&to=2026-12-12T16:00:00Z&isSample=false",
+        "authenticated": false,
+        "httpStatus": 200,
+        "kind": "WEATHER",
+        "count": 8,
+        "ids": [
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66"
+        ],
+        "issuedAt": [
+          "2026-12-09T05:00:00Z"
+        ],
+        "validAt": [
+          "2026-12-11T18:00:00Z",
+          "2026-12-11T21:00:00Z",
+          "2026-12-12T00:00:00Z",
+          "2026-12-12T03:00:00Z",
+          "2026-12-12T06:00:00Z",
+          "2026-12-12T09:00:00Z",
+          "2026-12-12T12:00:00Z",
+          "2026-12-12T15:00:00Z"
+        ],
+        "locationCodes": [
+          "61,121"
+        ],
+        "nullWindCount": 8,
+        "nullRainCount": 8
+      }
+    ],
+    "databaseAccess": true,
+    "environmentWritesApproved": true
+  },
+  "offlineCalculation": {
+    "databaseAccess": false,
+    "networkAccess": false,
+    "script": "scripts/review_environment_mapping.py"
+  }
+}

@@ -1,11 +1,12 @@
-param([string]$EnvFile, [switch]$AirDiagnostic, [switch]$StationEvidence, [switch]$WeatherDiagnostic)
+param([string]$EnvFile, [switch]$AirDiagnostic, [switch]$StationEvidence, [switch]$WeatherDiagnostic,
+  [switch]$MappingEvidence)
 
 $ErrorActionPreference = 'Stop'
 $workspacePath = Split-Path -Parent $PSScriptRoot
 $allowedNames = @('KMA_API_KEY', 'AIRKOREA_API_KEY')
 $previous = @{}
 try {
-  if ((@($AirDiagnostic, $StationEvidence, $WeatherDiagnostic) | Where-Object { $_ }).Count -gt 1) {
+  if ((@($AirDiagnostic, $StationEvidence, $WeatherDiagnostic, $MappingEvidence) | Where-Object { $_ }).Count -gt 1) {
     throw 'Choose exactly one diagnostic mode. No request attempted.'
   }
   if ($EnvFile) {
@@ -37,6 +38,7 @@ try {
   if ($AirDiagnostic) { $probeArgs = @('--air-diagnostic') }
   if ($StationEvidence) { $probeArgs = @('--station-evidence') }
   if ($WeatherDiagnostic) { $probeArgs = @('--weather-diagnostic') }
+  if ($MappingEvidence) { $probeArgs = @('--mapping-evidence') }
   $result = & java '-Dloader.main=com.forestagent.utils.ExternalApiPreflight' -cp $jar org.springframework.boot.loader.launch.PropertiesLauncher @probeArgs 2>$null
   if ($LASTEXITCODE -ne 0 -or -not $result) { throw 'Provider probe failed without a report. No DB write was attempted.' }
   $report = ($result -join [Environment]::NewLine) | ConvertFrom-Json
@@ -45,6 +47,7 @@ try {
   $reportName = if ($AirDiagnostic) { 'external-air-diagnostic.json' } else { 'external-api-preflight.json' }
   if ($StationEvidence) { $reportName = 'station-evidence.json' }
   if ($WeatherDiagnostic) { $reportName = 'weather-diagnostic.json' }
+  if ($MappingEvidence) { $reportName = 'mapping-candidate-evidence.json' }
   $report | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $runtimePath $reportName)
   $report | ConvertTo-Json -Depth 8
 } finally {

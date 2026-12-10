@@ -32,6 +32,45 @@ public final class ExternalApiPreflight {
             var config = context.getBean(ExternalApiProperties.class);
             report.put("weatherKeyConfigured", !config.weatherKey().isBlank());
             report.put("airKeyConfigured", !config.airKey().isBlank());
+            if (args.length == 1 && "--mapping-evidence".equals(args[0])) {
+                // Explicit reviewed candidates only. Never activates forest_sources.yml or persistence services.
+                var candidates = java.util.List.of(
+                        new ForestSources.Mapping(61, 121, "신풍동", null, null, null),
+                        new ForestSources.Mapping(58, 121, "부곡동1", null, null, null));
+                var checks = new java.util.ArrayList<Map<String, Object>>();
+                Instant issue = ForecastTime.latestIssue(Instant.now().minus(Duration.ofHours(3)), 0);
+                for (int i = 0; i < candidates.size(); i++) {
+                    var mapping = candidates.get(i);
+                    Map<String, Object> check = new LinkedHashMap<>();
+                    check.put("forestId", Integer.toString(i + 1));
+                    check.put("purpose", "UNAPPROVED_MAPPING_CANDIDATE_READ_ONLY");
+                    check.put("grid", mapping.nx() + "," + mapping.ny());
+                    check.put("station", mapping.stationName());
+                    check.put("issuedAt", issue.toString());
+                    try {
+                        var slots = context.getBean(WeatherClient.class).fetch(mapping, issue);
+                        check.put("weatherStatus", slots.isEmpty() ? "EMPTY" : "PARSED");
+                        check.put("weatherSlotCount", slots.size());
+                        check.put("qualitativeSlotCount", slots.stream().filter(s ->
+                                "QUALITATIVE_RANGE".equals(s.evidence().path("valueKind").asText())).count());
+                    } catch (ApiFailure error) { check.put("weatherCode", error.getCode()); }
+                    try {
+                        var air = context.getBean(AirQualityClient.class).fetch(mapping.stationName());
+                        check.put("airStatus", air == null ? "EMPTY" : "PARSED");
+                        if (air != null) {
+                            check.put("observedAt", air.observedAt().toString());
+                            check.put("pm10Available", air.pm10() != null);
+                            check.put("pm25Available", air.pm25() != null);
+                        }
+                    } catch (ApiFailure error) { check.put("airCode", error.getCode()); }
+                    checks.add(check);
+                }
+                report.put("mappingCandidateChecks", checks);
+                report.put("activeMappingChanged", false);
+                report.put("checkedAt", Instant.now().toString());
+                System.out.println(JSON.writeValueAsString(report));
+                return;
+            }
             if (args.length == 1 && "--station-evidence".equals(args[0])) {
                 Map<String, Object> cities = new LinkedHashMap<>();
                 for (String city : java.util.List.of("수원", "안산")) {
