@@ -435,3 +435,26 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 등록/샘플·모드별 DB 집계·HTTP/노드 결과는 [step12_sample_verification.json](step12_sample_verification.json), 적용/반올림 설명은 DATABASE_STEP12에 있다. 상세 로컬 세션은 .runtime/sample-apply.json·sample-inspect.json·step12-sample-api.json·step12-sample-nodes.json·step12-audit.json·places-inspect.json에만 둔다. 공개 JSON에는 인증/DB 비밀값·원문 메시지·SDK 오류·전체 공급원 응답을 넣지 않는다. 백업 ZIP은 .runtime/.env/빌드 산출물·가상환경을 제외한다.
 
 이번 승인 범위의 샘플 등록·AVAILABLE 저장/재사용 확인은 완료했다. 남은 STEP12는 전체 LLM 추천/다중 턴/지연 안정화다. 연구 운영 검증·실측 정확도·실제 수종/운영/위험/미래 대기질·UI/일정/알림·Scheduler는 미확인/후속 범위다. STEP13은 자동 착수하지 않는다. 이전 사용자 거절에 따라 GitHub push/Drive 업로드는 재시도하지 않고 승인 범위 로컬 커밋·소스 ZIP/manifest만 생성한다. 최종 저장 정보는 종료 응답/manifest를 따른다.
+
+## 2026-12-10 — Ollama 입력 지연 분리·두 턴 확인
+
+동일 로컬 Ollama/gemma2와 기존 한도를 유지했다. 모델 다운로드/Provider 전환·예산 확대·SQL08/09 재실행 없음. 아래는 단일 수동 관측이며 처리시간 보장이나 전체 안정성 검증은 아니다. SDK 진단과 실제 LangChain/Spring 호출은 별도 실행이다.
+
+|직접 확인|실제 결과|한계|
+|---|---|---|
+|기존 프롬프트 진단|971자/40.015초 TimeoutError, 출력 조각0|큐 대기·입력 처리 등의 개별 원인 확정 불가|
+|짧은 대조 진단|154자/24.156초 종료, 첫 출력9.719초. departure/maxTravelTime extra_forbidden|원문 저장 없음. 간결함만으로 올바른 조건 계약을 만족하지 못함|
+|키 안내 진단|631자/37.203초 종료, 첫 출력20.391초, UPDATE_PLAN/수원/60분 검증 성공|prompt_eval222토큰/19.799초, eval49토큰/16.811초. 낮은 지연의 반복 보장 아님|
+|소스 적용|끝 개행 포함632자, 키/타입·명시 변경·KST·자료와 명령 분리·사실/안전 생성 금지 유지|full DTO/명시 필드/프로필·출발지 소유 검증은 변경하지 않음|
+|새 실제 세션 설정|POST /api/ai/chat 200/UPDATE_PLAN/CLARIFICATION, session6/message14, 수원·최대60분|교통수단 결측 질문, 일정 실제 변경 없음|
+|같은 세션 변경|200/UPDATE_PLAN/CLARIFICATION, message16, 안산·최대60분·BALANCED 유지|두 턴1회. 장기 이력/모든 조건 조합 안정성 미확인|
+|저장 조회|GET session6/messages 200/4건(USER13/ASSISTANT14/USER15/ASSISTANT16), 응답 조건과 metadata 일치|숨은 추론/원문 SDK 출력 저장하지 않음|
+|전체 샘플 추천|POST /api/ai/recommend 46.156초/504 LLM_TIMEOUT|이번에도 자연어 전체 추천 성공 아님. 동일 요청의 쓰기 재시도 없음|
+|DB 증감|대화 전5세션/12메시지/10로그→두 턴 후6/16/12→추천 실패 후7/17/13|원천 forests3/species2/weather207/air4/model1·분석5/방문8 유지. 일정/제안/알림각0|
+|최종 읽기 감사|11:37:49 KST read_only=on, 분석 샘플AVAILABLE3/실제UNAVAILABLE2, 방문8건 모두null|기존 연구 DRAFT/실제 운영 미승인 유지|
+|로그/정합성|SUCCESS4/FAILED9(기존 일반 오류1+LLM_TIMEOUT8), RUNNING0/FK·모드 불일치0/금지 최상위 키0|SUCCESS4 중 과거 오분류1 포함. 최상위 키 검사로 모든 문자열 안전성 증명 불가|
+|종료/보존|두 API 세션 모두8000/8080 released=true, 사용자 Ollama 유지. 기존3개 보호 파일 해시 유지|.env/.editorconfig/.gitignore/연구 YAML 변경 없음. 자동 테스트·스타일 검사/새 의존성/Java 빌드 미수행|
+
+정제한 증거는 [step12_ollama_verification.json](step12_ollama_verification.json)에 있다. 실제 도시/조건 스칼라·집계/오류 필드명만 담고 원문 메시지/SDK 출력/비밀값/추론은 제외했다. `.runtime` 진단·실행 도구는 백업/커밋에서 제외한다. 공식 [Ollama Chat API](https://docs.ollama.com/api/chat)의 스트리밍/처리 구간 지표를 참조했으며, 전후 숫자는 같은 실행의 짝지은 성능 벤치마크가 아니다.
+
+새 프롬프트의 목록/상대 날짜·삽입 명령/장기 이력 회귀와 전체 추천 반복 안정성은 미확인이다. STEP12 전체 완료/STEP13 착수 아님. 모델/Provider·예산 변경은 별도 결정이 필요하다. GitHub 원격 주소만 기존 저장소와 일치 확인했으며 원격 최신 동기화/Drive 업로드는 기존 사용자 거절에 따라 재시도하지 않는다. 최종 커밋과 비밀값 제외 소스 ZIP/manifest는 종료 응답에 기록한다.

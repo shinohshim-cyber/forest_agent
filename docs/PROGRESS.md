@@ -188,3 +188,12 @@
 - 실제 전체 샘플 추천은 같은 Ollama/gemma2에서 LLM_TIMEOUT504였다. 추가 모델 호출 없이 수동 구조화 입력으로 읽기·계산·정렬 노드를 확인해 도구11회/12→11→10시KST 참고 비교3개/PARTIAL을 얻었다. LLM 성공이나 안전·종합 추천 성공으로 표시하지 않으며 다중 턴/지연 안정화는 남아 있다.
 - 최종11:04:19 KST 샘플 값 재검증,11:13:58 실제2곳 좌표·주소 유지 확인:전체 forests3/species2/weather207/air4/model1 DRAFT/indices5/visit_scores8/sessions5/messages12/logs10, 일정·제안·알림각0. FK/모드 불일치0·금지 키0·RUNNING0, 로그SUCCESS2/FAILED8(이번 샘플 실패1 추가).8000/8080 해제 확인.
 - DATABASE_STEP12·샘플 검증 JSON·등록/계획/API/수동 안내·진행/검증 기록을 갱신했다. 최종 bootJar(-x test) 성공, 자동 테스트/스타일 검사·CI/CD·새 의존성 없음. .env/.editorconfig/사용자 .gitignore/연구 YAML·기존 SQL·계정/권한 보존, 승인 범위만 로컬 커밋·소스 ZIP/manifest로 저장한다. 이전 거절에 따라 push/Drive 업로드 재시도 없음. STEP12 전체 완료/STEP13 자동 진행 아님.
+
+## 2026-12-10 — Ollama 프롬프트 보완·두 턴 조건 변경 확인
+
+- 승인된 STEP12 잔여 지연 확인을 수행했다. 동일 Ollama/gemma2·40초 읽기/45초 NLP/100초 그래프·최근10개 이력 계약을 유지했다. SDK 스트리밍 진단에서 기존971자 프롬프트는40.015초/출력0,154자 대조는24.156초 종료했지만 departure/maxTravelTime 오필드로 전체 DTO 검증 실패였다. 원문/추론은 저장하지 않았다.
+- 정확한 조건 키와 타입을 명시한631자 진단 프롬프트는37.203초에 UPDATE_PLAN/수원/60분/명시 필드2개 검증 성공했다. 첫 출력20.391초, 서버 prompt_eval19.799초/eval16.811초였다. 프롬프트 길이와 입력 처리 지연의 관련성을 관측했으나 반복 벤치마크나 단일 원인 확정은 아니다. 끝 개행 포함632자 프롬프트를 실제 소스에 적용하고 전체 검증/미언급 프로필·출발지 방어는 유지했다.
+- 11:27~11:29 KST 실제 DB 대화 API에서 새 세션6으로 수원/60분 설정→출발지만 안산 변경을 확인했다. 둘 다200 UPDATE_PLAN/CLARIFICATION, 최대60분·BALANCED 유지, 메시지13~16의 USER/ASSISTANT4건과 검증 조건 metadata를 조회했다. 일정 쓰기는 수행하지 않았다.
+- 11:32~11:33 KST 전체 샘플 추천을 새 프롬프트로1회 확인했으나46.156초 후504 LLM_TIMEOUT이었다. 샘플 세션7/USER1건/FAILED1건만 증가했다. 전체 추천·반복 안정성은 미완료이며 모델/Provider/시간 확대나 무한 재시도로 우회하지 않는다.
+- 11:37:49 KST 새 읽기 전용 감사:실제 분석UNAVAILABLE2/샘플AVAILABLE3·방문8건 모두UNAVAILABLE/null, FK/모드 불일치0·금지 최상위 키0·RUNNING0. 최종 전체 sessions7/messages17/logs13(SUCCESS4/FAILED9), 원천·분석·모델 개수 유지, 일정/제안/알림각0. SUCCESS4에는 기존 오분류1건이 포함된다.
+- README/PLAN/수동 안내/VERIFICATION/정제 JSON을 갱신했다. 검증 서버8000/8080 해제, 사용자 Ollama 유지. 자동 테스트/스타일 검사·새 의존성/빌드·SQL 재실행 없음. .env/.editorconfig/사용자 .gitignore/연구 YAML·계정/권한 보존. 이번7개 파일만 로컬 커밋·비밀값 제외 소스 ZIP/manifest로 저장하며 기존 거절에 따라 push/Drive 업로드는 재시도하지 않는다. 다음은 STEP12 전체 추천 지연의 후속 결정/확인이고 STEP13은 별도 승인이다.

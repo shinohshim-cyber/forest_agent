@@ -15,3 +15,5 @@
 9. 검증용 프로세스만 종료하고8000/8080 해제를 확인한다. 실제 결과만 PROGRESS/VERIFICATION에 추가하고 소스/문서만 커밋·로컬 ZIP/manifest로 저장한다. 기존 거절에 따라 push/Drive 업로드는 재시도하지 않는다.
 
 후속 읽기 확인: `./scripts/Invoke-DbConnectivity.ps1`은 고정 주소의 DNS/TCP만 확인하며 자격증명/SQL/DB 프로토콜을 보내지 않는다. `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectStep12`는 새 read-only 트랜잭션으로 분석·메시지/세션·실행 상태 개수·FK/모드 불일치·금지 키 존재 여부를 확인한다. 미승인 [샘플 등록 SQL](SAMPLE_DATA_STEP12_REVIEW.md)은 이 도구로 실행할 수 없다.
+
+2026-12-10 다중 턴 확인 기록: 실제 Spring `/api/ai/chat`에 새 실제 모드 세션으로 `출발지는 수원이고 최대 이동시간은 60분으로 설정해주세요`를 보낸 뒤 반환된 sessionId로 `출발지만 안산으로 변경해주세요`를 보냈다. 두 응답200/CLARIFICATION, 최대60분 유지·출발지만 변경 및 messages 조회4건을 확인했다. 일정 변경은0건이다. 같은 프롬프트의 샘플 `/api/ai/recommend`는504 LLM_TIMEOUT이므로 전체 추천 성공으로 해석하지 않는다. 새 프롬프트의 목록/상대 날짜/삽입 명령·장기 이력 회귀는 미확인이다. 상세 결과는 [지연 확인 JSON](step12_ollama_verification.json)을 따른다.
