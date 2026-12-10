@@ -1,9 +1,6 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import HealthView from './views/HealthView';
+import { AppProvider } from './controllers/AppContext';
+import AppRoutes from './routes/AppRoutes';
 
 export default function App() {
-  return <Routes>
-    <Route path="/" element={<HealthView />} />
-    <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes>;
+  return <AppProvider><AppRoutes /></AppProvider>;
 }

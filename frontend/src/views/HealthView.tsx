@@ -2,7 +2,7 @@ import { useHealth } from '../hooks/useHealth';
 
 export default function HealthView() {
   const { spring, ai, loading, checkedAt, refresh } = useHealth();
-  return <main className="mx-auto max-w-4xl px-6 py-14 md:py-24">
+  return <section className="mx-auto max-w-4xl px-6 py-14 md:py-24">
     <header className="mb-12">
       <p className="mb-4 text-sm font-semibold tracking-widest text-emerald-800">FOREST AGENT</p>
       <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">숲으로 향하는 첫걸음</h1>
@@ -34,8 +34,8 @@ export default function HealthView() {
       <p className="mt-6 text-sm text-stone-500">최근 확인: {checkedAt ? checkedAt + ' (KST)' : '아직 확인하지 않음'}</p>
     </section>
     <aside className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-6 py-5 text-sm leading-relaxed text-amber-950">
-      초기화 단계입니다. 데이터베이스는 {spring.data?.databaseStatus === 'NOT_CONNECTED' ? '연결하지 않았습니다' : '연결 상태 미확인입니다'}.
-      산림·지도·추천·계산 기능은 아직 제공하지 않습니다.
+      이 화면은 서비스 연결 상태만 확인합니다. 데이터베이스는 {spring.data?.databaseStatus === 'NOT_CONNECTED' ? '연결하지 않았습니다' : '이 응답만으로 연결을 확정할 수 없습니다'}.
+      산림 조회와 샘플 참고 비교는 메뉴에서 확인할 수 있습니다. 일정 저장·알림은 연결 대기이며 실제 연구 계산은 검증 대기입니다.
     </aside>
-  </main>;
+  </section>;
 }

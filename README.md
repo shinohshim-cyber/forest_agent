@@ -1,5 +1,5 @@
 # Forest Agent — Harness v1.4
-연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP10 실행 기반/STEP11 실제2곳·환경 연결, STEP12 계산·분석/대화 API·단일 Agent를 구현했다. 승인된 가상 샘플1곳/원천7행을 별도 등록했고 샘플 AVAILABLE 저장·재사용/프로필 분리와 실제 DRAFT 차단을 확인했다. 명시 gemma4:e2b·제한 입력의 샘플 참고 시연 범위를 확정했다. 자유로운 문장·후속 요청의 정확성은 미완료이며 STEP13 화면/일정·알림 개발 계획은 구현 승인 대기다.
+연구 논문 기반 피톤치드 추정 및 능동형 산림욕 플래너. STEP10 실행 기반/STEP11 실제2곳·환경 연결, STEP12 계산·분석/대화 API·단일 Agent를 구현했다. 승인된 가상 샘플1곳/원천7행을 별도 등록했고 샘플 AVAILABLE 저장·재사용/프로필 분리와 실제 DRAFT 차단을 확인했다. 명시 gemma4:e2b·제한 입력의 샘플 참고 시연 범위를 확정했다. 자유로운 문장·후속 요청의 정확성은 미완료이며 STEP13-A 조회·지도 로더·상세/차트·비교·제한 샘플 플래너 화면을 구현했다. 지도 정상 연결은 미확인이고 일정/알림 쓰기·모니터링은 별도 승인 대기다.
 ## 시작
 작업 전 AGENTS.md, docs/PLAN.md, PROGRESS.md, DECISIONS.md를 읽고 단계 승인을 받는다. 기존 파일을 무조건 덮어쓰지 않는다. Spring/Python은 .env를 자동으로 읽지 않는다. 루트 .env.example은 사용자 변경으로 삭제됐으며 재생성하지 않는다. 비밀값은 환경변수로 주입하고 GitHub/Drive/로그에 기록하지 않는다.
 ## 저장소
@@ -16,7 +16,7 @@ STEP12 서버는 루트에서 `./scripts/Invoke-Step12Server.ps1 -Service Ai -En
 
 최신 [반복 확인](docs/step12_stability_verification.json)에서는 `방문일은 2027-07-10입니다. 피톤치드 우선으로 산림을 추천해주세요.`라는 전체 문장이 샘플 참고3개를 반복 반환했다. 짧은 날짜 표현의 startDate 누락과 날짜 보충 후속502는 남아 있어 제한 없는 자연어 안정성은 미완료다. 기본 gemma2는 새 프롬프트에서 재확인하지 않았으며 Groq는 미설정/미실행이다. 실제 연구 계산과 안전 추천의 제한은 유지한다.
 
-[시연 모델·입력 범위](docs/STEP12_DEMO_SCOPE_REVIEW.md)는 사용자 확정 완료다. .env/기본 선택은 유지하며 시연 실행에 gemma4:e2b를 명시한다. [STEP13 계획](docs/STEP13_PLAN.md)은 작성 완료/구현 승인 대기다. 우선13-A 조회·지도·상세/비교·제한 샘플 플래너 화면을 제안하며 일정 쓰기·모니터링은 별도 정책/구현 승인 범위다.
+[시연 모델·입력 범위](docs/STEP12_DEMO_SCOPE_REVIEW.md)는 사용자 확정 완료다. .env/기본 선택은 유지하며 시연 실행에 gemma4:e2b를 명시한다. [STEP13 계획](docs/STEP13_PLAN.md)의13-A는 사용자 승인 후 구현/수동 확인했다. [화면 실행·API 연결/수동 절차](docs/MANUAL_SCENARIOS_STEP13_A.md)를 참고한다. 실제 지도 SDK 연결은 실패 대체 화면만 확인했고 정상 마커/동기화는 미확인이다. 13-B 일정 쓰기·13-C 모니터링은 별도 정책/구현 승인 범위다.
 
 연결 문제는 `./scripts/Invoke-DbConnectivity.ps1`로 자격증명 없는 DNS/TCP 점검, 저장 결과는 `./scripts/Invoke-DbPreflight.ps1 -EnvFile .env -Jdbc -SslMode disable -InspectStep12`로 읽기 전용 개수/상태/FK 점검을 할 수 있다. [샘플7행 등록 기록](docs/SAMPLE_DATA_STEP12_REVIEW.md)은 승인 후 적용 완료다. SQL09/ApplyApprovedSample은 재실행하지 않는다. 현재 샘플 확인은 같은 읽기 도구의 `-InspectSample`을 사용한다. 가상 입력/고정2027-07-10 시각과 실제 정보를 구분한다.
 

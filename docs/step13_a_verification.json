@@ -1,0 +1,134 @@
+{
+  "phase": "STEP13_A",
+  "dateKst": "2026-12-10",
+  "apiCheckedAt": "2026-12-10T15:40:16.838340+09:00",
+  "api": [
+    {
+      "path": "/api/forests?isSample=false",
+      "http": 200
+    },
+    {
+      "path": "/api/forests?isSample=true",
+      "http": 200
+    },
+    {
+      "path": "/api/forests/900001?isSample=false",
+      "http": 404
+    },
+    {
+      "path": "/api/forests/1?isSample=true",
+      "http": 404
+    },
+    {
+      "path": "/api/forests/900001?isSample=true",
+      "http": 200
+    },
+    {
+      "path": "/api/forests/900001/forecast?isSample=true&profile=PHYTONCIDE&from=2027-07-10T10%3A00%3A00%2B09%3A00&to=2027-07-10T13%3A00%3A00%2B09%3A00",
+      "http": 200
+    },
+    {
+      "path": "/api/ai/sessions?page=0&size=3",
+      "http": 200
+    },
+    {
+      "path": "/api/health/ai",
+      "http": 200
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "before-chats",
+      "checkedAt": "2026-12-10T06:37:21.049999900Z",
+      "counts": {
+        "agent_execution_logs": 66,
+        "air_quality": 4,
+        "chat_messages": 110,
+        "chat_sessions": 58,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    },
+    {
+      "label": "after-screen-checks",
+      "checkedAt": "2026-12-10T06:43:01.422010400Z",
+      "counts": {
+        "agent_execution_logs": 68,
+        "air_quality": 4,
+        "chat_messages": 114,
+        "chat_sessions": 60,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    }
+  ],
+  "sampleSlots": [
+    {
+      "validAt": "2027-07-10T01:00:00Z",
+      "phytoncideId": "3",
+      "calculatedAt": "2026-12-10T01:57:18.974973Z",
+      "concentrationNgSm3": 820.79376005,
+      "relativeIndex": 54.71958400333333,
+      "visitScore": null,
+      "safetyStatus": "UNKNOWN"
+    },
+    {
+      "validAt": "2027-07-10T02:00:00Z",
+      "phytoncideId": "4",
+      "calculatedAt": "2026-12-10T01:57:22.799732Z",
+      "concentrationNgSm3": 844.5595956,
+      "relativeIndex": 56.30397304,
+      "visitScore": null,
+      "safetyStatus": "UNKNOWN"
+    },
+    {
+      "validAt": "2027-07-10T03:00:00Z",
+      "phytoncideId": "5",
+      "calculatedAt": "2026-12-10T01:57:22.963164Z",
+      "concentrationNgSm3": 868.32543115,
+      "relativeIndex": 57.88836207666667,
+      "visitScore": null,
+      "safetyStatus": "UNKNOWN"
+    }
+  ],
+  "browserObservedRecommendation": {
+    "sessionId": "60",
+    "requestId": "1a45a506-8f62-44fe-ac1e-71f9f31c0604",
+    "status": "PARTIAL",
+    "startDate": "2027-07-10",
+    "profile": "PHYTONCIDE",
+    "orderedPhytoncideIds": [
+      "5",
+      "4",
+      "3"
+    ]
+  },
+  "map": "SDK_FAILED_LIST_PRESERVED_NORMAL_MARKERS_UNVERIFIED",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "documentScrollWidth": 360
+    }
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "driveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
