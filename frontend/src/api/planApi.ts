@@ -33,10 +33,16 @@ export async function getProposals(id: string, sample: boolean, signal: AbortSig
   if (data.some(p => p.isSample !== sample || p.planId !== id)) throw new Error('제안의 모드 또는 일정 참조가 다릅니다.');
   return data;
 }
-function evaluation(data: PlanEvaluation, plan: Plan): PlanEvaluation {
+function evaluation(data: PlanEvaluation, plan: Plan, automatic = false): PlanEvaluation {
   if (data.planId !== plan.id || data.planVersion !== plan.version || data.isSample !== plan.isSample
-    || data.policyVersion !== 'monitor-observe-v1' || !['UNKNOWN', 'NOT_EVALUATED', 'FAILED'].includes(data.status)) throw new Error('평가의 일정·모드·버전을 확인할 수 없습니다.');
+    || data.policyVersion !== (automatic ? 'monitor-auto-observe-v1' : 'monitor-observe-v1')
+    || (automatic && data.trigger !== 'AUTOMATIC')
+    || !['UNKNOWN', 'NOT_EVALUATED', 'FAILED'].includes(data.status)) throw new Error('평가의 일정·모드·버전을 확인할 수 없습니다.');
+  if (automatic && plan.isSample && (data.status !== 'NOT_EVALUATED' || data.reason !== 'SAMPLE_EXCLUDED')) throw new Error('샘플의 자동 대상 제외를 확인할 수 없습니다.');
   return data;
+}
+export async function getAutomaticEvaluation(plan: Plan, signal: AbortSignal): Promise<PlanEvaluation> {
+  return evaluation((await apiClient.get<PlanEvaluation>(`/plans/${idPath(plan.id)}/evaluation`, { params: { isSample: plan.isSample, source: 'automatic' }, signal })).data, plan, true);
 }
 export async function getEvaluation(plan: Plan, signal: AbortSignal): Promise<PlanEvaluation> {
   return evaluation((await apiClient.get<PlanEvaluation>(`/plans/${idPath(plan.id)}/evaluation`, { params: { isSample: plan.isSample }, signal })).data, plan);

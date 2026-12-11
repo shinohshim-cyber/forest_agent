@@ -17,8 +17,9 @@ public class EnvironmentStore {
 
     public EnvironmentStore(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
-    @Transactional
+    @Transactional(timeout = 5)
     public void weather(Long forestId, List<WeatherClient.Slot> slots, Instant fetchedAt) {
+        jdbc.queryForObject("SELECT id FROM forests WHERE id=? AND is_sample=false FOR UPDATE", Long.class, forestId);
         List<Object[]> parameters = slots.stream().map(slot -> new Object[] {
                 forestId, slot.issuedAt().atOffset(ZoneOffset.UTC), slot.validAt().atOffset(ZoneOffset.UTC),
                 fetchedAt.atOffset(ZoneOffset.UTC), slot.temperature(), slot.humidity(), slot.wind(),
@@ -33,8 +34,9 @@ public class EnvironmentStore {
                 """, parameters);
     }
 
-    @Transactional
+    @Transactional(timeout = 5)
     public void air(Long forestId, AirQualityClient.Observation value, Instant fetchedAt) {
+        jdbc.queryForObject("SELECT id FROM forests WHERE id=? AND is_sample=false FOR UPDATE", Long.class, forestId);
         jdbc.update("""
                 INSERT INTO air_quality
                 (forest_id, station_name, observed_at, fetched_at, pm10, pm25, source, is_sample)

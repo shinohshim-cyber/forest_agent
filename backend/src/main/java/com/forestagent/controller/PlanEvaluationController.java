@@ -25,7 +25,7 @@ public class PlanEvaluationController {
     @PostMapping("/api/plans/{id}/evaluate")
     public JsonNode evaluate(@PathVariable String id, @RequestBody JsonNode body, HttpServletRequest request) { return evaluations.evaluate(id, body, (String) request.getAttribute("requestId")); }
     @GetMapping("/api/plans/{id}/evaluation")
-    public JsonNode latest(@PathVariable String id, @RequestParam boolean isSample) { return evaluations.latest(id, isSample); }
+    public JsonNode latest(@PathVariable String id, @RequestParam boolean isSample, @RequestParam(defaultValue = "manual") String source) { return evaluations.latest(id, isSample, source); }
     @PostMapping("/api/plans/{id}/reject")
     public ProposalDto reject(@PathVariable String id, @RequestBody JsonNode body) { return decisions.reject(id, body); }
     @PatchMapping("/api/notifications/{id}/read")

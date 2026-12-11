@@ -122,3 +122,18 @@ Proposal/Notification은 nullable evidenceKind/scenarioId/proposalPolicyVersion�
 결과INSPECTED_READ_ONLY/database/readOnly/transactionIsolation·result.PREPARED_ONLY, monitoringEnabled/automaticExecutionAllowed/mutationsAttempted/externalCallsAttempted=false, selectedAt(DB트랜잭션시각), limit/eligibleCount/returnedCount/hasMore/nextCursor·counts/targets/sourceReadiness=NOT_CHECKED를제공한다. counts는total/sample/inactive_actual/not_future_actual/eligible, targets는id/forestId/version/startAt/endAt만이다. 샘플우선제외로분류중복없고적격수는cursor뒤건수가아닌전체수다. target은실제/SCHEDULED/startAt>selectedAt, startAt/id오름차순·limit+1 keyset이다. 후속실행은새스냅샷이다.
 
 실패는STOPPED/stage/errorClass/가능한sqlState만출력하고원문예외/접속문자열/환경값·선호원문은출력하지않는다. 원래없던프로세스DB변수는종료시제거한다. 진단은읽기한정이며자동운영가능표시가아니다. B의쿼터/주기/외부호출·스냅샷/로그쓰기와활성화는별도승인이다.
+
+## C3-B — 비활성 코드·읽기 상태/자동 출처
+
+사용자승인범위는비활성구현·수동확인뿐이다. 기존자동활성/주기기동거부는유지하며새MonitoringExecutionGate는환경변수로해제할수없다. 타이머·공개tick/시작/중지쓰기API는등록하지않았다.
+
+|조회|계약|
+|---|---|
+|GET /api/monitoring/status|IMPLEMENTED_DISABLED/enabled=false/executionAllowed=false/disabledReason=EXECUTION_APPROVAL_REQUIRED/timerRegistered=false/evaluationPolicyVersion=monitor-auto-observe-v1/lastCycle=null. 메모리cycle이없으면실행시각/건수를합성하지않음|
+|GET /api/plans/{id}/evaluation|isSample필수, source기본manual(기존동작). automatic명시시자동정책/triggerAUTOMATIC의현재버전기록또는NOT_EVALUATED. 샘플은항상NOT_EVALUATED/SAMPLE_EXCLUDED. 다른source400, 모드/없는일정404|
+
+bootstrap두조회는503이다. Frontend는Axios→Hook→패널로명시GET새로고침만제공한다. 수동/자동정책·원래평가완료시각/마지막cycle시도시각을구분한다. 기존수동·가상시연출처/기록을자동으로바꾸지않는다.
+
+내부관측코드는서버Limits/현재실제대상/버전→cycle수집·분석→순수evaluate→짧은최종저장흐름이며입구에서항상차단된다. HTTP시도(실패/페이지포함)/cycle·plan시간/저장여유와스냅샷·분석·로그예약행수를독립계수한다. cycle내동일매핑/발표키만재사용하고실패는캐시하지않는다. 자동의HTTP재시도0코드와수동의기존재시도를구분한다. 실제환경저장은산림락을공유하고최종실제예보/관측·UNAVAILABLE참조/모델·수종/매핑·정책을검사하도록준비했다.
+
+자동EVALUATE요약은monitor-auto-observe-v1/triggerAUTOMATIC·실제모드·허용키만사용하고provider/modelnull이다. 실제/현재버전/환경지문·정책으로재사용하며원래완료시각을유지한다. 신규저장/실패에도행예산을적용하고예산초과로저장하지못하면성공로그를만들지않는다. 일정열/버전/기준점·제안/알림·REPLAN은변경하지않는다. 이번에실제수집/쓰기·자동로그를실행하지않았으므로원천/경합/재사용의실행성공을주장하지않는다. 실제실행은별도릴리스/승인대상이다.

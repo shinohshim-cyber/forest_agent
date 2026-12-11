@@ -41,11 +41,20 @@ public class AnalysisService {
     }
 
     public Object forecast(String id, OffsetDateTime from, OffsetDateTime to, String profile, boolean sample, String requestId) {
+        return forecast(id, from, to, profile, sample, requestId, null, null);
+    }
+    public Object forecast(String id, OffsetDateTime from, OffsetDateTime to, String profile, boolean sample, String requestId,
+            MonitoringBudget.Plan monitoring, MonitoringCollection collection) {
+        if (monitoring != null || collection != null) {
+            com.forestagent.config.MonitoringExecutionGate.requireApproved();
+            if (monitoring == null || collection == null || sample) throw new IllegalArgumentException("Invalid monitoring analysis");
+        }
         RequestValues.period(from, to);
         validateProfile(profile);
-        long deadline = System.nanoTime() + Duration.ofSeconds(28).toNanos();
-        Future<Object> work = executor.submit(() -> forecastWithinDeadline(id, from, to, profile, sample, requestId, deadline));
-        try { return work.get(28, TimeUnit.SECONDS); }
+        long allowance = monitoring == null ? Duration.ofSeconds(28).toNanos() : Math.min(Duration.ofSeconds(28).toNanos(), monitoring.workRemaining().toNanos());
+        long deadline = System.nanoTime() + allowance;
+        Future<Object> work = executor.submit(() -> forecastWithinDeadline(id, from, to, profile, sample, requestId, deadline, monitoring, collection));
+        try { return work.get(allowance, TimeUnit.NANOSECONDS); }
         catch (TimeoutException error) {
             work.cancel(true);
             throw new ApiFailure(HttpStatus.GATEWAY_TIMEOUT, "ANALYSIS_DEADLINE_EXCEEDED", "분석 조회 시간이 초과되었습니다.");
@@ -60,19 +69,19 @@ public class AnalysisService {
     }
 
     private Object forecastWithinDeadline(String id, OffsetDateTime from, OffsetDateTime to, String profile,
-            boolean sample, String requestId, long deadline) {
+            boolean sample, String requestId, long deadline, MonitoringBudget.Plan monitoring, MonitoringCollection collection) {
         var forest = forests.detail(id, sample);
         var model = models.get("research-2021-v1");
-        Object forecast = weather.get(id, from, to, sample);
+        Object forecast = weather.get(id, from, to, sample, monitoring, collection);
         checkDeadline(deadline);
         if (forecast instanceof UnavailableDto) return forecast;
         if (!(forecast instanceof List<?> rows)) throw AiAnalysisClient.invalid();
-        Object observation = air.get(id, sample);
+        Object observation = air.get(id, sample, monitoring, collection);
         checkDeadline(deadline);
         List<AnalysisSlotDto> slots = new ArrayList<>();
         for (Object row : rows) {
             if (!(row instanceof WeatherDto value)) throw AiAnalysisClient.invalid();
-            slots.add(analyze(forest, model, value, observation, profile, sample, requestId, deadline));
+            slots.add(analyze(forest, model, value, observation, profile, sample, requestId, deadline, monitoring));
         }
         return slots;
     }
@@ -84,7 +93,7 @@ public class AnalysisService {
     }
 
     private AnalysisSlotDto analyze(ForestDetailDto forest, ModelDto model, WeatherDto weather,
-            Object observation, String profile, boolean sample, String requestId, long deadline) {
+            Object observation, String profile, boolean sample, String requestId, long deadline, MonitoringBudget.Plan monitoring) {
         checkDeadline(deadline);
         if (!weather.forestId().equals(forest.id()) || weather.isSample() != sample) throw AiAnalysisClient.invalid();
         ObjectNode input = mapper.createObjectNode();
@@ -95,7 +104,8 @@ public class AnalysisService {
         input.set("speciesVersion", mapper.valueToTree(forest.speciesVersion()));
         input.set("speciesSourceUrl", mapper.valueToTree(forest.speciesSourceUrl()));
         input.put("modelVersion", model.modelVersion()); input.put("isSample", sample);
-        JsonNode phyto = ai.post("phytoncide", input, requestId);
+        JsonNode phyto = monitoring == null ? ai.post("phytoncide", input, requestId)
+                : ai.post("phytoncide", input, requestId, Duration.ofNanos(deadline - System.nanoTime()));
         validateResult(phyto, sample, false);
         if (!model.modelVersion().equals(phyto.path("modelVersion").asText())
                 || !model.status().equals(phyto.path("modelStatus").asText())
@@ -116,7 +126,8 @@ public class AnalysisService {
         visitInput.set("airObservation", observation instanceof AirObservationDto ? mapper.valueToTree(observation) : mapper.nullNode());
         visitInput.putNull("airQualityForVisit"); visitInput.put("safetyStatus", "UNKNOWN");
         visitInput.put("profile", profile); visitInput.put("policyVersion", "visit-v1"); visitInput.put("isSample", sample);
-        JsonNode visit = ai.post("visit-score", visitInput, requestId);
+        JsonNode visit = monitoring == null ? ai.post("visit-score", visitInput, requestId)
+                : ai.post("visit-score", visitInput, requestId, Duration.ofNanos(deadline - System.nanoTime()));
         checkDeadline(deadline);
         validateResult(visit, sample, true);
         if (!"visit-v1".equals(visit.path("policyVersion").asText()) || !profile.equals(visit.path("profile").asText())
@@ -134,6 +145,7 @@ public class AnalysisService {
         freshness.put("airMaxAgeMinutes", environmentPolicy.airMaxAge());
         trusted.set("calculation", phyto.path("inputs"));
         Long airId = observation instanceof AirObservationDto value ? RequestValues.id(value.id()) : null;
+        if (monitoring != null) { monitoring.checkWork(); monitoring.reserveRows(MonitoringBudget.Rows.ANALYSIS, 2); }
         phyto = store.save(RequestValues.id(forest.id()), RequestValues.id(weather.id()), airId, weather.validAt(),
                 forest.speciesVersion(), sample, phyto, visit, trusted);
         return new AnalysisSlotDto(forest.id(), weather.validAt(), weather, observation, phyto, visit, "UNKNOWN",

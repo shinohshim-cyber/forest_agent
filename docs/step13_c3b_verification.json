@@ -1,0 +1,632 @@
+{
+  "phase": "STEP13_C3_B_IMPLEMENTED_DISABLED",
+  "apiResults": [
+    {
+      "label": "disabled-status",
+      "method": "GET",
+      "path": "/api/monitoring/status",
+      "http": 200,
+      "body": {
+        "implementationStatus": "IMPLEMENTED_DISABLED",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null
+      }
+    },
+    {
+      "label": "actual-plans",
+      "method": "GET",
+      "path": "/api/plans?isSample=false",
+      "http": 200,
+      "body": {
+        "total": 0
+      }
+    },
+    {
+      "label": "sample-plans",
+      "method": "GET",
+      "path": "/api/plans?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 11
+      }
+    },
+    {
+      "label": "manual-default",
+      "method": "GET",
+      "path": "/api/plans/9/evaluation?isSample=true",
+      "http": 200,
+      "body": {
+        "planId": "9",
+        "planVersion": "2",
+        "policyVersion": "monitor-observe-v1",
+        "status": "NOT_EVALUATED",
+        "isSample": true
+      }
+    },
+    {
+      "label": "manual-explicit",
+      "method": "GET",
+      "path": "/api/plans/9/evaluation?isSample=true&source=manual",
+      "http": 200,
+      "body": {
+        "planId": "9",
+        "planVersion": "2",
+        "policyVersion": "monitor-observe-v1",
+        "status": "NOT_EVALUATED",
+        "isSample": true
+      }
+    },
+    {
+      "label": "automatic-sample-excluded",
+      "method": "GET",
+      "path": "/api/plans/9/evaluation?isSample=true&source=automatic",
+      "http": 200,
+      "body": {
+        "planId": "9",
+        "planVersion": "2",
+        "policyVersion": "monitor-auto-observe-v1",
+        "trigger": "AUTOMATIC",
+        "status": "NOT_EVALUATED",
+        "reason": "SAMPLE_EXCLUDED",
+        "isSample": true
+      }
+    },
+    {
+      "label": "unknown-source",
+      "method": "GET",
+      "path": "/api/plans/9/evaluation?isSample=true&source=other",
+      "http": 400,
+      "body": {
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "opposite-mode",
+      "method": "GET",
+      "path": "/api/plans/9/evaluation?isSample=false&source=automatic",
+      "http": 404,
+      "body": {
+        "code": "PLAN_NOT_FOUND"
+      }
+    },
+    {
+      "label": "missing-plan",
+      "method": "GET",
+      "path": "/api/plans/999999/evaluation?isSample=false&source=automatic",
+      "http": 404,
+      "body": {
+        "code": "PLAN_NOT_FOUND"
+      }
+    },
+    {
+      "label": "old-proposals",
+      "method": "GET",
+      "path": "/api/plans/9/recommendations?isSample=true",
+      "http": 200,
+      "itemCount": 1
+    },
+    {
+      "label": "existing-notifications",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 3
+      }
+    },
+    {
+      "label": "disabled-status-repeat",
+      "method": "GET",
+      "path": "/api/monitoring/status",
+      "http": 200,
+      "body": {
+        "implementationStatus": "IMPLEMENTED_DISABLED",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null
+      }
+    }
+  ],
+  "coreObjectObservations": [
+    {
+      "case": "http-cap",
+      "result": "MONITOR_HTTP_LIMIT"
+    },
+    {
+      "case": "http-attempts",
+      "result": 2
+    },
+    {
+      "case": "row-cap",
+      "result": "MONITOR_ROW_LIMIT"
+    },
+    {
+      "case": "snapshot-reserved",
+      "result": 3
+    },
+    {
+      "case": "target-cap",
+      "result": "MONITOR_TARGET_LIMIT"
+    },
+    {
+      "case": "work-reserve",
+      "result": "MONITOR_DEADLINE"
+    },
+    {
+      "case": "storage-before-deadline",
+      "result": "NOT_REJECTED"
+    },
+    {
+      "case": "storage-deadline",
+      "result": "MONITOR_DEADLINE"
+    },
+    {
+      "case": "cycle-overlap",
+      "result": "MONITOR_CYCLE_BUSY"
+    },
+    {
+      "case": "old-lease-no-release",
+      "result": "MONITOR_CYCLE_BUSY"
+    },
+    {
+      "case": "cycle-release",
+      "result": true
+    },
+    {
+      "case": "same-cycle-fetches",
+      "result": 1
+    },
+    {
+      "case": "different-issue-fetches",
+      "result": 2
+    },
+    {
+      "case": "failed-fetch",
+      "result": "OBJECT_FAILURE"
+    },
+    {
+      "case": "failed-fetch-not-cached",
+      "result": 2
+    },
+    {
+      "case": "gate",
+      "result": "MONITORING_EXECUTION_NOT_APPROVED"
+    },
+    {
+      "case": "coordinator-before-dependencies",
+      "result": "MONITORING_EXECUTION_NOT_APPROVED"
+    },
+    {
+      "case": "coordinator-last-cycle-null",
+      "result": true
+    },
+    {
+      "case": "evaluation-before-dependencies",
+      "result": "MONITORING_EXECUTION_NOT_APPROVED"
+    },
+    {
+      "case": "http-before-submit",
+      "result": "MONITORING_EXECUTION_NOT_APPROVED"
+    }
+  ],
+  "objectChecksUseRealProviderOrDatabase": false,
+  "objectResultCapture": "TRANSCRIBED_FROM_MANUAL_JAVA_STDOUT",
+  "diagnostic": {
+    "mutationsAttempted": false,
+    "externalCallsAttempted": false,
+    "stage": "COMPLETE",
+    "database": "forest_agent",
+    "readOnly": "on",
+    "result": {
+      "status": "PREPARED_ONLY",
+      "monitoringEnabled": false,
+      "automaticExecutionAllowed": false,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "selectedAt": "2026-12-11T06:50:15.011807Z",
+      "limit": 20,
+      "eligibleCount": 0,
+      "returnedCount": 0,
+      "hasMore": false,
+      "nextCursor": null,
+      "counts": {
+        "total": 11,
+        "eligible": 0,
+        "not_future_actual": 0,
+        "inactive_actual": 0,
+        "sample": 11
+      },
+      "targets": [],
+      "sourceReadiness": "NOT_CHECKED"
+    },
+    "transactionIsolation": "REPEATABLE_READ",
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "beforeAuditAt": "2026-12-11T06:48:47.578897200Z",
+  "afterAuditAt": "2026-12-11T06:51:44.769613500Z",
+  "auditUnchangedExceptCheckedAt": true,
+  "initialAuditFailure": {
+    "status": "STOPPED",
+    "code": "READ_INSPECTION_FAILED",
+    "sqlState": "22023"
+  },
+  "initialRuntime": {
+    "startedAt": "2026-12-11T15:45:59.048571+09:00",
+    "results": [
+      {
+        "option": "--forest.monitor.enabled=true",
+        "exitCode": 1,
+        "blocked": true
+      },
+      {
+        "option": "--forest.monitor.proposals-enabled=true",
+        "exitCode": 1,
+        "blocked": true
+      },
+      {
+        "option": "--forest.monitor.interval-ms=3600000",
+        "exitCode": 1,
+        "blocked": true
+      },
+      {
+        "name": "bootstrap-health",
+        "http": 200,
+        "result": {
+          "status": "UP",
+          "databaseStatus": "NOT_CONNECTED"
+        }
+      },
+      {
+        "name": "bootstrap-monitoring",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "88b1358b-a13c-4138-a0e5-a9203d6a3a78",
+          "details": null
+        }
+      },
+      {
+        "name": "bootstrap-automatic",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "c708c898-16a2-42c1-9ca6-5287c1fbb8fe",
+          "details": null
+        }
+      },
+      {
+        "name": "db-health-no-ai-request",
+        "http": 200,
+        "result": {
+          "status": "UP",
+          "databaseStatus": "NOT_CHECKED"
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 5173,
+        "released": true
+      },
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 18081,
+        "released": true
+      }
+    ],
+    "finishedAt": "2026-12-11T15:47:00.908900+09:00"
+  },
+  "finalRuntime": {
+    "startedAt": "2026-12-11T15:49:12.798314+09:00",
+    "results": [
+      {
+        "name": "bootstrap-health",
+        "http": 200,
+        "result": {
+          "status": "UP",
+          "databaseStatus": "NOT_CONNECTED"
+        }
+      },
+      {
+        "name": "bootstrap-monitoring",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "5ec54323-23e7-40e1-9d34-5680460401a6",
+          "details": null
+        }
+      },
+      {
+        "name": "bootstrap-automatic",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "937914b6-63b3-4d3e-afc4-006987c35c69",
+          "details": null
+        }
+      },
+      {
+        "name": "db-health-no-ai-request",
+        "http": 200,
+        "result": {
+          "status": "UP",
+          "databaseStatus": "NOT_CHECKED"
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 5173,
+        "released": true
+      },
+      {
+        "port": 8080,
+        "released": true
+      },
+      {
+        "port": 18081,
+        "released": true
+      }
+    ],
+    "finishedAt": "2026-12-11T15:51:37.362163+09:00"
+  },
+  "finalAudit": {
+    "status": "INSPECTED_READ_ONLY",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "plans": [
+      {
+        "id": "1",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "3",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "2",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "session_id": "61",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "6",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "7",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "8",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "9",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "10",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "11",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "demoChecks": [
+      {
+        "invalid_count": 0
+      }
+    ],
+    "evaluations": [
+      {
+        "id": "70",
+        "plan_id": "6",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "4a6c7589988bf81705f2ca5ea659dd92da10e4046872006b88c17aa7496d58ed"
+      },
+      {
+        "id": "71",
+        "plan_id": "7",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "110ca1ec211b84a6d984e99573f7ac8e0fa522e6633b12fce9f0d8f013397ba8"
+      },
+      {
+        "id": "72",
+        "plan_id": "8",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "d35cb0fe1c949157ad7873a6424c9ba2f5d228185d795ee9c911c1ef39589b5a"
+      },
+      {
+        "id": "73",
+        "plan_id": "9",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "b6182f4249e38e593b60f7a99bbb4d66deaa11f3a9143961180b03d669536f68"
+      }
+    ],
+    "evaluationChecks": [
+      {
+        "invalid_summary_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ]
+  },
+  "browser": {
+    "desktop": [
+      1280,
+      720
+    ],
+    "desktopScrollWidth": 1265,
+    "mobile": [
+      375,
+      812
+    ],
+    "mobileScrollWidth": 360,
+    "disabledAndNoHistoryVisible": true,
+    "manualAutomaticPanelsSeparated": true,
+    "explicitReadRefreshOnly": true,
+    "sampleExcluded": true,
+    "viewportReset": true
+  },
+  "jarSha256": "53a125f3395495018efa5a1aa10954dba03779fe1d8fe9532589cc95d2c6473f",
+  "sourcePoliciesUnchanged": [
+    "research-2021-v1",
+    "visit-v1",
+    "plan-storage-v1",
+    "monitor-observe-v1"
+  ],
+  "newDatabaseRows": 0,
+  "externalPublicApiOrFastApiOrLlmCalls": 0,
+  "automaticCycleExecuted": false,
+  "timerRegistered": false,
+  "monitoringConfigChanged": false,
+  "unverified": [
+    "actual positive target observation",
+    "actual source validation/conflict/freshness at commit",
+    "real HTTP pagination/rate/auth/deadline budgets",
+    "actual automatic persistence/reuse/failure/rollback and row budgets",
+    "real concurrent cancellation/cycle and natural interval",
+    "automatic completed/failed UI"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

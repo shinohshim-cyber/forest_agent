@@ -64,13 +64,16 @@ public final class Step12Audit {
                         LEFT JOIN public.visit_plans p ON p.id=l.plan_id LEFT JOIN public.forests f ON f.id=p.forest_id
                         WHERE l.execution_type='EVALUATE' AND (p.id IS NULL OR l.provider IS NOT NULL OR l.model_name IS NOT NULL
                         OR jsonb_typeof(l.tool_summary) IS DISTINCT FROM 'object'
-                        OR l.tool_summary->>'policyVersion' IS DISTINCT FROM 'monitor-observe-v1'
+                        OR coalesce(l.tool_summary->>'policyVersion','') NOT IN ('monitor-observe-v1','monitor-auto-observe-v1')
+                        OR (l.tool_summary->>'policyVersion'='monitor-auto-observe-v1'
+                          AND (f.is_sample OR l.tool_summary->>'trigger' IS DISTINCT FROM 'AUTOMATIC'))
+                        OR (l.tool_summary->>'policyVersion'='monitor-observe-v1' AND jsonb_exists(l.tool_summary,'trigger'))
                         OR l.tool_summary->>'planId' IS DISTINCT FROM p.id::text
                         OR l.tool_summary->>'isSample' IS DISTINCT FROM f.is_sample::text
                         OR (l.status='SUCCESS' AND (l.tool_summary->>'status' IS DISTINCT FROM 'UNKNOWN'
                           OR l.tool_summary->>'requiresReplan' IS DISTINCT FROM 'false'))
                         OR EXISTS (SELECT 1 FROM jsonb_object_keys(CASE WHEN jsonb_typeof(l.tool_summary)='object' THEN l.tool_summary ELSE '{}'::jsonb END) k
-                          WHERE k NOT IN ('planId','planVersion','isSample','policyVersion','status','reason','requiresReplan','environmentVersion','evidence','completeWeatherCoverage')))
+                          WHERE k NOT IN ('planId','planVersion','isSample','policyVersion','trigger','status','reason','requiresReplan','environmentVersion','evidence','completeWeatherCoverage')))
                         """));
                 report.put("demoProposals", rows(connection, """
                         SELECT r.id::text AS id,r.plan_id::text AS plan_id,r.base_plan_version::text AS base_plan_version,

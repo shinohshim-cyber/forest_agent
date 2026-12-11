@@ -37,3 +37,7 @@ Gradle Wrapper JAR SHA256은 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f6690
 ## C3-A 비활성 읽기 진단
 
 기존 Spring JDBC/트랜잭션·Jackson/JavaTimeModule·PostgreSQL JDBC·PowerShell을 재사용했고 새 패키지/버전 변경은 없다. Java21 bootJar -x test·bootstrap/db 기동과 실제 읽기 진단을 확인했다. Frontend/Python은 변경하지 않아 새 빌드를 실행하지 않았다. 자동 테스트/스타일 검사·CI/CD는 추가하지 않았다.
+
+## C3-B 비활성 관측 코드
+
+기존 Java21의 Duration/AtomicBoolean/LongSupplier·Spring/JDBC/Jackson·React/Axios를재사용했고새의존성/버전변경은없다. bootJar -x test·tsc/Vite735모듈, bootstrap/db·읽기API/화면과네트워크없는Java객체확인을수행했다. 로컬객체확인은기존빌드JAR의의존성만사용했고다운로드/자동테스트프레임워크·스타일검사/CI/CD·Python변경은없다.

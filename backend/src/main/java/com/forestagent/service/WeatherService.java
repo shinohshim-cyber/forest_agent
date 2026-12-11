@@ -39,6 +39,15 @@ public class WeatherService {
     }
 
     public Object get(String id, OffsetDateTime from, OffsetDateTime to, boolean sample) {
+        return get(id, from, to, sample, null, null);
+    }
+    public Object get(String id, OffsetDateTime from, OffsetDateTime to, boolean sample,
+            MonitoringBudget.Plan monitoring, MonitoringCollection collection) {
+        if (monitoring != null || collection != null) {
+            com.forestagent.config.MonitoringExecutionGate.requireApproved();
+            if (monitoring == null || collection == null || sample) throw new IllegalArgumentException("Invalid monitoring collection");
+            monitoring.checkWork();
+        }
         RequestValues.period(from, to);
         var forest = forests.require(id, sample);
         if (sample) {
@@ -61,9 +70,20 @@ public class WeatherService {
             return UnavailableDto.of("WEATHER_ISSUE_STALE", false);
         }
         // Refresh explicitly on demand. Never fall back to an older successful response.
-        List<WeatherClient.Slot> slots = client.fetch(mapping, issued);
+        List<WeatherClient.Slot> slots;
+        if (monitoring == null) {
+            slots = client.fetch(mapping, issued);
+            if (!slots.isEmpty()) store.weather(forest.getId(), slots, Instant.now());
+        } else {
+            slots = collection.weather(new MonitoringCollection.WeatherKey(forest.getId(), mapping.mappingVersion(), mapping.nx(), mapping.ny(), issued), () -> {
+                var fetched = client.fetch(mapping, issued, monitoring);
+                monitoring.reserveRows(MonitoringBudget.Rows.SNAPSHOT, fetched.size());
+                if (!fetched.isEmpty()) store.weather(forest.getId(), fetched, Instant.now());
+                return fetched;
+            });
+            monitoring.checkWork();
+        }
         if (slots.isEmpty()) return UnavailableDto.of("WEATHER_NOT_PROVIDED", false);
-        store.weather(forest.getId(), slots, Instant.now());
         List<WeatherForecast> stored = rows(forest.getId(), false, from, to).stream()
                 .filter(row -> row.getIssuedAt().equals(issued) && WeatherClient.SOURCE.equals(row.getSource()))
                 .toList();

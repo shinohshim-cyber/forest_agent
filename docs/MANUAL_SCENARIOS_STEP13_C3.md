@@ -26,3 +26,15 @@ disable은 사용자가 승인한 지정 forest_agent 개발 예외만 사용한
 JAR 빌드·bootstrap/db 기동과 기존 설정 차단을 확인한다. enabled/proposals-enabled=true 또는 interval-ms 지정은 기동 실패여야 하며 타이머를 등록하지 않는다. 기동 확인은 /api/health만 호출하고 /health/ai·환경/평가 쓰기 API는 호출하지 않는다.
 
 진단 전후 기존 Invoke-DbPreflight -InspectStep12 읽기 감사를 대조해 일정/제안/알림·로그·원천/분석/채팅 불변을 확인한다. 검증 서버만 종료하고 포트를 해제한다. 대상 양성 조회/추가 페이지·실제 경합·자동 실행/평가/소스 수집은 직접 수행하지 않았으면 미확인이다. C3-B 실행 주기/쿼터·DB 쓰기·기간/종료 조건은 별도 승인 전이다.
+
+## C3-B 비활성 코드 확인 절차
+
+현재구현은가동허용이아니다. PlanMonitoringConfig는그대로활성/주기설정을거부하고MonitoringExecutionGate는항상MONITORING_EXECUTION_NOT_APPROVED를발생시킨다. Coordinator·자동평가/저장·예산수집/HTTP입구의차단을해제하지않고확인한다. 타이머등록/POST tick·시작버튼·폴링은없다.
+
+1. Java/Frontend 빌드·bootstrap/db기동과기존설정3종거부를확인한다. 상태GET /api/monitoring/status는IMPLEMENTED_DISABLED·enabled/executionAllowed/timerRegisteredfalse·lastCyclenull이어야한다. bootstrap은503이다.
+2. 기존 GET /api/plans/{id}/evaluation의source누락/명시manual결과가같은지확인한다. source=automatic은monitor-auto-observe-v1/triggerAUTOMATIC·현재버전이고샘플은NOT_EVALUATED/SAMPLE_EXCLUDED다. 다른source400, 반대모드/없는일정404다. 이조회는평가실행이아니다.
+3. 필요시 DB/네트워크없는Java객체로명시예산(운영값아님)의HTTP/예약행/대상/시간·저장여유,cycle중첩·이전lease중복close,동일매핑/발표키재사용·다른발표키/실패미캐시와Gate선행거부를대조한다. 자동테스트프레임워크/실제행/합성위험·점수를만들지않는다.
+4. 목록의비활성상태·실행이력없음·샘플제외와상세의수동/자동패널을PC/모바일에서확인한다. 명시새로고침은GET만보내야한다. 실제완료/실패시각이없으면빈상태로표시한다.
+5. 기존로컬읽기대상진단1회와전후읽기감사를수행한다. 새원천/분석/EVALUATE/REPLAN·일정/제안/알림행은없어야한다. 검증서버만종료/포트해제를확인한다. 실제양성대상/최신원천·락/HTTP페이지/예산/저장/롤백·자연주기는미확인으로남긴다.
+
+향후실행릴리스는기동차단/Gate/타이머등록을별도커밋으로검토해야한다. 계정별쿼터·HTTP와INSERT각상한·실제저장/대상정책·시작/종료·중지승인없이활성화하지않는다. 현재Limits객체에는운영기본값이없다. HTTP상한과행예약상한은별개이며예약은시도할행수의보수적계수로실제INSERT건수와같다고표시하지않는다.

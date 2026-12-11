@@ -35,6 +35,14 @@ public class AirQualityService {
     }
 
     public Object get(String id, boolean sample) {
+        return get(id, sample, null, null);
+    }
+    public Object get(String id, boolean sample, MonitoringBudget.Plan monitoring, MonitoringCollection collection) {
+        if (monitoring != null || collection != null) {
+            com.forestagent.config.MonitoringExecutionGate.requireApproved();
+            if (monitoring == null || collection == null || sample) throw new IllegalArgumentException("Invalid monitoring collection");
+            monitoring.checkWork();
+        }
         var forest = forests.require(id, sample);
         if (sample) {
             var rows = repository.findTop20ByForestIdAndIsSampleOrderByObservedAtDescIdDesc(forest.getId(), true);
@@ -46,11 +54,20 @@ public class AirQualityService {
         }
         Integer maxAge = config.airMaxAge();
         if (maxAge == null) return UnavailableDto.of("FRESHNESS_POLICY_NOT_CONFIGURED", false);
-        var observation = client.fetch(mapping.stationName());
+        var observation = monitoring == null ? client.fetch(mapping.stationName())
+                : collection.air(new MonitoringCollection.AirKey(forest.getId(), mapping.mappingVersion(), mapping.stationName()), () -> {
+                    var value = client.fetch(mapping.stationName(), monitoring);
+                    if (value != null && !value.observedAt().isAfter(Instant.now())) {
+                        monitoring.reserveRows(MonitoringBudget.Rows.SNAPSHOT, 1);
+                        store.air(forest.getId(), value, Instant.now());
+                    }
+                    return value;
+                });
+        if (monitoring != null) monitoring.checkWork();
         if (observation == null) return UnavailableDto.of("AIR_NOT_PROVIDED", false);
         Instant now = Instant.now();
         if (observation.observedAt().isAfter(now)) return UnavailableDto.of("OBSERVATION_TIME_INVALID", false);
-        store.air(forest.getId(), observation, now);
+        if (monitoring == null) store.air(forest.getId(), observation, now);
         if (Duration.between(observation.observedAt(), now).compareTo(Duration.ofMinutes(maxAge)) > 0) {
             return UnavailableDto.of("AIR_OBSERVATION_STALE", false);
         }

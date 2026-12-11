@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Profile("bootstrap")
 public class DatabaseUnavailableController {
-    @GetMapping({"/api/plans/{id}/demo-scenario", "/api/forests", "/api/forests/{id}", "/api/forests/{id}/weather",
+    @GetMapping({"/api/monitoring/status", "/api/plans/{id}/demo-scenario", "/api/forests", "/api/forests/{id}", "/api/forests/{id}/weather",
             "/api/forests/{id}/air-quality", "/internal/forests", "/internal/forests/{id}",
             "/internal/weather", "/internal/air-quality", "/internal/phytoncide-models/{version}",
             "/api/forests/{id}/analysis", "/api/forests/{id}/forecast", "/api/ai/sessions", "/api/ai/sessions/{id}/messages",

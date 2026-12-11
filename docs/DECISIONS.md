@@ -147,3 +147,12 @@
 - 대상조회는 실제/SCHEDULED/startAt>DB 선정시각, startAt/id keyset·유한상한이다. 진단기본20/최대100은읽기목록상한이며 B의실행배치/주기 승인이아니다. 같은 REPEATABLE_READ·읽기전용트랜잭션에서 분류수와 목록을 조회한다. counts제외분류는샘플우선으로중복되지않고 eligibleCount는cursor와무관한전체적격수다.
 - Coordinator는준비조회만위임한다. CLI는Spring컨텍스트/서버를만들지않으며DB만명시연결해SELECT후rollback한다. 환경변수는허용DB키만명시주입하고복원한다. 초기원래없던변수의빈문자열잔존을확인해null인항목은제거하도록수정했고 비밀값없는실패경로에서완전복원을검증했다.
 - 실제읽기진단대상0/샘플11제외·전후감사불변이었다. 실제대상양성검증을위해샘플/취소이력변경·새실제일정seed를하지않았다. 연구/방문/저장정책·.env/계정/비밀번호/Provider·기존SQL/보호파일을유지한다. C3-B 구현/실행과쿼터·DB쓰기/기간/종료는별도승인전이다.
+
+## 2026-12-11 — 사용자 승인: C3-B 비활성 코드만
+
+- 사용자는 비활성코드구현·수동확인을승인하면서자동활성화를금지했다. 기존PlanMonitoringConfig 차단은그대로이며 신규MonitoringExecutionGate는환경값과무관하게항상거부한다. Coordinator/자동평가/자동저장·예산있는수집/HTTP의입구에차단을두었다. 타이머/공개실행API/시작버튼·폴링은없다.
+- monitor-auto-observe-v1/trigger=AUTOMATIC은새자동연결코드의출처계약이며실제실행정책승인이아니다. 기본수동조회와과거monitor-observe-v1/C2-B근거는유지한다. 명시source=automatic조회·샘플제외/현재버전·감사allowlist를보완했다.
+- 예산은대상/시간/저장여유·공급원시도·스냅샷/분석/로그예약행수를별도계수하고운영기본값을적용하지않는다. 실제monitoring HTTP의재시도는0인코드로분리하고기존수동호출재시도는유지한다. cycle캐시는매핑/발표키로범위제한하고실패를캐시하지않는다. 수동객체검사의숫자는운영승인값이아니다.
+- 실제최종검증은샘플전용검사와분리하고원천ID/시각·신선도/모델·수종·매핑/정책·선호와실제UNAVAILABLE참조를대조하도록보완했다. 실제환경저장도짧은산림락을공유해최종검증과직렬화한다. 이번에는수집/분석/평가저장경로를호출하지않았으며새행0이다.
+- 상태GET은IMPLEMENTED_DISABLED/enabledfalse/executionAllowedfalse/timerRegisteredfalse/lastCyclenull이며실행한것처럼시각·건수를만들지않는다. 대상0·샘플11제외,전후감사불변을확인했다. 실제양성평가/HTTP/DB쓰기경합검증은승인된실행전까지미확인이다.
+- 연구/방문/저장정책·.env/계정/비밀번호/Provider·보호파일/원본SQL을유지한다. 별도활성화릴리스·쿼터/주기·HTTP와INSERT상한·실제대상·시험시작/종료/중지는미승인이다. 기존GitHub push/Drive거절을유지한다.

@@ -19,6 +19,7 @@ export interface Proposal {
 }
 export interface PlanEvaluation {
   planId: string; planVersion: string; isSample: boolean; policyVersion: string;
+  trigger?: 'AUTOMATIC' | 'MANUAL';
   status: 'UNKNOWN' | 'NOT_EVALUATED' | 'FAILED'; reason?: string; executionStatus?: string;
   evaluatedAt?: string; reused?: boolean; completeWeatherCoverage?: boolean; requiresReplan?: boolean;
 }

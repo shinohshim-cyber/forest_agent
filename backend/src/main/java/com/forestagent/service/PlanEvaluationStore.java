@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Profile("db")
 public class PlanEvaluationStore {
     public static final String POLICY = "monitor-observe-v1";
+    public static final String AUTO_POLICY = "monitor-auto-observe-v1";
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
     private final ForestRepository forests;
@@ -30,13 +31,15 @@ public class PlanEvaluationStore {
     private final WeatherForecastRepository weather;
     private final ForestSources sources;
     private final ExternalApiProperties freshness;
+    private final ActualEvaluationEvidence actual;
 
     public PlanEvaluationStore(JdbcTemplate jdbc, ObjectMapper mapper, ForestRepository forests, VisitPlanRepository plans,
             PlanEvidenceRepository evidence, ForestService forestService, ModelService models, WeatherForecastRepository weather,
-            ForestSources sources, ExternalApiProperties freshness) {
+            ForestSources sources, ExternalApiProperties freshness, ActualEvaluationEvidence actual) {
         this.jdbc = jdbc; this.mapper = mapper; this.forests = forests; this.plans = plans; this.evidence = evidence;
         this.forestService = forestService; this.models = models; this.weather = weather;
         this.sources = sources; this.freshness = freshness;
+        this.actual = actual;
     }
 
     public JsonNode context(PlanDto plan) {
@@ -51,12 +54,26 @@ public class PlanEvaluationStore {
         policy.put("publicationDelayMinutes", freshness.publicationDelay());
         policy.put("weatherMaxAgeMinutes", freshness.weatherMaxAge());
         policy.put("airMaxAgeMinutes", freshness.airMaxAge());
+        if (!plan.isSample()) value.set("environmentRows", actual.stamp(plan));
         return value;
     }
+    public JsonNode actualStamp(PlanDto plan) { return actual.stamp(plan); }
 
     @Transactional(timeout = 5)
     public JsonNode finish(PlanDto before, JsonNode context, List<AnalysisSlotDto> slots, ObjectNode summary,
             String requestId, Instant started, long deadline) {
+        return finishWithPolicy(before, context, slots, summary, requestId, started, deadline, POLICY, null);
+    }
+    @Transactional(timeout = 5)
+    public JsonNode finishAutomatic(PlanDto before, JsonNode context, List<AnalysisSlotDto> slots, ObjectNode summary,
+            String requestId, Instant started, MonitoringBudget.Plan budget) {
+        com.forestagent.config.MonitoringExecutionGate.requireApproved();
+        if (before.isSample() || !AUTO_POLICY.equals(summary.path("policyVersion").asText())
+                || !"AUTOMATIC".equals(summary.path("trigger").asText())) throw com.forestagent.client.AiAnalysisClient.invalid();
+        return finishWithPolicy(before, context, slots, summary, requestId, started, budget.storageDeadline(), AUTO_POLICY, budget);
+    }
+    private JsonNode finishWithPolicy(PlanDto before, JsonNode context, List<AnalysisSlotDto> slots, ObjectNode summary,
+            String requestId, Instant started, long deadline, String policy, MonitoringBudget.Plan budget) {
         forests.lock(Long.parseLong(before.forestId())).orElseThrow(com.forestagent.exception.ApiFailure::notFound);
         VisitPlan row = plans.lock(Long.parseLong(before.id()), before.isSample()).orElseThrow(PlanPolicy::missing);
         current(row, before);
@@ -71,22 +88,34 @@ public class PlanEvaluationStore {
             var command = new PlanCommand(Long.parseLong(before.forestId()), before.startAt().atOffset(PlanPolicy.KST),
                     before.endAt().atOffset(PlanPolicy.KST), before.preferences(), true, true, null, null, null, Long.parseLong(before.version()));
             evidence.current(command, slots);
-        }
+        } else actual.current(before, slots, context);
         PlanEvaluationService.deadline(deadline);
-        var found = completed(before, summary.path("environmentVersion").asText());
+        var found = completed(before, summary.path("environmentVersion").asText(), policy);
         if (!found.isEmpty()) return output(found.getFirst(), true);
+        if (budget != null) budget.reserveRows(MonitoringBudget.Rows.LOG, 1);
         jdbc.update("""
                 INSERT INTO agent_execution_logs(request_id,plan_id,execution_type,status,started_at,finished_at,tool_summary)
                 VALUES(?,?,'EVALUATE','SUCCESS',?,now(),cast(? AS jsonb))
                 """, UUID.fromString(requestId), Long.parseLong(before.id()), started.atOffset(PlanPolicy.KST), summary.toString());
-        return output(completed(before, summary.path("environmentVersion").asText()).getFirst(), false);
+        return output(completed(before, summary.path("environmentVersion").asText(), policy).getFirst(), false);
     }
 
     @Transactional(timeout = 5)
     public void failure(PlanDto before, String requestId, Instant started, String code) {
+        failureWithPolicy(before, requestId, started, code, POLICY);
+    }
+    @Transactional(timeout = 5)
+    public void failureAutomatic(PlanDto before, String requestId, Instant started, String code, MonitoringBudget.Plan budget) {
+        com.forestagent.config.MonitoringExecutionGate.requireApproved();
+        if (before.isSample()) throw com.forestagent.client.AiAnalysisClient.invalid();
+        budget.reserveRows(MonitoringBudget.Rows.LOG, 1);
+        failureWithPolicy(before, requestId, started, code, AUTO_POLICY);
+    }
+    private void failureWithPolicy(PlanDto before, String requestId, Instant started, String code, String policy) {
         ObjectNode summary = mapper.createObjectNode();
         summary.put("planId", before.id());
-        summary.put("policyVersion", POLICY); summary.put("planVersion", before.version()); summary.put("isSample", before.isSample());
+        summary.put("policyVersion", policy); summary.put("planVersion", before.version()); summary.put("isSample", before.isSample());
+        if (AUTO_POLICY.equals(policy)) summary.put("trigger", "AUTOMATIC");
         jdbc.update("""
                 INSERT INTO agent_execution_logs(request_id,plan_id,execution_type,status,started_at,finished_at,error_code,tool_summary)
                 VALUES(?,?,'EVALUATE','FAILED',?,now(),?,cast(? AS jsonb))
@@ -95,23 +124,29 @@ public class PlanEvaluationStore {
 
     @Transactional(readOnly = true)
     public JsonNode latest(PlanDto plan) {
+        return latestWithPolicy(plan, POLICY);
+    }
+    @Transactional(readOnly = true)
+    public JsonNode latestAutomatic(PlanDto plan) { return latestWithPolicy(plan, AUTO_POLICY); }
+    private JsonNode latestWithPolicy(PlanDto plan, String policy) {
         var rows = jdbc.queryForList("""
                 SELECT id,request_id,status,error_code,finished_at,tool_summary::text AS summary FROM agent_execution_logs
                 WHERE plan_id=? AND execution_type='EVALUATE' AND status IN ('SUCCESS','FAILED')
                 AND tool_summary->>'policyVersion'=? AND tool_summary->>'planVersion'=? ORDER BY id DESC LIMIT 1
-                """, Long.parseLong(plan.id()), POLICY, plan.version());
-        if (!rows.isEmpty()) return output(rows.getFirst(), false);
+                """, Long.parseLong(plan.id()), policy, plan.version());
+        if (!rows.isEmpty() && !(plan.isSample() && AUTO_POLICY.equals(policy))) return output(rows.getFirst(), false);
         ObjectNode result = mapper.createObjectNode(); result.put("status", "NOT_EVALUATED"); result.put("planId", plan.id());
-        result.put("planVersion", plan.version()); result.put("isSample", plan.isSample()); result.put("policyVersion", POLICY);
+        result.put("planVersion", plan.version()); result.put("isSample", plan.isSample()); result.put("policyVersion", policy);
+        if (AUTO_POLICY.equals(policy)) { result.put("trigger", "AUTOMATIC"); if (plan.isSample()) result.put("reason", "SAMPLE_EXCLUDED"); }
         return result;
     }
 
-    private List<Map<String, Object>> completed(PlanDto plan, String environment) {
+    private List<Map<String, Object>> completed(PlanDto plan, String environment, String policy) {
         return jdbc.queryForList("""
                 SELECT id,request_id,status,error_code,finished_at,tool_summary::text AS summary FROM agent_execution_logs
                 WHERE plan_id=? AND execution_type='EVALUATE' AND status='SUCCESS' AND tool_summary->>'policyVersion'=?
                 AND tool_summary->>'planVersion'=? AND tool_summary->>'environmentVersion'=? ORDER BY id DESC LIMIT 1
-                """, Long.parseLong(plan.id()), POLICY, plan.version(), environment);
+                """, Long.parseLong(plan.id()), policy, plan.version(), environment);
     }
     private JsonNode output(Map<String, Object> row, boolean reused) {
         try {

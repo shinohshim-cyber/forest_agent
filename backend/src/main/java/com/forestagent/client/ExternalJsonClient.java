@@ -40,9 +40,19 @@ public class ExternalJsonClient {
     public static long deadline() { return System.nanoTime() + Duration.ofSeconds(20).toNanos(); }
 
     public JsonNode get(Operation operation, Map<String, String> parameters, String authorization, long deadline) {
-        for (int attempt = 0; attempt < 2; attempt++) {
+        return get(operation, parameters, authorization, deadline, null);
+    }
+
+    public JsonNode get(Operation operation, Map<String, String> parameters, String authorization, long deadline,
+            com.forestagent.service.MonitoringBudget.Plan monitoring) {
+        if (monitoring != null) {
+            com.forestagent.config.MonitoringExecutionGate.requireApproved();
+            deadline = System.nanoTime() + Math.min(deadline - System.nanoTime(), monitoring.workRemaining().toNanos());
+        }
+        for (int attempt = 0; attempt < (monitoring == null ? 2 : 1); attempt++) {
             long remaining = Duration.ofNanos(deadline - System.nanoTime()).toMillis();
             if (remaining < 100) throw timeout();
+            if (monitoring != null) monitoring.beforeHttp();
             Future<JsonNode> pending = requests.submit(() -> read(operation, parameters, authorization, remaining));
             try {
                 JsonNode result = pending.get(remaining, TimeUnit.MILLISECONDS);
@@ -64,7 +74,7 @@ public class ExternalJsonClient {
                         throw new ApiFailure(HttpStatus.TOO_MANY_REQUESTS, "EXTERNAL_RATE_LIMIT",
                                 "외부 공급원 호출 한도에 도달했습니다.");
                     }
-                    if (status >= 500 && attempt == 0) continue;
+                    if (status >= 500 && attempt == 0 && monitoring == null) continue;
                     if (status == 401 || status == 403) {
                         throw new AuthenticationFailure(status, error.getResponseBodyAsString());
                     }
@@ -73,7 +83,7 @@ public class ExternalJsonClient {
                             "외부 공급원 요청을 완료하지 못했습니다.");
                 }
                 if (reason instanceof ResourceAccessException error) {
-                    if (attempt == 0) continue;
+                    if (attempt == 0 && monitoring == null) continue;
                     Throwable cause = error;
                     while (cause != null) {
                         if (cause instanceof SocketTimeoutException) throw timeout();

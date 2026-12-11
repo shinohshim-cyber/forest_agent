@@ -34,6 +34,10 @@ public class WeatherClient {
             BigDecimal wind, BigDecimal rain, BigDecimal probability, String locationCode, JsonNode evidence) {}
 
     public List<Slot> fetch(ForestSources.Mapping mapping, Instant issuedAt) {
+        return fetch(mapping, issuedAt, null);
+    }
+    public List<Slot> fetch(ForestSources.Mapping mapping, Instant issuedAt, com.forestagent.service.MonitoringBudget.Plan monitoring) {
+        if (monitoring != null) com.forestagent.config.MonitoringExecutionGate.requireApproved();
         if (config.weatherKey().isBlank()) throw ApiFailure.notConfigured("기상청 API");
         long deadline = ExternalJsonClient.deadline();
         String date = DateTimeFormatter.BASIC_ISO_DATE.format(issuedAt.atZone(ForecastTime.KST).toLocalDate());
@@ -46,7 +50,7 @@ public class WeatherClient {
             JsonNode response = http.get(ExternalJsonClient.Operation.WEATHER, Map.of(
                     "serviceKey", config.weatherKey(), "dataType", "JSON", "pageNo", Integer.toString(page),
                     "numOfRows", "1000", "base_date", date, "base_time", time,
-                    "nx", mapping.nx().toString(), "ny", mapping.ny().toString()), null, deadline).path("response");
+                    "nx", mapping.nx().toString(), "ny", mapping.ny().toString()), null, deadline, monitoring).path("response");
             String code = response.path("header").path("resultCode").asText();
             if ("03".equals(code)) return List.of();
             if (!"00".equals(code)) throw ExternalJsonClient.invalidResponse();

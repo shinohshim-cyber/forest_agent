@@ -24,11 +24,15 @@ public class AirQualityClient {
     public record Observation(String stationName, Instant observedAt, BigDecimal pm10, BigDecimal pm25) {}
 
     public Observation fetch(String stationName) {
+        return fetch(stationName, null);
+    }
+    public Observation fetch(String stationName, com.forestagent.service.MonitoringBudget.Plan monitoring) {
+        if (monitoring != null) com.forestagent.config.MonitoringExecutionGate.requireApproved();
         if (config.airKey().isBlank()) throw ApiFailure.notConfigured("에어코리아 API");
         JsonNode response = http.get(ExternalJsonClient.Operation.AIR, Map.of(
                 "serviceKey", config.airKey(), "returnType", "json", "pageNo", "1", "numOfRows", "24",
                 "stationName", stationName, "dataTerm", "DAILY", "ver", "1.5"),
-                null, ExternalJsonClient.deadline()).path("response");
+                null, ExternalJsonClient.deadline(), monitoring).path("response");
         String code = response.path("header").path("resultCode").asText();
         if ("03".equals(code)) return null;
         if (!"00".equals(code)) throw ExternalJsonClient.invalidResponse();
