@@ -113,3 +113,7 @@ $env:AIR_MAX_AGE_MINUTES = '120'
 오프라인 매핑 근거 대조는 `python scripts/review_environment_mapping.py`, DB 없는 공급원 읽기 확인은 `./scripts/Invoke-ExternalApiPreflight.ps1 -EnvFile .env -MappingEvidence`다. 실제 On-Demand 환경 API는 스냅샷을 저장하므로 단순 공급원 진단과 구분한다. 검증용 서버는 확인 후 종료했다.
 
 [13-C 작업안](docs/STEP13_C_PLAN.md)의13-C1은 사용자 승인 후 구현했다. 명시 수동평가·UNKNOWN 요약·로그 재사용·기존 제안 거절/알림 읽음을 연결했다. [C1 수동 절차](docs/MANUAL_SCENARIOS_STEP13_C1.md)를 참고한다. 현재 실제 제안/알림이 없어 정상 거절/읽음 전이는 미확인이다. 자동 Scheduler·새 제안/알림 생성·승인에 의한 일정 변경과 주기/임계값/만료·합성 시나리오는 별도 승인 범위다.
+
+## 2026-12-11 — C3 활성화 전 조건 검토
+
+[활성화 릴리스·실제 시험 검토안](docs/STEP13_C3_ACTIVATION_REVIEW.md)에 실행 차단/상태 표시 보완, 실제 일정 저장 정책·대상, 공급원별/일일/시험 쿼터·예약행 상한, 종료/중지/복구 및 R0~R3 별도 승인을 정리했다. 이번에는 문서만 변경했으며 자동 모니터링은 비활성이다. 다음 권고는 R0 준비 조건 확인이며 소스 구현·정책 적용·실제 시험은 별도 승인 전이다.
