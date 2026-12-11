@@ -1,0 +1,135 @@
+{
+  "phase": "R2_APPROVAL_CARD_PRECHECK",
+  "dateKst": "2026-12-11",
+  "baselineCommit": "953f2e2f26303a3b90f967c95a3becc8b6bdf4f9",
+  "releaseCommit": "58aee12ad0ce35aff8266ac865839e05c9742640",
+  "releaseJarSha256": "38888254695db1d2ebf94c3756d45710e65327f729967d0a8aa1d72932896956",
+  "targetInitialFailure": {
+    "mutationsAttempted": false,
+    "externalCallsAttempted": false,
+    "stage": "CONNECTING",
+    "status": "STOPPED",
+    "errorClass": "PSQLException",
+    "sqlState": "08001"
+  },
+  "targetDiagnostic": {
+    "mutationsAttempted": false,
+    "externalCallsAttempted": false,
+    "stage": "COMPLETE",
+    "database": "forest_agent",
+    "readOnly": "on",
+    "result": {
+      "status": "PREPARED_ONLY",
+      "monitoringEnabled": false,
+      "automaticExecutionAllowed": false,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "selectedAt": "2026-12-11T07:45:30.992309Z",
+      "limit": 20,
+      "eligibleCount": 0,
+      "returnedCount": 0,
+      "hasMore": false,
+      "nextCursor": null,
+      "counts": {
+        "total": 11,
+        "sample": 11,
+        "inactive_actual": 0,
+        "not_future_actual": 0,
+        "eligible": 0
+      },
+      "targets": [],
+      "sourceReadiness": "NOT_CHECKED"
+    },
+    "transactionIsolation": "REPEATABLE_READ",
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "quota": {
+    "evidence": "PUBLIC_PORTAL_BROWSER_VISIBLE_TEXT",
+    "weather": {
+      "serviceId": "15084084",
+      "publicApplicationTraffic": 10000,
+      "source": "https://www.data.go.kr/data/15084084/openapi.do"
+    },
+    "air": {
+      "serviceId": "15073861",
+      "publicApplicationTraffic": 500,
+      "source": "https://www.data.go.kr/data/15073861/openapi.do"
+    },
+    "browserLoginVisible": true,
+    "accountLimitVerified": false,
+    "todayUsage": null,
+    "dailyRemaining": null,
+    "expiresAt": null,
+    "explicitUnitInExtractedTrafficText": null,
+    "userInstruction": "USE_AS_IS",
+    "interpretation": "RETAIN_PUBLIC_REFERENCE_AND_EXISTING_KEYS_NO_FABRICATED_REMAINING"
+  },
+  "caps": {
+    "status": "CYCLE_LIMITS_CONSTRUCTOR_ACCEPTED",
+    "targets": 1,
+    "maxCyclesProposed": 1,
+    "cycleMs": 60000,
+    "planMs": 35000,
+    "storageReserveMs": 5000,
+    "httpCycleAndTrialProposed": 10,
+    "weatherHttpCycleAndTrialProposed": 9,
+    "airHttpCycleAndTrialProposed": 1,
+    "supplierCapsPositiveAndWithinTotal": true,
+    "snapshotRowsCycleAndTrialProposed": 100,
+    "analysisRowsCycleAndTrialProposed": 2,
+    "logRowsCycleAndTrialProposed": 1,
+    "fullSettingsValidated": false,
+    "automaticMonitoringEnabled": false,
+    "budgetOrTrialStarted": false,
+    "databaseAccess": false,
+    "supplierApiCalls": 0
+  },
+  "proposedTiming": {
+    "initialDelayMs": 60000,
+    "intervalMs": 3600000,
+    "windowMinutesAfterStart": 5,
+    "maxCycles": 1,
+    "absoluteStartsAt": null,
+    "absoluteEndsAt": null,
+    "stopMode": "MAX_CYCLES_OR_END_TIME_OR_ERROR_EARLIEST_NOT_YET_APPROVED"
+  },
+  "environmentFilePresenceOnly": {
+    "DB_HOST": true,
+    "DB_PORT": true,
+    "DB_NAME": true,
+    "DB_USERNAME": true,
+    "DB_PASSWORD": true,
+    "INTERNAL_API_TOKEN": false,
+    "KMA_API_KEY": true,
+    "AIRKOREA_API_KEY": true
+  },
+  "dedicatedFileDbTargetMatches": true,
+  "rootEnvAutoLoaded": false,
+  "runtimeStateDirectoryExists": false,
+  "productSourceUnchangedFromR1": true,
+  "storageEstimation": "EXCLUDED_BY_USER",
+  "actualStoragePolicyReview": "EXCLUDED_BY_USER",
+  "closingAudit": "NOT_ATTEMPTED_PRIOR_DENIAL_RETAINED",
+  "supplierApiCalls": 0,
+  "fastApiCalls": 0,
+  "llmCalls": 0,
+  "monitoringActivated": false,
+  "actualCycles": 0,
+  "databaseMutationsAttempted": false,
+  "executionCardStatus": "DRAFT_NOT_READY",
+  "missing": [
+    "PERMITTED_TARGET_IDS",
+    "ACCOUNT_DAILY_REMAINING_AND_EXPIRY",
+    "SHARED_INTERNAL_TOKEN_PROCESS_PREPARATION",
+    "CAP_APPROVAL",
+    "ABSOLUTE_TRIAL_TIMING",
+    "R2_EXECUTION_APPROVAL"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "internalTokenPresenceByScope": {
+    "Process": false,
+    "Machine": false,
+    "User": false
+  }
+}
