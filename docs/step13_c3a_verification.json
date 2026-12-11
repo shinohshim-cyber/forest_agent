@@ -1,0 +1,378 @@
+{
+  "phase": "STEP13_C3_A_PREPARATION_ONLY",
+  "diagnostic": {
+    "mutationsAttempted": false,
+    "externalCallsAttempted": false,
+    "stage": "COMPLETE",
+    "database": "forest_agent",
+    "readOnly": "on",
+    "result": {
+      "status": "PREPARED_ONLY",
+      "monitoringEnabled": false,
+      "automaticExecutionAllowed": false,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "selectedAt": "2026-12-11T06:04:34.796381Z",
+      "limit": 20,
+      "eligibleCount": 0,
+      "returnedCount": 0,
+      "hasMore": false,
+      "nextCursor": null,
+      "counts": {
+        "not_future_actual": 0,
+        "inactive_actual": 0,
+        "sample": 11,
+        "total": 11,
+        "eligible": 0
+      },
+      "targets": [],
+      "sourceReadiness": "NOT_CHECKED"
+    },
+    "transactionIsolation": "REPEATABLE_READ",
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "beforeAuditAt": "2026-12-11T06:03:02.212269400Z",
+  "afterAuditAt": "2026-12-11T06:06:06.643345300Z",
+  "auditContentUnchangedExceptCheckedAt": true,
+  "finalAudit": {
+    "status": "INSPECTED_READ_ONLY",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "plans": [
+      {
+        "id": "1",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "3",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "2",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "session_id": "61",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "6",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "7",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "8",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "9",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "10",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "11",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "demoChecks": [
+      {
+        "invalid_count": 0
+      }
+    ],
+    "evaluationChecks": [
+      {
+        "invalid_summary_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ]
+  },
+  "runtimeChecks": {
+    "startedAt": "2026-12-11T15:04:41.094522+09:00",
+    "results": [
+      {
+        "option": "--forest.monitor.enabled=true",
+        "exitCode": 1,
+        "blocked": true
+      },
+      {
+        "option": "--forest.monitor.proposals-enabled=true",
+        "exitCode": 1,
+        "blocked": true
+      },
+      {
+        "option": "--forest.monitor.interval-ms=3600000",
+        "exitCode": 1,
+        "blocked": true
+      },
+      {
+        "name": "bootstrap-health",
+        "http": 200,
+        "result": {
+          "status": "UP",
+          "databaseStatus": "NOT_CONNECTED"
+        }
+      },
+      {
+        "name": "db-health-no-ai-request",
+        "http": 200,
+        "result": {
+          "status": "UP",
+          "databaseStatus": "NOT_CHECKED"
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 18082,
+        "released": true
+      },
+      {
+        "port": 18081,
+        "released": true
+      }
+    ],
+    "finishedAt": "2026-12-11T15:05:12.686806+09:00"
+  },
+  "inputChecks": [
+    {
+      "case": "zero-limit",
+      "exitCode": 1,
+      "report": {
+        "mutationsAttempted": false,
+        "externalCallsAttempted": false,
+        "stage": "VALIDATING_REQUEST",
+        "status": "STOPPED",
+        "errorClass": "IllegalArgumentException"
+      }
+    },
+    {
+      "case": "oversized-limit",
+      "exitCode": 1,
+      "report": {
+        "mutationsAttempted": false,
+        "externalCallsAttempted": false,
+        "stage": "VALIDATING_REQUEST",
+        "status": "STOPPED",
+        "errorClass": "IllegalArgumentException"
+      }
+    },
+    {
+      "case": "partial-cursor",
+      "exitCode": 1,
+      "report": {
+        "mutationsAttempted": false,
+        "externalCallsAttempted": false,
+        "stage": "VALIDATING_REQUEST",
+        "status": "STOPPED",
+        "errorClass": "IllegalArgumentException"
+      }
+    },
+    {
+      "case": "naive-cursor",
+      "exitCode": 1,
+      "report": {
+        "mutationsAttempted": false,
+        "externalCallsAttempted": false,
+        "stage": "VALIDATING_REQUEST",
+        "status": "STOPPED",
+        "errorClass": "DateTimeParseException"
+      }
+    },
+    {
+      "case": "overflow-cursor",
+      "exitCode": 1,
+      "report": {
+        "mutationsAttempted": false,
+        "externalCallsAttempted": false,
+        "stage": "VALIDATING_REQUEST",
+        "status": "STOPPED",
+        "errorClass": "NumberFormatException"
+      }
+    }
+  ],
+  "initialEnvironmentRestoration": {
+    "environmentRestored": false
+  },
+  "correctedEnvironmentRestorationProbe": [
+    {
+      "name": "DB_HOST",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    },
+    {
+      "name": "DB_PORT",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    },
+    {
+      "name": "DB_NAME",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    },
+    {
+      "name": "DB_USERNAME",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    },
+    {
+      "name": "DB_PASSWORD",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    },
+    {
+      "name": "DB_SSL_MODE",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    },
+    {
+      "name": "DB_SSL_ROOT_CERT",
+      "equal": true,
+      "beforeNull": true,
+      "afterNull": true,
+      "afterHasText": false
+    }
+  ],
+  "environmentProbeUsedNonsecretInvalidTarget": true,
+  "successfulDbDiagnostics": 1,
+  "postWrapperFixSuccessfulDbDiagnosticRepeated": false,
+  "jarSha256": "ff761c8556c97f5304ab8a001313e1b223b10f6ed5fa96f4af75f3e21bb85f20",
+  "newDatabaseRows": 0,
+  "externalApiOrLlmCalls": 0,
+  "timerRegistered": false,
+  "monitoringConfigChanged": false,
+  "unverified": [
+    "positive actual target selection",
+    "keyset next-page retrieval",
+    "concurrent state changes"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

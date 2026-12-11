@@ -112,3 +112,13 @@ Proposal/Notification은 nullable evidenceKind/scenarioId/proposalPolicyVersion�
 승인은명시동의·PENDING/만료·저장근거정확히1건/현재시나리오·원천·지문/점수null·알림1:1·활성중복을재검사한다. 근거불일치409 PROPOSAL_EVIDENCE_CHANGED, 최신원천변경409 PLAN_EVIDENCE_CHANGED, 중복409 PLAN_DUPLICATE다. 성공시일정/버전+제안상태를원자적으로바꾸고다른PENDING을무효화한다. 기준점/lastEvaluatedAt/선호/세션은유지한다. TTL은min(생성+6h,기존/대안시작)이며자연만료검증은미확인이다.
 
 읽음은기존최초시각유지, 신규시각은DB와동일한MICROS단위로응답/저장한다. bootstrap신규두경로503. 자동모니터링/제안생성설정의차단은유지하며전용수동시연과구분한다. 상세수동결과는VERIFICATION/step13_c2b_verification.json을따른다.
+
+## C3-A — 준비 계층·로컬 읽기 진단
+
+사용자가 준비구현·읽기진단만승인했고자동활성화를금지했다. 새공개HTTP API/Frontend·Scheduler는없다. 기존forest.monitor 활성화/주기기동차단은유지한다.
+
+로컬 Invoke-MonitoringPreflight.ps1 -EnvFile .env -SslMode disable은지정DB/계정과허용변수만명시주입한다. Limit기본20/범위1~100, cursor는AfterStartAt(offset포함)·AfterId(양수bigint문자열)쌍이다. Java CLI는요청/기존설정차단/대상을검증한후읽기전용REPEATABLE_READ 연결에서SELECT만실행하고rollback한다. Spring컨텍스트/서버·FastAPI/외부수집/분석저장은없다.
+
+결과INSPECTED_READ_ONLY/database/readOnly/transactionIsolation·result.PREPARED_ONLY, monitoringEnabled/automaticExecutionAllowed/mutationsAttempted/externalCallsAttempted=false, selectedAt(DB트랜잭션시각), limit/eligibleCount/returnedCount/hasMore/nextCursor·counts/targets/sourceReadiness=NOT_CHECKED를제공한다. counts는total/sample/inactive_actual/not_future_actual/eligible, targets는id/forestId/version/startAt/endAt만이다. 샘플우선제외로분류중복없고적격수는cursor뒤건수가아닌전체수다. target은실제/SCHEDULED/startAt>selectedAt, startAt/id오름차순·limit+1 keyset이다. 후속실행은새스냅샷이다.
+
+실패는STOPPED/stage/errorClass/가능한sqlState만출력하고원문예외/접속문자열/환경값·선호원문은출력하지않는다. 원래없던프로세스DB변수는종료시제거한다. 진단은읽기한정이며자동운영가능표시가아니다. B의쿼터/주기/외부호출·스냅샷/로그쓰기와활성화는별도승인이다.

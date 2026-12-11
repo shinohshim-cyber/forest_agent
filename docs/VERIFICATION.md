@@ -718,3 +718,19 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 |11:04:29감사|read_only=on/mutationsAttempted=false, 샘플11건모두취소·실제0·기준점/평가null, 제안3/알림3가상·읽음, demoChecks0/기존참조·모드·중복/금지키/RUNNING0|원천3/2/207/4/1·분석5/방문8·세션61/메시지116불변. 로그72→76·추론/provider/model없는신규4건|
 
 시나리오자연만료·TTL방문시작clamp·경합·원천/근거변경·상류오류/deadline는미확인이다. 원본연구/방문/저장정책·SQL/원천/.env·Provider·계정/비밀번호를변경하지않았다. 모든검증서버종료/포트해제를확인하고기본false를유지한다. GitHub/Drive업로드는기존거절을유지한다. 실제운영/C3는별도승인전이다.
+
+## 2026-12-11 — C3-A 비활성 준비·읽기 진단
+
+승인: “네, C3-A 준비 구현·읽기 진단 범위로 진행해주세요. 자동 모니터링은 활성화하지 마세요.” [절차](MANUAL_SCENARIOS_STEP13_C3.md)·[정제관측](step13_c3a_verification.json).
+
+|확인|실제 결과|한계|
+|---|---|---|
+|구조/빌드|Java bootJar -x test 최초/최종성공·준비Repository/Service/Coordinator·DTO/CLI/실행기. Scheduler/EnableScheduling 없음|Frontend/Python 변경·빌드/LLM호출없음. 자동테스트/스타일검사/새의존성없음|
+|기동/차단|bootstrap18081/db18082 health200·JPAvalidate, 자동활성/제안생성true/주기지정3회모두exit1/기동거부|기동확인health만호출, 평가/외부조회 API없음|
+|입력5종|limit0/101·부분cursor·offset없는시각·bigint범위초과모두exit1/VALIDATING_REQUEST에서거부|DB없는실제CLI실행이며양성DB조건테스트아님|
+|15:04:34진단1회|INSPECTED_READ_ONLY/readOnlyon/REPEATABLE_READ, PREPARED_ONLY·monitoringEnabled/automaticExecutionAllowedfalse·mutations/externalfalse, limit20·전체11/샘플11/적격0/반환0/hasMorefalse|sourceReadinessNOT_CHECKED. 양성실제대상/페이지·실제공급원/자동평가미확인|
+|환경복원|최초null→빈문자열차이발견. null변수제거보완후비밀값없는잘못된대상·DB접속전거부검사로7개DB변수완전복원|값잔존없음. 보완후성공DB연결은반복하지않고실패경로복원을확인|
+|전후감사|15:03:02/15:06:06KST의checkedAt외모든감사내용동일. 일정11취소·실제0·제안/알림3/로그76·원천/분석·세션61/메시지116불변, 검사이상0|전체테이블내용해시비교는아님. 실제행변경없음은읽기전용경계/소스·감사범위로확인|
+|정리|검증프로세스만종료,18081/18082외부리스너없음|기존사용자프로세스유지. C3-B/주기실행은안함|
+
+실제양성대상/추가페이지·경합은미확인이다. 자동모니터링은활성화하지않았고실제저장·연구정책/SQL·.env/계정/Provider·보호파일을보존했다. 승인파일만커밋/비밀값제외백업하며기존push/Drive거절을유지한다.

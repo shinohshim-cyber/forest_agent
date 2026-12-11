@@ -33,3 +33,7 @@ Gradle Wrapper JAR SHA256은 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f6690
 ## C2-B 수동 시연
 
 새 의존성/버전 변경 없이 기존 Jackson/JPA/JDBC·React/Axios·FastAPI/LangGraph를 재사용했다. Java bootJar -x test와 Frontend tsc/Vite731모듈 빌드, 인증 순수 evaluate/replan HTTP 연동을 확인했다. Python 소스/분석 YAML은 변경하지 않았고 자동 테스트/스타일 검사/CI/CD는 추가하지 않았다.
+
+## C3-A 비활성 읽기 진단
+
+기존 Spring JDBC/트랜잭션·Jackson/JavaTimeModule·PostgreSQL JDBC·PowerShell을 재사용했고 새 패키지/버전 변경은 없다. Java21 bootJar -x test·bootstrap/db 기동과 실제 읽기 진단을 확인했다. Frontend/Python은 변경하지 않아 새 빌드를 실행하지 않았다. 자동 테스트/스타일 검사·CI/CD는 추가하지 않았다.

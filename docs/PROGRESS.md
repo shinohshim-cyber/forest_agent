@@ -339,3 +339,13 @@
 - 11:04:29 KST READ ONLY 감사:샘플일정11건모두취소·기준점/평가null·실제일정0. 제안3/알림3은가상출처이고APPROVED/REJECTED/EXPIRED 각1건·모두읽음, demoChecks0·기존모드/참조/중복/금지키/RUNNING이상0. 원천3/2/207/4/1·분석5/방문8·세션61/메시지116 불변, 로그72→76(EVALUATE UNKNOWN1+REPLAN3/provider·modelnull)이다. 최종기본false조회 전후개수도불변이다.
 - PROGRESS/VERIFICATION·결정/계획·API/수동절차/정제JSON을갱신했다. .editorconfig/사용자.gitignore/analysis_config.yaml 지문·.env/계정/비밀번호/기본Provider·정책을보존한다. 승인파일만로컬커밋·비밀값제외소스ZIP/manifest로보관하고기존거절에따라GitHub push/Drive업로드는재시도하지않는다.
 - 미확인:6시간자연만료/방문시작TTL경계·경합·원천/근거변경주입·상류실패/총deadline·모든오류UI. 실제운영/자동Scheduler·임계값 활성화는범위밖이다. 다음단계는별도승인전이다.
+
+## 2026-12-11 — C3-A 준비 구현·읽기 진단
+
+- 명시 C3-A 승인/활성화금지에 따라 MonitoringTargetQuery/TargetService·Coordinator 준비계층과 DTO·MonitoringPreflight Java CLI/PowerShell 실행기를 추가했다. 실제·미래·활성 조회/제외분류·keyset/상한·DB선정시각과읽기전용검사를구현했다. 타이머/수집/저장/Controller/Frontend는추가하지않았다.
+- Java bootJar -x test 최초12초·최종2초성공, bootstrap18081/db18082기동과health200·JPAvalidate확인. enabled/proposals-enabled=true/interval지정은각1회기동거부. 기존PlanMonitoringConfig는변경하지않았다. DB없는CLI5입력(0/초과limit·cursor부분/naive/overflow)은모두VALIDATING_REQUEST단계거부였다.
+- 15:04:34 KST 지정DB 진단1회: readOnly=on/REPEATABLE_READ, PREPARED_ONLY·자동실행false·외부호출/쓰기false, 전체11/샘플제외11/실제적격0·반환0·hasMorefalse/nextCursornull·sourceReadinessNOT_CHECKED. 실제양성대상이나자동평가성공으로표시하지않는다.
+- 최초wrapper 복원검사는원래없던7변수가빈문자열로남아false였다. 값은남지않았으며null항목은Env변수를제거하도록보완했다. 비밀값없는잘못된대상검사(DB접속전거부)로7개모두null복원/동일을확인했다. 성공SQL진단은이보완전1회이고보완후성공접속재실행은없다. 현재진단파일에는보존한실제성공기록을사용한다.
+- 15:03:02/15:06:06 KST 전후읽기감사에서checkedAt외완전동일: 샘플11건취소·실제0·제안/알림3/모두읽음·로그76, 원천/분석/채팅불변·참조/모드/중복/금지키/RUNNING이상0. 검증프로세스만종료했고외부읽기에서18081/18082리스너없음을확인했다. AI/공공API·새EVALUATE/REPLAN·DDL/seed는없다.
+- PROGRESS/VERIFICATION·결정/계획·API/수동절차·정제JSON을갱신한다. 새의존성/자동테스트/스타일검사/CI/CD는없고Java외빌드는불필요해실행하지않았다. 보호지문·비밀값/LF/diff검토후승인파일만로컬커밋/소스ZIP, 기존GitHub push/Drive업로드거절을유지한다.
+- 미확인: 적법한실제대상양성선정/페이지·진단cursor다음페이지/실제경합. 자동평가/주기·실제운영/수집은범위밖이다. 다음은C3-B 구현·활성화/주기·쿼터/DB쓰기/시험기간의별도승인이다.

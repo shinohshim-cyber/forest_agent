@@ -1,6 +1,6 @@
 # STEP13-C3 — 자동 모니터링 작업 계획·승인 사항
 
-2026-12-11 KST | 계획 작성 완료 / 구현·타이머 활성화 승인 전
+2026-12-11 KST | C3-A 사용자 승인 후 준비 구현·읽기 진단 완료 / C3-B·C 및 타이머 활성화 승인 전
 
 ## 결론과 권고 범위
 
@@ -106,3 +106,9 @@ Java21/기존Gradle·Node24/React·Python3.12/FastAPI/LangGraph·Cloudtype 지�
 ## 이번 계획 작성의 실제 확인
 
 규칙/README/최신 PLAN·PROGRESS·DECISIONS·C1/C2/C2-B·API/Agent 설계와 설정 차단/대상 Repository·평가/요약/외부 조회·실행 환경을 읽어 대조했다. main HEAD213a5fc·기존 사용자 .gitignore 변경만 있는 시작 상태와 지정 origin을 확인했다. 이번에는 소스/설정·DB/SQL·외부 API/LLM·서버/브라우저·빌드/타이머를 실행하거나 변경하지 않았다. 계획의 숫자는 미승인 제안이며 최신 공급원 쿼터 조사 결과가 아니다.
+
+## C3-A 승인 후 실제 구현·확인
+
+사용자 “네, C3-A 준비 구현·읽기 진단 범위로 진행해주세요. 자동 모니터링은 활성화하지 마세요.”에 따라 DTO/대상 Repository·Service/준비 Coordinator·로컬 CLI/PowerShell 실행기를 구현했다. 공개 API/Frontend·타이머/수집/쓰기 연결은 추가하지 않았다. PlanMonitoringConfig는 변경하지 않았다.
+
+Java bootJar -x test, bootstrap/db 기동·활성/제안생성true 및 주기 지정3종 차단, DB접속전 입력5종 거부를 확인했다. 15:04:34KST 진단은 읽기전용 REPEATABLE_READ·대상0/샘플11제외/Limit20·PREPARED_ONLY였다. 15:03:02~15:06:06KST 전후감사는 checkedAt 외 동일했다. 원래없던 환경변수의null/빈문자열복원차이를 보완했고 비밀값없는 잘못된대상·DB접속없는 검사로7개변수완전복원을 확인했다. 성공DB진단은1회이며 wrapper 복원 보완후 성공연결 재실행은없다. 양성대상/페이지·실제자동평가는미확인이다. 상세는 VERIFICATION/step13_c3a_verification.json을 따른다.
