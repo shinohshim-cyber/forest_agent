@@ -368,13 +368,249 @@
     "lock timeout",
     "existing PENDING proposal invalidation",
     "actual notification rows",
-    "all error UIs and uncertain timeout outcome",
-    "final hardening DB write reverification after 2026-12-11 connection failure"
+    "all error UIs and uncertain timeout outcome"
   ],
   "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
   "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
   "backupKind": "SOURCE_NOT_DATABASE_DUMP",
   "lastSuccessfulReadOnlyAudit": {
+    "checkedAt": "2026-12-11T00:47:41.215931200Z",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "plans": [
+      {
+        "id": "1",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "3",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "2",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "session_id": "61",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "finalHardening": {
+    "changes": [
+      "visit/weather/phytoncide/air reference consistency",
+      "newer air observation check at write boundary"
+    ],
+    "jarBuild": "PASSED_2026_12_10",
+    "dbWriteReverification": "PASSED_2026_12_11_NORMAL_CREATE_AND_CANCEL",
+    "recheck": {
+      "dateKst": "2026-12-11",
+      "jdbcCheckedAt": "2026-12-11T00:21:20.592991Z",
+      "sqlState": "08001",
+      "tcpCheckedAtKst": "2026-12-11T09:21:52.0074489+09:00",
+      "dnsResolved": true,
+      "tcp31579": "TimedOut",
+      "tcp443": "TimedOut",
+      "mutationsAttempted": false
+    },
+    "successfulRecheck": {
+      "sourceCommit": "57a3ce25415a1baac6faa0faadf84707eb9a7dd0",
+      "jarSha256": "dedefe0b785e26a710042e23a0a9b947b93cfbf61188b38d3edc0971854ddafd",
+      "apiStartedAt": "2026-12-11T09:47:19.620312+09:00",
+      "apiFinishedAt": "2026-12-11T09:47:20.966043+09:00",
+      "publicApiResults": [
+        {
+          "label": "sample-before",
+          "method": "GET",
+          "path": "/api/plans?isSample=true",
+          "http": 200,
+          "total": 4
+        },
+        {
+          "label": "live-before",
+          "method": "GET",
+          "path": "/api/plans?isSample=false",
+          "http": 200,
+          "total": 0
+        },
+        {
+          "label": "final-source-create",
+          "method": "POST",
+          "path": "/api/plans",
+          "http": 201,
+          "id": "5",
+          "version": "0",
+          "status": "SCHEDULED",
+          "isSample": true,
+          "visitScoreId": null,
+          "lastEvaluatedAt": null
+        },
+        {
+          "label": "stored-before-cancel",
+          "method": "GET",
+          "path": "/api/plans/5?isSample=true",
+          "http": 200,
+          "id": "5",
+          "version": "0",
+          "status": "SCHEDULED",
+          "isSample": true,
+          "visitScoreId": null,
+          "lastEvaluatedAt": null
+        },
+        {
+          "label": "final-source-cancel",
+          "method": "DELETE",
+          "path": "/api/plans/5?isSample=true",
+          "http": 204
+        },
+        {
+          "label": "stored-after-cancel",
+          "method": "GET",
+          "path": "/api/plans/5?isSample=true",
+          "http": 200,
+          "id": "5",
+          "version": "1",
+          "status": "CANCELLED",
+          "isSample": true,
+          "visitScoreId": null,
+          "lastEvaluatedAt": null
+        },
+        {
+          "label": "sample-after",
+          "method": "GET",
+          "path": "/api/plans?isSample=true",
+          "http": 200,
+          "total": 5
+        },
+        {
+          "label": "live-after",
+          "method": "GET",
+          "path": "/api/plans?isSample=false",
+          "http": 200,
+          "total": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "label": "before-chats",
+          "checkedAt": "2026-12-11T00:46:42.104788900Z",
+          "counts": {
+            "agent_execution_logs": 69,
+            "air_quality": 4,
+            "chat_messages": 116,
+            "chat_sessions": 61,
+            "forest_species": 2,
+            "forests": 3,
+            "notifications": 0,
+            "phytoncide_indices": 5,
+            "phytoncide_models": 1,
+            "plan_recommendations": 0,
+            "visit_plans": 4,
+            "visit_scores": 8,
+            "weather_forecasts": 207
+          }
+        },
+        {
+          "label": "after-screen-checks",
+          "checkedAt": "2026-12-11T00:47:36.271774Z",
+          "counts": {
+            "agent_execution_logs": 69,
+            "air_quality": 4,
+            "chat_messages": 116,
+            "chat_sessions": 61,
+            "forest_species": 2,
+            "forests": 3,
+            "notifications": 0,
+            "phytoncide_indices": 5,
+            "phytoncide_models": 1,
+            "plan_recommendations": 0,
+            "visit_plans": 5,
+            "visit_scores": 8,
+            "weather_forecasts": 207
+          }
+        }
+      ],
+      "tcpCheckBeforeJdbc": {
+        "checkedAtKst": "2026-12-11T09:45:52.9065614+09:00",
+        "dnsResolved": true,
+        "tcp31579": "TimedOut",
+        "tcp443": "TimedOut"
+      },
+      "jdbcBeforeCheckedAt": "2026-12-11T00:46:15.798257300Z",
+      "newLlmInference": false
+    }
+  },
+  "previousSuccessfulReadOnlyAudit": {
     "checkedAt": "2026-12-10T07:11:56.793544800Z",
     "mutationsAttempted": false,
     "target": [
@@ -455,23 +691,5 @@
       }
     ],
     "status": "INSPECTED_READ_ONLY"
-  },
-  "finalHardening": {
-    "changes": [
-      "visit/weather/phytoncide/air reference consistency",
-      "newer air observation check at write boundary"
-    ],
-    "jarBuild": "PASSED_2026_12_10",
-    "dbWriteReverification": "NOT_COMPLETED_CONNECTION_UNAVAILABLE",
-    "recheck": {
-      "dateKst": "2026-12-11",
-      "jdbcCheckedAt": "2026-12-11T00:21:20.592991Z",
-      "sqlState": "08001",
-      "tcpCheckedAtKst": "2026-12-11T09:21:52.0074489+09:00",
-      "dnsResolved": true,
-      "tcp31579": "TimedOut",
-      "tcp443": "TimedOut",
-      "mutationsAttempted": false
-    }
   }
 }
