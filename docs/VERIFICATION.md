@@ -775,3 +775,18 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 |실행 여부|이번 DB/API/공급원/LLM·빌드/서버/브라우저·자동cycle·DB쓰기 없음|대상0/샘플11 수치는 이전15:50:15KST 진단이며 현재 재조회 아님|
 
 문서 diff·공백 검사 통과, 변경 문서6개의 비밀값/LF 검사 이상0, .editorconfig/사용자.gitignore/analysis_config.yaml 지문 불변을 확인했다. 자동 테스트/스타일 검사/CI/CD를 실행하지 않는다. 소스/설정/DB·보호파일/사용자.gitignore 보존, 로컬 커밋/소스ZIP·manifest만 수행하며 기존 거절에 따라 push/Drive 업로드는 하지 않는다.
+
+## 2026-12-11 — R0 DB 읽기·공급원 쿼터 확인
+
+[결과](STEP13_C3_R0_READINESS.md)·[정제JSON](step13_c3_r0_verification.json). 사용자 후속 지시로 저장량 산정·실제 일정 저장 정책 검토는 제외했다.
+
+|항목|실제 결과|한계|
+|---|---|---|
+|감사|16:05:02KST 샌드박스08001 실패 후 승인된 네트워크 접근으로16:05:15KST INSPECTED_READ_ONLY/read_only=on|실패 기록 보존·DB변경 없음|
+|대상 진단|16:05:28KST readOnlyon/REPEATABLE_READ·실제 적격0/샘플11 제외·반환0·PREPARED_ONLY|sourceReadinessNOT_CHECKED·양성 관측 검증 아님|
+|검사|기존 감사에서 평가요약/일정연결·샘플기준점·선호/중복/PENDING/금지키/RUNNING 각이상0, 샘플11 CANCELLED|마무리 감사 실행 요청 거절·전후 불변 미확인|
+|쿼터|공식15084084/15073861 공개명세 열람|계정별 한도/오늘 사용량/종료일 미확인. 예상 소량은 충분 근거 아님|
+|제외/미실행|추가 저장량SELECT 실행 요청 거절, 임시Java 컴파일만 수행. 이후 저장량/정책검토 사용자 제외|조회 우회/재시도 없음·산정/정책 확정 없음|
+|실행경계|Gate 항상거부·설정true/interval차단 소스 유지. 앱서버/자동cycle/공급원API/LLM·DB쓰기0|활성화·R1/R2 구현/시험 승인 아님|
+
+문서 diff/공백 검사 통과, 변경6개 문서/JSON의 비밀값/LF 이상0·보호3파일 지문 불변을 확인했다. 제품 빌드/자동테스트/스타일검사/CI/CD는 실행하지 않았다. 승인 문서만 로컬 커밋/비밀값 제외 ZIP·manifest에 보관하며 기존 push/Drive 거절을 유지한다.

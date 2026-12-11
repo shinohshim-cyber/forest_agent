@@ -1,0 +1,113 @@
+{
+  "phase": "C3_R0_READINESS",
+  "dateKst": "2026-12-11",
+  "baselineCommit": "3402110f86db68cecceaae2bd81d10d36d17e9b8",
+  "finalScope": [
+    "DB_READ_ONLY_DIAGNOSTIC",
+    "SUPPLIER_QUOTA_REVIEW"
+  ],
+  "storageEstimation": "EXCLUDED_BY_USER",
+  "actualPlanStoragePolicyReview": "EXCLUDED_BY_USER",
+  "initialAuditFailure": {
+    "checkedAt": "2026-12-11T07:05:02.817616700Z",
+    "status": "STOPPED",
+    "code": "READ_INSPECTION_FAILED",
+    "sqlState": "08001",
+    "mutationsAttempted": false
+  },
+  "audit": {
+    "checkedAt": "2026-12-11T07:05:15.891390100Z",
+    "status": "INSPECTED_READ_ONLY",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "evaluationChecks": [
+      {
+        "invalid_summary_count": 0
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ]
+  },
+  "planSummary": {
+    "total": 11,
+    "sample": 11,
+    "cancelled": 11
+  },
+  "targetDiagnostic": {
+    "mutationsAttempted": false,
+    "externalCallsAttempted": false,
+    "stage": "COMPLETE",
+    "database": "forest_agent",
+    "readOnly": "on",
+    "result": {
+      "status": "PREPARED_ONLY",
+      "monitoringEnabled": false,
+      "automaticExecutionAllowed": false,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "selectedAt": "2026-12-11T07:05:28.798002Z",
+      "limit": 20,
+      "eligibleCount": 0,
+      "returnedCount": 0,
+      "hasMore": false,
+      "nextCursor": null,
+      "counts": {
+        "total": 11,
+        "eligible": 0,
+        "not_future_actual": 0,
+        "inactive_actual": 0,
+        "sample": 11
+      },
+      "targets": [],
+      "sourceReadiness": "NOT_CHECKED"
+    },
+    "transactionIsolation": "REPEATABLE_READ",
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "additionalStorageSelect": {
+    "status": "NOT_EXECUTED_PERMISSION_REQUEST_REJECTED",
+    "temporaryJavaCompiled": true
+  },
+  "closingAudit": "NOT_EXECUTED_PERMISSION_REQUEST_REJECTED",
+  "beforeAfterDatabaseEquality": "UNVERIFIED",
+  "quota": {
+    "publicServiceDescriptionsChecked": true,
+    "accountQuota": "UNVERIFIED",
+    "todayUsage": "UNVERIFIED",
+    "expiry": "UNVERIFIED",
+    "userReportedLowExpectedUsage": true,
+    "authenticatedPortalAccess": false,
+    "sources": [
+      "https://www.data.go.kr/data/15084084/openapi.do",
+      "https://www.data.go.kr/data/15073861/openapi.do"
+    ]
+  },
+  "automaticMonitoringEnabled": false,
+  "automaticCycles": 0,
+  "supplierApiCalls": 0,
+  "appServersStarted": 0,
+  "databaseMutationsAttempted": false,
+  "productSourceChanged": false,
+  "settingsChanged": false,
+  "runtimeTrial": "NOT_APPROVED",
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
