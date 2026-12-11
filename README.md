@@ -1,5 +1,7 @@
 # Forest Agent — Harness v1.4
 
+다음 검토는 [C3 자동 모니터링 계획·승인 사항](docs/STEP13_C3_PLAN.md)이다. 비활성 준비 구현(A)→제한 관측 실행(B)→실제 제안 운영(C)을 분리했다. 현재 자동 실행·주기 지정 차단을 유지하며, 우선 권고는 타이머/새 쓰기 없는 C3-A 대상 조회·읽기 진단 준비다. 이번은 계획 작성이고 소스/활성화 승인은 별도다.
+
 다음 승인안은 [C2-B 가상 제안·알림·승인 수동 시연](docs/STEP13_C2B_REVIEW.md)이다. 기존 샘플 한 곳·서버 소유 가상 운영 시나리오와 시연 전용 만료·최대3건 상태 전이를 구체화했다. 사용자 승인 후 구현·수동 확인했다. 가상 제안3건은 APPROVED/REJECTED/EXPIRED 각1건이며 검증 일정9~11은 모두 취소했다. [수동 절차](docs/MANUAL_SCENARIOS_STEP13_C2B.md)·[정제 결과](docs/step13_c2b_verification.json)를 참고한다. 기본 비활성·실제 UNKNOWN/자동 운영 차단은 유지한다.
 
 다음 작업 승인안: [13-C2 수동 대안 요청·승인 경계 계획](docs/STEP13_C2_PLAN.md). 현재 UNKNOWN 자료로는 새 제안/승인 성공을 검증할 수 없어 C2-A 방어형 연결과 C2-B 근거 확보·생성/승인을 분리했다. C2-A는 사용자 승인 후 구현·수동 확인했다. 수동 대안 요청은 UNKNOWN 근거로 UNAVAILABLE을 반환하며 승인 API는 준비 전 쓰기를 차단한다. [수동 절차](docs/MANUAL_SCENARIOS_STEP13_C2.md)·[검증 결과](docs/step13_c2a_verification.json)를 참고한다. C2-B/C3는 별도 승인 전이다.
