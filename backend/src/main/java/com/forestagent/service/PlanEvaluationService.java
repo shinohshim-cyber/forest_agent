@@ -31,6 +31,8 @@ public class PlanEvaluationService {
     }
     public JsonNode evaluateAutomatic(String id, String version, String requestId, MonitoringBudget.Plan budget, MonitoringCollection collection) {
         com.forestagent.config.MonitoringExecutionGate.requireApproved();
+        if (budget == null || collection == null) throw new IllegalArgumentException("Automatic budget required");
+        budget.checkWork();
         var plan = plans.detail(id, false);
         if (!plan.version().equals(Long.toString(PlanPolicy.version(version)))) throw PlanPolicy.failure("PLAN_VERSION_CONFLICT", "일정이 변경되었습니다.");
         if (!"SCHEDULED".equals(plan.status()) || !plan.startAt().isAfter(Instant.now())) throw PlanPolicy.failure("PLAN_NOT_ACTIVE", "미래 활성 실제 일정만 관측할 수 있습니다.");
@@ -50,6 +52,7 @@ public class PlanEvaluationService {
     private JsonNode evaluateServer(PlanDto plan, String requestId, MonitoringBudget.Plan budget, MonitoringCollection collection) {
         Instant started = Instant.now(); long end = budget == null ? System.nanoTime() + Duration.ofSeconds(35).toNanos() : budget.storageDeadline();
         try {
+            if (budget != null) budget.checkWork();
             JsonNode context = store.context(plan);
             Object result = analysis.forecast(plan.forestId(), plan.startAt().atOffset(PlanPolicy.KST), plan.endAt().atOffset(PlanPolicy.KST),
                     plan.preferences().path("profile").asText(), plan.isSample(), requestId, budget, collection);

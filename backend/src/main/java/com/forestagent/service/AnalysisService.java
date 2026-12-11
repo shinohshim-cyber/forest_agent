@@ -95,6 +95,7 @@ public class AnalysisService {
     private AnalysisSlotDto analyze(ForestDetailDto forest, ModelDto model, WeatherDto weather,
             Object observation, String profile, boolean sample, String requestId, long deadline, MonitoringBudget.Plan monitoring) {
         checkDeadline(deadline);
+        if (monitoring != null) monitoring.checkWork();
         if (!weather.forestId().equals(forest.id()) || weather.isSample() != sample) throw AiAnalysisClient.invalid();
         ObjectNode input = mapper.createObjectNode();
         input.put("forestId", forest.id()); input.put("weatherId", weather.id());
@@ -126,6 +127,7 @@ public class AnalysisService {
         visitInput.set("airObservation", observation instanceof AirObservationDto ? mapper.valueToTree(observation) : mapper.nullNode());
         visitInput.putNull("airQualityForVisit"); visitInput.put("safetyStatus", "UNKNOWN");
         visitInput.put("profile", profile); visitInput.put("policyVersion", "visit-v1"); visitInput.put("isSample", sample);
+        if (monitoring != null) monitoring.checkWork();
         JsonNode visit = monitoring == null ? ai.post("visit-score", visitInput, requestId)
                 : ai.post("visit-score", visitInput, requestId, Duration.ofNanos(deadline - System.nanoTime()));
         checkDeadline(deadline);

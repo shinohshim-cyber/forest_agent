@@ -39,18 +39,25 @@ public class MonitoringTargetQuery {
         return Map.copyOf(result);
     }
     public List<MonitoringTargetDto> select(Instant at, int limit, MonitoringPreflightDto.Cursor cursor) {
+        return select(at, limit, cursor, null);
+    }
+    public List<MonitoringTargetDto> select(Instant at, int limit, MonitoringPreflightDto.Cursor cursor, Set<Long> approvedIds) {
         Instant afterTime = cursor == null ? at : cursor.startAt();
         long afterId = cursor == null ? 0 : Long.parseLong(cursor.id());
         var params = new MapSqlParameterSource().addValue("at", at.atOffset(java.time.ZoneOffset.UTC))
                 .addValue("afterTime", afterTime.atOffset(java.time.ZoneOffset.UTC)).addValue("afterId", afterId)
                 .addValue("maxRows", limit + 1);
+        String restriction = "";
+        if (approvedIds != null) {
+            if (approvedIds.isEmpty()) return List.of();
+            params.addValue("approvedIds", approvedIds); restriction = " AND p.id IN (:approvedIds) ";
+        }
         return named.query("""
                 SELECT p.id,p.forest_id,p.version,p.start_at,p.end_at
                 FROM visit_plans p JOIN forests f ON f.id=p.forest_id
                 WHERE NOT f.is_sample AND p.status='SCHEDULED' AND p.start_at>:at
                 AND (p.start_at>:afterTime OR (p.start_at=:afterTime AND p.id>:afterId))
-                ORDER BY p.start_at,p.id LIMIT :maxRows
-                """, params, (rs, index) -> new MonitoringTargetDto(rs.getString("id"), rs.getString("forest_id"), rs.getString("version"),
+                """ + restriction + " ORDER BY p.start_at,p.id LIMIT :maxRows", params, (rs, index) -> new MonitoringTargetDto(rs.getString("id"), rs.getString("forest_id"), rs.getString("version"),
                         rs.getTimestamp("start_at").toInstant(), rs.getTimestamp("end_at").toInstant()));
     }
 }

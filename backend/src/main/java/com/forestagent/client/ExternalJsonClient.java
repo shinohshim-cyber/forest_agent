@@ -52,11 +52,19 @@ public class ExternalJsonClient {
         for (int attempt = 0; attempt < (monitoring == null ? 2 : 1); attempt++) {
             long remaining = Duration.ofNanos(deadline - System.nanoTime()).toMillis();
             if (remaining < 100) throw timeout();
-            if (monitoring != null) monitoring.beforeHttp();
+            if (monitoring != null) {
+                var supplier = switch (operation) {
+                    case WEATHER -> com.forestagent.service.MonitoringTrial.Supplier.WEATHER;
+                    case AIR -> com.forestagent.service.MonitoringTrial.Supplier.AIR;
+                    default -> throw new IllegalArgumentException("Monitoring supplier not allowed");
+                };
+                monitoring.beforeHttp(supplier);
+            }
             Future<JsonNode> pending = requests.submit(() -> read(operation, parameters, authorization, remaining));
             try {
                 JsonNode result = pending.get(remaining, TimeUnit.MILLISECONDS);
                 if (System.nanoTime() >= deadline) throw timeout();
+                if (monitoring != null) monitoring.checkWork();
                 return result;
             } catch (TimeoutException error) {
                 pending.cancel(true);

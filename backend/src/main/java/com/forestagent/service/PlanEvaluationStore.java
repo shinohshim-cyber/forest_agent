@@ -68,6 +68,7 @@ public class PlanEvaluationStore {
     public JsonNode finishAutomatic(PlanDto before, JsonNode context, List<AnalysisSlotDto> slots, ObjectNode summary,
             String requestId, Instant started, MonitoringBudget.Plan budget) {
         com.forestagent.config.MonitoringExecutionGate.requireApproved();
+        budget.checkStorage();
         if (before.isSample() || !AUTO_POLICY.equals(summary.path("policyVersion").asText())
                 || !"AUTOMATIC".equals(summary.path("trigger").asText())) throw com.forestagent.client.AiAnalysisClient.invalid();
         return finishWithPolicy(before, context, slots, summary, requestId, started, budget.storageDeadline(), AUTO_POLICY, budget);
@@ -91,6 +92,7 @@ public class PlanEvaluationStore {
         } else actual.current(before, slots, context);
         PlanEvaluationService.deadline(deadline);
         var found = completed(before, summary.path("environmentVersion").asText(), policy);
+        if (budget != null) budget.checkStorage();
         if (!found.isEmpty()) return output(found.getFirst(), true);
         if (budget != null) budget.reserveRows(MonitoringBudget.Rows.LOG, 1);
         jdbc.update("""

@@ -790,3 +790,19 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 |실행경계|Gate 항상거부·설정true/interval차단 소스 유지. 앱서버/자동cycle/공급원API/LLM·DB쓰기0|활성화·R1/R2 구현/시험 승인 아님|
 
 문서 diff/공백 검사 통과, 변경6개 문서/JSON의 비밀값/LF 이상0·보호3파일 지문 불변을 확인했다. 제품 빌드/자동테스트/스타일검사/CI/CD는 실행하지 않았다. 승인 문서만 로컬 커밋/비밀값 제외 ZIP·manifest에 보관하며 기존 push/Drive 거절을 유지한다.
+
+## 2026-12-11 — R1 기본 비활성 릴리스 수동 확인
+
+[R1 결과·한계](STEP13_C3_R1_RELEASE.md)·[정제JSON](step13_c3_r1_verification.json). R1 소스 구현·수동 확인 승인만 적용하고 활성화하지 않았다.
+
+|항목|실제 결과|미확인/제한|
+|---|---|---|
+|빌드|bootJar -x test 최종성공·Frontend tsc/Vite735모듈 성공|기존 deprecation. 새의존성/자동테스트/스타일검사/CI/CD 없음|
+|객체64항목|필수설정누락/오입력·개인대상/프로필거부·지연/중첩/누적HTTP/행예약·최대cycle/중지/종료 경계 확인|예시값/가상Clock의순수객체·실제타이머/공급원/DB아님|
+|Spring 비활성|db프로필의 설정전용컨텍스트(DS없음)Scheduler Bean0·실행false·lastCyclenull·상태DISABLED/누적0·종료후Gatefalse|db전체앱기동/JPA검증은미수행|
+|실제bootstrap JAR|enabled불완전true/제안true/비활성interval각exit1·기본health200/상태·자동평가조회503|모든경계확인은bootstrap/비밀키없는환경. 양성실행없음|
+|화면|순수컴포넌트의실제Java비활성DTO·PC1280x720/모바일375x812·scrollWidth1280/375. 실제앱DB미연결안내|컴포넌트미리보기와운영API구분. refresh클릭/완료·실패화면미확인|
+|초기실패/복구|Gradle기본캐시·네트워크실패후동일버전재실행. preview CommonJS import수정. taskkill실패후소유PID확인·종료/리스너0|확인기원본JSON저장전정리실패. runtime관측은도구stdout에서정제해기록|
+|활성화/데이터|.runtime/monitoring미생성·실제cycle/DB접속/공급원·FastAPI/LLM/DB쓰기0|실제타이머·락/재시작·STOP파일·양성SQL/원천경합/저장/롤백미확인|
+
+이번 DB 감사/현재대상 재조회는없다. R0의실제0은과거결과다. 저장량산정·실제저장정책검토는사용자제외유지다. 문서/소스diff·공백검사통과,변경26개파일의비밀값/LF이상0·보호3파일지문불변을확인했다. 승인파일만로컬커밋/소스ZIP·manifest로보관한다. 기존push/Drive거절을유지한다.

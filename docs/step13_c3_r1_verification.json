@@ -1,0 +1,404 @@
+{
+  "phase": "C3_R1_DEFAULT_DISABLED_RELEASE",
+  "dateKst": "2026-12-11",
+  "baselineCommit": "2e738588ff751c9c370bc82e1a28a55f5e09e05f",
+  "authorization": "R1_IMPLEMENTATION_AND_MANUAL_VERIFICATION_ONLY_NO_ACTIVATION",
+  "build": {
+    "java": "BOOTJAR_EXCLUDING_TESTS_PASSED_FINAL",
+    "frontend": "TSC_VITE_735_MODULES_PASSED",
+    "dependencyChanges": false,
+    "initialGradleFailures": [
+      "DEFAULT_CACHE_PERMISSION",
+      "SANDBOX_NETWORK_PERMISSION"
+    ],
+    "recovery": "SAME_GRADLE_8_14_3_ESCALATED_THEN_OFFLINE_BUILD"
+  },
+  "manualObjectObservationCount": 64,
+  "manualObjects": [
+    {
+      "observed": true,
+      "case": "static-gate-closed"
+    },
+    {
+      "observed": "IllegalStateException",
+      "case": "disabled-observe-before-dependency"
+    },
+    {
+      "observed": "DISABLED",
+      "case": "disabled-state"
+    },
+    {
+      "observed": 0,
+      "case": "disabled-counters"
+    },
+    {
+      "observed": false,
+      "case": "disabled-timer"
+    },
+    {
+      "observed": true,
+      "case": "complete-settings-parsed-no-runtime"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-approval-reference"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-starts-at"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-ends-at"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-initial-delay-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-interval-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-max-cycles"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-plan-ids"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-targets-per-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-cycle-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-plan-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-storage-reserve-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-http-attempts-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-snapshot-rows-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-analysis-rows-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-log-rows-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-http-attempts-trial"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-weather-http-attempts-trial"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-air-http-attempts-trial"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-weather-http-attempts-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-air-http-attempts-cycle"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-weather-daily-remaining"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-air-daily-remaining"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-snapshot-rows-trial"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-analysis-rows-trial"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-log-rows-trial"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "missing-workspace"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "invalid-interval-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "invalid-enabled"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "invalid-storage-reserve-ms"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "invalid-weather-daily-remaining"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "invalid-plan-ids"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "invalid-proposals-enabled"
+    },
+    {
+      "observed": false,
+      "case": "initial-delay-no-cycle"
+    },
+    {
+      "observed": true,
+      "case": "first-cycle"
+    },
+    {
+      "observed": false,
+      "case": "overlap"
+    },
+    {
+      "observed": "MONITOR_SUPPLIER_CYCLE_LIMIT",
+      "case": "provider-cycle-cap"
+    },
+    {
+      "observed": 2,
+      "case": "provider-cycle-rejected-not-counted"
+    },
+    {
+      "observed": false,
+      "case": "fixed-delay-no-immediate"
+    },
+    {
+      "observed": true,
+      "case": "second-cycle"
+    },
+    {
+      "observed": "MONITOR_HTTP_TRIAL_LIMIT",
+      "case": "provider-trial-cap"
+    },
+    {
+      "observed": 3,
+      "case": "trial-retains-first-cycle-attempts"
+    },
+    {
+      "observed": false,
+      "case": "failure-no-next-cycle"
+    },
+    {
+      "observed": "MONITOR_ROW_TRIAL_LIMIT",
+      "case": "row-trial-cap"
+    },
+    {
+      "observed": 5,
+      "case": "reserved-row-total"
+    },
+    {
+      "observed": "COMPLETED",
+      "case": "cycle-count-terminal"
+    },
+    {
+      "observed": false,
+      "case": "cycle-count-no-next"
+    },
+    {
+      "observed": "MONITOR_TRIAL_STOPPED",
+      "case": "stop-before-storage"
+    },
+    {
+      "observed": true,
+      "case": "stop-active-until-finish"
+    },
+    {
+      "observed": false,
+      "case": "stop-finished"
+    },
+    {
+      "observed": "MONITOR_TRIAL_STOPPED",
+      "case": "end-before-http"
+    },
+    {
+      "observed": "EXPIRED",
+      "case": "end-state"
+    },
+    {
+      "observed": "MONITOR_HTTP_TRIAL_LIMIT",
+      "case": "total-http-trial-cap"
+    },
+    {
+      "observed": 4,
+      "case": "total-http-count"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "bootstrap-enabled-rejected"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "private-boundary-DB_NAME"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "private-boundary-server.address"
+    },
+    {
+      "observed": "IllegalArgumentException",
+      "case": "private-boundary-FOREST_REPLAN_DEMO_ENABLED"
+    },
+    {
+      "observed": true,
+      "case": "application-gate-still-closed"
+    }
+  ],
+  "disabledSpringConfiguration": {
+    "profile": "db-config-only-no-datasource",
+    "schedulerBeans": 0,
+    "executionAllowed": false,
+    "status": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "gateAfterContextClose": false
+  },
+  "bootstrapJar": {
+    "evidenceSource": "CURATED_FROM_OBSERVED_TOOL_STDOUT",
+    "originalRuntimeReportWritten": false,
+    "originalReportFailure": "CLEANUP_TASKKILL_CALLED_PROCESS_ERROR",
+    "rejectedSettings": [
+      {
+        "option": "--forest.monitor.enabled=true",
+        "exitCode": 1,
+        "settingsRejected": true
+      },
+      {
+        "option": "--forest.monitor.proposals-enabled=true",
+        "exitCode": 1,
+        "settingsRejected": true
+      },
+      {
+        "option": "--forest.monitor.interval-ms=3600000",
+        "exitCode": 1,
+        "settingsRejected": true
+      }
+    ],
+    "http": [
+      {
+        "path": "/api/health",
+        "status": 200
+      },
+      {
+        "path": "/api/monitoring/status",
+        "status": 503,
+        "code": "DATABASE_NOT_CONFIGURED"
+      },
+      {
+        "path": "/api/plans/9/evaluation?isSample=true&source=automatic",
+        "status": 503,
+        "code": "DATABASE_NOT_CONFIGURED"
+      }
+    ]
+  },
+  "ui": {
+    "type": "REAL_DISABLED_JAVA_DTO_COMPONENT_PREVIEW_NOT_PRODUCTION_API",
+    "pc": {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280
+    },
+    "mobile": {
+      "width": 375,
+      "height": 812,
+      "scrollWidth": 375
+    },
+    "disabledNoTimerNoHistory": true,
+    "sampleExcluded": true,
+    "bootstrapPlansDatabaseUnavailableVisible": true,
+    "explicitRefreshClick": "UNVERIFIED_BROWSER_PAGE_CHANGED",
+    "initialPreviewFailure": "DIRECT_COMMONJS_REACT_IMPORT",
+    "previewRecovery": "STANDARD_REACT_IMPORT"
+  },
+  "cleanup": {
+    "initialTaskkillFailure": true,
+    "ownedProcessesVerified": [
+      {
+        "pid": 4948,
+        "parentPid": 12196,
+        "kind": "R1_BOOTSTRAP_JAR"
+      },
+      {
+        "pid": 16576,
+        "parentPid": 12196,
+        "kind": "R1_VITE_PREVIEW"
+      }
+    ],
+    "ownedProcessesStopped": true,
+    "listenerCount5173And8080": 0,
+    "browserClosed": true,
+    "viewportReset": true
+  },
+  "runtimeStateDirectoryCreated": false,
+  "databaseConnections": 0,
+  "supplierApiCalls": 0,
+  "fastApiCalls": 0,
+  "llmCalls": 0,
+  "databaseMutationsAttempted": false,
+  "realAutomaticCycles": 0,
+  "monitoringActivated": false,
+  "storageEstimation": "EXCLUDED_BY_USER",
+  "actualStoragePolicyReview": "EXCLUDED_BY_USER",
+  "accountQuota": "STILL_UNVERIFIED",
+  "unverified": [
+    "ENABLED_SPRING_TIMER_AND_NATURAL_INTERVAL",
+    "REAL_FILE_LOCK_AND_SAME_DAY_RESTART",
+    "REAL_STOP_FILE_DETECTION",
+    "ACTUAL_TARGET_SQL_POSITIVE_PATH",
+    "LIVE_SUPPLIER_HTTP_AND_FINAL_SOURCE_CONFLICTS",
+    "AUTOMATIC_PERSISTENCE_REUSE_ROLLBACK",
+    "COMPLETED_AND_FAILED_RUNTIME_UI",
+    "DB_ENABLED_FULL_APPLICATION_CONTEXT"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

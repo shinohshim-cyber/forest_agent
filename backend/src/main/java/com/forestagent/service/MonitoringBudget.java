@@ -25,14 +25,23 @@ public final class MonitoringBudget {
     private final Limits limits;
     private final LongSupplier clock;
     private final long deadline;
+    private final MonitoringTrial trial;
     private final EnumMap<Rows, Integer> rows = new EnumMap<>(Rows.class);
+    private final EnumMap<MonitoringTrial.Supplier, Integer> supplierAttempts = new EnumMap<>(MonitoringTrial.Supplier.class);
     private int targets;
     private int attempts;
     public MonitoringBudget(Limits limits) { this(limits, System::nanoTime); }
     public MonitoringBudget(Limits limits, LongSupplier clock) {
+        this(limits, clock, null);
+    }
+    public MonitoringBudget(Limits limits, MonitoringTrial trial) { this(limits, System::nanoTime, trial); }
+    private MonitoringBudget(Limits limits, LongSupplier clock, MonitoringTrial trial) {
         this.limits = java.util.Objects.requireNonNull(limits); this.clock = java.util.Objects.requireNonNull(clock);
-        deadline = clock.getAsLong() + limits.cycle().toNanos();
+        this.trial = trial;
+        long allowance = trial == null ? limits.cycle().toNanos() : Math.min(limits.cycle().toNanos(), trial.remaining().toNanos());
+        deadline = clock.getAsLong() + allowance;
         for (Rows kind : Rows.values()) rows.put(kind, 0);
+        for (var kind : MonitoringTrial.Supplier.values()) supplierAttempts.put(kind, 0);
     }
     public synchronized Plan beginPlan() {
         check();
@@ -43,6 +52,7 @@ public final class MonitoringBudget {
         return new Plan(clock.getAsLong() + Math.min(remaining, limits.plan().toNanos()));
     }
     public synchronized void check() {
+        if (trial != null) trial.checkActive();
         if (Thread.currentThread().isInterrupted() || clock.getAsLong() - deadline >= 0) throw new Exhausted("MONITOR_DEADLINE");
     }
     public synchronized int httpAttempts() { return attempts; }
@@ -64,10 +74,18 @@ public final class MonitoringBudget {
             MonitoringBudget.this.check();
             if (clock.getAsLong() - end >= 0) throw new Exhausted("MONITOR_DEADLINE");
         }
-        public void beforeHttp() {
+        public void beforeHttp() { beforeHttp(null); }
+        public void beforeHttp(MonitoringTrial.Supplier supplier) {
             synchronized (MonitoringBudget.this) {
                 checkWork();
                 if (attempts >= limits.httpAttempts()) throw new Exhausted("MONITOR_HTTP_LIMIT");
+                if (trial != null) {
+                    if (supplier == null) throw new Exhausted("MONITOR_SUPPLIER_NOT_ALLOWED");
+                    int cap = supplier == MonitoringTrial.Supplier.WEATHER ? trial.settings().weatherCycleHttp() : trial.settings().airCycleHttp();
+                    if (supplierAttempts.get(supplier) >= cap) throw new Exhausted("MONITOR_SUPPLIER_CYCLE_LIMIT");
+                    trial.beforeHttp(supplier);
+                    supplierAttempts.put(supplier, supplierAttempts.get(supplier) + 1);
+                }
                 attempts++;
             }
         }
@@ -76,6 +94,7 @@ public final class MonitoringBudget {
                 checkStorage();
                 int cap = switch (kind) { case SNAPSHOT -> limits.snapshotRows(); case ANALYSIS -> limits.analysisRows(); case LOG -> limits.logRows(); };
                 if (count < 0 || count > cap - rows.get(kind)) throw new Exhausted("MONITOR_ROW_LIMIT");
+                if (trial != null) trial.reserveRows(kind, count);
                 rows.put(kind, rows.get(kind) + count);
             }
         }

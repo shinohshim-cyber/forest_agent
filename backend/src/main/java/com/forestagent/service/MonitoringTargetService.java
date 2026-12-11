@@ -33,4 +33,9 @@ public class MonitoringTargetService {
         return new MonitoringPreflightDto("PREPARED_ONLY", false, false, false, false, at, limit,
                 counts.get("eligible"), targets.size(), more, next, counts, targets, "NOT_CHECKED");
     }
+    @Transactional(readOnly = true, timeout = 10, isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public java.util.List<com.forestagent.dto.MonitoringTargetDto> approved(int limit, MonitoringPreflightDto.Cursor cursor, java.util.Set<Long> ids) {
+        validate(limit, cursor);
+        return query.select(query.selectionTime(), limit, cursor, ids);
+    }
 }

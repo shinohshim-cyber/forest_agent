@@ -137,3 +137,11 @@ bootstrap두조회는503이다. Frontend는Axios→Hook→패널로명시GET새�
 내부관측코드는서버Limits/현재실제대상/버전→cycle수집·분석→순수evaluate→짧은최종저장흐름이며입구에서항상차단된다. HTTP시도(실패/페이지포함)/cycle·plan시간/저장여유와스냅샷·분석·로그예약행수를독립계수한다. cycle내동일매핑/발표키만재사용하고실패는캐시하지않는다. 자동의HTTP재시도0코드와수동의기존재시도를구분한다. 실제환경저장은산림락을공유하고최종실제예보/관측·UNAVAILABLE참조/모델·수종/매핑·정책을검사하도록준비했다.
 
 자동EVALUATE요약은monitor-auto-observe-v1/triggerAUTOMATIC·실제모드·허용키만사용하고provider/modelnull이다. 실제/현재버전/환경지문·정책으로재사용하며원래완료시각을유지한다. 신규저장/실패에도행예산을적용하고예산초과로저장하지못하면성공로그를만들지않는다. 일정열/버전/기준점·제안/알림·REPLAN은변경하지않는다. 이번에실제수집/쓰기·자동로그를실행하지않았으므로원천/경합/재사용의실행성공을주장하지않는다. 실제실행은별도릴리스/승인대상이다.
+
+## R1 — 기본 비활성 릴리스 상태 계약
+
+R1승인후구현으로위C3-B의항상거부Gate/타이머미구현설명을갱신한다. 기본활성화는없다. GET /api/monitoring/status의implementationStatus는R1_RELEASE_READY(코드준비상태), enabled/executionAllowed/timerRegistered=false·disabledReasonEXECUTION_APPROVAL_REQUIRED·lastCyclenull이다. evaluationPolicyVersion은monitor-auto-observe-v1을유지한다. bootstrap은기존503이다.
+
+trial객체추가: state(DISABLED/PREPARED/WAITING/RUNNING/STOPPED/COMPLETED/EXPIRED), timerRegistered, nextAt/endsAt(nullable Instant), cyclesStarted/httpAttempts/weatherHttpAttempts/airHttpAttempts, snapshotRowsReserved/analysisRowsReserved/logRowsReserved, stopReason(nullable정제코드), active. 기본DISABLED·시각null/수치0/activefalse다. 예약행은신규INSERT수가아니다. 중지상태에서도active=true면진행중작업종료대기다. 실행허용은검증/타이머등록/시간범위/중지상태를반영하며WAITING에서도첫실행시각전일수있다.
+
+공개시작/중지/실행쓰기API·시작버튼/폴링없음. 수동/자동평가출처와샘플제외계약유지. 조건부타이머/운영필수입력·제한은STEP13_C3_R1_RELEASE를따르며실제시험은R2별도승인전이다.
