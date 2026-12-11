@@ -21,7 +21,7 @@ public class PlanEvaluationController {
     @PostMapping("/api/plans/{id}/replan")
     public com.forestagent.dto.PlanReplanningDto replan(@PathVariable String id, @RequestBody JsonNode body, HttpServletRequest request) { return replanning.request(id, body, (String) request.getAttribute("requestId")); }
     @PostMapping("/api/plans/{id}/approve")
-    public ProposalDto approve(@PathVariable String id, @RequestBody JsonNode body) { return decisions.approve(id, body); }
+    public Object approve(@PathVariable String id, @RequestBody JsonNode body, HttpServletRequest request) { return decisions.approve(id, body, (String) request.getAttribute("requestId")); }
     @PostMapping("/api/plans/{id}/evaluate")
     public JsonNode evaluate(@PathVariable String id, @RequestBody JsonNode body, HttpServletRequest request) { return evaluations.evaluate(id, body, (String) request.getAttribute("requestId")); }
     @GetMapping("/api/plans/{id}/evaluation")

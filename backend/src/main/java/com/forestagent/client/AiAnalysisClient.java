@@ -35,6 +35,7 @@ public class AiAnalysisClient {
         if (remaining.isNegative() || remaining.isZero()) throw new ApiFailure(HttpStatus.GATEWAY_TIMEOUT, "AI_TIMEOUT", "분석 요청 시간이 초과되었습니다.");
         String path = switch (operation) {
             case "evaluate" -> "/internal/plans/evaluate";
+            case "replan" -> "/internal/plans/replan";
             case "phytoncide" -> "/internal/analysis/phytoncide";
             case "visit-score" -> "/internal/analysis/visit-score";
             case "chat" -> "/internal/ai/chat";

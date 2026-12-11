@@ -72,6 +72,31 @@ public final class Step12Audit {
                         OR EXISTS (SELECT 1 FROM jsonb_object_keys(CASE WHEN jsonb_typeof(l.tool_summary)='object' THEN l.tool_summary ELSE '{}'::jsonb END) k
                           WHERE k NOT IN ('planId','planVersion','isSample','policyVersion','status','reason','requiresReplan','environmentVersion','evidence','completeWeatherCoverage')))
                         """));
+                report.put("demoProposals", rows(connection, """
+                        SELECT r.id::text AS id,r.plan_id::text AS plan_id,r.base_plan_version::text AS base_plan_version,
+                        r.status,r.start_at,r.end_at,r.expires_at,r.decided_at,n.id::text AS notification_id,n.read_at,
+                        l.tool_summary->>'scenarioId' AS scenario_id,l.tool_summary->>'proposalPolicyVersion' AS policy_version
+                        FROM public.plan_recommendations r
+                        LEFT JOIN public.notifications n ON n.recommendation_id=r.id
+                        LEFT JOIN public.agent_execution_logs l ON l.execution_type='REPLAN' AND l.tool_summary->>'proposalId'=r.id::text
+                        ORDER BY r.id
+                        """));
+                report.put("demoChecks", rows(connection, """
+                        SELECT count(*) AS invalid_count FROM public.plan_recommendations r
+                        JOIN public.visit_plans p ON p.id=r.plan_id JOIN public.forests f ON f.id=r.forest_id
+                        WHERE NOT f.is_sample OR r.old_score_id IS NOT NULL OR r.new_score_id IS NOT NULL
+                        OR r.forest_id<>900001 OR r.start_at<>'2027-07-10T11:00:00+09:00'::timestamptz
+                        OR r.end_at<>'2027-07-10T12:00:00+09:00'::timestamptz
+                        OR (SELECT count(*) FROM public.notifications n WHERE n.recommendation_id=r.id)<>1
+                        OR (SELECT count(*) FROM public.agent_execution_logs l WHERE l.execution_type='REPLAN'
+                          AND l.status='SUCCESS' AND l.plan_id=r.plan_id AND l.provider IS NULL AND l.model_name IS NULL
+                          AND l.tool_summary->>'proposalId'=r.id::text AND l.tool_summary->>'planId'=r.plan_id::text
+                          AND l.tool_summary->>'basePlanVersion'=r.base_plan_version::text
+                          AND l.tool_summary->>'environmentVersion'=r.environment_version
+                          AND l.tool_summary->>'evidenceKind'='SYNTHETIC_SCENARIO'
+                          AND l.tool_summary->>'scenarioId'='sample-closure-20270710-v1'
+                          AND l.tool_summary->>'proposalPolicyVersion'='replan-sample-demo-v1')<>1
+                        """));
                 report.put("plans", rows(connection, """
                         SELECT p.id::text AS id,p.forest_id::text AS forest_id,p.session_id::text AS session_id,
                         p.version::text AS version,p.status,f.is_sample,p.preferences->>'policyVersion' AS storage_policy,

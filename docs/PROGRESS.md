@@ -319,3 +319,15 @@
 - 10:39:20 KST READ ONLY 감사: 샘플1~8모두CANCELLED, 실제일정/제안/알림0, 샘플기준점/lastEvaluatedAt null. 원천3/2/207/4/1·분석5/방문8·세션61/메시지116 불변, 로그71→72. 평가요약/참조/모드/중복·금지키/RUNNING 이상0. 외부 읽기로5173/8080/8000리스너없음을 확인했다.
 - PROGRESS/VERIFICATION·결정/계획·API·수동절차·정제JSON을 갱신했다. .editorconfig/사용자.gitignore/analysis_config.yaml·.env/계정/비밀번호를 보존한다. 승인 파일만 로컬커밋·비밀값제외 소스ZIP/manifest, 기존 거절에 따라 push/Drive업로드 재시도 없음이다.
 - 미확인: 적법한 PENDING의 승인 최종 차단/만료·소속/경합, 실제 상류실패·요청 중 취소/자료변경·deadline/모든오류UI. 정상 제안/알림 생성·승인 성공은 범위 밖이다. 다음 C2-B/C3는 별도 승인 전이다.
+
+## 2026-12-11 — C2-B 가상 제안·승인 시연 구현
+
+- C2-B 구체안에대한사용자의명시승인으로구현했다. 변경은시나리오리소스/엄격config·순수graph호출Service/Store·가상출처근거/DTO·공개시연API와기존승인분기·거절/읽음·화면/감사/문서다. Controller는위임하고외부HTTP는트랜잭션밖, Spring만DB를쓴다. Python/연구YAML·원본SQL·새의존성은변경하지않았다.
+- 기본false/loopback/db/지정DB·샘플/정확한기간·별도동의를검증한다. 원천/시나리오/선호지문·버전/만료/중복/PENDING을재검사하고제안+알림+REPLAN근거,승인일정변경+제안상태를각각원자적으로저장한다. 일반UNKNOWN/C2-A차단·종합/기준점/lastEvaluatedAt null·실제연구차단은유지한다.
+- bootJar -x test 최종성공, Frontend tsc/Vite731모듈·JS339.23KB/일정상세12.39KB/산림상세419.61KB 성공. 최초화면문구수정helper의cwd가잘못되어루트에서재실행했고최종빌드에반영했다. 기존AnalysisService deprecation 안내가있었으며스타일검사/자동테스트·CI/CD는실행하지않았다.
+- 기본비활성시일정9생성·enabled=false/DEMO_NOT_ENABLED409 확인후검증Spring프로세스에만활성화했다. 수동API 55회에서 A9/제안1은생성/중복유지/알림읽음/일반승인차단→화면명시승인으로11~12/v1/APPROVED→취소/v2, B10/제안2는거절/시간·v0유지·재생성409→취소/v1, C11/제안3은취소에의한EXPIRED/승인409→v1을확인했다. 기존일정1~8은변경하지않았다.
+- 초기A최초읽음은나노초응답과DB마이크로초재조회가달랐다. markRead의신규시각만마이크로초로맞춰B알림의최초/반복시각이정확히일치함을확인했다. 기존A읽음은유지했다. 마지막거절응답출처보완후에는최종JAR 기본false기동에서기존일정/제안/알림조회9회만추가했고새상태전이는없다.
+- PC기본화면에서가상제안별도동의전비활성·현재/대안비교·승인별도동의/대기중차단·실제승인상태를확인했다. 모바일375x812에서가상알림/읽음·취소일정/EXPIRED출처·가로넘침없음을확인했다. UI승인/알림읽음 각1회는수동API기록과별개다. 생성버튼의긍정제출/모바일승인모달은별도미확인이다.
+- 11:04:29 KST READ ONLY 감사:샘플일정11건모두취소·기준점/평가null·실제일정0. 제안3/알림3은가상출처이고APPROVED/REJECTED/EXPIRED 각1건·모두읽음, demoChecks0·기존모드/참조/중복/금지키/RUNNING이상0. 원천3/2/207/4/1·분석5/방문8·세션61/메시지116 불변, 로그72→76(EVALUATE UNKNOWN1+REPLAN3/provider·modelnull)이다. 최종기본false조회 전후개수도불변이다.
+- PROGRESS/VERIFICATION·결정/계획·API/수동절차/정제JSON을갱신했다. .editorconfig/사용자.gitignore/analysis_config.yaml 지문·.env/계정/비밀번호/기본Provider·정책을보존한다. 승인파일만로컬커밋·비밀값제외소스ZIP/manifest로보관하고기존거절에따라GitHub push/Drive업로드는재시도하지않는다.
+- 미확인:6시간자연만료/방문시작TTL경계·경합·원천/근거변경주입·상류실패/총deadline·모든오류UI. 실제운영/자동Scheduler·임계값 활성화는범위밖이다. 다음단계는별도승인전이다.

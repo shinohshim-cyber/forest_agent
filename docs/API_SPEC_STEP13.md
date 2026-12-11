@@ -94,3 +94,21 @@ PlanReplanning: planId/planVersion/isSample/policyVersion(monitor-observe-v1), s
 approve는 산림→일정→제안 잠금과 활성/미래·expectedVersion·소속/모드·basePlanVersion/PENDING/만료를 검증한다. 일정없음/반대모드404 PLAN_NOT_FOUND, 낡은버전409 PLAN_VERSION_CONFLICT, 비활성409 PLAN_NOT_ACTIVE, 제안없음404 PROPOSAL_NOT_FOUND, 소속/모드409 PLAN_REFERENCE_CONFLICT, 만료/처리/기준버전불일치409 PROPOSAL_NOT_PENDING이다. 검증을 통과해도 PROPOSAL_APPROVAL_UNAVAILABLE409로 차단하며 APPROVED/decidedAt·일정/점수·알림을 쓰지 않는다. 승인 성공 응답은 현재 제공하지 않는다.
 
 두 경로는 bootstrap에서503 DATABASE_NOT_CONFIGURED다. Frontend는 공통 Axios·40초 대안 요청 timeout·공유 제출 차단과 응답 일정/모드/버전/정책·UNKNOWN 근거 검증을 사용한다. 대안 부족·일정 유지와 승인 미제공을 표시하며 승인 버튼은 추가하지 않는다. POST 자동 재전송/LLM/안전 후보 주입·replan 쓰기 도구·자동 설정 활성화는 없다. 수동 절차는 MANUAL_SCENARIOS_STEP13_C2를 따른다.
+
+## C2-B — replan-sample-demo-v1 전용 가상 시연
+
+사용자 명시 승인 후 기존샘플900001/2027-07-10만 지원한다. FOREST_REPLAN_DEMO_ENABLED 기본false·loopback/db/지정DB 조건이다. 실제 AnalysisSlot UNKNOWN·종합/기준점null과 일반 C2-A 경로는 유지한다.
+
+|메서드/경로|계약|
+|---|---|
+|GET /plans/{id}/demo-scenario|isSample 필수. 비활성/비대상은 enabled:false. 활성 정확한대상만 scenarioId/evidenceKind/proposalPolicyVersion/alternativeStartAt/alternativeEndAt 제공|
+|POST /plans/{id}/demo-replan|scenarioId, expectedVersion:문자열, isSample:boolean, acknowledgeSyntheticScenario:boolean 필수. →200 Proposal. 임의키/후보·안전/점수400. 비활성409 DEMO_NOT_ENABLED, 가상동의false409 SYNTHETIC_ACKNOWLEDGEMENT_REQUIRED, 비대상409 DEMO_PLAN_NOT_ELIGIBLE. 일반 모드/버전/상태 오류 유지|
+|POST /plans/{id}/approve|가상제안에는기존4필드+acknowledgeSyntheticScenario:true 필수. →200 Plan/버전+1/시간11~12·APPROVED. 가상필드없는기존요청은C2-A 차단 유지|
+
+Proposal/Notification은 nullable evidenceKind/scenarioId/proposalPolicyVersion을추가한다. 생성REPLAN 로그의정확한소속/버전/환경지문·시연표식을확인한행만 SYNTHETIC_SCENARIO를붙인다. 자유텍스트reason으로승인하지않는다. 일반행에가상표식을추정하지않는다. 모든시연알림/설명은가상임을명시한다.
+
+서버파일은승인된ID/기간/원천/TTL상수와정확히대조하고SHA256 digest를계산한다. 외부순수evaluate/replan+분석은35초공유예산아래트랜잭션밖에서실행하며LLM을호출하지않는다. 짧은저장트랜잭션은산림→일정→제안순잠금과버전/원천/모드/기간/상태를재검사한다. 생성은PENDING+알림+REPLAN 최종명시근거(provider/modelnull)를원자적으로저장한다. 같은지문은PENDING 재사용/만료유지, 처리후409 PROPOSAL_NOT_PENDING, 다른활성PENDING은409 PROPOSAL_PENDING_CONFLICT다.
+
+승인은명시동의·PENDING/만료·저장근거정확히1건/현재시나리오·원천·지문/점수null·알림1:1·활성중복을재검사한다. 근거불일치409 PROPOSAL_EVIDENCE_CHANGED, 최신원천변경409 PLAN_EVIDENCE_CHANGED, 중복409 PLAN_DUPLICATE다. 성공시일정/버전+제안상태를원자적으로바꾸고다른PENDING을무효화한다. 기준점/lastEvaluatedAt/선호/세션은유지한다. TTL은min(생성+6h,기존/대안시작)이며자연만료검증은미확인이다.
+
+읽음은기존최초시각유지, 신규시각은DB와동일한MICROS단위로응답/저장한다. bootstrap신규두경로503. 자동모니터링/제안생성설정의차단은유지하며전용수동시연과구분한다. 상세수동결과는VERIFICATION/step13_c2b_verification.json을따른다.

@@ -1,0 +1,13 @@
+{
+  "scenarioId": "sample-closure-20270710-v1",
+  "policyVersion": "replan-sample-demo-v1",
+  "evidenceKind": "SYNTHETIC_SCENARIO",
+  "forestId": "900001",
+  "startAt": "2027-07-10T12:00:00+09:00",
+  "endAt": "2027-07-10T13:00:00+09:00",
+  "alternativeStartAt": "2027-07-10T11:00:00+09:00",
+  "alternativeEndAt": "2027-07-10T12:00:00+09:00",
+  "originalWeatherId": "900103",
+  "alternativeWeatherId": "900102",
+  "ttlHours": 6
+}

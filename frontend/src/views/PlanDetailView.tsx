@@ -8,6 +8,7 @@ import { planStatuses } from './PlansView';
 import { time } from '../utils/format';
 import EvaluationPanel from '../components/EvaluationPanel';
 import ProposalReject from '../components/ProposalReject';
+import DemoReplanningPanel from '../components/DemoReplanningPanel';
 
 export default function PlanDetailView() {
   const { id = '' } = useParams();
@@ -22,8 +23,9 @@ export default function PlanDetailView() {
         <div className="inline-actions"><button className="button subtle" onClick={plan.refresh}>최신 상태 조회</button>{data.status === 'SCHEDULED' && <>{data.isSample && <button className="button primary" onClick={() => setEditing(true)}>일정 수정</button>}<button className="button subtle" onClick={() => setCancel(true)}>일정 취소</button></>}</div>
       </section>
       <EvaluationPanel key={`evaluation:${data.id}:${data.version}`} plan={data} />
+      <DemoReplanningPanel key={`demo:${data.id}:${data.version}`} plan={data} proposals={proposals.data || []} refresh={() => { plan.refresh(); proposals.refresh(); }} />
       {editing && data.status === 'SCHEDULED' && <PlanEditor key={`${data.id}:${data.version}`} plan={data} close={() => { setEditing(false); plan.refresh(); }} />}
-      <section className="panel"><h2>저장된 대안 제안</h2><p className="muted">기존 제안을 조회하고 유효한 제안을 명시 거절할 수 있습니다. 새 제안 생성과 승인에 의한 일정 변경은 비활성입니다.</p><ErrorNotice error={proposals.error} retry={proposals.refresh} />{proposals.loading && <Loading />}{proposals.data && (!proposals.data.length ? <Empty>저장된 제안이 없습니다. 모니터링은 아직 연결되지 않았습니다.</Empty> : proposals.data.map(p => <article key={p.id}><h3>{p.status}</h3><ProposalReject key={`${data.id}:${data.version}:${p.id}`} plan={data} proposal={p} refresh={proposals.refresh} /><p>{p.reason}</p><p className="muted">만료 {time(p.expiresAt)} (KST)</p></article>))}</section>
+      <section className="panel"><h2>저장된 대안 제안</h2><p className="muted">기존 제안을 조회하고 유효한 제안을 명시 거절할 수 있습니다. 별도 활성화된 가상 시연만 제안 생성·승인을 제공합니다. 실제 자료의 자동 변경은 없습니다.</p><ErrorNotice error={proposals.error} retry={proposals.refresh} />{proposals.loading && <Loading />}{proposals.data && (!proposals.data.length ? <Empty>저장된 제안이 없습니다. 모니터링은 아직 연결되지 않았습니다.</Empty> : proposals.data.map(p => <article key={p.id}><h3>{p.evidenceKind === 'SYNTHETIC_SCENARIO' ? '가상 시연 · ' : ''}{p.status}</h3><ProposalReject key={`${data.id}:${data.version}:${p.id}`} plan={data} proposal={p} refresh={proposals.refresh} /><p>{p.reason}</p><p className="muted">만료 {time(p.expiresAt)} (KST)</p></article>))}</section>
       {cancel && <PlanConfirmDialog plan={data} cancel close={() => setCancel(false)} saved={() => { setCancel(false); setEditing(false); plan.refresh(); proposals.refresh(); }} />}
     </>}
   </>;

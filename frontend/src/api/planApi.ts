@@ -1,6 +1,6 @@
 import { apiClient } from './apiClient';
 import type { Page } from '../models/domain';
-import type { Plan, PlanDraft, PlanStatus, Proposal, PlanEvaluation, PlanReplanning } from '../models/plan';
+import type { Plan, PlanDraft, PlanStatus, Proposal, PlanEvaluation, PlanReplanning, DemoScenario } from '../models/plan';
 import { idPath } from '../utils/format';
 
 function check(plan: Plan, sample: boolean): Plan {
@@ -56,5 +56,25 @@ export async function requestReplanning(plan: Plan, ack: boolean, signal: AbortS
     || data.reason !== 'REPLAN_NOT_JUSTIFIED' || data.planWriteApplied !== false) throw new Error('대안 요청의 결과·일정 참조를 확인할 수 없습니다.');
   const checked = evaluation(data.evaluation, plan);
   if (checked.status !== 'UNKNOWN' || checked.executionStatus !== 'SUCCESS' || checked.requiresReplan !== false) throw new Error('대안 요청의 평가 근거를 확인할 수 없습니다.');
+  return data;
+}
+function demo(data: { evidenceKind?: string | null; scenarioId?: string | null; proposalPolicyVersion?: string | null }) {
+  return data.evidenceKind === 'SYNTHETIC_SCENARIO' && data.scenarioId === 'sample-closure-20270710-v1' && data.proposalPolicyVersion === 'replan-sample-demo-v1';
+}
+export async function getDemoScenario(plan: Plan, signal: AbortSignal): Promise<DemoScenario> {
+  const data = (await apiClient.get<DemoScenario>(`/plans/${idPath(plan.id)}/demo-scenario`, { params: { isSample: plan.isSample }, signal })).data;
+  if (typeof data.enabled !== 'boolean' || (data.enabled && (!plan.isSample || !demo(data)))) throw new Error('가상 시나리오 설정을 확인할 수 없습니다.');
+  return data;
+}
+export async function requestDemo(plan: Plan, scenario: DemoScenario, ack: boolean, signal: AbortSignal): Promise<Proposal> {
+  const data = (await apiClient.post<Proposal>(`/plans/${idPath(plan.id)}/demo-replan`, { scenarioId: scenario.scenarioId, expectedVersion: plan.version, isSample: plan.isSample, acknowledgeSyntheticScenario: ack }, { signal, timeout: 40_000 })).data;
+  if (!demo(data) || !data.isSample || data.planId !== plan.id || data.basePlanVersion !== plan.version || data.status !== 'PENDING'
+    || data.forestId !== plan.forestId || data.startAt !== scenario.alternativeStartAt || data.endAt !== scenario.alternativeEndAt) throw new Error('가상 제안의 참조를 확인할 수 없습니다.');
+  return data;
+}
+export async function approveDemo(plan: Plan, proposal: Proposal, ack: boolean, signal: AbortSignal): Promise<Plan> {
+  const data = check((await apiClient.post<Plan>(`/plans/${idPath(plan.id)}/approve`, { proposalId: proposal.id, expectedVersion: plan.version, isSample: plan.isSample, acknowledgeApproval: true, acknowledgeSyntheticScenario: ack }, { signal, timeout: 40_000 })).data, plan.isSample);
+  if (data.id !== plan.id || BigInt(data.version) !== BigInt(plan.version) + 1n || data.startAt !== proposal.startAt || data.endAt !== proposal.endAt
+    || data.forestId !== plan.forestId || data.visitScoreId !== null || data.lastEvaluatedAt !== null || data.status !== 'SCHEDULED') throw new Error('승인 후 최신 일정을 다시 확인해주세요.');
   return data;
 }

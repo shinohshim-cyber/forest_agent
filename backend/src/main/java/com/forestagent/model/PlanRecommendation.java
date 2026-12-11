@@ -64,6 +64,7 @@ public class PlanRecommendation {
     }
 
     public void reject() { status = ProposalStatus.REJECTED; decidedAt = Instant.now(); }
+    public void approve() { status = ProposalStatus.APPROVED; decidedAt = Instant.now(); }
 
     public Long getId() {
         return id;

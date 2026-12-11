@@ -35,7 +35,7 @@ public class Notification {
     protected Notification() {
     }
 
-    public void markRead() { if (readAt == null) readAt = Instant.now(); }
+    public void markRead() { if (readAt == null) readAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS); }
 
     public Long getId() {
         return id;

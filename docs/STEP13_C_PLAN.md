@@ -76,3 +76,7 @@ Controller에는 업무 로직을 두지 않는다. Frontend→공통 Axios→Sp
 ## 2026-12-11 — C1 승인 후 실제 구현
 
 위 범위를 제시한 후 사용자의 ‘다음 진행 해주세요’를13-C1 구현 승인으로 적용했다. monitor-observe-v1·Spring 명시 평가/로그·요약·거절/읽음·설정 활성화 차단과Python 교차검증·화면을 구현했다. API29회/화면·설정차단·bootstrap/입력대조·최종READ ONLY 감사를 확인했다. 검증 일정6/7은CANCELLED이며UNKNOWN 평가 로그70/71만 추가됐다. 공개 매핑/신선도 지문 보완 후7을 추가 생성·평가·취소한 이력도 보존한다. 실제제안/알림0으로 정상 거절/읽음의 긍정 검증과상류실패/동시변경 등 미수행 분기는미확인이다. 상세는API_SPEC_STEP13/MANUAL_SCENARIOS_STEP13_C1/VERIFICATION·step13_c1_verification.json을 따른다. C2/C3·임계값·만료·운영 활성화·새 합성자료/SQL은 포함하지 않는다.
+
+## 2026-12-11 — C2-B 가상 수동 시연 확인
+
+STEP13_C2B_REVIEW 제시 후 사용자가 가상 시연 구현·수동 확인을 명시 승인했다. 서버 소유 시나리오/기본false·별도 동의·제안/알림과 승인·거절/읽음을 구현했다. 일정9~11은 모두 취소했고 제안1=APPROVED,2=REJECTED,3=취소에 의한 EXPIRED다. 실제 UNKNOWN·종합null·기준점/평가null·연구 운영 차단과 자동 모니터링 비활성은 유지한다. 이전 절의 C2 전체 미승인 표현은 각 시점의 기록이며 현재 승인 범위/한계는 C2B_REVIEW와 VERIFICATION 최신 절을 따른다. C3는 승인 전이다.

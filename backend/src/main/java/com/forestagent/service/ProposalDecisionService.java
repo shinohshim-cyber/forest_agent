@@ -16,7 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Profile("db")
 public class ProposalDecisionService {
     private final PlanStore planStore;
-    public ProposalDto approve(String id, JsonNode body) {
+    private final DemoReplanningService demo;
+    public Object approve(String id, JsonNode body, String requestId) {
+        if (body != null && body.has("acknowledgeSyntheticScenario")) return demo.approve(id, body, requestId);
         PlanEvaluationService.fields(body, Set.of("proposalId", "expectedVersion", "isSample", "acknowledgeApproval"));
         if (!body.path("isSample").isBoolean() || !body.path("proposalId").isTextual()
                 || !body.path("expectedVersion").isTextual() || !body.path("acknowledgeApproval").isBoolean()) throw ApiFailure.badRequest();
@@ -40,8 +42,8 @@ public class ProposalDecisionService {
         return transaction.execute(before, proposal, version, false);
     }
     private final RejectTransaction transaction;
-    public ProposalDecisionService(PlanStore planStore, RejectTransaction transaction) {
-        this.planStore = planStore; this.transaction = transaction;
+    public ProposalDecisionService(PlanStore planStore, RejectTransaction transaction, DemoReplanningService demo) {
+        this.planStore = planStore; this.transaction = transaction; this.demo = demo;
     }
     @Service
     @Profile("db")
@@ -49,8 +51,9 @@ public class ProposalDecisionService {
         private final ForestRepository forests;
         private final VisitPlanRepository plans;
         private final PlanRecommendationRepository proposals;
-        public RejectTransaction(ForestRepository forests, VisitPlanRepository plans, PlanRecommendationRepository proposals) {
-            this.forests = forests; this.plans = plans; this.proposals = proposals;
+        private final DemoProposalEvidence metadata;
+        public RejectTransaction(ForestRepository forests, VisitPlanRepository plans, PlanRecommendationRepository proposals, DemoProposalEvidence metadata) {
+            this.forests = forests; this.plans = plans; this.proposals = proposals; this.metadata = metadata;
         }
         @Transactional(timeout = 5)
         public ProposalDto execute(com.forestagent.dto.PlanDto before, long proposalId, long version, boolean approval) {
@@ -63,9 +66,9 @@ public class ProposalDecisionService {
             if (row.getBasePlanVersion() != version || row.getStatus() != ProposalStatus.PENDING || !row.getExpiresAt().isAfter(Instant.now())) throw PlanPolicy.failure("PROPOSAL_NOT_PENDING", "제안이 만료되었거나 이미 처리됐습니다.");
             if (approval) throw PlanPolicy.failure("PROPOSAL_APPROVAL_UNAVAILABLE", "최신 위험·운영·대안 근거와 승인 정책이 준비되지 않아 일정을 변경할 수 없습니다.");
             row.reject(); proposals.flush();
-            return new ProposalDto(row.getId().toString(), plan.getId().toString(), row.getBasePlanVersion().toString(), row.getForest().getId().toString(),
+            return metadata.decorate(new ProposalDto(row.getId().toString(), plan.getId().toString(), row.getBasePlanVersion().toString(), row.getForest().getId().toString(),
                     row.getStartAt(), row.getEndAt(), row.getOldScore() == null ? null : row.getOldScore().getId().toString(), row.getNewScore() == null ? null : row.getNewScore().getId().toString(),
-                    row.getEnvironmentVersion(), row.getReason(), row.getStatus().name(), row.getCreatedAt(), row.getExpiresAt(), row.getDecidedAt(), before.isSample());
+                    row.getEnvironmentVersion(), row.getReason(), row.getStatus().name(), row.getCreatedAt(), row.getExpiresAt(), row.getDecidedAt(), before.isSample()));
         }
     }
 }

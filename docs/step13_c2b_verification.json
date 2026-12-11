@@ -1,0 +1,1549 @@
+{
+  "phase": "STEP13_C2_B_SAMPLE_DEMO",
+  "scenarioId": "sample-closure-20270710-v1",
+  "policyVersion": "replan-sample-demo-v1",
+  "startedAt": "2026-12-11T10:54:47.824204+09:00",
+  "finishedAt": "2026-12-11T11:01:15.427480+09:00",
+  "apiCount": 55,
+  "apiResults": [
+    {
+      "label": "create-A",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 201,
+      "body": {
+        "id": "9",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:54:48.543772100Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "default-disabled-capability",
+      "method": "GET",
+      "path": "/api/plans/9/demo-scenario?isSample=true",
+      "http": 200,
+      "body": {
+        "enabled": false
+      }
+    },
+    {
+      "label": "default-disabled-request",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 409,
+      "body": {
+        "code": "DEMO_NOT_ENABLED"
+      }
+    },
+    {
+      "label": "capability-A",
+      "method": "GET",
+      "path": "/api/plans/9/demo-scenario?isSample=true",
+      "http": 200,
+      "body": {
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "enabled": true
+      }
+    },
+    {
+      "label": "missing-synthetic-ack",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 400,
+      "body": {
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "false-synthetic-ack",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 409,
+      "body": {
+        "code": "SYNTHETIC_ACKNOWLEDGEMENT_REQUIRED"
+      }
+    },
+    {
+      "label": "candidate-injection",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 400,
+      "body": {
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "wrong-scenario",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 400,
+      "body": {
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "label": "stale-version",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 409,
+      "body": {
+        "code": "PLAN_VERSION_CONFLICT"
+      }
+    },
+    {
+      "label": "other-mode",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 404,
+      "body": {
+        "code": "PLAN_NOT_FOUND"
+      }
+    },
+    {
+      "label": "general-replan-unchanged",
+      "method": "POST",
+      "path": "/api/plans/9/replan",
+      "http": 200,
+      "body": {
+        "planId": "9",
+        "status": "UNAVAILABLE",
+        "reason": "REPLAN_NOT_JUSTIFIED",
+        "isSample": true,
+        "evaluation": {
+          "status": "UNKNOWN",
+          "policyVersion": "monitor-observe-v1",
+          "requiresReplan": false,
+          "logId": "73",
+          "reused": false,
+          "evaluatedAt": "2026-12-11T01:56:59.732091Z"
+        }
+      }
+    },
+    {
+      "label": "demo-request-A",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 200,
+      "body": {
+        "id": "1",
+        "planId": "9",
+        "basePlanVersion": "0",
+        "status": "PENDING",
+        "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:57:00.595769Z",
+        "expiresAt": "2026-12-11T07:57:00.595769Z",
+        "decidedAt": null
+      }
+    },
+    {
+      "label": "unchanged-plan-A",
+      "method": "GET",
+      "path": "/api/plans/9?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "9",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:54:48.543772Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "notification-list-A",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 1,
+        "items": [
+          {
+            "id": "1",
+            "planId": "9",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:57:00.320659Z",
+            "readAt": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "repeat-same-evidence-A",
+      "method": "POST",
+      "path": "/api/plans/9/demo-replan",
+      "http": 200,
+      "body": {
+        "id": "1",
+        "planId": "9",
+        "basePlanVersion": "0",
+        "status": "PENDING",
+        "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:57:00.595769Z",
+        "expiresAt": "2026-12-11T07:57:00.595769Z",
+        "decidedAt": null
+      }
+    },
+    {
+      "label": "notifications-before-read",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 1,
+        "items": [
+          {
+            "id": "1",
+            "planId": "9",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:57:00.320659Z",
+            "readAt": null
+          }
+        ]
+      }
+    },
+    {
+      "label": "notification-wrong-mode",
+      "method": "PATCH",
+      "path": "/api/notifications/1/read?isSample=false",
+      "http": 404,
+      "body": {
+        "code": "NOTIFICATION_NOT_FOUND"
+      }
+    },
+    {
+      "label": "notification-first-read",
+      "method": "PATCH",
+      "path": "/api/notifications/1/read?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "1",
+        "planId": "9",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "createdAt": "2026-12-11T01:57:00.320659Z",
+        "readAt": "2026-12-11T01:57:06.601004800Z"
+      }
+    },
+    {
+      "label": "notification-repeat-read",
+      "method": "PATCH",
+      "path": "/api/notifications/1/read?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "1",
+        "planId": "9",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "createdAt": "2026-12-11T01:57:00.320659Z",
+        "readAt": "2026-12-11T01:57:06.601005Z"
+      }
+    },
+    {
+      "label": "approval-without-synthetic-ack",
+      "method": "POST",
+      "path": "/api/plans/9/approve",
+      "http": 409,
+      "body": {
+        "code": "PROPOSAL_APPROVAL_UNAVAILABLE"
+      }
+    },
+    {
+      "label": "approval-synthetic-false",
+      "method": "POST",
+      "path": "/api/plans/9/approve",
+      "http": 409,
+      "body": {
+        "code": "SYNTHETIC_ACKNOWLEDGEMENT_REQUIRED"
+      }
+    },
+    {
+      "label": "approval-other-mode",
+      "method": "POST",
+      "path": "/api/plans/9/approve",
+      "http": 404,
+      "body": {
+        "code": "PLAN_NOT_FOUND"
+      }
+    },
+    {
+      "label": "after-browser-approval",
+      "method": "GET",
+      "path": "/api/plans/9?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "9",
+        "version": "1",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:54:48.543772Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "approved-proposals",
+      "method": "GET",
+      "path": "/api/plans/9/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "1",
+          "planId": "9",
+          "basePlanVersion": "0",
+          "status": "APPROVED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T01:57:00.595769Z",
+          "expiresAt": "2026-12-11T07:57:00.595769Z",
+          "decidedAt": "2026-12-11T01:57:43.982845Z"
+        }
+      ]
+    },
+    {
+      "label": "old-version-approval",
+      "method": "POST",
+      "path": "/api/plans/9/approve",
+      "http": 409,
+      "body": {
+        "code": "PLAN_VERSION_CONFLICT"
+      }
+    },
+    {
+      "label": "cancel-A",
+      "method": "DELETE",
+      "path": "/api/plans/9?isSample=true",
+      "http": 204,
+      "body": null
+    },
+    {
+      "label": "cancelled-A",
+      "method": "GET",
+      "path": "/api/plans/9?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "9",
+        "version": "2",
+        "status": "CANCELLED",
+        "isSample": true,
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:54:48.543772Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "cancelled-proposals-A",
+      "method": "GET",
+      "path": "/api/plans/9/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "1",
+          "planId": "9",
+          "basePlanVersion": "0",
+          "status": "APPROVED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T01:57:00.595769Z",
+          "expiresAt": "2026-12-11T07:57:00.595769Z",
+          "decidedAt": "2026-12-11T01:57:43.982845Z"
+        }
+      ]
+    },
+    {
+      "label": "approval-after-cancel-A",
+      "method": "POST",
+      "path": "/api/plans/9/approve",
+      "http": 409,
+      "body": {
+        "code": "PLAN_NOT_ACTIVE"
+      }
+    },
+    {
+      "label": "create-B",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 201,
+      "body": {
+        "id": "10",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.030484800Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "capability-B",
+      "method": "GET",
+      "path": "/api/plans/10/demo-scenario?isSample=true",
+      "http": 200,
+      "body": {
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "enabled": true
+      }
+    },
+    {
+      "label": "demo-request-B",
+      "method": "POST",
+      "path": "/api/plans/10/demo-replan",
+      "http": 200,
+      "body": {
+        "id": "2",
+        "planId": "10",
+        "basePlanVersion": "0",
+        "status": "PENDING",
+        "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.848385Z",
+        "expiresAt": "2026-12-11T07:58:06.848385Z",
+        "decidedAt": null
+      }
+    },
+    {
+      "label": "unchanged-plan-B",
+      "method": "GET",
+      "path": "/api/plans/10?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "10",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.030485Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "notification-list-B",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 2,
+        "items": [
+          {
+            "id": "2",
+            "planId": "10",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:58:06.580444Z",
+            "readAt": null
+          },
+          {
+            "id": "1",
+            "planId": "9",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:57:00.320659Z",
+            "readAt": "2026-12-11T01:57:06.601005Z"
+          }
+        ]
+      }
+    },
+    {
+      "label": "repeat-same-evidence-B",
+      "method": "POST",
+      "path": "/api/plans/10/demo-replan",
+      "http": 200,
+      "body": {
+        "id": "2",
+        "planId": "10",
+        "basePlanVersion": "0",
+        "status": "PENDING",
+        "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.848385Z",
+        "expiresAt": "2026-12-11T07:58:06.848385Z",
+        "decidedAt": null
+      }
+    },
+    {
+      "label": "notifications-before-read",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 2,
+        "items": [
+          {
+            "id": "2",
+            "planId": "10",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:58:06.580444Z",
+            "readAt": null
+          },
+          {
+            "id": "1",
+            "planId": "9",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:57:00.320659Z",
+            "readAt": "2026-12-11T01:57:06.601005Z"
+          }
+        ]
+      }
+    },
+    {
+      "label": "notification-wrong-mode",
+      "method": "PATCH",
+      "path": "/api/notifications/2/read?isSample=false",
+      "http": 404,
+      "body": {
+        "code": "NOTIFICATION_NOT_FOUND"
+      }
+    },
+    {
+      "label": "notification-first-read",
+      "method": "PATCH",
+      "path": "/api/notifications/2/read?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "2",
+        "planId": "10",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "createdAt": "2026-12-11T01:58:06.580444Z",
+        "readAt": "2026-12-11T02:01:11.610131Z"
+      }
+    },
+    {
+      "label": "notification-repeat-read",
+      "method": "PATCH",
+      "path": "/api/notifications/2/read?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "2",
+        "planId": "10",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "createdAt": "2026-12-11T01:58:06.580444Z",
+        "readAt": "2026-12-11T02:01:11.610131Z"
+      }
+    },
+    {
+      "label": "reject-B",
+      "method": "POST",
+      "path": "/api/plans/10/reject",
+      "http": 200,
+      "body": {
+        "id": "2",
+        "planId": "10",
+        "basePlanVersion": "0",
+        "status": "REJECTED",
+        "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+        "isSample": true,
+        "evidenceKind": null,
+        "scenarioId": null,
+        "proposalPolicyVersion": null,
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.848385Z",
+        "expiresAt": "2026-12-11T07:58:06.848385Z",
+        "decidedAt": "2026-12-11T02:01:12.013717200Z"
+      }
+    },
+    {
+      "label": "no-resurrection-B",
+      "method": "POST",
+      "path": "/api/plans/10/demo-replan",
+      "http": 409,
+      "body": {
+        "code": "PROPOSAL_NOT_PENDING"
+      }
+    },
+    {
+      "label": "rejected-plan-unchanged",
+      "method": "GET",
+      "path": "/api/plans/10?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "10",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.030485Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "cancel-B",
+      "method": "DELETE",
+      "path": "/api/plans/10?isSample=true",
+      "http": 204,
+      "body": null
+    },
+    {
+      "label": "cancelled-B",
+      "method": "GET",
+      "path": "/api/plans/10?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "10",
+        "version": "1",
+        "status": "CANCELLED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.030485Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "cancelled-proposals-B",
+      "method": "GET",
+      "path": "/api/plans/10/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "2",
+          "planId": "10",
+          "basePlanVersion": "0",
+          "status": "REJECTED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T01:58:06.848385Z",
+          "expiresAt": "2026-12-11T07:58:06.848385Z",
+          "decidedAt": "2026-12-11T02:01:12.013717Z"
+        }
+      ]
+    },
+    {
+      "label": "approval-after-cancel-B",
+      "method": "POST",
+      "path": "/api/plans/10/approve",
+      "http": 409,
+      "body": {
+        "code": "PLAN_NOT_ACTIVE"
+      }
+    },
+    {
+      "label": "create-C",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 201,
+      "body": {
+        "id": "11",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T02:01:13.861713600Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "capability-C",
+      "method": "GET",
+      "path": "/api/plans/11/demo-scenario?isSample=true",
+      "http": 200,
+      "body": {
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "enabled": true
+      }
+    },
+    {
+      "label": "demo-request-C",
+      "method": "POST",
+      "path": "/api/plans/11/demo-replan",
+      "http": 200,
+      "body": {
+        "id": "3",
+        "planId": "11",
+        "basePlanVersion": "0",
+        "status": "PENDING",
+        "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+        "isSample": true,
+        "evidenceKind": "SYNTHETIC_SCENARIO",
+        "scenarioId": "sample-closure-20270710-v1",
+        "proposalPolicyVersion": "replan-sample-demo-v1",
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T02:01:14.812548Z",
+        "expiresAt": "2026-12-11T08:01:14.812548Z",
+        "decidedAt": null
+      }
+    },
+    {
+      "label": "unchanged-plan-C",
+      "method": "GET",
+      "path": "/api/plans/11?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "11",
+        "version": "0",
+        "status": "SCHEDULED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T02:01:13.861714Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "notification-list-C",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 3,
+        "items": [
+          {
+            "id": "3",
+            "planId": "11",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T02:01:14.554868Z",
+            "readAt": null
+          },
+          {
+            "id": "2",
+            "planId": "10",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:58:06.580444Z",
+            "readAt": "2026-12-11T02:01:11.610131Z"
+          },
+          {
+            "id": "1",
+            "planId": "9",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:57:00.320659Z",
+            "readAt": "2026-12-11T01:57:06.601005Z"
+          }
+        ]
+      }
+    },
+    {
+      "label": "cancel-C",
+      "method": "DELETE",
+      "path": "/api/plans/11?isSample=true",
+      "http": 204,
+      "body": null
+    },
+    {
+      "label": "cancelled-C",
+      "method": "GET",
+      "path": "/api/plans/11?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "11",
+        "version": "1",
+        "status": "CANCELLED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T02:01:13.861714Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "cancelled-proposals-C",
+      "method": "GET",
+      "path": "/api/plans/11/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "3",
+          "planId": "11",
+          "basePlanVersion": "0",
+          "status": "EXPIRED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T02:01:14.812548Z",
+          "expiresAt": "2026-12-11T08:01:14.812548Z",
+          "decidedAt": "2026-12-11T02:01:15.131144Z"
+        }
+      ]
+    },
+    {
+      "label": "approval-after-cancel-C",
+      "method": "POST",
+      "path": "/api/plans/11/approve",
+      "http": 409,
+      "body": {
+        "code": "PLAN_NOT_ACTIVE"
+      }
+    }
+  ],
+  "finalReadonlyResults": [
+    {
+      "label": "final-plan-9",
+      "method": "GET",
+      "path": "/api/plans/9?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "9",
+        "version": "2",
+        "status": "CANCELLED",
+        "isSample": true,
+        "startAt": "2027-07-10T02:00:00Z",
+        "endAt": "2027-07-10T03:00:00Z",
+        "createdAt": "2026-12-11T01:54:48.543772Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "final-proposals-9",
+      "method": "GET",
+      "path": "/api/plans/9/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "1",
+          "planId": "9",
+          "basePlanVersion": "0",
+          "status": "APPROVED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T01:57:00.595769Z",
+          "expiresAt": "2026-12-11T07:57:00.595769Z",
+          "decidedAt": "2026-12-11T01:57:43.982845Z"
+        }
+      ]
+    },
+    {
+      "label": "final-plan-10",
+      "method": "GET",
+      "path": "/api/plans/10?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "10",
+        "version": "1",
+        "status": "CANCELLED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T01:58:06.030485Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "final-proposals-10",
+      "method": "GET",
+      "path": "/api/plans/10/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "2",
+          "planId": "10",
+          "basePlanVersion": "0",
+          "status": "REJECTED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T01:58:06.848385Z",
+          "expiresAt": "2026-12-11T07:58:06.848385Z",
+          "decidedAt": "2026-12-11T02:01:12.013717Z"
+        }
+      ]
+    },
+    {
+      "label": "final-plan-11",
+      "method": "GET",
+      "path": "/api/plans/11?isSample=true",
+      "http": 200,
+      "body": {
+        "id": "11",
+        "version": "1",
+        "status": "CANCELLED",
+        "isSample": true,
+        "startAt": "2027-07-10T03:00:00Z",
+        "endAt": "2027-07-10T04:00:00Z",
+        "createdAt": "2026-12-11T02:01:13.861714Z",
+        "visitScoreId": null,
+        "lastEvaluatedAt": null
+      }
+    },
+    {
+      "label": "final-proposals-11",
+      "method": "GET",
+      "path": "/api/plans/11/recommendations?isSample=true",
+      "http": 200,
+      "body": [
+        {
+          "id": "3",
+          "planId": "11",
+          "basePlanVersion": "0",
+          "status": "EXPIRED",
+          "reason": "[가상 시연] 12~13시 가상 운영 중단을 피해 11~12시로 변경 제안. 실제 안전 확인 아님.",
+          "isSample": true,
+          "evidenceKind": "SYNTHETIC_SCENARIO",
+          "scenarioId": "sample-closure-20270710-v1",
+          "proposalPolicyVersion": "replan-sample-demo-v1",
+          "startAt": "2027-07-10T02:00:00Z",
+          "endAt": "2027-07-10T03:00:00Z",
+          "createdAt": "2026-12-11T02:01:14.812548Z",
+          "expiresAt": "2026-12-11T08:01:14.812548Z",
+          "decidedAt": "2026-12-11T02:01:15.131144Z"
+        }
+      ]
+    },
+    {
+      "label": "final-notifications",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "body": {
+        "total": 3,
+        "items": [
+          {
+            "id": "3",
+            "planId": "11",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T02:01:14.554868Z",
+            "readAt": "2026-12-11T02:02:02.412818Z"
+          },
+          {
+            "id": "2",
+            "planId": "10",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:58:06.580444Z",
+            "readAt": "2026-12-11T02:01:11.610131Z"
+          },
+          {
+            "id": "1",
+            "planId": "9",
+            "isSample": true,
+            "evidenceKind": "SYNTHETIC_SCENARIO",
+            "scenarioId": "sample-closure-20270710-v1",
+            "proposalPolicyVersion": "replan-sample-demo-v1",
+            "createdAt": "2026-12-11T01:57:00.320659Z",
+            "readAt": "2026-12-11T01:57:06.601005Z"
+          }
+        ]
+      }
+    },
+    {
+      "label": "final-actual-notifications",
+      "method": "GET",
+      "path": "/api/notifications?isSample=false",
+      "http": 200,
+      "body": {
+        "total": 0,
+        "items": []
+      }
+    },
+    {
+      "label": "final-capability",
+      "method": "GET",
+      "path": "/api/plans/9/demo-scenario?isSample=true",
+      "http": 200,
+      "body": {
+        "enabled": false
+      }
+    }
+  ],
+  "snapshots": {
+    "step13c2b-disabled-runtime.json": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-11T01:54:26.123664Z",
+        "counts": {
+          "agent_execution_logs": 72,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 8,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-screen-checks",
+        "checkedAt": "2026-12-11T01:54:59.866917Z",
+        "counts": {
+          "agent_execution_logs": 72,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 9,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "step13c2b-first-enabled-runtime.json": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-11T01:56:35.160417900Z",
+        "counts": {
+          "agent_execution_logs": 72,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 0,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 0,
+          "visit_plans": 9,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-screen-checks",
+        "checkedAt": "2026-12-11T01:58:35.270034600Z",
+        "counts": {
+          "agent_execution_logs": 75,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 2,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 2,
+          "visit_plans": 10,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "step13c2b-runtime.json": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-11T02:00:49.309044300Z",
+        "counts": {
+          "agent_execution_logs": 75,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 2,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 2,
+          "visit_plans": 10,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-screen-checks",
+        "checkedAt": "2026-12-11T02:02:45.117234500Z",
+        "counts": {
+          "agent_execution_logs": 76,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 3,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 3,
+          "visit_plans": 11,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ],
+    "step13c2b-readonly-runtime.json": [
+      {
+        "label": "before-chats",
+        "checkedAt": "2026-12-11T05:37:29.784412100Z",
+        "counts": {
+          "agent_execution_logs": 76,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 3,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 3,
+          "visit_plans": 11,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      },
+      {
+        "label": "after-screen-checks",
+        "checkedAt": "2026-12-11T05:38:00.718054800Z",
+        "counts": {
+          "agent_execution_logs": 76,
+          "air_quality": 4,
+          "chat_messages": 116,
+          "chat_sessions": 61,
+          "forest_species": 2,
+          "forests": 3,
+          "notifications": 3,
+          "phytoncide_indices": 5,
+          "phytoncide_models": 1,
+          "plan_recommendations": 3,
+          "visit_plans": 11,
+          "visit_scores": 8,
+          "weather_forecasts": 207
+        }
+      }
+    ]
+  },
+  "audit": {
+    "checkedAt": "2026-12-11T02:04:29.446140500Z",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "demoProposals": [
+      {
+        "id": "1",
+        "plan_id": "9",
+        "base_plan_version": "0",
+        "status": "APPROVED",
+        "start_at": 1815184800000,
+        "end_at": 1815188400000,
+        "expires_at": 1796975820595,
+        "decided_at": 1796954263982,
+        "notification_id": "1",
+        "read_at": 1796954226601,
+        "scenario_id": "sample-closure-20270710-v1",
+        "policy_version": "replan-sample-demo-v1"
+      },
+      {
+        "id": "2",
+        "plan_id": "10",
+        "base_plan_version": "0",
+        "status": "REJECTED",
+        "start_at": 1815184800000,
+        "end_at": 1815188400000,
+        "expires_at": 1796975886848,
+        "decided_at": 1796954472013,
+        "notification_id": "2",
+        "read_at": 1796954471610,
+        "scenario_id": "sample-closure-20270710-v1",
+        "policy_version": "replan-sample-demo-v1"
+      },
+      {
+        "id": "3",
+        "plan_id": "11",
+        "base_plan_version": "0",
+        "status": "EXPIRED",
+        "start_at": 1815184800000,
+        "end_at": 1815188400000,
+        "expires_at": 1796976074812,
+        "decided_at": 1796954475131,
+        "notification_id": "3",
+        "read_at": 1796954522412,
+        "scenario_id": "sample-closure-20270710-v1",
+        "policy_version": "replan-sample-demo-v1"
+      }
+    ],
+    "demoChecks": [
+      {
+        "invalid_count": 0
+      }
+    ],
+    "plans": [
+      {
+        "id": "1",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "3",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "2",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "session_id": "61",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "6",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "7",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "8",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "9",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "10",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "11",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "evaluations": [
+      {
+        "id": "70",
+        "plan_id": "6",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "4a6c7589988bf81705f2ca5ea659dd92da10e4046872006b88c17aa7496d58ed"
+      },
+      {
+        "id": "71",
+        "plan_id": "7",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "110ca1ec211b84a6d984e99573f7ac8e0fa522e6633b12fce9f0d8f013397ba8"
+      },
+      {
+        "id": "72",
+        "plan_id": "8",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "d35cb0fe1c949157ad7873a6424c9ba2f5d228185d795ee9c911c1ef39589b5a"
+      },
+      {
+        "id": "73",
+        "plan_id": "9",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "b6182f4249e38e593b60f7a99bbb4d66deaa11f3a9143961180b03d669536f68"
+      }
+    ],
+    "evaluationChecks": [
+      {
+        "invalid_summary_count": 0
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "readAtPrecision": {
+    "beforeFixFirst": "2026-12-11T01:57:06.601004800Z",
+    "beforeFixRepeat": "2026-12-11T01:57:06.601005Z",
+    "afterFixFirst": "2026-12-11T02:01:11.610131Z",
+    "afterFixRepeat": "2026-12-11T02:01:11.610131Z",
+    "afterFixExactlyEqual": true
+  },
+  "bootstrap": {
+    "startedAt": "2026-12-11T11:04:25.260712+09:00",
+    "results": [
+      {
+        "name": "demo-capability-bootstrap",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "c7ad5a22-c9c9-4128-9b22-9d626530d629",
+          "details": null
+        }
+      },
+      {
+        "name": "/api/plans/9/demo-replan",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "72c06155-7e87-4f47-840e-b637af68203e",
+          "details": null
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      }
+    ],
+    "finishedAt": "2026-12-11T11:04:34.319331+09:00"
+  },
+  "browser": {
+    "desktop": {
+      "mode": "default desktop viewport",
+      "dimensionsMeasured": false
+    },
+    "mobile": [
+      375,
+      812
+    ],
+    "mobileScrollWidth": 360,
+    "approvalConsentAndPendingDisabled": true,
+    "approvalPlanId": "9",
+    "approvedVersion": "1",
+    "additionalApprovalRequests": 1,
+    "additionalNotificationReadRequests": 1,
+    "mobileHistoryAndNotificationsVerified": true,
+    "viewportReset": true
+  },
+  "jarSha256": "5a5808e7f1b8ced5ed218518936c59db2838f4157a778522d529101c09e8a93e",
+  "scenarioFileSha256": "336471e35a09f101fae942920bdea5b5c47210c142ac671c3673ff573813a432",
+  "finalDefaultEnabled": false,
+  "newPlans": 3,
+  "newProposals": 3,
+  "newNotifications": 3,
+  "newExecutionLogs": 4,
+  "allVerificationPlansCancelled": true,
+  "newLlmInference": false,
+  "newSourceRows": false,
+  "automaticMonitoringEnabled": false,
+  "verificationPortsReleased": true,
+  "unverified": [
+    "natural 6h expiry and visit-start TTL clamp",
+    "concurrency/evidence mutation/upstream failure/deadline",
+    "positive UI generation button submission",
+    "mobile approval dialog",
+    "positive reject write after final response-decoration-only change"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

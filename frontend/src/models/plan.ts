@@ -14,7 +14,8 @@ export interface PlanDraft {
   isSample: boolean; sessionId?: string; recommendationMessageId?: string; recommendationRank?: number;
 }
 export interface Proposal {
-  id: string; planId: string; basePlanVersion: string; status: string; reason: string; createdAt: string; expiresAt: string; isSample: boolean;
+  id: string; planId: string; basePlanVersion: string; forestId: string; startAt: string; endAt: string; status: string; reason: string; createdAt: string; expiresAt: string; isSample: boolean;
+  evidenceKind?: string | null; scenarioId?: string | null; proposalPolicyVersion?: string | null;
 }
 export interface PlanEvaluation {
   planId: string; planVersion: string; isSample: boolean; policyVersion: string;
@@ -29,4 +30,9 @@ export interface PlanReplanning {
 export interface Notification {
   id: string; recommendationId: string; planId: string; title: string; message: string;
   createdAt: string; readAt: string | null; isSample: boolean;
+  evidenceKind?: string | null; scenarioId?: string | null; proposalPolicyVersion?: string | null;
+}
+export interface DemoScenario {
+  enabled: boolean; scenarioId?: string; evidenceKind?: string; proposalPolicyVersion?: string;
+  alternativeStartAt?: string; alternativeEndAt?: string;
 }
