@@ -245,3 +245,22 @@
 - 실제 지도는 JS 키 존재를 확인했지만 SDK 연결에 실패해 목록 유지 안내를 확인했다. 실패 원인의 키/도메인/네트워크 판별·정상2마커/동기화는 미확인이다. 이 실행은 freshness 설정을 주입하지 않아 실제 비교에서 FRESHNESS_POLICY_NOT_CONFIGURED를 정직하게 표시했다. 실제 외부 기상/대기 수집 성공을 이번 결과로 주장하지 않는다.
 - 15:43:01 KST 원천 forests3/species2/weather207/air4/model1·분석5/방문8 불변. 세션58→60/메시지110→114/로그66→68, 일정/제안/알림 각0. 15:43:29 KST READ ONLY 감사에서 FK/모드 불일치0·금지 최상위 키0·RUNNING0, 성공46/실패22 확인. 검증용5173/8080/8000 종료·포트 해제, 사용자 Ollama 유지.
 - 보호 .editorconfig/사용자 .gitignore/연구 YAML 지문 유지. 사용자 .gitignore를 제외한 승인 Frontend/문서만 로컬 커밋·비밀값 제외 소스 ZIP/manifest로 저장한다. GitHub origin 주소만 확인했으며 기존 push/Drive 업로드 거절을 유지해 재시도하지 않는다. 최신 원격/Drive 저장 성공이 아니다. 다음13-B/C는 별도 승인 전이다.
+
+## 2026-12-10 — STEP13-B 저장 정책·CRUD 구현·수동 확인
+
+- 사용자가13-B를 명시 승인했다. plan-storage-v1을 DECISIONS/API_SPEC_STEP13에 확정하고 기존 Conditions·원본 설계/SQL을 보존했다. 샘플 명시 동의·실제 UNKNOWN 거부·UNSAFE 거부·필수조건/기간/허용 키·서버 추천/최신 조건 검증·visitScoreId null을 구현했다.
+- Spring PlanController/Service/Store·DTO/Repository·VisitPlan 상태 변경·Forest 행 잠금과 버전 충돌 처리를 추가했다. 외부 분석은 트랜잭션 밖, 저장 안에서 모델/수종/스냅샷/모드/참조/버전을 다시 검사한다. 같은 산림/시각/세션/정규화 선호의 활성 중복을DB 잠금 뒤 재조회한다. DELETE는quoted If-Match 논리 취소·기존PENDING 무효화다. 새DDL/seed/계정/권한 변경은 없다.
+- Frontend 공통 Axios 기반 plan/notification API·Controller/Hook·저장 확인창·직접 추가·목록/상세/수정/취소·추천 저장을 연결했다. 전체 조건/가상 안내·미동의 비활성·중복 제출 방지·통신 결과 불명확 시 재조회 안내·모드 분리를 표시한다. 미사용 PendingView는 대체 화면으로 교체했다. 알림은 실제 읽기 API만 사용한다.
+- backend bootJar -x test와 frontend npm run build 최종 성공. 첫 Gradle은 sandbox 밖 캐시 경로 쓰기 제한으로 실패했고 허용 실행에서 성공했다. 새 의존성/자동 테스트·스타일 검사/CI/CD·Python 변경은 없다. 최종 Frontend726모듈·최초JS339.13KB/상세419.61KB·500KB 경고 없음.
+- 15:59:00~16:11:16 KST 실제 DB 서비스 실행. 공개 Vite proxy API36회에서 생성201/version0→수정200/version1→동시수정 한 건만200/version2→취소204/version3을 확인했다. 동시 생성은201 하나/중복409 하나, 동일버전 수정은200 하나/버전409 하나였다. 동의false·실제UNKNOWN·잘못된 추천순위/모드·임의preferences/점수·offset/미제공슬롯·낡은 버전/If-Match·취소 후 수정 오류를 확인했다. 예상 밖5xx는0이었다.
+- PC1440/모바일375 브라우저에서 직접 추가 일정3의10→11시 수정/version0→1→취소/version2, AI 세션61/PARTIAL 추천12시→일정4 저장/세션 연결→취소/version1을 확인했다. 전체 조건 확인창 중앙 배치/초점·모바일 스크롤/넘침 없음·실제모드404·알림 서버0건을 확인했다. 연구/종합/안전 제한은 그대로다.
+- 샘플 일정1~4는모두CANCELLED·정책v1·visitScoreId/lastEvaluatedAt null. 제안/알림 각0. 원천 forests3/species2/weather207/air4/model1·분석5/방문8 불변. 새 자연어 시연1회로 세션60→61/메시지114→116/로그68→69가 됐다. 16:11:56 READ ONLY 감사에서 일정 모드/FK·선호키/정책·샘플기준점·활성중복·비활성PENDING 모두0, 분석FK/모드0·금지추론최상위키0·RUNNING0 확인. bootstrap 신규API7회 모두503도 확인했다.
+- 검증용5173/8080/8000 종료·포트 해제, 사용자 Ollama 유지. .editorconfig/사용자 .gitignore/연구 YAML 지문 유지, .env/기본 모델/Provider·비밀번호·공공환경 임계값 변경 없음. 승인된 소스/문서만 로컬 커밋·비밀값 제외 소스ZIP/manifest로 저장한다. 기존 거절에 따라 GitHub push/Drive 업로드는 재시도하지 않는다.
+- 미확인:UNSAFE·저장 직전 외부 변경/락 시간초과·실제PENDING 무효화·실제 알림 행/모든 오류 UI·타임아웃 결과 불명확 재현. 13-C Scheduler·제안 생성/승인/거절/알림 생성·읽음 처리·정책 확정은 별도 승인 전이다.
+
+## 2026-12-11 — 13-B 최종 검토·저장 마무리
+
+- 전날 CRUD·동시성·PC/모바일 검증 후, 저장 경계에서 방문 점수의 기상/피톤치드/대기 참조 일치와 새 대기관측 추가를 다시 확인하도록 보강했다. 해당 최종 소스의 bootJar -x test는12월10일 통과했으나 마지막 생성·취소 재확인은 세션 종료로 끝나지 않았다. 이 보강 분기의 DB 성공을 기존36회 결과로 대신하지 않는다.
+- 오늘 같은 계정/주소·승인된 SSL disable로 재개했으나 선행 읽기 확인이08001로 실패해 서버 실행/샘플 생성에 진입하지 않았다.도구의 checkedAt은2026-12-11T00:21:20.592991Z(KST09:21:20)다. 외부 실행 TCP 점검09:21:52 KST에서DNS 성공·31579/443 TimedOut을 확인했다. sandbox의AccessDenied와 구분하며 DB서비스 중지/주소 변경을 원인으로 단정하지 않는다.
+- 오늘 새 일정/SQL/대화/정책·계정 변경은 없다. 마지막 성공 확인은12월10일16:11:56 KST의샘플4건CANCELLED·기준점null/제안·알림0이며 현재 DB 상태 재확인은 미완료다. 접속 복구 후 최종 근거 검사 포함 생성·취소를 재확인해야 한다.
+- 보호 파일 지문 유지와 변경49개 파일의 비밀값/UTF-8 LF·diff를 확인하고 사용자 .gitignore를 제외한 구현/문서를 로컬 커밋·소스 ZIP/manifest로 저장한다. 기존 거절에 따라 GitHub push/Drive 업로드는 재시도하지 않는다. 13-C는 별도 승인 전이다.

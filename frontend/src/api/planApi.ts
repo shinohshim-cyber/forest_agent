@@ -1,0 +1,35 @@
+import { apiClient } from './apiClient';
+import type { Page } from '../models/domain';
+import type { Plan, PlanDraft, PlanStatus, Proposal } from '../models/plan';
+import { idPath } from '../utils/format';
+
+function check(plan: Plan, sample: boolean): Plan {
+  idPath(plan.id); idPath(plan.forestId);
+  if (plan.isSample !== sample || !/^(0|[1-9]\d{0,18})$/.test(plan.version)) throw new Error('일정의 모드 또는 버전을 확인할 수 없습니다.');
+  return plan;
+}
+export async function listPlans(sample: boolean, status: PlanStatus | '', page: number, signal: AbortSignal): Promise<Page<Plan>> {
+  const data = (await apiClient.get<Page<Plan>>('/plans', { params: { isSample: sample, status: status || undefined, page, size: 20 }, signal })).data;
+  data.items.forEach(p => check(p, sample));
+  return data;
+}
+export async function getPlan(id: string, sample: boolean, signal: AbortSignal): Promise<Plan> {
+  const data = check((await apiClient.get<Plan>(`/plans/${idPath(id)}`, { params: { isSample: sample }, signal })).data, sample);
+  if (data.id !== id) throw new Error('일정 응답이 요청과 다릅니다.');
+  return data;
+}
+export async function savePlan(draft: PlanDraft, acknowledgeSample: boolean, signal: AbortSignal, plan?: Plan): Promise<Plan> {
+  const common = { forestId: draft.forestId, startAt: draft.startAt, endAt: draft.endAt, preferences: draft.preferences, isSample: draft.isSample, acknowledgeSample };
+  const response = plan
+    ? await apiClient.put<Plan>(`/plans/${idPath(plan.id)}`, { ...common, expectedVersion: plan.version }, { signal, timeout: 40_000 })
+    : await apiClient.post<Plan>('/plans', { ...common, sessionId: draft.sessionId, recommendationMessageId: draft.recommendationMessageId, recommendationRank: draft.recommendationRank }, { signal, timeout: 40_000 });
+  return check(response.data, draft.isSample);
+}
+export async function cancelPlan(plan: Plan, signal: AbortSignal): Promise<void> {
+  await apiClient.delete(`/plans/${idPath(plan.id)}`, { params: { isSample: plan.isSample }, headers: { 'If-Match': `"${plan.version}"` }, signal });
+}
+export async function getProposals(id: string, sample: boolean, signal: AbortSignal): Promise<Proposal[]> {
+  const data = (await apiClient.get<Proposal[]>(`/plans/${idPath(id)}/recommendations`, { params: { isSample: sample }, signal })).data;
+  if (data.some(p => p.isSample !== sample || p.planId !== id)) throw new Error('제안의 모드 또는 일정 참조가 다릅니다.');
+  return data;
+}

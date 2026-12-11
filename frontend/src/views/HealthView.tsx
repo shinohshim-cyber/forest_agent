@@ -35,7 +35,7 @@ export default function HealthView() {
     </section>
     <aside className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-6 py-5 text-sm leading-relaxed text-amber-950">
       이 화면은 서비스 연결 상태만 확인합니다. 데이터베이스는 {spring.data?.databaseStatus === 'NOT_CONNECTED' ? '연결하지 않았습니다' : '이 응답만으로 연결을 확정할 수 없습니다'}.
-      산림 조회와 샘플 참고 비교는 메뉴에서 확인할 수 있습니다. 일정 저장·알림은 연결 대기이며 실제 연구 계산은 검증 대기입니다.
+      산림 조회·샘플 참고 비교·명시 확인한 가상 일정 저장과 알림 읽기를 메뉴에서 확인할 수 있습니다. 모니터링·제안 생성·실제 연구 계산은 검증 또는 연결 대기입니다.
     </aside>
   </section>;
 }

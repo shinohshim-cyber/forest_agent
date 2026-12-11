@@ -9,6 +9,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface ForestRepository extends JpaRepository<Forest, Long> {
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select f from Forest f where f.id=:id")
+    Optional<Forest> lock(@Param("id") long id);
+
     Optional<Forest> findByIdAndIsSample(Long id, Boolean isSample);
 
     @Query("""

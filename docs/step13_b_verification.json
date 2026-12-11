@@ -1,0 +1,477 @@
+{
+  "phase": "STEP13_B",
+  "storagePolicy": "plan-storage-v1",
+  "manualApiStartedAt": "2026-12-10T16:04:29.825338+09:00",
+  "manualApiResults": [
+    {
+      "label": "live-list-before",
+      "method": "GET",
+      "path": "/api/plans?isSample=false",
+      "http": 200,
+      "total": 0
+    },
+    {
+      "label": "sample-list-before",
+      "method": "GET",
+      "path": "/api/plans?isSample=true",
+      "http": 200,
+      "total": 0
+    },
+    {
+      "label": "sample-reference",
+      "method": "GET",
+      "path": "/api/ai/sessions/60/messages",
+      "http": 200,
+      "total": 2
+    },
+    {
+      "label": "sample-ack-required",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "SAMPLE_ACKNOWLEDGEMENT_REQUIRED"
+    },
+    {
+      "label": "source-create",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 201,
+      "id": "1",
+      "version": "0",
+      "status": "SCHEDULED"
+    },
+    {
+      "label": "same-source-duplicate",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "PLAN_DUPLICATE"
+    },
+    {
+      "label": "sample-detail",
+      "method": "GET",
+      "path": "/api/plans/1?isSample=true",
+      "http": 200,
+      "id": "1",
+      "version": "0",
+      "status": "SCHEDULED"
+    },
+    {
+      "label": "opposite-mode-detail",
+      "method": "GET",
+      "path": "/api/plans/1?isSample=false",
+      "http": 404,
+      "code": "PLAN_NOT_FOUND"
+    },
+    {
+      "label": "opposite-forest-mode",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 404,
+      "code": "FOREST_NOT_FOUND"
+    },
+    {
+      "label": "live-unknown-rejected",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "PLAN_SAFETY_UNCONFIRMED"
+    },
+    {
+      "label": "unknown-preference-rejected",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "client-score-rejected",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "unverified-rain-rejected",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "PLAN_CONDITIONS_UNVERIFIED"
+    },
+    {
+      "label": "mismatched-rank-rejected",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "PLAN_REFERENCE_CONFLICT"
+    },
+    {
+      "label": "offset-required",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "unprovided-slot-rejected",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "PLAN_ANALYSIS_UNAVAILABLE"
+    },
+    {
+      "label": "stale-update-rejected",
+      "method": "PUT",
+      "path": "/api/plans/1",
+      "http": 409,
+      "code": "PLAN_VERSION_CONFLICT"
+    },
+    {
+      "label": "sample-update",
+      "method": "PUT",
+      "path": "/api/plans/1",
+      "http": 200,
+      "id": "1",
+      "version": "1",
+      "status": "SCHEDULED"
+    },
+    {
+      "label": "concurrent-create-a",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 201,
+      "id": "2",
+      "version": "0",
+      "status": "SCHEDULED"
+    },
+    {
+      "label": "concurrent-create-b",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "PLAN_DUPLICATE"
+    },
+    {
+      "label": "concurrent-update-12",
+      "method": "PUT",
+      "path": "/api/plans/1",
+      "http": 200,
+      "id": "1",
+      "version": "2",
+      "status": "SCHEDULED"
+    },
+    {
+      "label": "concurrent-update-11",
+      "method": "PUT",
+      "path": "/api/plans/1",
+      "http": 409,
+      "code": "PLAN_VERSION_CONFLICT"
+    },
+    {
+      "label": "malformed-if-match",
+      "method": "DELETE",
+      "path": "/api/plans/1?isSample=true",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "stale-cancel-rejected",
+      "method": "DELETE",
+      "path": "/api/plans/1?isSample=true",
+      "http": 409,
+      "code": "PLAN_VERSION_CONFLICT"
+    },
+    {
+      "label": "latest-before-cancel",
+      "method": "GET",
+      "path": "/api/plans/1?isSample=true",
+      "http": 200,
+      "id": "1",
+      "version": "2",
+      "status": "SCHEDULED"
+    },
+    {
+      "label": "source-plan-cancel",
+      "method": "DELETE",
+      "path": "/api/plans/1?isSample=true",
+      "http": 204
+    },
+    {
+      "label": "cancelled-plan-detail",
+      "method": "GET",
+      "path": "/api/plans/1?isSample=true",
+      "http": 200,
+      "id": "1",
+      "version": "3",
+      "status": "CANCELLED"
+    },
+    {
+      "label": "repeat-cancel-current-version",
+      "method": "DELETE",
+      "path": "/api/plans/1?isSample=true",
+      "http": 204
+    },
+    {
+      "label": "cancelled-update-rejected",
+      "method": "PUT",
+      "path": "/api/plans/1",
+      "http": 409,
+      "code": "PLAN_NOT_ACTIVE"
+    },
+    {
+      "label": "concurrent-created-plan-cancel",
+      "method": "DELETE",
+      "path": "/api/plans/2?isSample=true",
+      "http": 204
+    },
+    {
+      "label": "sample-cancelled-filter",
+      "method": "GET",
+      "path": "/api/plans?isSample=true&status=CANCELLED&size=1&page=0",
+      "http": 200,
+      "total": 2
+    },
+    {
+      "label": "sample-scheduled-filter",
+      "method": "GET",
+      "path": "/api/plans?isSample=true&status=SCHEDULED",
+      "http": 200,
+      "total": 0
+    },
+    {
+      "label": "live-list-after",
+      "method": "GET",
+      "path": "/api/plans?isSample=false",
+      "http": 200,
+      "total": 0
+    },
+    {
+      "label": "stored-proposals-empty",
+      "method": "GET",
+      "path": "/api/plans/1/recommendations?isSample=true",
+      "http": 200
+    },
+    {
+      "label": "notifications-sample-empty",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true&unreadOnly=true",
+      "http": 200,
+      "total": 0
+    },
+    {
+      "label": "notifications-live-empty",
+      "method": "GET",
+      "path": "/api/notifications?isSample=false",
+      "http": 200,
+      "total": 0
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "before-chats",
+      "checkedAt": "2026-12-10T06:59:00.455492300Z",
+      "counts": {
+        "agent_execution_logs": 68,
+        "air_quality": 4,
+        "chat_messages": 114,
+        "chat_sessions": 60,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 0,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    },
+    {
+      "label": "after-screen-checks",
+      "checkedAt": "2026-12-10T07:11:16.896155800Z",
+      "counts": {
+        "agent_execution_logs": 69,
+        "air_quality": 4,
+        "chat_messages": 116,
+        "chat_sessions": 61,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 4,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    }
+  ],
+  "bootstrap": [
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    },
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    },
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    },
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    },
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    },
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    },
+    {
+      "http": 503,
+      "code": "DATABASE_NOT_CONFIGURED"
+    }
+  ],
+  "browser": {
+    "directPlanId": "3",
+    "directVersions": [
+      "0",
+      "1",
+      "2"
+    ],
+    "recommendedPlanId": "4",
+    "sessionId": "61",
+    "recommendationRequestId": "9f249e6b-9558-4b16-a9a1-7aa371249d38",
+    "recommendationStatus": "PARTIAL",
+    "finalRecommendedVersion": "1",
+    "allVerificationPlansFinalStatus": "CANCELLED",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 375,
+        "height": 812,
+        "dialogWidth": 322,
+        "documentScrollWidth": 360
+      }
+    ]
+  },
+  "unverified": [
+    "UNSAFE fixture",
+    "evidence mutation during save",
+    "lock timeout",
+    "existing PENDING proposal invalidation",
+    "actual notification rows",
+    "all error UIs and uncertain timeout outcome",
+    "final hardening DB write reverification after 2026-12-11 connection failure"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "backupKind": "SOURCE_NOT_DATABASE_DUMP",
+  "lastSuccessfulReadOnlyAudit": {
+    "checkedAt": "2026-12-10T07:11:56.793544800Z",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "plans": [
+      {
+        "id": "1",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "3",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "2",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "session_id": "61",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "finalHardening": {
+    "changes": [
+      "visit/weather/phytoncide/air reference consistency",
+      "newer air observation check at write boundary"
+    ],
+    "jarBuild": "PASSED_2026_12_10",
+    "dbWriteReverification": "NOT_COMPLETED_CONNECTION_UNAVAILABLE",
+    "recheck": {
+      "dateKst": "2026-12-11",
+      "jdbcCheckedAt": "2026-12-11T00:21:20.592991Z",
+      "sqlState": "08001",
+      "tcpCheckedAtKst": "2026-12-11T09:21:52.0074489+09:00",
+      "dnsResolved": true,
+      "tcp31579": "TimedOut",
+      "tcp443": "TimedOut",
+      "mutationsAttempted": false
+    }
+  }
+}

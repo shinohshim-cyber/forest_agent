@@ -53,6 +53,31 @@ public final class Step12Audit {
                         FROM public.visit_scores GROUP BY inputs->>'profile',is_sample,status ORDER BY is_sample,profile
                         """));
                 report.put("sessions", rows(connection, "SELECT is_sample,count(*) AS row_count FROM public.chat_sessions GROUP BY is_sample"));
+                report.put("plans", rows(connection, """
+                        SELECT p.id::text AS id,p.forest_id::text AS forest_id,p.session_id::text AS session_id,
+                        p.version::text AS version,p.status,f.is_sample,p.preferences->>'policyVersion' AS storage_policy,
+                        p.visit_score_id::text AS visit_score_id,p.last_evaluated_at::text AS last_evaluated_at
+                        FROM public.visit_plans p JOIN public.forests f ON f.id=p.forest_id ORDER BY p.id
+                        """));
+                report.put("planChecks", rows(connection, """
+                        SELECT
+                        (SELECT count(*) FROM public.visit_plans p JOIN public.forests f ON f.id=p.forest_id
+                          LEFT JOIN public.chat_sessions s ON s.id=p.session_id LEFT JOIN public.visit_scores v ON v.id=p.visit_score_id
+                          WHERE (s.id IS NOT NULL AND s.is_sample<>f.is_sample) OR (v.id IS NOT NULL AND
+                            (v.forest_id<>p.forest_id OR v.is_sample<>f.is_sample OR v.valid_at<>p.start_at OR v.status<>'AVAILABLE')))
+                          AS invalid_links,
+                        (SELECT count(*) FROM public.visit_plans p JOIN public.forests f ON f.id=p.forest_id
+                          WHERE f.is_sample AND (p.visit_score_id IS NOT NULL OR p.last_evaluated_at IS NOT NULL)) AS sample_baseline_or_evaluation,
+                        (SELECT count(*) FROM public.visit_plans p WHERE jsonb_typeof(p.preferences)<>'object'
+                          OR p.preferences->>'policyVersion' IS DISTINCT FROM 'plan-storage-v1'
+                          OR EXISTS (SELECT 1 FROM jsonb_object_keys(CASE WHEN jsonb_typeof(p.preferences)='object' THEN p.preferences ELSE '{}'::jsonb END) k
+                            WHERE k NOT IN ('departureArea','startDate','endDate','transportType','maxTravelMinutes','preferredTime','avoidRain','profile','policyVersion')))
+                          AS unsupported_preferences,
+                        (SELECT coalesce(sum(n-1),0) FROM (SELECT count(*) n FROM public.visit_plans WHERE status='SCHEDULED'
+                          GROUP BY forest_id,start_at,end_at,session_id,preferences HAVING count(*)>1) d) AS active_duplicates,
+                        (SELECT count(*) FROM public.plan_recommendations r JOIN public.visit_plans p ON p.id=r.plan_id
+                          WHERE r.status='PENDING' AND p.status<>'SCHEDULED') AS pending_on_inactive
+                        """));
                 report.put("messages", rows(connection, "SELECT role,count(*) AS row_count FROM public.chat_messages GROUP BY role"));
                 report.put("executionLogs", rows(connection, """
                         SELECT status,provider,model_name,error_code,count(*) AS row_count

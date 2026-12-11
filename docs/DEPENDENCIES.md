@@ -21,3 +21,7 @@ Gradle Wrapper JAR SHA256은 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f6690
 ## STEP 11 확인
 
 새 패키지를 추가하지 않았다. runtimeClasspath 조회에서 Hibernate ORM 6.6.53.Final, PostgreSQL JDBC 42.7.11, HikariCP 6.3.3을 확인하고 JSONB/시간/enum 매핑 코드를 컴파일했다. JDBC 드라이버로 고정 SELECT 사전 점검 진입점을 실행했지만 엔드포인트 SSL 미지원으로 접속 실패했다. psql은 미설치이며 후속 psql 스크립트 실행 전 호환 클라이언트 준비가 필요하다. 이 버전 확인은 DB 스키마·실제 쿼리 호환성 검증을 대신하지 않는다.
+
+## STEP13-B 확인
+
+새 의존성/버전 변경 없이 기존 Spring Boot/JPA/PostgreSQL·React/TypeScript/Vite/Axios/Router/Recharts를 재사용했다. bootJar -x test 및 npm run build가 통과했고 지정 PostgreSQL에서 JPA validate·jsonb 선호도 비교·산림 행 잠금/버전·모드 필터 CRUD를 수동 확인했다. 자동 테스트·스타일 검사/CI/CD는 추가하지 않았다.

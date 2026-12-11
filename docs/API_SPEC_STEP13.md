@@ -1,0 +1,56 @@
+# STEP13-B — 일정 저장·조회 계약
+
+2026-12-10 KST. 사용자가 “네, 13-B 일정 저장 정책·CRUD 구현 진행해주세요.”로 STEP13_PLAN의13-B를 승인했다. 이 문서는 API_SPEC v1.2를 보완하며 원본은 보존한다. 개인 시연용으로만 제공하며 공개 배포 전 인증이 필요하다. 13-C Scheduler/모니터링·제안 생성·승인/거절·알림 생성/읽음 변경은 구현하지 않는다.
+
+## 저장 정책 plan-storage-v1
+
+- 실제/샘플 모드는 `visit_plans.forest_id → forests.is_sample`에서 유도한다. 별도 컬럼·DDL·seed를 추가하지 않는다. 모드 변경은 허용하지 않는다.
+- 현재 실제 일정 생성·수정은 `PLAN_SAFETY_UNCONFIRMED`409로 거부한다. 안전·운영·필수조건을 검증할 수 있는 공급원이 없으므로 수동 저장으로 우회하지 않는다. 실제 저장 허용은 별도 정책 승인/버전이 필요하다.
+- 샘플은 `acknowledgeSample:true`와 가상 일정/안전 미확인 안내를 명시 확인해야 한다. 전체 시간대의 AVAILABLE 샘플 피톤치드 근거가 있어야 한다. UNSAFE는 저장하지 않는다. UNKNOWN 허용은 가상 시연에만 한정하며 안전 추천 승인이 아니다.
+- 현재 방문 점수는 UNAVAILABLE이므로 `visitScoreId:null`, `lastEvaluatedAt:null`로 저장한다. 0점·비교 가능한 모니터링 기준점으로 대체하지 않는다. 샘플 일정은 실제 모니터링 대상에서 제외한다.
+- preferences는 기존 Conditions8키와 `policyVersion:"plan-storage-v1"`만 받는다. 누락 nullable 키는null, 출발지/선호시간 문자열의 양끝 공백은 제거한다. startDate는 일정의 KST 시작 날짜와 일치해야 하고 endDate는 마지막 포함 시점의 KST 날짜다. 같은 날짜의 endDate는null로 표현할 수 있다. 프로필은 기존4종, 교통수단3종/null, maxTravelMinutes는 정수1~1440/null, 문자열은100자 이하, avoidRain은boolean/null이다. 클라이언트 점수·가중치·임의 키·추론은 거부한다.
+- 비 회피=true, 이동시간 제한, 선호 시간대는 충족 여부가 미확인이므로 샘플에서도 `PLAN_CONDITIONS_UNVERIFIED`409로 거부한다. 출발지/교통수단은 사용자 선호 기록일 뿐 이동 경로 검증 주장이 아니다.
+- 시작/종료는 offset을 포함한 ISO8601, 정시 기준1~72시간이다. 지난 시작 시각과 예보 슬롯이 빠진 기간은 거부한다. 현재 가상 샘플 제공 범위는2027-07-10 10:00~13:00 KST다. 서버는 KST 기준 날짜/실제 제공 범위를 검증한다.
+- 활성 중복 키는 같은 forest/startAt/endAt/sessionId/정규화 preferences다. session=null끼리도 중복이다. 다른 세션/조건 또는 시간 겹침 전체를 막는 예약 시스템은 아니다. 취소된 일정과 같은 조건을 다시 생성하는 것은 가능하다.
+- 생성/수정/취소는 같은 산림 행을 먼저 잠근다. 장소 변경 시 이전/새 산림ID 오름차순→일정 잠금 순서다. 잠금 뒤 중복 재조회, expectedVersion/@Version 검사, 저장 직전 참조 검사를 한다. 신규 인덱스 없이 기존 산림 행 잠금으로 API 경로 간 중복 생성을 직렬화한다.
+- 외부 HTTP/분석 조회는 일정 트랜잭션 밖에서 수행한다. 트랜잭션 안에서는 산림/세션·저장 추천/최신 대화 조건·모델 등록/수종·원천 기상/관측/분석ID·시각·모드·새 발표 유무를 다시 확인한다. 재검증 불일치는 원래 일정을 유지한다. 기존 환경/분석 캐시 INSERT는 일정 저장 실패와 별도로 발생할 수 있다.
+- 생성 시 추천 참조를 제공하면 session/message/rank를 함께 검증한다. ASSISTANT 소속 세션·선택 순위의 장소/시간·조건·최신 대화 조건·분석ID가 일치해야 한다. 임의 메시지/다른 모드 추천으로 저장할 수 없다. 직접 추가는 추천 참조 없이 동일한 서버 분석 검증을 거친다. 원래 스키마에 없는 message/rank 컬럼을 만들지 않으며 이 값은 요청 검증용이다.
+- 수정은 세션을 유지하고 새 시간대/선호를 명시 확인한다. 기존 추천을 자동 재승인하거나 LLM이 일정을 쓰지 않는다. 수정/취소와 같은 트랜잭션에서 기존 PENDING 제안을 EXPIRED 처리한다. 현재 제안은0건이며 새 제안 생성은13-C다.
+- 삭제는 CANCELLED 논리 취소이며 기록을 지우지 않는다. 같은 최신 버전의 취소 반복은204, 오래된 버전은409다. COMPLETED 일정은 수정/취소하지 않는다. 자동 완료 전환은 구현하지 않는다.
+
+## 공개 API
+
+|메서드|경로|요청/응답|
+|---|---|---|
+|GET|/api/plans|isSample=false 기본, status 선택(SCHEDULED/CANCELLED/COMPLETED), page0/size20(1~100). Page<Plan>, startAt/id 오름차순. 모드 필터와 total은 서버 기준|
+|GET|/api/plans/{id}|isSample=false 기본. 해당 모드 Plan 또는404|
+|POST|/api/plans|CreatePlan →201 Plan. 자동 재전송 없음|
+|PUT|/api/plans/{id}|UpdatePlan →200 Plan. expectedVersion 필수|
+|DELETE|/api/plans/{id}|isSample=false 기본, `If-Match: "0"`처럼 현재 버전 문자열 인용. →204|
+|GET|/api/plans/{id}/recommendations|isSample 필터. 저장된 Proposal[]만 반환|
+|GET|/api/notifications|isSample=false, unreadOnly=false, page0/size20. Page<Notification>, createdAt/id 내림차순|
+
+CreatePlan 필드: forestId/startAt/endAt/preferences/isSample/acknowledgeSample 필수. sessionId/recommendationMessageId/recommendationRank 선택이며 message와rank는 쌍, 제공 시session 필수. ID는 양수 bigint 문자열,rank는1~3 정수다. UpdatePlan은 forestId/startAt/endAt/preferences/isSample/acknowledgeSample/expectedVersion만 받는다. 버전은0 이상의 bigint 문자열이다. 알려지지 않은 최상위 요청 키는400이다.
+
+Plan은 기존 id/forestId/sessionId/startAt/endAt/status/version/preferences/visitScoreId/lastEvaluatedAt/createdAt/updatedAt에 forestName/isSample/storagePolicyVersion/safetyStatus를 더한다. 현재 safetyStatus는UNKNOWN이며 실시간 안전 판정이 아니다. Proposal/Notification도 연결된 plan/forest에서 유도한 isSample을 포함하고 Notification에는 planId를 더한다. 제안/알림의 모드 불일치는 숨겨 섞지 않고 오류로 표시한다.
+
+bootstrap 모드의 위 GET/POST/PUT/DELETE는 DATABASE_NOT_CONFIGURED503이다. 생성/수정은40초 Frontend 대기, 분석은 기존28초 한도, 짧은 일정 쓰기 트랜잭션은10초 한도다. 통신 실패/화면 이탈은 저장 실패를 보장하지 않으므로 목록/상세를 다시 조회하도록 안내한다. 서버는 멱등 POST 성공 응답을 꾸미지 않는다.
+
+## 오류
+
+|HTTP|code|의미|
+|---|---|---|
+|400|INVALID_REQUEST|미지원 필드·타입/날짜/시각·숫자 ID/버전·인용 없는 If-Match 등|
+|404|PLAN_NOT_FOUND / FOREST_NOT_FOUND|없는 대상 또는 반대 모드|
+|409|SAMPLE_ACKNOWLEDGEMENT_REQUIRED|명시 샘플 동의 누락|
+|409|PLAN_POLICY_VERSION_CONFLICT / PLAN_TIME_PASSED|저장 정책 불일치 / 지난 시작 시각|
+|409|PLAN_SAFETY_UNCONFIRMED / PLAN_UNSAFE / PLAN_CONDITIONS_UNVERIFIED|실제 미검증 / 위험 / 필수조건 미확인|
+|409|PLAN_ANALYSIS_UNAVAILABLE / PLAN_EVIDENCE_CHANGED|전체 슬롯 결측 / 저장 직전 근거 변경|
+|409|PLAN_REFERENCE_CONFLICT / SESSION_BUSY|추천·세션·최신 조건 불일치 / 대화 진행 중|
+|409|PLAN_DUPLICATE / PLAN_VERSION_CONFLICT / PLAN_NOT_ACTIVE|활성 중복 / 버전 변경 / 취소·완료 상태|
+|409|PLAN_WRITE_CONFLICT|낙관/비관 잠금 충돌. 최신 상태 조회 필요|
+|503/504|기존 DB/분석/상류 오류|성공으로 대체하지 않고 기존 공통 오류 envelope/requestId 유지|
+
+이 문서의 분기 전체가 수동으로 재현됐다는 뜻은 아니다. 실제 확인 범위는 VERIFICATION.md 및 step13_b_verification.json을 따른다. 미래 안전 공급원/15점·10점/6시간·주기·강수20% 정책은 변경하지 않았다.
+
+2026-12-11 검증 상태: 저장 경계의 방문/기상/대기 참조 및 새 대기관측 검사를 보강해 빌드했다. 지정 DB 연결 실패로 보강 후 실제 저장은 미확인이다. 기존12월10일 CRUD·동시성/화면 성공과 구분하며 VERIFICATION의 최신 절을 따른다.

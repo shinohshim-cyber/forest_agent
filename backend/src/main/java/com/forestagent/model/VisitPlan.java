@@ -58,6 +58,34 @@ public class VisitPlan {
     protected VisitPlan() {
     }
 
+    public static VisitPlan create(Forest forest, ChatSession session, Instant startAt, Instant endAt, JsonNode preferences) {
+        VisitPlan plan = new VisitPlan();
+        plan.forest = forest;
+        plan.session = session;
+        plan.startAt = startAt;
+        plan.endAt = endAt;
+        plan.preferences = preferences.deepCopy();
+        plan.status = PlanStatus.SCHEDULED;
+        plan.createdAt = Instant.now();
+        plan.updatedAt = plan.createdAt;
+        return plan;
+    }
+
+    public void revise(Forest forest, Instant startAt, Instant endAt, JsonNode preferences) {
+        this.forest = forest;
+        this.startAt = startAt;
+        this.endAt = endAt;
+        this.preferences = preferences.deepCopy();
+        this.visitScore = null;
+        this.lastEvaluatedAt = null;
+        this.updatedAt = Instant.now();
+    }
+
+    public void cancel() {
+        status = PlanStatus.CANCELLED;
+        updatedAt = Instant.now();
+    }
+
     public Long getId() {
         return id;
     }

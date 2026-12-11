@@ -3,11 +3,18 @@ import { usePlannerController } from '../controllers/usePlannerController';
 import { Empty, ErrorNotice, Loading } from '../components/DataStatus';
 import RecommendationCard from '../components/RecommendationCard';
 import { reason, time, validDate } from '../utils/format';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import type { PlanDraft } from '../models/plan';
+import { recommendationDraft } from '../services/planDraft';
+import PlanConfirmDialog from '../components/PlanConfirmDialog';
 
 const conditionNames: Record<string, string> = { startDate: '방문일', departureAreaAndTransportType: '출발지와 교통수단', forestName: '산림 이름', dateRangeWithin72Hours: '72시간 이내 날짜 범위', futureDate: '미래 방문일' };
 export default function PlannerView() {
   const { sample, date } = useApp();
   const chat = usePlannerController();
+  const [draft, setDraft] = useState<PlanDraft | null>(null);
+  const navigate = useNavigate();
   const response = chat.response;
   const names = new Map(response?.evidence.map(e => [e.forest.id, e.forest.name]) || []);
   return <><header className="page-heading"><p className="eyebrow">A LITTLE HELP FROM YOUR PLANNER</p><h1>숲으로 가는 계획</h1><p>방문일과 선호를 알려주세요. 확인한 근거와 확인하지 못한 조건을 함께 보여드립니다.</p></header>
@@ -30,7 +37,7 @@ export default function PlannerView() {
         {response.missingFields.length > 0 && <p className="notice">확인할 조건: {response.missingFields.map(k => conditionNames[k] || k).join(', ')}</p>}
         {chat.mismatch && <p className="notice error">선택한 방문일/프로필과 해석 결과가 다릅니다. 참고 결과를 선택 조건에 맞는 추천으로 표시하지 않습니다.</p>}
         <small className="muted">요청 {response.requestId}</small></div>
-        {!chat.mismatch && response.recommendations.map(r => <RecommendationCard key={`${r.forestId}:${r.startAt}`} item={r} name={names.get(r.forestId) || `장소 ${r.forestId}`} />)}
+        {!chat.mismatch && response.recommendations.map(r => <RecommendationCard key={`${r.forestId}:${r.startAt}`} item={r} name={names.get(r.forestId) || `장소 ${r.forestId}`} save={sample && !chat.pending ? () => setDraft(recommendationDraft(r, names.get(r.forestId) || `장소 ${r.forestId}`, response.conditions, response.sessionId, response.messageId)) : undefined} />)}
         {!chat.mismatch && response.evidence.length > 0 && !response.recommendations.length && <div className="panel"><h2>확인한 장소</h2>{response.evidence.map(e => <p key={e.forest.id}>{e.forest.name} · {e.forest.isSample ? '가상 샘플' : '실제 장소'} · 운영/안전 미확인</p>)}</div>}
       </>}
     </section></div>
@@ -42,5 +49,6 @@ export default function PlannerView() {
         {chat.transcript.data && <div className="transcript"><h3>대화 {chat.historyId}의 저장된 메시지</h3>{chat.transcript.data.items.map(m => <article key={m.id}><strong>{m.role === 'USER' ? '사용자' : 'Forest Agent'}</strong><small>{time(m.createdAt)} (KST)</small><p>{m.content}</p></article>)}<div className="pagination"><button disabled={!chat.messagePage} onClick={() => chat.setMessagePage(n => n - 1)}>이전 메시지</button><span>{chat.messagePage + 1}페이지</span><button disabled={(chat.messagePage + 1) * chat.transcript.data.size >= chat.transcript.data.total} onClick={() => chat.setMessagePage(n => n + 1)}>다음 메시지</button></div></div>}
       </div>}
     </section>
+    {draft && response && draft.recommendationMessageId === response.messageId && !chat.mismatch && <PlanConfirmDialog draft={draft} close={() => setDraft(null)} saved={saved => { if (saved) navigate(`/plans/${saved.id}`); }} />}
   </>;
 }

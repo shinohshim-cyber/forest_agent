@@ -1,0 +1,22 @@
+import type { Conditions } from './domain';
+
+export const PLAN_POLICY = 'plan-storage-v1';
+export type PlanStatus = 'SCHEDULED' | 'CANCELLED' | 'COMPLETED';
+export type Preferences = Conditions & { policyVersion: typeof PLAN_POLICY };
+export interface Plan {
+  id: string; forestId: string; forestName: string; sessionId: string | null;
+  startAt: string; endAt: string; status: PlanStatus; version: string; preferences: Preferences;
+  visitScoreId: string | null; lastEvaluatedAt: string | null; createdAt: string; updatedAt: string;
+  isSample: boolean; storagePolicyVersion: string | null; safetyStatus: string;
+}
+export interface PlanDraft {
+  forestId: string; forestName: string; startAt: string; endAt: string; preferences: Preferences;
+  isSample: boolean; sessionId?: string; recommendationMessageId?: string; recommendationRank?: number;
+}
+export interface Proposal {
+  id: string; planId: string; status: string; reason: string; createdAt: string; expiresAt: string; isSample: boolean;
+}
+export interface Notification {
+  id: string; recommendationId: string; planId: string; title: string; message: string;
+  createdAt: string; readAt: string | null; isSample: boolean;
+}

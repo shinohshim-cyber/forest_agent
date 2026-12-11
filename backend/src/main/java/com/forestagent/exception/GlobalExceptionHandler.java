@@ -15,6 +15,14 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    @ExceptionHandler({org.springframework.dao.OptimisticLockingFailureException.class,
+            org.springframework.dao.PessimisticLockingFailureException.class})
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiError handlePlanConflict(Exception error, HttpServletRequest request) {
+        return new ApiError("PLAN_WRITE_CONFLICT", "일정 저장이 충돌했습니다. 최신 상태를 조회한 뒤 다시 확인해주세요.",
+                (String) request.getAttribute("requestId"), null);
+    }
+
     @ExceptionHandler(ApiFailure.class)
     public ResponseEntity<ApiError> handleApi(ApiFailure error, HttpServletRequest request) {
         return ResponseEntity.status(error.getStatus()).body(new ApiError(error.getCode(), error.getMessage(),
