@@ -6,6 +6,8 @@ import PlanConfirmDialog from '../components/PlanConfirmDialog';
 import PlanEditor from '../components/PlanEditor';
 import { planStatuses } from './PlansView';
 import { time } from '../utils/format';
+import EvaluationPanel from '../components/EvaluationPanel';
+import ProposalReject from '../components/ProposalReject';
 
 export default function PlanDetailView() {
   const { id = '' } = useParams();
@@ -19,8 +21,9 @@ export default function PlanDetailView() {
       <section className="panel"><h2>저장한 조건</h2><dl className="condition-summary"><div><dt>일정 / 버전</dt><dd>{data.id} / {data.version}</dd></div><div><dt>선호 프로필</dt><dd>{data.preferences.profile}</dd></div><div><dt>출발지</dt><dd>{data.preferences.departureArea || '지정 없음'}</dd></div><div><dt>교통수단</dt><dd>{data.preferences.transportType || '지정 없음'}</dd></div><div><dt>이동 제한</dt><dd>{data.preferences.maxTravelMinutes === null ? '지정 없음' : `${data.preferences.maxTravelMinutes}분`}</dd></div><div><dt>선호 시간 / 비 피하기</dt><dd>{data.preferences.preferredTime || '지정 없음'} / {data.preferences.avoidRain === null ? '지정 없음' : data.preferences.avoidRain ? '예' : '아니요'}</dd></div><div><dt>저장 정책</dt><dd>{data.storagePolicyVersion || '미확인'}</dd></div><div><dt>기준 점수</dt><dd>{data.visitScoreId ? `참조 ${data.visitScoreId}` : '없음 · 결측을 0점으로 저장하지 않음'}</dd></div></dl><p className="muted">저장 {time(data.createdAt)} · 변경 {time(data.updatedAt)} (KST)</p><p className="muted">최근 평가: {data.lastEvaluatedAt ? time(data.lastEvaluatedAt) : '미평가'} · 대화 {data.sessionId || '연결 없음'}</p>
         <div className="inline-actions"><button className="button subtle" onClick={plan.refresh}>최신 상태 조회</button>{data.status === 'SCHEDULED' && <>{data.isSample && <button className="button primary" onClick={() => setEditing(true)}>일정 수정</button>}<button className="button subtle" onClick={() => setCancel(true)}>일정 취소</button></>}</div>
       </section>
+      <EvaluationPanel key={`evaluation:${data.id}:${data.version}`} plan={data} />
       {editing && data.status === 'SCHEDULED' && <PlanEditor key={`${data.id}:${data.version}`} plan={data} close={() => { setEditing(false); plan.refresh(); }} />}
-      <section className="panel"><h2>저장된 대안 제안</h2><p className="muted">기존 저장 결과만 조회합니다. 제안 생성·승인·거절·알림 읽음 처리는 다음 승인 범위입니다.</p><ErrorNotice error={proposals.error} retry={proposals.refresh} />{proposals.loading && <Loading />}{proposals.data && (!proposals.data.length ? <Empty>저장된 제안이 없습니다. 모니터링은 아직 연결되지 않았습니다.</Empty> : proposals.data.map(p => <article key={p.id}><h3>{p.status}</h3><p>{p.reason}</p><p className="muted">만료 {time(p.expiresAt)} (KST)</p></article>))}</section>
+      <section className="panel"><h2>저장된 대안 제안</h2><p className="muted">기존 제안을 조회하고 유효한 제안을 명시 거절할 수 있습니다. 새 제안 생성과 승인에 의한 일정 변경은 비활성입니다.</p><ErrorNotice error={proposals.error} retry={proposals.refresh} />{proposals.loading && <Loading />}{proposals.data && (!proposals.data.length ? <Empty>저장된 제안이 없습니다. 모니터링은 아직 연결되지 않았습니다.</Empty> : proposals.data.map(p => <article key={p.id}><h3>{p.status}</h3><ProposalReject key={`${data.id}:${data.version}:${p.id}`} plan={data} proposal={p} refresh={proposals.refresh} /><p>{p.reason}</p><p className="muted">만료 {time(p.expiresAt)} (KST)</p></article>))}</section>
       {cancel && <PlanConfirmDialog plan={data} cancel close={() => setCancel(false)} saved={() => { setCancel(false); setEditing(false); plan.refresh(); proposals.refresh(); }} />}
     </>}
   </>;

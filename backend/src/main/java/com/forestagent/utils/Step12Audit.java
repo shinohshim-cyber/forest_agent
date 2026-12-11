@@ -53,6 +53,25 @@ public final class Step12Audit {
                         FROM public.visit_scores GROUP BY inputs->>'profile',is_sample,status ORDER BY is_sample,profile
                         """));
                 report.put("sessions", rows(connection, "SELECT is_sample,count(*) AS row_count FROM public.chat_sessions GROUP BY is_sample"));
+                report.put("evaluations", rows(connection, """
+                        SELECT id::text AS id,plan_id::text AS plan_id,status,tool_summary->>'planVersion' AS plan_version,
+                        tool_summary->>'policyVersion' AS policy_version,tool_summary->>'status' AS evaluation_status,
+                        tool_summary->>'environmentVersion' AS environment_version FROM public.agent_execution_logs
+                        WHERE execution_type='EVALUATE' ORDER BY id
+                        """));
+                report.put("evaluationChecks", rows(connection, """
+                        SELECT count(*) AS invalid_summary_count FROM public.agent_execution_logs l
+                        LEFT JOIN public.visit_plans p ON p.id=l.plan_id LEFT JOIN public.forests f ON f.id=p.forest_id
+                        WHERE l.execution_type='EVALUATE' AND (p.id IS NULL OR l.provider IS NOT NULL OR l.model_name IS NOT NULL
+                        OR jsonb_typeof(l.tool_summary) IS DISTINCT FROM 'object'
+                        OR l.tool_summary->>'policyVersion' IS DISTINCT FROM 'monitor-observe-v1'
+                        OR l.tool_summary->>'planId' IS DISTINCT FROM p.id::text
+                        OR l.tool_summary->>'isSample' IS DISTINCT FROM f.is_sample::text
+                        OR (l.status='SUCCESS' AND (l.tool_summary->>'status' IS DISTINCT FROM 'UNKNOWN'
+                          OR l.tool_summary->>'requiresReplan' IS DISTINCT FROM 'false'))
+                        OR EXISTS (SELECT 1 FROM jsonb_object_keys(CASE WHEN jsonb_typeof(l.tool_summary)='object' THEN l.tool_summary ELSE '{}'::jsonb END) k
+                          WHERE k NOT IN ('planId','planVersion','isSample','policyVersion','status','reason','requiresReplan','environmentVersion','evidence','completeWeatherCoverage')))
+                        """));
                 report.put("plans", rows(connection, """
                         SELECT p.id::text AS id,p.forest_id::text AS forest_id,p.session_id::text AS session_id,
                         p.version::text AS version,p.status,f.is_sample,p.preferences->>'policyVersion' AS storage_policy,

@@ -14,13 +14,13 @@ public class DatabaseUnavailableController {
             "/api/forests/{id}/air-quality", "/internal/forests", "/internal/forests/{id}",
             "/internal/weather", "/internal/air-quality", "/internal/phytoncide-models/{version}",
             "/api/forests/{id}/analysis", "/api/forests/{id}/forecast", "/api/ai/sessions", "/api/ai/sessions/{id}/messages",
-            "/api/plans", "/api/plans/{id}", "/api/plans/{id}/recommendations", "/api/notifications"})
+            "/api/plans", "/api/plans/{id}", "/api/plans/{id}/recommendations", "/api/notifications", "/api/plans/{id}/evaluation"})
     public Object unavailable() {
         throw new ApiFailure(HttpStatus.SERVICE_UNAVAILABLE, "DATABASE_NOT_CONFIGURED",
                 "현재는 DB 미연결 실행 모드입니다.");
     }
 
-    @PostMapping({"/api/ai/chat", "/api/ai/recommend", "/api/plans"})
+    @PostMapping({"/api/ai/chat", "/api/ai/recommend", "/api/plans", "/api/plans/{id}/evaluate", "/api/plans/{id}/reject"})
     public Object agentUnavailable() { return unavailable(); }
 
     @org.springframework.web.bind.annotation.PutMapping("/api/plans/{id}")
@@ -28,4 +28,7 @@ public class DatabaseUnavailableController {
 
     @org.springframework.web.bind.annotation.DeleteMapping("/api/plans/{id}")
     public Object planCancelUnavailable() { return unavailable(); }
+
+    @org.springframework.web.bind.annotation.PatchMapping("/api/notifications/{id}/read")
+    public Object notificationReadUnavailable() { return unavailable(); }
 }

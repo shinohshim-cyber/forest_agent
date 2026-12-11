@@ -1,6 +1,6 @@
 import { apiClient } from './apiClient';
 import type { Page } from '../models/domain';
-import type { Plan, PlanDraft, PlanStatus, Proposal } from '../models/plan';
+import type { Plan, PlanDraft, PlanStatus, Proposal, PlanEvaluation } from '../models/plan';
 import { idPath } from '../utils/format';
 
 function check(plan: Plan, sample: boolean): Plan {
@@ -31,5 +31,21 @@ export async function cancelPlan(plan: Plan, signal: AbortSignal): Promise<void>
 export async function getProposals(id: string, sample: boolean, signal: AbortSignal): Promise<Proposal[]> {
   const data = (await apiClient.get<Proposal[]>(`/plans/${idPath(id)}/recommendations`, { params: { isSample: sample }, signal })).data;
   if (data.some(p => p.isSample !== sample || p.planId !== id)) throw new Error('제안의 모드 또는 일정 참조가 다릅니다.');
+  return data;
+}
+function evaluation(data: PlanEvaluation, plan: Plan): PlanEvaluation {
+  if (data.planId !== plan.id || data.planVersion !== plan.version || data.isSample !== plan.isSample
+    || data.policyVersion !== 'monitor-observe-v1' || !['UNKNOWN', 'NOT_EVALUATED', 'FAILED'].includes(data.status)) throw new Error('평가의 일정·모드·버전을 확인할 수 없습니다.');
+  return data;
+}
+export async function getEvaluation(plan: Plan, signal: AbortSignal): Promise<PlanEvaluation> {
+  return evaluation((await apiClient.get<PlanEvaluation>(`/plans/${idPath(plan.id)}/evaluation`, { params: { isSample: plan.isSample }, signal })).data, plan);
+}
+export async function evaluatePlan(plan: Plan, ack: boolean, signal: AbortSignal): Promise<PlanEvaluation> {
+  return evaluation((await apiClient.post<PlanEvaluation>(`/plans/${idPath(plan.id)}/evaluate`, { isSample: plan.isSample, expectedVersion: plan.version, acknowledgeSampleEvaluation: ack }, { signal, timeout: 40_000 })).data, plan);
+}
+export async function rejectProposal(plan: Plan, proposal: Proposal, signal: AbortSignal): Promise<Proposal> {
+  const data = (await apiClient.post<Proposal>(`/plans/${idPath(plan.id)}/reject`, { proposalId: proposal.id, expectedVersion: plan.version, isSample: plan.isSample }, { signal })).data;
+  if (data.id !== proposal.id || data.planId !== plan.id || data.isSample !== plan.isSample || data.status !== 'REJECTED') throw new Error('거절 결과의 참조를 확인할 수 없습니다.');
   return data;
 }

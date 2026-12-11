@@ -63,6 +63,8 @@ public class PlanRecommendation {
     protected PlanRecommendation() {
     }
 
+    public void reject() { status = ProposalStatus.REJECTED; decidedAt = Instant.now(); }
+
     public Long getId() {
         return id;
     }

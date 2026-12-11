@@ -29,6 +29,17 @@ public class NotificationService {
                     row.getTitle(), row.getMessage(), row.getCreatedAt(), row.getReadAt(), sample);
         }).toList(), page, size, rows.getTotalElements());
     }
+    @Transactional(timeout = 5)
+    public NotificationDto read(String id, boolean sample) {
+        var row = notifications.lock(RequestValues.id(id)).orElseThrow(() -> new com.forestagent.exception.ApiFailure(
+                org.springframework.http.HttpStatus.NOT_FOUND, "NOTIFICATION_NOT_FOUND", "알림이 없습니다."));
+        var proposal = row.getRecommendation();
+        if (proposal.getPlan().getForest().getIsSample() != sample || proposal.getForest().getIsSample() != sample)
+            throw new com.forestagent.exception.ApiFailure(org.springframework.http.HttpStatus.NOT_FOUND, "NOTIFICATION_NOT_FOUND", "해당 모드의 알림이 없습니다.");
+        row.markRead(); notifications.flush();
+        return new NotificationDto(row.getId().toString(), proposal.getId().toString(), proposal.getPlan().getId().toString(),
+                row.getTitle(), row.getMessage(), row.getCreatedAt(), row.getReadAt(), sample);
+    }
     public List<ProposalDto> proposals(String id, boolean sample) {
         plans.detail(id, sample);
         return proposals.findByPlanIdOrderByCreatedAtDescIdDesc(RequestValues.id(id)).stream().map(row -> {

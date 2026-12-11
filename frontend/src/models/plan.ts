@@ -14,7 +14,12 @@ export interface PlanDraft {
   isSample: boolean; sessionId?: string; recommendationMessageId?: string; recommendationRank?: number;
 }
 export interface Proposal {
-  id: string; planId: string; status: string; reason: string; createdAt: string; expiresAt: string; isSample: boolean;
+  id: string; planId: string; basePlanVersion: string; status: string; reason: string; createdAt: string; expiresAt: string; isSample: boolean;
+}
+export interface PlanEvaluation {
+  planId: string; planVersion: string; isSample: boolean; policyVersion: string;
+  status: 'UNKNOWN' | 'NOT_EVALUATED' | 'FAILED'; reason?: string; executionStatus?: string;
+  evaluatedAt?: string; reused?: boolean; completeWeatherCoverage?: boolean; requiresReplan?: boolean;
 }
 export interface Notification {
   id: string; recommendationId: string; planId: string; title: string; message: string;

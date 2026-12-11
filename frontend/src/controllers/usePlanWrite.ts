@@ -23,5 +23,5 @@ export function usePlanWrite() {
       active.current = null;
     }
   }
-  return { pending, error, save: (draft: PlanDraft, ack: boolean, plan?: Plan) => run(signal => savePlan(draft, ack, signal, plan)), cancel: (plan: Plan) => run(signal => cancelPlan(plan, signal)) };
+  return { pending, error, execute: run, save: (draft: PlanDraft, ack: boolean, plan?: Plan) => run(signal => savePlan(draft, ack, signal, plan)), cancel: (plan: Plan) => run(signal => cancelPlan(plan, signal)) };
 }

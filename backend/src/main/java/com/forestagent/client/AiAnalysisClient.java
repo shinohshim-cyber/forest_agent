@@ -28,7 +28,13 @@ public class AiAnalysisClient {
     }
 
     public JsonNode post(String operation, JsonNode input, String requestId) {
+        return post(operation, input, requestId, Duration.ofSeconds(operation.equals("chat") || operation.equals("recommend") ? 110 : 30));
+    }
+
+    public JsonNode post(String operation, JsonNode input, String requestId, Duration remaining) {
+        if (remaining.isNegative() || remaining.isZero()) throw new ApiFailure(HttpStatus.GATEWAY_TIMEOUT, "AI_TIMEOUT", "분석 요청 시간이 초과되었습니다.");
         String path = switch (operation) {
+            case "evaluate" -> "/internal/plans/evaluate";
             case "phytoncide" -> "/internal/analysis/phytoncide";
             case "visit-score" -> "/internal/analysis/visit-score";
             case "chat" -> "/internal/ai/chat";
@@ -39,7 +45,8 @@ public class AiAnalysisClient {
                 .header("X-Internal-Token", token).header("X-Request-Id", requestId)
                 .body(input).retrieve().body(JsonNode.class));
         try {
-            JsonNode result = task.get(operation.equals("chat") || operation.equals("recommend") ? 110 : 30, TimeUnit.SECONDS);
+            long cap = Duration.ofSeconds(operation.equals("chat") || operation.equals("recommend") ? 110 : 30).toNanos();
+            JsonNode result = task.get(Math.min(cap, remaining.toNanos()), TimeUnit.NANOSECONDS);
             if (result == null || !result.isObject()) throw invalid();
             return result;
         } catch (TimeoutException error) {

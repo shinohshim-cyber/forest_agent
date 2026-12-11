@@ -56,3 +56,26 @@ bootstrap 모드의 위 GET/POST/PUT/DELETE는 DATABASE_NOT_CONFIGURED503이다.
 2026-12-11 검증 상태: 저장 경계의 방문/기상/대기 참조 및 새 대기관측 검사를 보강해 빌드했다. 지정 DB 연결 실패로 보강 후 실제 저장은 미확인이다. 기존12월10일 CRUD·동시성/화면 성공과 구분하며 VERIFICATION의 최신 절을 따른다.
 
 2026-12-11 후속 검증: JDBC 접속 성공 후 최종 보강 JAR에서 기존 추천 참조의 샘플 일정5 생성201/version0→취소204→CANCELLED/version1·기준점/평가null을 확인했다. 앞 절의 최종 정상 저장 미확인은 해소됐다. 저장 중 실제 근거 변경을 주입한 오류 분기 검증은 미수행이며 정책/DTO 변경은 없다.
+
+## 13-C1 — monitor-observe-v1 수동 평가·거절·읽음
+
+2026-12-11: STEP13_C_PLAN 제시 후 사용자가 ‘다음 진행 해주세요’로 C1 구현을 승인했다. 자동 Scheduler/새 제안·알림 생성/제안 승인에 의한 일정 변경과 임계값/만료/주기 활성화는 제외한다. 기본설정은 모니터링·제안 생성 비활성, 주기 미설정이며 `forest.monitor.enabled=true`, `forest.monitor.proposals-enabled=true` 또는 `forest.monitor.interval-ms` 지정은 기동을 거부한다. 타이머는 등록하지 않는다.
+
+|메서드/경로|요청/응답|
+|---|---|
+|POST /api/plans/{id}/evaluate|isSample:boolean, expectedVersion:bigint문자열, acknowledgeSampleEvaluation:boolean 필수. 알려지지 않은 키/클라이언트 점수·안전·환경 해시400. 샘플 동의false409. →200 EvaluationSummary|
+|GET /api/plans/{id}/evaluation|isSample 필수. 현재 일정 버전에 맞는 마지막 완료 요약 또는NOT_EVALUATED. 반대모드/없는 일정404|
+|POST /api/plans/{id}/reject|proposalId:양수bigint문자열, expectedVersion:bigint문자열, isSample:boolean 필수. 현재 활성·미래 일정/PENDING·미만료·소속/모드·basePlanVersion 검사 후200 Proposal(REJECTED)|
+|PATCH /api/notifications/{id}/read|URL의isSample 필수, 요청 body 없음. 소속/모드 검사 후200 Notification, 최초readAt을 반복 호출에서 유지|
+
+EvaluationSummary: planId/planVersion/isSample/policyVersion, status(NOT_EVALUATED/UNKNOWN/FAILED), 완료 기록에는 executionStatus/logId/requestId/evaluatedAt/reused가 추가된다. 정상UNKNOWN에는 reason=TIME_OR_CONDITIONS_UNCONFIRMED, requiresReplan=false, environmentVersion(SHA256), evidence(유효시각·피톤치드ID·방문결과ID), completeWeatherCoverage가 포함된다. evidence의 방문결과ID는UNAVAILABLE 근거 참조이며 일정 기준점으로 채택하지 않는다. FAILED는 reason에정제오류코드만 포함한다. NOT_EVALUATED는현재버전기록없음이며 과거 이력을 삭제한다는 뜻이 아니다.
+
+- 현재 안전/운영·필수조건·미래 대기질 자료가 없어 Spring이 서버에서UNKNOWN 조건을 구성하고 인증된 FastAPI 순수evaluate만 호출한다. LLM을 사용하지 않는다. C1이 지원하지 않는 안전 판정/위험 결과는UNKNOWN으로 덮지 않고 응답검증 오류로 거부한다. 점수/기준 결측을0으로 바꾸거나 STABLE/SAFE로 간주하지 않는다. 전체 방문 기상 슬롯의 제공 범위를 검사하며 일부 슬롯으로 안전을 단정하지 않는다.
+- Python은 기간0~72시간 범위(0초초과), 평가/기준/후보 대상시각·점수 참조/모드·프로필·상태/점수 일관성 및 후보모드를 검증한 뒤 위험 우선 분기에 들어간다. 임계값 비활성·순수replan과 쓰기금지 경계는 유지한다.
+- 외부조회/분석→FastAPI 호출은 일정 트랜잭션 밖이다. 서버 평가 예산35초/AI 호출의 남은예산·기존 상한, 완료저장트랜잭션5초, Frontend40초를 사용한다. 저장 직전13-B와 같은 산림→일정 잠금/버전·상태·참조를 재검사한다. 샘플 기상 최신행/범위·연구/수종/기상/대기 근거의 재검증을 재사용한다.
+- 환경 지문은 일정버전/기간·정규화선호·공개 장소/모델/수종·매핑버전/신선도3필드·원천/분석ID/발표·대상시각·UNKNOWN 상태를 정렬 직렬화해 만든다. 임시 계산시각/현재 조회시각은 지문에 추가하지 않는다. 비밀 설정 객체/선호 원문은 로그에 저장하지 않는다.
+- 기존 agent_execution_logs에EVALUATE SUCCESS/FAILED 최종 결과만 남긴다. 긴RUNNING 트랜잭션은 없으며 SUCCESS는UNKNOWN 응답을 처리했다는 뜻이다. 동일 일정버전/정책/환경의SUCCESS는잠금 후 재사용하고 원래 evaluatedAt/로그ID/requestId를 반환한다. 재사용 결과는reused=true로 구분한다. 새로운 조회시각으로 완료시각을 덮지 않는다.
+- 일정/점수/버전·샘플 lastEvaluatedAt은 바꾸지 않는다. 취소/수정 뒤 결과가 늦게 도착하면409로 거부하고 오류만 정제 기록한다. 요약GET은이전버전 로그를 최신으로 사용하지 않는다. 취소/지난/완료409 PLAN_NOT_ACTIVE, 버전409 PLAN_VERSION_CONFLICT, 근거변경409 PLAN_EVIDENCE_CHANGED, 동의409 SAMPLE_ACKNOWLEDGEMENT_REQUIRED, 시간초과504 EVALUATION_TIMEOUT/AI_TIMEOUT 및 기존 상류 오류를 유지한다.
+- 거절은 기존제안만REJECTED/decidedAt 처리하며 일정은 유지한다. 제안없음404 PROPOSAL_NOT_FOUND, 소속/모드409 PLAN_REFERENCE_CONFLICT, 만료/처리됨/기준버전불일치409 PROPOSAL_NOT_PENDING. 알림 없음/다른모드404 NOTIFICATION_NOT_FOUND. 읽음은행잠금 후 최초시각을 유지한다. bootstrap의신규4개 API는503 DATABASE_NOT_CONFIGURED다.
+
+현재 실제PENDING 제안/알림이 없어 정상 거절/읽음 멱등성의 실제 행 검증은미확인이다. 이를 확인하려고 가짜행/임의SQL을 만들지 않는다. C2/C3 및15점/10점·6시간·1시간·강수20% 정책은 별도 승인 전이다.

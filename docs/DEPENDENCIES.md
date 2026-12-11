@@ -25,3 +25,7 @@ Gradle Wrapper JAR SHA256은 7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f6690
 ## STEP13-B 확인
 
 새 의존성/버전 변경 없이 기존 Spring Boot/JPA/PostgreSQL·React/TypeScript/Vite/Axios/Router/Recharts를 재사용했다. bootJar -x test 및 npm run build가 통과했고 지정 PostgreSQL에서 JPA validate·jsonb 선호도 비교·산림 행 잠금/버전·모드 필터 CRUD를 수동 확인했다. 자동 테스트·스타일 검사/CI/CD는 추가하지 않았다.
+
+## STEP13-C1 확인
+
+새 패키지나 버전을 바꾸지 않고 기존 Spring/JPA/JDBC·Pydantic/LangGraph·React/Axios를 재사용했다. bootJar -x test, npm run build, Python schema/graph import·수동 입력 대조 및 실제 공개 API/화면을 확인했다. 자동 테스트/스타일 검사/CI/CD는 추가하지 않았다.

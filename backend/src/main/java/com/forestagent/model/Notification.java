@@ -35,6 +35,8 @@ public class Notification {
     protected Notification() {
     }
 
+    public void markRead() { if (readAt == null) readAt = Instant.now(); }
+
     public Long getId() {
         return id;
     }
