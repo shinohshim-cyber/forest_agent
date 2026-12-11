@@ -103,3 +103,5 @@ $env:AIR_MAX_AGE_MINUTES = '120'
 ```
 
 오프라인 매핑 근거 대조는 `python scripts/review_environment_mapping.py`, DB 없는 공급원 읽기 확인은 `./scripts/Invoke-ExternalApiPreflight.ps1 -EnvFile .env -MappingEvidence`다. 실제 On-Demand 환경 API는 스냅샷을 저장하므로 단순 공급원 진단과 구분한다. 검증용 서버는 확인 후 종료했다.
+
+다음 [13-C 승인용 작업안](docs/STEP13_C_PLAN.md)은 작성 완료/구현 승인 대기다. 우선13-C1의 명시 수동평가·UNKNOWN 요약·기존 제안 거절/알림 읽음을 제안한다. 자동 Scheduler·새 제안/알림 생성·승인에 의한 일정 변경과 주기/임계값/만료·합성 시나리오는 별도 승인 범위다.
