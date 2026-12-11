@@ -79,3 +79,18 @@ EvaluationSummary: planId/planVersion/isSample/policyVersion, status(NOT_EVALUAT
 - 거절은 기존제안만REJECTED/decidedAt 처리하며 일정은 유지한다. 제안없음404 PROPOSAL_NOT_FOUND, 소속/모드409 PLAN_REFERENCE_CONFLICT, 만료/처리됨/기준버전불일치409 PROPOSAL_NOT_PENDING. 알림 없음/다른모드404 NOTIFICATION_NOT_FOUND. 읽음은행잠금 후 최초시각을 유지한다. bootstrap의신규4개 API는503 DATABASE_NOT_CONFIGURED다.
 
 현재 실제PENDING 제안/알림이 없어 정상 거절/읽음 멱등성의 실제 행 검증은미확인이다. 이를 확인하려고 가짜행/임의SQL을 만들지 않는다. C2/C3 및15점/10점·6시간·1시간·강수20% 정책은 별도 승인 전이다.
+
+## 13-C2-A — 수동 대안 요청·승인 준비 전 차단
+
+2026-12-11 사용자 명시 승인: STEP13_C2_PLAN의 C2-A만 구현한다. C2-B 새 제안/알림 생성·승인 일정 변경과 C3 자동 운영은 제외하며 기존 연구/방문/저장·평가 정책을 유지한다.
+
+|메서드/경로|요청/응답|
+|---|---|
+|POST /api/plans/{id}/replan|isSample:boolean, expectedVersion:bigint문자열, acknowledgeSampleEvaluation:boolean 필수. evaluate와 동일한 입력/활성·미래·모드/버전·샘플 동의 검사. →200 PlanReplanning|
+|POST /api/plans/{id}/approve|proposalId:양수bigint문자열, expectedVersion:bigint문자열, isSample:boolean, acknowledgeApproval:boolean 필수. false409 APPROVAL_ACKNOWLEDGEMENT_REQUIRED. 형식/누락·임의 키400 INVALID_REQUEST|
+
+PlanReplanning: planId/planVersion/isSample/policyVersion(monitor-observe-v1), status=UNAVAILABLE, reason=REPLAN_NOT_JUSTIFIED, planWriteApplied=false, evaluation=동일 버전의 완료 EvaluationSummary. 현재 evaluation은 UNKNOWN/SUCCESS/requiresReplan=false다. C1의 서버 재평가·마지막 잠금 검사를 호출하므로 과거 요약만으로 판정하지 않는다. 같은 근거는 기존 EVALUATE 로그·완료시각을 재사용한다. 새 REPLAN 로그/후보/제안/알림을 생성하지 않는다. 실패는 C1의 정제 오류·실패 로그 경계를 따른다.
+
+approve는 산림→일정→제안 잠금과 활성/미래·expectedVersion·소속/모드·basePlanVersion/PENDING/만료를 검증한다. 일정없음/반대모드404 PLAN_NOT_FOUND, 낡은버전409 PLAN_VERSION_CONFLICT, 비활성409 PLAN_NOT_ACTIVE, 제안없음404 PROPOSAL_NOT_FOUND, 소속/모드409 PLAN_REFERENCE_CONFLICT, 만료/처리/기준버전불일치409 PROPOSAL_NOT_PENDING이다. 검증을 통과해도 PROPOSAL_APPROVAL_UNAVAILABLE409로 차단하며 APPROVED/decidedAt·일정/점수·알림을 쓰지 않는다. 승인 성공 응답은 현재 제공하지 않는다.
+
+두 경로는 bootstrap에서503 DATABASE_NOT_CONFIGURED다. Frontend는 공통 Axios·40초 대안 요청 timeout·공유 제출 차단과 응답 일정/모드/버전/정책·UNKNOWN 근거 검증을 사용한다. 대안 부족·일정 유지와 승인 미제공을 표시하며 승인 버튼은 추가하지 않는다. POST 자동 재전송/LLM/안전 후보 주입·replan 쓰기 도구·자동 설정 활성화는 없다. 수동 절차는 MANUAL_SCENARIOS_STEP13_C2를 따른다.

@@ -1,0 +1,585 @@
+{
+  "phase": "STEP13_C2_A",
+  "approvedScope": "manual evidence-gated request; approval unavailable",
+  "startedAt": "2026-12-11T10:35:14.295084+09:00",
+  "finishedAt": "2026-12-11T10:38:48.250846+09:00",
+  "apiResults": [
+    {
+      "label": "c2a-create",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 409,
+      "code": "ANALYSIS_INPUT_CONFLICT"
+    },
+    {
+      "label": "c2a-create",
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 201,
+      "id": "8",
+      "version": "0",
+      "status": "SCHEDULED",
+      "isSample": true,
+      "visitScoreId": null,
+      "lastEvaluatedAt": null
+    },
+    {
+      "label": "before-summary",
+      "method": "GET",
+      "path": "/api/plans/8/evaluation?isSample=true",
+      "http": 200,
+      "status": "NOT_EVALUATED",
+      "planId": "8",
+      "planVersion": "0",
+      "isSample": true,
+      "policyVersion": "monitor-observe-v1"
+    },
+    {
+      "label": "replan-no-ack",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 409,
+      "code": "SAMPLE_ACKNOWLEDGEMENT_REQUIRED"
+    },
+    {
+      "label": "replan-stale",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 409,
+      "code": "PLAN_VERSION_CONFLICT"
+    },
+    {
+      "label": "replan-other-mode",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 404,
+      "code": "PLAN_NOT_FOUND"
+    },
+    {
+      "label": "replan-injected-candidates",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "replan-injected-safety",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "replan-string-mode",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "replan-normal",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 200,
+      "status": "UNAVAILABLE",
+      "planId": "8",
+      "planVersion": "0",
+      "isSample": true,
+      "policyVersion": "monitor-observe-v1",
+      "reason": "REPLAN_NOT_JUSTIFIED",
+      "planWriteApplied": false,
+      "evaluation": {
+        "planId": "8",
+        "planVersion": "0",
+        "isSample": true,
+        "policyVersion": "monitor-observe-v1",
+        "status": "UNKNOWN",
+        "reason": "TIME_OR_CONDITIONS_UNCONFIRMED",
+        "requiresReplan": false,
+        "executionStatus": "SUCCESS",
+        "logId": "72",
+        "evaluatedAt": "2026-12-11T01:37:38.356294Z",
+        "reused": false,
+        "environmentVersion": "d35cb0fe1c949157ad7873a6424c9ba2f5d228185d795ee9c911c1ef39589b5a"
+      }
+    },
+    {
+      "label": "replan-repeat",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 200,
+      "status": "UNAVAILABLE",
+      "planId": "8",
+      "planVersion": "0",
+      "isSample": true,
+      "policyVersion": "monitor-observe-v1",
+      "reason": "REPLAN_NOT_JUSTIFIED",
+      "planWriteApplied": false,
+      "evaluation": {
+        "planId": "8",
+        "planVersion": "0",
+        "isSample": true,
+        "policyVersion": "monitor-observe-v1",
+        "status": "UNKNOWN",
+        "reason": "TIME_OR_CONDITIONS_UNCONFIRMED",
+        "requiresReplan": false,
+        "executionStatus": "SUCCESS",
+        "logId": "72",
+        "evaluatedAt": "2026-12-11T01:37:38.356294Z",
+        "reused": true,
+        "environmentVersion": "d35cb0fe1c949157ad7873a6424c9ba2f5d228185d795ee9c911c1ef39589b5a"
+      }
+    },
+    {
+      "label": "plan-unchanged",
+      "method": "GET",
+      "path": "/api/plans/8?isSample=true",
+      "http": 200,
+      "id": "8",
+      "version": "0",
+      "status": "SCHEDULED",
+      "isSample": true,
+      "visitScoreId": null,
+      "lastEvaluatedAt": null
+    },
+    {
+      "label": "summary-after-request",
+      "method": "GET",
+      "path": "/api/plans/8/evaluation?isSample=true",
+      "http": 200,
+      "status": "UNKNOWN",
+      "planId": "8",
+      "planVersion": "0",
+      "isSample": true,
+      "policyVersion": "monitor-observe-v1",
+      "reason": "TIME_OR_CONDITIONS_UNCONFIRMED",
+      "requiresReplan": false,
+      "executionStatus": "SUCCESS",
+      "logId": "72",
+      "evaluatedAt": "2026-12-11T01:37:38.356294Z",
+      "reused": false,
+      "environmentVersion": "d35cb0fe1c949157ad7873a6424c9ba2f5d228185d795ee9c911c1ef39589b5a"
+    },
+    {
+      "label": "approval-no-ack",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 409,
+      "code": "APPROVAL_ACKNOWLEDGEMENT_REQUIRED"
+    },
+    {
+      "label": "approval-missing-ack",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "approval-injected-score",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 400,
+      "code": "INVALID_REQUEST"
+    },
+    {
+      "label": "approval-other-mode",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 404,
+      "code": "PLAN_NOT_FOUND"
+    },
+    {
+      "label": "approval-stale",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 409,
+      "code": "PLAN_VERSION_CONFLICT"
+    },
+    {
+      "label": "approval-missing-proposal",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 404,
+      "code": "PROPOSAL_NOT_FOUND"
+    },
+    {
+      "label": "plan-after-approval-errors",
+      "method": "GET",
+      "path": "/api/plans/8?isSample=true",
+      "http": 200,
+      "id": "8",
+      "version": "0",
+      "status": "SCHEDULED",
+      "isSample": true,
+      "visitScoreId": null,
+      "lastEvaluatedAt": null
+    },
+    {
+      "label": "proposals-empty",
+      "method": "GET",
+      "path": "/api/plans/8/recommendations?isSample=true",
+      "http": 200,
+      "itemCount": 0
+    },
+    {
+      "label": "notifications-empty",
+      "method": "GET",
+      "path": "/api/notifications?isSample=true",
+      "http": 200,
+      "total": 0
+    },
+    {
+      "label": "cancel-verification",
+      "method": "DELETE",
+      "path": "/api/plans/8?isSample=true",
+      "http": 204
+    },
+    {
+      "label": "cancelled-read",
+      "method": "GET",
+      "path": "/api/plans/8?isSample=true",
+      "http": 200,
+      "id": "8",
+      "version": "1",
+      "status": "CANCELLED",
+      "isSample": true,
+      "visitScoreId": null,
+      "lastEvaluatedAt": null
+    },
+    {
+      "label": "replan-cancelled",
+      "method": "POST",
+      "path": "/api/plans/8/replan",
+      "http": 409,
+      "code": "PLAN_NOT_ACTIVE"
+    },
+    {
+      "label": "approve-cancelled",
+      "method": "POST",
+      "path": "/api/plans/8/approve",
+      "http": 409,
+      "code": "PLAN_NOT_ACTIVE"
+    },
+    {
+      "label": "current-version-summary",
+      "method": "GET",
+      "path": "/api/plans/8/evaluation?isSample=true",
+      "http": 200,
+      "status": "NOT_EVALUATED",
+      "planId": "8",
+      "planVersion": "1",
+      "isSample": true,
+      "policyVersion": "monitor-observe-v1"
+    }
+  ],
+  "initialConflictSnapshots": [
+    {
+      "label": "before-chats",
+      "checkedAt": "2026-12-11T01:34:43.074901400Z",
+      "counts": {
+        "agent_execution_logs": 71,
+        "air_quality": 4,
+        "chat_messages": 116,
+        "chat_sessions": 61,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 7,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    },
+    {
+      "label": "after-screen-checks",
+      "checkedAt": "2026-12-11T01:35:53.696536600Z",
+      "counts": {
+        "agent_execution_logs": 71,
+        "air_quality": 4,
+        "chat_messages": 116,
+        "chat_sessions": 61,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 7,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    }
+  ],
+  "successfulRuntimeSnapshots": [
+    {
+      "label": "before-chats",
+      "checkedAt": "2026-12-11T01:36:23.461957500Z",
+      "counts": {
+        "agent_execution_logs": 71,
+        "air_quality": 4,
+        "chat_messages": 116,
+        "chat_sessions": 61,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 7,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    },
+    {
+      "label": "after-screen-checks",
+      "checkedAt": "2026-12-11T01:38:51.403503600Z",
+      "counts": {
+        "agent_execution_logs": 72,
+        "air_quality": 4,
+        "chat_messages": 116,
+        "chat_sessions": 61,
+        "forest_species": 2,
+        "forests": 3,
+        "notifications": 0,
+        "phytoncide_indices": 5,
+        "phytoncide_models": 1,
+        "plan_recommendations": 0,
+        "visit_plans": 8,
+        "visit_scores": 8,
+        "weather_forecasts": 207
+      }
+    }
+  ],
+  "finalReadOnlyAudit": {
+    "checkedAt": "2026-12-11T01:39:20.054579600Z",
+    "mutationsAttempted": false,
+    "target": [
+      {
+        "database": "forest_agent",
+        "read_only": "on"
+      }
+    ],
+    "plans": [
+      {
+        "id": "1",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "3",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "2",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "3",
+        "forest_id": "900001",
+        "session_id": null,
+        "version": "2",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "4",
+        "forest_id": "900001",
+        "session_id": "61",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "5",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "6",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "7",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      },
+      {
+        "id": "8",
+        "forest_id": "900001",
+        "session_id": "60",
+        "version": "1",
+        "status": "CANCELLED",
+        "is_sample": true,
+        "storage_policy": "plan-storage-v1",
+        "visit_score_id": null,
+        "last_evaluated_at": null
+      }
+    ],
+    "planChecks": [
+      {
+        "invalid_links": 0,
+        "sample_baseline_or_evaluation": 0,
+        "unsupported_preferences": 0,
+        "active_duplicates": 0,
+        "pending_on_inactive": 0
+      }
+    ],
+    "evaluations": [
+      {
+        "id": "70",
+        "plan_id": "6",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "4a6c7589988bf81705f2ca5ea659dd92da10e4046872006b88c17aa7496d58ed"
+      },
+      {
+        "id": "71",
+        "plan_id": "7",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "110ca1ec211b84a6d984e99573f7ac8e0fa522e6633b12fce9f0d8f013397ba8"
+      },
+      {
+        "id": "72",
+        "plan_id": "8",
+        "status": "SUCCESS",
+        "plan_version": "0",
+        "policy_version": "monitor-observe-v1",
+        "evaluation_status": "UNKNOWN",
+        "environment_version": "d35cb0fe1c949157ad7873a6424c9ba2f5d228185d795ee9c911c1ef39589b5a"
+      }
+    ],
+    "evaluationChecks": [
+      {
+        "invalid_summary_count": 0
+      }
+    ],
+    "invalidLinks": [
+      {
+        "kind": "phytoncide",
+        "invalid_count": 0
+      },
+      {
+        "kind": "visit",
+        "invalid_count": 0
+      }
+    ],
+    "metadataChecks": [
+      {
+        "forbidden_top_level_keys": 0,
+        "running_logs": 0
+      }
+    ],
+    "status": "INSPECTED_READ_ONLY"
+  },
+  "bootstrap": {
+    "startedAt": "2026-12-11T10:39:21.321089+09:00",
+    "results": [
+      {
+        "name": "/api/plans/8/replan",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "bee640c2-c65e-40a2-9742-9f2de38b317f",
+          "details": null
+        }
+      },
+      {
+        "name": "/api/plans/8/approve",
+        "http": 503,
+        "result": {
+          "code": "DATABASE_NOT_CONFIGURED",
+          "message": "현재는 DB 미연결 실행 모드입니다.",
+          "requestId": "a21bc8bf-6576-4673-97de-fd5a63f45b63",
+          "details": null
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "port": 8080,
+        "released": true
+      }
+    ],
+    "finishedAt": "2026-12-11T10:39:29.550193+09:00"
+  },
+  "browser": {
+    "planId": "8",
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1265
+    },
+    "mobile": {
+      "width": 375,
+      "height": 812,
+      "scrollWidth": 360
+    },
+    "ackRequired": true,
+    "pendingDisabled": true,
+    "unavailableAndPlanPreservedVisible": true,
+    "approvalButtonProvided": false,
+    "additionalReplanRequests": 1,
+    "viewportReset": true
+  },
+  "builds": {
+    "java": "bootJar -x test PASSED after sandbox cache lock failure",
+    "frontend": "npm run build PASSED,729 modules",
+    "pythonSourceChanged": false
+  },
+  "jarSha256": "8a3537de648820a7b4a397a8a2f9bcfecf3d225aa1fba60ca35035bb2b11e111",
+  "newLlmInference": false,
+  "newProposalOrNotificationRows": false,
+  "approvalPlanWrites": false,
+  "automaticMonitoringEnabled": false,
+  "verificationPortsReleased": true,
+  "unverified": [
+    "valid PENDING final approval-unavailable guard/expiry/ownership/contention",
+    "upstream failure and deadline",
+    "concurrent cancellation/data mutation",
+    "all error UIs"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

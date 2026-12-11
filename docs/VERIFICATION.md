@@ -661,3 +661,21 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 |정리|검증bootstrapJava가남은8080은생성시각/부모PID/JAR패턴/503확인후해당PID만종료. 이후실제외부읽기에서최종5173/8080/8000리스너없음확인|사용자Ollama/다른Java유지. sandbox포트조회결과만으로해제를단정하지않음|
 
 새DDL/seed/합성위험·점수·운영활성화·연구/방문/저장정책변경은없다. 실행오류/낡은결과를성공으로보이지않게하며실제상류실패/평가중변경·부분기간·락/시간초과는미확인으로남긴다. C1구현은C2/C3/능동재계획전체완료가아니다. 보호파일/사용자.gitignore보존, 승인변경만로컬커밋·비밀값제외백업하며기존push/Drive거절을유지한다.
+
+## 2026-12-11 — STEP13-C2-A 구현·수동 확인
+
+승인 문장: “네, 위 C2-A 범위로 소스 구현 진행해주세요.” [API 계약](API_SPEC_STEP13.md), [수동 절차](MANUAL_SCENARIOS_STEP13_C2.md), [정제 관측](step13_c2a_verification.json). 자동 테스트/스타일 검사/새 의존성/CI/CD는 제외했다.
+
+|확인|실제 결과|한계·미확인|
+|---|---|---|
+|빌드/기동|bootJar -x test 성공, tsc/Vite729모듈 성공·최초JS339.23KB/대상일정상세8.62KB/산림상세419.61KB, 로컬3서비스기동|최초 sandbox Gradle 캐시 쓰기 실패 후 승인된 외부 빌드 성공. Python 소스/import 단독 검사는 새로 수행하지 않음|
+|초기 충돌|생성409 ANALYSIS_INPUT_CONFLICT, 전후7일정/71로그·원천/분석 불변|검증 실행기의 신선도 추가 주입이 기존 샘플 입력과 다름. 기존C1과 같은 실행 설정으로 복원, 분석/정책/유일키 변경 없음|
+|공개API27회|초기실패 포함. 샘플8 생성201/v0→수동replan200 UNAVAILABLE/REPLAN_NOT_JUSTIFIED·평가UNKNOWN/SUCCESS/requiresReplan=false·planWriteApplied=false|정상 제안 생성·안전 확인 성공이 아님. 새 REPLAN 로그 없음|
+|반복/보존|같은log72/환경지문/완료시각 재사용, 일정v0·기간·기준점/lastEvaluatedAt null 유지, 제안/알림0|기존로그만 믿는 것이 아니라 현재근거 재평가/잠금 검사 후 재사용|
+|입력/승인 방어|동의false409, 낡은버전409, 반대모드404, 후보/안전/점수 주입·문자열모드·승인동의누락400, 승인false409, 없는제안404|실제PENDING이 없어 최종 PROPOSAL_APPROVAL_UNAVAILABLE 분기·제안 만료/소속/경합은 행 기반 미확인|
+|취소/버전|취소204→CANCELLED/v1, 취소후replan/approve409 PLAN_NOT_ACTIVE, 현재버전요약NOT_EVALUATED|과거log72는 보존. 요청 중 동시 취소·데이터변경은 미확인|
+|화면|PC1280x720/모바일375x812:동의전비활성·대기중공유차단·UNKNOWN/재사용·대안불가/일정유지·승인미제공, 모바일scrollWidth360|브라우저대안요청1회는추가이며API27회에미포함. 모든오류UI/상류timeout은 미확인|
+|bootstrap/정리|새replan/approve각503 DATABASE_NOT_CONFIGURED. bootstrap종료/8080해제, 외부읽기에서5173/8080/8000리스너없음|직접 실행한 검증프로세스만종료, 사용자프로세스 유지|
+|최종읽기감사|10:39:20KST, mutationsAttempted=false/read_only=on. 샘플8건모두취소·실제/제안/알림0. 원천3/2/207/4/1·분석5/방문8·세션61/메시지116 불변, 로그71→72 UNKNOWN EVALUATE1|평가요약/정책/참조/모드/중복·금지최상위키/RUNNING 이상0. 연구/방문/저장정책 불변|
+
+새DDL/seed/합성위험·운영모델 승인·실제 저장 허용·임계값/만료·자동 운영은 없다. C2-A 연결 확인을 C2-B 생성/승인 성공이나 전체 재계획 완료로 확대하지 않는다. 보호지문·비밀값 제외/LF/diff 검토 후 승인파일만 로컬 커밋·소스백업하며 기존push/Drive거절을 유지한다.

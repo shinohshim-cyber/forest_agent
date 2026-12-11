@@ -299,3 +299,15 @@
 - 10:19:40 KST READ ONLY:샘플1~7모두CANCELLED·기준점/평가null·실제일정/제안/알림0. 원천forests3/species2/weather207/air4/model1·분석5/방문8·세션61/메시지116불변. 로그69→71(UNKNOWN EVALUATE SUCCESS2·provider/model null), 요약허용키/정책/모드·참조·중복/금지추론/RUNNING 이상0. 직접실행5173/8080/8000해제를외부읽기확인했다.
 - .editorconfig/사용자.gitignore/analysis_config.yaml 지문·.env/계정/비밀번호·연구/방문/저장정책을보존했다. API계약/수동절차/진행·검증/정제JSON을갱신하고승인파일만로컬커밋·비밀값제외소스백업한다. 기존거절에따라GitHub push/Drive업로드를재시도하지않는다.
 - 미확인:실제PENDING/알림행의정상거절·읽음멱등/만료·경합, 실제상류실패/평가중취소·데이터변경/부분기간·deadline/락시간초과UI. 자료없음을새SQL/합성위험으로대체하지않는다. C2/C3·자동Scheduler/새제안·알림/일정승인변경은별도승인전이다.
+
+## 2026-12-11 — STEP13-C2-A 구현·수동 확인
+
+- 사용자의 명시 C2-A 구현 승인을 받아 PlanReplanningService/DTO와 replan/approve 경로·bootstrap503, 기존 잠금 검증 뒤 승인 차단을 구현했다. 기존 C1 평가/최신 근거·버전 검사와 EVALUATE만 재사용한다. 새 제안/알림·일정 승인 변경/Python replan 허용·LLM·자동 Scheduler는 없다.
+- 공통 Axios→Controller/Hook→평가 패널에 수동 대안 요청·동의/공유 제출 차단·UNKNOWN/근거 부족·일정 유지·승인 미제공을 표시했다. 응답의 모드/버전/정책/상태/평가 근거를 검증하고 자동 재전송하지 않는다.
+- Frontend tsc/Vite729모듈 빌드 성공. Java는 sandbox Gradle 캐시 잠금 쓰기 실패 후 승인된 외부 실행으로 bootJar -x test 성공했다. 새 의존성/자동 테스트/스타일 검사/CI/CD는 추가하지 않았다. Python은 변경하지 않았으며 실제 순수 evaluate HTTP 연동으로 기동을 확인했다.
+- 최초 검증은 실행기에 추가 주입한 신선도 설정 때문에 기존 샘플 분석과 달라 생성409 ANALYSIS_INPUT_CONFLICT였다. 전후 일정7/로그71·원천/분석 불변을 확인하고 실행기를 이전 C1과 같은 설정으로 수정했다. 자료·모델 버전/검사/DB를 수정해 우회하지 않았다.
+- 공개API27회: 초기 실패1회·샘플8 생성201/v0·대안 요청UNAVAILABLE/UNKNOWN/log72·반복 동일로그/완료시각 재사용·버전/기간/기준점·평가null 유지·명시 취소204/v1·취소후replan/approve409·현재버전NOT_EVALUATED를 확인했다. 동의/형식/후보·안전·점수 주입/모드·버전·없는제안 승인 방어, 빈 제안/알림0을 확인했다.
+- PC1280x720·모바일375x812에서 동의전 비활성/대기중 중복 차단·재사용·근거부족/일정유지·승인미제공·가로넘침없음을 확인했다. 브라우저 대안 요청1회도 기존log72를 재사용했다. bootstrap신규2경로503·검증프로세스 종료를 확인했다.
+- 10:39:20 KST READ ONLY 감사: 샘플1~8모두CANCELLED, 실제일정/제안/알림0, 샘플기준점/lastEvaluatedAt null. 원천3/2/207/4/1·분석5/방문8·세션61/메시지116 불변, 로그71→72. 평가요약/참조/모드/중복·금지키/RUNNING 이상0. 외부 읽기로5173/8080/8000리스너없음을 확인했다.
+- PROGRESS/VERIFICATION·결정/계획·API·수동절차·정제JSON을 갱신했다. .editorconfig/사용자.gitignore/analysis_config.yaml·.env/계정/비밀번호를 보존한다. 승인 파일만 로컬커밋·비밀값제외 소스ZIP/manifest, 기존 거절에 따라 push/Drive업로드 재시도 없음이다.
+- 미확인: 적법한 PENDING의 승인 최종 차단/만료·소속/경합, 실제 상류실패·요청 중 취소/자료변경·deadline/모든오류UI. 정상 제안/알림 생성·승인 성공은 범위 밖이다. 다음 C2-B/C3는 별도 승인 전이다.

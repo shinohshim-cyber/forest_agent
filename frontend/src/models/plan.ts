@@ -21,6 +21,11 @@ export interface PlanEvaluation {
   status: 'UNKNOWN' | 'NOT_EVALUATED' | 'FAILED'; reason?: string; executionStatus?: string;
   evaluatedAt?: string; reused?: boolean; completeWeatherCoverage?: boolean; requiresReplan?: boolean;
 }
+export interface PlanReplanning {
+  planId: string; planVersion: string; isSample: boolean; policyVersion: string;
+  status: 'UNAVAILABLE'; reason: 'REPLAN_NOT_JUSTIFIED'; planWriteApplied: false;
+  evaluation: PlanEvaluation;
+}
 export interface Notification {
   id: string; recommendationId: string; planId: string; title: string; message: string;
   createdAt: string; readAt: string | null; isSample: boolean;

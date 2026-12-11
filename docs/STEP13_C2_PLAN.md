@@ -1,6 +1,6 @@
 # STEP13-C2 — 수동 대안 요청·승인 경계 작업 계획
 
-2026-12-11 KST | 계획 작성 완료 / 소스 구현 승인 전
+2026-12-11 KST | C2-A 사용자 승인 후 구현·수동 확인 / C2-B·C3 별도 승인 전
 
 ## 현재 상태와 권고
 
@@ -64,3 +64,9 @@ Python/연구 엔진/YAML·새 의존성·DDL/seed·.env/계정/비밀번호·.e
 ## 이번 계획 작성의 실제 확인
 
 AGENTS/README/PLAN/PROGRESS/DECISIONS, STEP13_C_PLAN·API/Agent 설계와 C1 평가·PlanPolicy/PlanStore·제안 모델/거절·Python 순수 재계획·YAML을 대조했다. main HEAD64541e2와 사용자 .gitignore 변경만 있던 시작 상태를 확인했다. 소스 구현·DB/API/브라우저·빌드·LLM·SQL은 새로 실행하지 않았다. 위 수동 확인 목록은 실행 결과가 아니다.
+
+## C2-A 승인 후 실제 결과
+
+사용자가 “네, 위 C2-A 범위로 소스 구현 진행해주세요.”로 승인했다. Spring PlanReplanningService/DTO·공개 replan/approve·bootstrap503, 기존 거절 트랜잭션의 승인 준비 전 차단과 Frontend 대안 요청/결과 표시를 구현했다. 기존 evaluate의 최신 근거/버전 검사와 EVALUATE 로그만 재사용하며 Python replan 허용/새 제안·알림/일정 승인 변경은 추가하지 않았다.
+
+Java/Frontend 빌드·공개 API27회(초기 생성 충돌1회 포함)·bootstrap2회·PC1280/모바일375를 확인했다. 샘플8은 생성/요청 후 CANCELLED/v1이며 UNKNOWN 로그72만 추가됐다. 초기 실행기의 신선도 추가 주입은 기존 샘플 분석과 충돌해409로 차단됐고 데이터 변경 없이 이전 C1과 동일한 실행 설정으로 재현했다. 실제 PENDING이 없어 승인 최종 차단·만료/소속/경합의 행 기반 검증은 미확인이다. 상세는 VERIFICATION·step13_c2a_verification.json을 따른다.

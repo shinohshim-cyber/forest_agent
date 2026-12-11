@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { Plan, Proposal } from '../models/plan';
-import { evaluatePlan, getEvaluation, rejectProposal } from '../api/planApi';
+import type { Plan, Proposal, PlanReplanning } from '../models/plan';
+import { evaluatePlan, getEvaluation, rejectProposal, requestReplanning } from '../api/planApi';
 import { useResource } from './useResource';
 import { usePlanWrite } from './usePlanWrite';
 
@@ -8,11 +8,18 @@ export function useEvaluationController(plan: Plan) {
   const summary = useResource(`evaluation:${plan.id}:${plan.version}:${plan.isSample}`, signal => getEvaluation(plan, signal));
   const write = usePlanWrite();
   const [reused, setReused] = useState(false);
+  const [replanning, setReplanning] = useState<PlanReplanning | null>(null);
   async function evaluate(ack: boolean) {
+    setReplanning(null);
     const result = await write.execute(signal => evaluatePlan(plan, ack, signal));
     if (result) { setReused(!!result.value.reused); summary.refresh(); }
   }
-  return { summary, write, reused, evaluate };
+  async function replan(ack: boolean) {
+    setReplanning(null);
+    const result = await write.execute(signal => requestReplanning(plan, ack, signal));
+    if (result) { setReplanning(result.value); setReused(!!result.value.evaluation.reused); summary.refresh(); }
+  }
+  return { summary, write, reused, evaluate, replanning, replan };
 }
 export function useRejectController(plan: Plan, refresh: () => void) {
   const write = usePlanWrite();

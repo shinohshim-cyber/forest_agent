@@ -1,6 +1,6 @@
 import { apiClient } from './apiClient';
 import type { Page } from '../models/domain';
-import type { Plan, PlanDraft, PlanStatus, Proposal, PlanEvaluation } from '../models/plan';
+import type { Plan, PlanDraft, PlanStatus, Proposal, PlanEvaluation, PlanReplanning } from '../models/plan';
 import { idPath } from '../utils/format';
 
 function check(plan: Plan, sample: boolean): Plan {
@@ -47,5 +47,14 @@ export async function evaluatePlan(plan: Plan, ack: boolean, signal: AbortSignal
 export async function rejectProposal(plan: Plan, proposal: Proposal, signal: AbortSignal): Promise<Proposal> {
   const data = (await apiClient.post<Proposal>(`/plans/${idPath(plan.id)}/reject`, { proposalId: proposal.id, expectedVersion: plan.version, isSample: plan.isSample }, { signal })).data;
   if (data.id !== proposal.id || data.planId !== plan.id || data.isSample !== plan.isSample || data.status !== 'REJECTED') throw new Error('거절 결과의 참조를 확인할 수 없습니다.');
+  return data;
+}
+export async function requestReplanning(plan: Plan, ack: boolean, signal: AbortSignal): Promise<PlanReplanning> {
+  const data = (await apiClient.post<PlanReplanning>(`/plans/${idPath(plan.id)}/replan`, { isSample: plan.isSample, expectedVersion: plan.version, acknowledgeSampleEvaluation: ack }, { signal, timeout: 40_000 })).data;
+  if (data.planId !== plan.id || data.planVersion !== plan.version || data.isSample !== plan.isSample
+    || data.policyVersion !== 'monitor-observe-v1' || data.status !== 'UNAVAILABLE'
+    || data.reason !== 'REPLAN_NOT_JUSTIFIED' || data.planWriteApplied !== false) throw new Error('대안 요청의 결과·일정 참조를 확인할 수 없습니다.');
+  const checked = evaluation(data.evaluation, plan);
+  if (checked.status !== 'UNKNOWN' || checked.executionStatus !== 'SUCCESS' || checked.requiresReplan !== false) throw new Error('대안 요청의 평가 근거를 확인할 수 없습니다.');
   return data;
 }
