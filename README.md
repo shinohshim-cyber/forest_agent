@@ -157,3 +157,7 @@ $env:AIR_MAX_AGE_MINUTES = '120'
 ## 2026-12-14 — ID12 R2 카드·통합 마감 전환안
 
 [ID12 제한 시험 카드](docs/STEP13_C3_R2_ID12_CARD.md)에 1대상/1cycle·시간/HTTP/예약 상한 후보와 미확인 쿼터·내부 세션/최종 실행 승인 조건을 반영했다. DRAFT_NOT_READY로 자동 비활성·ID12 유지다. 마감 지연을 줄이기 위해 R2를 보류하고 [STEP14 통합 수동 확인안](docs/STEP14_PLAN.md)의 자동 비활성/제한 샘플 동선을 먼저 확인하는 승인을 권고한다. 이번에는 문서만 작성했다.
+
+## 2026-12-14 — STEP14 통합 수동 확인·지도 설정 수정
+
+[실제 결과/한계](docs/STEP14_RESULT.md)와 [정제 증거](docs/step14_verification.json)를 기록했다. Java/Frontend빌드·Python기동/공통인증·샘플상세/비교·AI4요청/2세션·일정/알림읽기·PC/모바일을 확인했다. 루트 .env의 기존 공개 Kakao JavaScript키만 명시적으로 읽도록 Vite설정을 수정했고 환경파일은 그대로다. SDK 정상표시는 미확인이다. ID12불변·자동비활성·검증프로세스종료/환경복원을 확인했으며 다음은 STEP15 마감 문서다.

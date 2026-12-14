@@ -1,0 +1,727 @@
+{
+  "phase": "STEP14_DISABLED_MANUAL_INTEGRATION",
+  "status": "REVIEW_COMPLETED_WITH_LIMITATIONS",
+  "dateKst": "2026-12-14",
+  "baselineCommit": "42db8e2655c9749ba3a3da0e2f7bab7899cfcf9b",
+  "builds": {
+    "java": "PASSED_BOOTJAR_OFFLINE_TEST_EXCLUDED",
+    "frontendBeforeAndAfterFix": "PASSED_TSC_AND_VITE",
+    "python": "IMPORTS_AND_SERVICE_START_PASSED",
+    "newDependencies": false,
+    "automatedTestsOrStyleChecks": false
+  },
+  "sourceFix": {
+    "file": "frontend/vite.config.ts",
+    "change": "Explicitly select existing public JavaScript map key from frontend env or project-root env; no backend keys defined",
+    "environmentFilesChanged": false
+  },
+  "bundleCheck": {
+    "javascriptMapKeyPresent": true,
+    "backendSecretNamesDetected": [],
+    "valuesPrinted": false
+  },
+  "initialStartupFailures": [
+    {
+      "startedAt": "2026-12-14T10:22:59.161231+09:00",
+      "status": "STOPPED",
+      "services": [
+        {
+          "name": "FastAPI",
+          "pid": 10188,
+          "port": 18083
+        }
+      ],
+      "auth": [],
+      "monitoringEnabled": false,
+      "supplierCredentialsPassed": false,
+      "errorClass": "RuntimeError",
+      "code": "CHILD_EXITED",
+      "cleanup": [
+        {
+          "name": "FastAPI",
+          "pid": 10188,
+          "stopped": true,
+          "portReleased": true
+        }
+      ],
+      "childLogTokenDetected": false,
+      "startupExceptionKinds": [],
+      "protectedFilesUnchanged": true,
+      "parentEnvironmentUnchanged": true,
+      "monitoringStateDirectoryUnchanged": true,
+      "finishedAt": "2026-12-14T10:23:01.125834+09:00"
+    },
+    {
+      "startedAt": "2026-12-14T10:24:37.605395+09:00",
+      "status": "STOPPED",
+      "services": [
+        {
+          "name": "FastAPI",
+          "pid": 17176,
+          "port": 18083
+        },
+        {
+          "name": "Spring",
+          "pid": 8184,
+          "port": 18081
+        },
+        {
+          "name": "Vite",
+          "pid": 8380,
+          "port": 5173
+        }
+      ],
+      "auth": [
+        {
+          "port": 18081,
+          "kind": "missing",
+          "http": 401,
+          "expected": 401
+        },
+        {
+          "port": 18081,
+          "kind": "wrong",
+          "http": 401,
+          "expected": 401
+        },
+        {
+          "port": 18081,
+          "kind": "shared",
+          "http": 404,
+          "expected": 404
+        },
+        {
+          "port": 18083,
+          "kind": "missing",
+          "http": 401,
+          "expected": 401
+        },
+        {
+          "port": 18083,
+          "kind": "wrong",
+          "http": 401,
+          "expected": 401
+        },
+        {
+          "port": 18083,
+          "kind": "shared",
+          "http": 404,
+          "expected": 404
+        }
+      ],
+      "monitoringEnabled": false,
+      "supplierCredentialsPassed": false,
+      "monitoringStatus": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "errorClass": "RuntimeError",
+      "code": "LISTENER_OWNERSHIP_UNCONFIRMED",
+      "cleanup": [
+        {
+          "name": "Vite",
+          "pid": 8380,
+          "stopped": true,
+          "portReleased": true
+        },
+        {
+          "name": "Spring",
+          "pid": 8184,
+          "stopped": true,
+          "portReleased": true
+        },
+        {
+          "name": "FastAPI",
+          "pid": 17176,
+          "stopped": true,
+          "portReleased": true
+        }
+      ],
+      "childLogTokenDetected": false,
+      "startupExceptionKinds": [],
+      "protectedFilesUnchanged": true,
+      "parentEnvironmentUnchanged": true,
+      "monitoringStateDirectoryUnchanged": true,
+      "finishedAt": "2026-12-14T10:24:54.634035+09:00"
+    }
+  ],
+  "finalSession": {
+    "startedAt": "2026-12-14T10:26:14.648625+09:00",
+    "status": "REVIEW_FINISHED",
+    "services": [
+      {
+        "name": "FastAPI",
+        "pid": 11928,
+        "port": 18083
+      },
+      {
+        "name": "Spring",
+        "pid": 2236,
+        "port": 18081
+      },
+      {
+        "name": "Vite",
+        "pid": 7852,
+        "port": 5173
+      }
+    ],
+    "auth": [
+      {
+        "port": 18081,
+        "kind": "missing",
+        "http": 401,
+        "expected": 401
+      },
+      {
+        "port": 18081,
+        "kind": "wrong",
+        "http": 401,
+        "expected": 401
+      },
+      {
+        "port": 18081,
+        "kind": "shared",
+        "http": 404,
+        "expected": 404
+      },
+      {
+        "port": 18083,
+        "kind": "missing",
+        "http": 401,
+        "expected": 401
+      },
+      {
+        "port": 18083,
+        "kind": "wrong",
+        "http": 401,
+        "expected": 401
+      },
+      {
+        "port": 18083,
+        "kind": "shared",
+        "http": 404,
+        "expected": 404
+      }
+    ],
+    "monitoringEnabled": false,
+    "supplierCredentialsPassed": false,
+    "monitoringStatus": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "listenerOwnershipConfirmed": true,
+    "ownedListenerPorts": [
+      18083,
+      18081,
+      5173
+    ],
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "tokenOnlyInChildEnvironment": true,
+    "cleanup": [
+      {
+        "name": "Vite",
+        "pid": 7852,
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "name": "Spring",
+        "pid": 2236,
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "name": "FastAPI",
+        "pid": 11928,
+        "stopped": true,
+        "portReleased": true
+      }
+    ],
+    "childLogTokenDetected": false,
+    "startupExceptionKinds": [],
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "monitoringStateDirectoryUnchanged": true,
+    "finishedAt": "2026-12-14T10:34:08.336422+09:00"
+  },
+  "apiBoundary": {
+    "requests": 47,
+    "statusCounts": {
+      "200": 44,
+      "404": 1,
+      "403": 2
+    },
+    "forwardedNonGet": [
+      {
+        "method": "POST",
+        "path": "/ai/recommend",
+        "query": "",
+        "status": 200,
+        "forwarded": true
+      },
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "query": "",
+        "status": 200,
+        "forwarded": true
+      },
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "query": "",
+        "status": 200,
+        "forwarded": true
+      },
+      {
+        "method": "POST",
+        "path": "/ai/recommend",
+        "query": "",
+        "status": 200,
+        "forwarded": true
+      }
+    ],
+    "aiRequests": 4,
+    "newSessions": 2,
+    "blockedRequests": [
+      {
+        "method": "GET",
+        "path": "/health/ai",
+        "query": "",
+        "status": 403,
+        "forwarded": false,
+        "blockedByManualScope": true
+      },
+      {
+        "method": "GET",
+        "path": "/health/ai",
+        "query": "",
+        "status": 403,
+        "forwarded": false,
+        "blockedByManualScope": true
+      }
+    ],
+    "falseHealthBlockCorrected": true,
+    "normalPublicApiOutsideBoundaryNotCounted": true
+  },
+  "manualBrowser": {
+    "actualForests": 2,
+    "emptySearch": "CONFIRMED",
+    "listSelection": "CONFIRMED",
+    "sampleForests": 1,
+    "sampleThreeHourlyChartAndTable": "CONFIRMED",
+    "sampleSingleForestComparison": "CONFIRMED",
+    "samplePhysicalMapExcluded": "CONFIRMED",
+    "trialPurposeAndManualActionPanelsHidden": "CONFIRMED",
+    "actualPlanCount": 1,
+    "samplePlanCount": 11,
+    "actualNotificationCount": 0,
+    "sampleNotificationCount": 3,
+    "existingNotificationsNotMarkedRead": true,
+    "requestPendingSubmitDisabled": true,
+    "savedConversationRead": "CONFIRMED",
+    "serviceAndAnalysisHealthUi": "CONNECTED_AFTER_BOUNDARY_FIX",
+    "keyboardSkipLinkHashNavigation": "CONFIRMED",
+    "desktopMeasured": {
+      "width": 1280,
+      "scrollWidth": 1265
+    },
+    "mobileMeasured": {
+      "width": 390,
+      "scrollWidth": 375
+    },
+    "viewportRestored": true,
+    "temporaryTabsClosed": true,
+    "normalKakaoMapMarkers": "UNVERIFIED_SDK_CONNECTION_FAILED"
+  },
+  "ai": [
+    {
+      "request": 1,
+      "http": 200,
+      "sessionId": "62",
+      "messageId": "118",
+      "requestId": "334eccd1-b74f-4596-ad07-7941a119df9e",
+      "status": "PARTIAL",
+      "conditions": {
+        "departureArea": null,
+        "startDate": "2027-07-10",
+        "endDate": null,
+        "transportType": null,
+        "maxTravelMinutes": null,
+        "preferredTime": null,
+        "avoidRain": null,
+        "profile": "PHYTONCIDE"
+      },
+      "recommendations": [
+        {
+          "forestId": "900001",
+          "startAt": "2027-07-10T03:00:00+00:00",
+          "endAt": "2027-07-10T04:00:00+00:00",
+          "phytoncideId": "5",
+          "concentrationNgSm3": 868.32543115,
+          "calculatedAt": "2026-12-10T01:57:22.963164Z",
+          "visitScore": null,
+          "safetyStatus": "UNKNOWN"
+        },
+        {
+          "forestId": "900001",
+          "startAt": "2027-07-10T02:00:00+00:00",
+          "endAt": "2027-07-10T03:00:00+00:00",
+          "phytoncideId": "4",
+          "concentrationNgSm3": 844.5595956,
+          "calculatedAt": "2026-12-10T01:57:22.799732Z",
+          "visitScore": null,
+          "safetyStatus": "UNKNOWN"
+        },
+        {
+          "forestId": "900001",
+          "startAt": "2027-07-10T01:00:00+00:00",
+          "endAt": "2027-07-10T02:00:00+00:00",
+          "phytoncideId": "3",
+          "concentrationNgSm3": 820.79376005,
+          "calculatedAt": "2026-12-10T01:57:18.974973Z",
+          "visitScore": null,
+          "safetyStatus": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "http": 200,
+      "sessionId": "62",
+      "messageId": "120",
+      "requestId": "0c1cd8e6-658a-41ae-b8ae-aa70c8ad3f7a",
+      "status": "CLARIFICATION",
+      "conditions": {
+        "departureArea": "수원",
+        "startDate": "2027-07-10",
+        "endDate": null,
+        "transportType": null,
+        "maxTravelMinutes": 60,
+        "preferredTime": null,
+        "avoidRain": null,
+        "profile": "PHYTONCIDE"
+      },
+      "recommendations": []
+    },
+    {
+      "request": 3,
+      "http": 200,
+      "sessionId": "62",
+      "messageId": "122",
+      "requestId": "55262197-1a8c-4bb6-be1b-bd597c00ec6f",
+      "status": "CLARIFICATION",
+      "conditions": {
+        "departureArea": "안산",
+        "startDate": "2027-07-10",
+        "endDate": null,
+        "transportType": null,
+        "maxTravelMinutes": 60,
+        "preferredTime": null,
+        "avoidRain": null,
+        "profile": "PHYTONCIDE"
+      },
+      "recommendations": []
+    },
+    {
+      "request": 4,
+      "http": 200,
+      "sessionId": "63",
+      "messageId": "124",
+      "requestId": "04c43f19-ecb6-429e-a0a5-a4b9058e2ed1",
+      "status": "PARTIAL",
+      "conditions": {
+        "departureArea": null,
+        "startDate": "2027-07-10",
+        "endDate": null,
+        "transportType": null,
+        "maxTravelMinutes": null,
+        "preferredTime": null,
+        "avoidRain": null,
+        "profile": "PHYTONCIDE"
+      },
+      "recommendations": [
+        {
+          "forestId": "900001",
+          "startAt": "2027-07-10T03:00:00+00:00",
+          "endAt": "2027-07-10T04:00:00+00:00",
+          "phytoncideId": "5",
+          "concentrationNgSm3": 868.32543115,
+          "calculatedAt": "2026-12-10T01:57:22.963164Z",
+          "visitScore": null,
+          "safetyStatus": "UNKNOWN"
+        },
+        {
+          "forestId": "900001",
+          "startAt": "2027-07-10T02:00:00+00:00",
+          "endAt": "2027-07-10T03:00:00+00:00",
+          "phytoncideId": "4",
+          "concentrationNgSm3": 844.5595956,
+          "calculatedAt": "2026-12-10T01:57:22.799732Z",
+          "visitScore": null,
+          "safetyStatus": "UNKNOWN"
+        },
+        {
+          "forestId": "900001",
+          "startAt": "2027-07-10T01:00:00+00:00",
+          "endAt": "2027-07-10T02:00:00+00:00",
+          "phytoncideId": "3",
+          "concentrationNgSm3": 820.79376005,
+          "calculatedAt": "2026-12-10T01:57:18.974973Z",
+          "visitScore": null,
+          "safetyStatus": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "followupTiming": [
+    {
+      "http": 200,
+      "seconds": 4.093
+    },
+    {
+      "http": 200,
+      "seconds": 3.907
+    }
+  ],
+  "savedMessages": [
+    {
+      "sessionId": "62",
+      "total": 6,
+      "roles": {
+        "USER": 3,
+        "ASSISTANT": 3
+      },
+      "ids": [
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122"
+      ],
+      "forbiddenMetadataKeysDetected": false
+    },
+    {
+      "sessionId": "63",
+      "total": 2,
+      "roles": {
+        "USER": 1,
+        "ASSISTANT": 1
+      },
+      "ids": [
+        "123",
+        "124"
+      ],
+      "forbiddenMetadataKeysDetected": false
+    }
+  ],
+  "exactRequestExecutionLogs": {
+    "mutationsAttempted": false,
+    "database": "forest_agent",
+    "readOnly": "on",
+    "rows": [
+      {
+        "id": "77",
+        "session_id": "62",
+        "execution_type": "CHAT",
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma4:e2b",
+        "error_code": null,
+        "forbiddenSummaryKey": false
+      },
+      {
+        "id": "78",
+        "session_id": "62",
+        "execution_type": "CHAT",
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma4:e2b",
+        "error_code": null,
+        "forbiddenSummaryKey": false
+      },
+      {
+        "id": "79",
+        "session_id": "62",
+        "execution_type": "CHAT",
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma4:e2b",
+        "error_code": null,
+        "forbiddenSummaryKey": false
+      },
+      {
+        "id": "80",
+        "session_id": "63",
+        "execution_type": "CHAT",
+        "status": "SUCCESS",
+        "provider": "ollama",
+        "model_name": "gemma4:e2b",
+        "error_code": null,
+        "forbiddenSummaryKey": false
+      }
+    ],
+    "rollbackCompleted": true,
+    "connectionClosed": true,
+    "status": "READ_ONLY_COMPLETE"
+  },
+  "plan12After": {
+    "id": "12",
+    "forestId": "1",
+    "forestName": "광교산 산림욕장",
+    "sessionId": null,
+    "startAt": "2026-12-16T01:00:00Z",
+    "endAt": "2026-12-16T02:00:00Z",
+    "status": "SCHEDULED",
+    "version": "0",
+    "preferences": {
+      "endDate": null,
+      "profile": "BALANCED",
+      "purpose": "OBSERVATION_TRIAL",
+      "avoidRain": null,
+      "startDate": "2026-12-16",
+      "departureArea": null,
+      "policyVersion": "plan-observation-trial-v1",
+      "preferredTime": null,
+      "transportType": null,
+      "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836",
+      "maxTravelMinutes": null,
+      "acknowledgedUnconfirmed": true
+    },
+    "visitScoreId": null,
+    "lastEvaluatedAt": null,
+    "createdAt": "2026-12-14T01:03:24.006672Z",
+    "updatedAt": "2026-12-14T01:03:24.006672Z",
+    "isSample": false,
+    "storagePolicyVersion": "plan-observation-trial-v1",
+    "safetyStatus": "UNKNOWN",
+    "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836",
+    "purpose": "OBSERVATION_TRIAL"
+  },
+  "plan12EqualsRegisteredBaseline": true,
+  "monitoringAfter": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "readApiChecks": [
+    {
+      "path": "/api/plans/12?isSample=false",
+      "http": 200,
+      "status": "SCHEDULED"
+    },
+    {
+      "path": "/api/monitoring/status",
+      "http": 200,
+      "status": null
+    },
+    {
+      "path": "/api/plans/12/evaluation?isSample=false&source=automatic",
+      "http": 200,
+      "status": "NOT_EVALUATED"
+    },
+    {
+      "path": "/api/plans/12?isSample=true",
+      "http": 404,
+      "status": "PLAN_NOT_FOUND"
+    },
+    {
+      "path": "/api/notifications?isSample=false&page=0&size=20",
+      "http": 200,
+      "status": null
+    },
+    {
+      "path": "/api/forests/900001?isSample=true",
+      "http": 200,
+      "status": null
+    }
+  ],
+  "notExecuted": [
+    "REAL_FOREST_ENVIRONMENT_OR_ANALYSIS_COLLECTION",
+    "PLAN_PROPOSAL_NOTIFICATION_WRITES",
+    "PLAN12_CANCELLATION",
+    "AUTOMATIC_MONITORING",
+    "FULL_AUDIT",
+    "NEW_PLACES_SEED_OR_SCHEMA",
+    "ML_RAG_OR_MODEL_POLICY_CHANGES"
+  ],
+  "limitations": [
+    "NORMAL_KAKAO_MAP_MARKERS_AND_MAP_PAN_NOT_VERIFIED",
+    "REAL_FOREST_DETAIL_ENVIRONMENT_PATH_EXCLUDED",
+    "GENERAL_NATURAL_LANGUAGE_STABILITY_NOT_PROVEN_BY_FOUR_REQUESTS",
+    "DATABASE_WIDE_BEFORE_AFTER_INVARIANCE_NOT_AUDITED",
+    "REMAINING_THREE_PLACES_AND_ACTUAL_RESEARCH_APPROVAL_PENDING"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "finalSourceReview": {
+    "scopedFiles": 9,
+    "brokenLinks": 0,
+    "gitDiffCheck": "PASSED",
+    "knownSecretOrCrLfFindings": 0,
+    "protectedFilesUnchanged": true,
+    "userGitignoreExcluded": true,
+    "onlyProductSourceFix": "frontend/vite.config.ts"
+  }
+}
