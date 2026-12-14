@@ -1,0 +1,287 @@
+{
+  "phase": "R2_PREPARATION_A_NO_DB_INTERNAL_AUTH",
+  "dateKst": "2026-12-14",
+  "baselineCommit": "91dcde7066277fd2155b267c69f81e647c24aa11",
+  "script": "scripts/Invoke-InternalAuthPreflight.ps1",
+  "scriptSha256": "70850391d09e3c3d80a8b192fae9c715888c2c460abbd4e28a209a21e02f0f62",
+  "syntaxErrors": 0,
+  "defaultMode": {
+    "status": "NOT_EXECUTED",
+    "tokensGenerated": false,
+    "servicesStarted": 0,
+    "httpRequests": 0
+  },
+  "initialPermissionFailure": {
+    "startedAt": "2026-12-14T09:07:32.0515179+09:00",
+    "status": "STOPPED",
+    "stage": "VALIDATING",
+    "tokensGenerated": false,
+    "sharedChildToken": false,
+    "monitoringEnabled": false,
+    "databaseAccess": false,
+    "supplierCalls": 0,
+    "llmCalls": 0,
+    "environmentFileLoaded": false,
+    "requests": [],
+    "services": [],
+    "cleanup": [],
+    "errorClass": "CimException",
+    "childLogTokenDetected": false,
+    "parentEnvironmentUnchanged": true,
+    "protectedFilesUnchanged": true,
+    "finishedAt": "2026-12-14T09:07:33.1563381+09:00"
+  },
+  "firstAuthSession": {
+    "startedAt": "2026-12-14T09:07:50.9928572+09:00",
+    "status": "VERIFIED",
+    "stage": "AUTH_REQUESTS",
+    "tokensGenerated": true,
+    "sharedChildToken": true,
+    "monitoringEnabled": false,
+    "databaseAccess": false,
+    "supplierCalls": 0,
+    "llmCalls": 0,
+    "environmentFileLoaded": false,
+    "requests": [
+      {
+        "service": "Spring",
+        "kind": "health",
+        "http": 200,
+        "expected": 200,
+        "matched": true
+      },
+      {
+        "service": "Spring",
+        "kind": "missing-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "Spring",
+        "kind": "wrong-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "Spring",
+        "kind": "shared-token",
+        "http": 404,
+        "expected": 404,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "health",
+        "http": 200,
+        "expected": 200,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "missing-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "wrong-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "shared-token",
+        "http": 404,
+        "expected": 404,
+        "matched": true
+      }
+    ],
+    "services": [
+      {
+        "service": "Spring",
+        "pid": 21732,
+        "port": 18081
+      },
+      {
+        "service": "FastAPI",
+        "pid": 656,
+        "port": 18083
+      }
+    ],
+    "cleanup": [
+      {
+        "service": "FastAPI",
+        "pid": 656,
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "service": "Spring",
+        "pid": 21732,
+        "stopped": true,
+        "portReleased": true
+      }
+    ],
+    "listenerOwnershipConfirmed": true,
+    "childLogTokenDetected": false,
+    "parentEnvironmentUnchanged": true,
+    "protectedFilesUnchanged": true,
+    "finishedAt": "2026-12-14T09:07:59.3808304+09:00"
+  },
+  "finalAuthSession": {
+    "startedAt": "2026-12-14T09:09:10.3936202+09:00",
+    "status": "VERIFIED",
+    "stage": "COMPLETE",
+    "tokensGenerated": true,
+    "sharedChildToken": true,
+    "monitoringEnabled": false,
+    "databaseAccess": false,
+    "supplierCalls": 0,
+    "llmCalls": 0,
+    "environmentFileLoaded": false,
+    "requests": [
+      {
+        "service": "Spring",
+        "kind": "health",
+        "http": 200,
+        "expected": 200,
+        "matched": true
+      },
+      {
+        "service": "Spring",
+        "kind": "missing-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "Spring",
+        "kind": "wrong-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "Spring",
+        "kind": "shared-token",
+        "http": 404,
+        "expected": 404,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "health",
+        "http": 200,
+        "expected": 200,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "missing-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "wrong-token",
+        "http": 401,
+        "expected": 401,
+        "matched": true
+      },
+      {
+        "service": "FastAPI",
+        "kind": "shared-token",
+        "http": 404,
+        "expected": 404,
+        "matched": true
+      }
+    ],
+    "services": [
+      {
+        "service": "Spring",
+        "pid": 3804,
+        "port": 18081
+      },
+      {
+        "service": "FastAPI",
+        "pid": 17164,
+        "port": 18083
+      }
+    ],
+    "cleanup": [
+      {
+        "service": "FastAPI",
+        "pid": 17164,
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "service": "Spring",
+        "pid": 3804,
+        "stopped": true,
+        "portReleased": true
+      }
+    ],
+    "listenerOwnershipConfirmed": true,
+    "childLogTokenDetected": false,
+    "parentEnvironmentUnchanged": true,
+    "protectedFilesUnchanged": true,
+    "finishedAt": "2026-12-14T09:09:16.6451184+09:00"
+  },
+  "occupiedPortRejection": {
+    "startedAt": "2026-12-14T09:09:43.1321873+09:00",
+    "status": "STOPPED",
+    "stage": "VALIDATING",
+    "tokensGenerated": false,
+    "sharedChildToken": false,
+    "monitoringEnabled": false,
+    "databaseAccess": false,
+    "supplierCalls": 0,
+    "llmCalls": 0,
+    "environmentFileLoaded": false,
+    "requests": [],
+    "services": [],
+    "cleanup": [],
+    "errorClass": "RuntimeException",
+    "failureCode": "PORT_ALREADY_IN_USE",
+    "childLogTokenDetected": false,
+    "parentEnvironmentUnchanged": true,
+    "protectedFilesUnchanged": true,
+    "finishedAt": "2026-12-14T09:09:43.7484735+09:00"
+  },
+  "occupiedPortPreservation": {
+    "originalListenerStillBound": true,
+    "diagnosticExit": 1
+  },
+  "successfulAuthSessions": 2,
+  "totalLocalHttpRequests": 16,
+  "tokenValuesPersisted": false,
+  "monitoringStateDirectoryExists": false,
+  "databaseCalls": 0,
+  "supplierApiCalls": 0,
+  "llmCalls": 0,
+  "plansCreated": 0,
+  "policiesChanged": false,
+  "automaticMonitoringEnabled": false,
+  "productBuild": "NOT_RUN_NO_BACKEND_FRONTEND_AI_SOURCE_CHANGE",
+  "automatedTests": "NOT_ADDED_OR_RUN",
+  "styleChecks": "NOT_RUN",
+  "dependenciesChanged": false,
+  "unverified": [
+    "STARTUP_TIMEOUT",
+    "ABNORMAL_CHILD_EXIT",
+    "HTTP_TIMEOUT",
+    "CLEANUP_FAILURE",
+    "FORCED_PARENT_EXIT",
+    "ALL_OPTION_COMBINATIONS",
+    "LIVE_DATABASE_AND_BUSINESS_API",
+    "AUTOMATIC_MONITORING"
+  ],
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
