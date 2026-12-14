@@ -1,0 +1,90 @@
+{
+  "checkedDateKst": "2026-12-14",
+  "phase": "BUGOK_DAEBU_PUBLIC_SPATIAL_FOLLOWUP",
+  "baselineCommit": "fcd10258d35b5abba0321191d3ea1a5c1864cab8",
+  "publicDownloads": [
+    {
+      "file": "forest_education.html",
+      "url": "https://edu.forest.go.kr/eis/ils/selectEdctnInsttMapList.do?pageIndex=78",
+      "http": 200,
+      "finalUrl": "https://edu.forest.go.kr/eis/ils/selectEdctnInsttMapList.do?pageIndex=78",
+      "bytes": 77745,
+      "sha256": "4741c8e0a105d1ef34750de585dd490abc40bc56d88050ba4ab5376174c77452"
+    },
+    {
+      "file": "daebu_tour.html",
+      "url": "https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002088",
+      "http": 200,
+      "finalUrl": "https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002088",
+      "bytes": 73214,
+      "sha256": "9e44f0d02965b73317e56b2b9bb4fce9d82a0076b1283cef2afc8763b328cea4"
+    }
+  ],
+  "bugok": {
+    "status": "ANCILLARY_FACILITY_MAP_POINT_FOUND_NOT_ADOPTED",
+    "officialFacilityName": "부곡 산림욕장 유아숲체험원",
+    "officialFacilityId": "I000011436",
+    "facilityType": "유아숲체험원",
+    "address": "경기도 안산시 상록구 부곡동 산5-1",
+    "coordinate": {
+      "latitude": "37.338002911800174",
+      "longitude": "126.88042527813292",
+      "axisOrder": "LATITUDE_LONGITUDE",
+      "crsInterpretation": "WGS84_AS_KAKAO_LATLNG_INPUT",
+      "crsEvidence": "https://apis.map.kakao.com/web/guide/",
+      "explicitSurveyCrsMetadata": false,
+      "surveyDate": null,
+      "surveyAccuracy": null
+    },
+    "provenance": [
+      "PUBLIC_HTML_SINGLE_MATCHING_FN_MAPMARKER",
+      "DIRECT_NEW_KAKAO_MAPS_LATLNG_WITHOUT_TRANSFORM",
+      "MATCHING_FACILITY_CARD_NAME_ADDRESS_ID_TYPE"
+    ],
+    "oldEvaluationCoordinate": {
+      "latitude": "37.34055555555556",
+      "longitude": "126.88138888888888",
+      "datumConfirmed": false
+    },
+    "approxSphericalSeparationM": 296.3,
+    "separationAssumption": "HAVERSINE_RADIUS_6371000M_ANGULAR_VALUES_ONLY_NOT_DATUM_TRANSFORM_OR_GEODETIC_ACCURACY",
+    "wholeForestRepresentativeConfirmed": false,
+    "entranceConfirmed": false,
+    "parcelBoundaryObtained": false,
+    "insideParcelGeometricallyVerified": false,
+    "san51_1RelationshipConfirmed": false,
+    "adopted": false,
+    "databaseRegistrationProposed": false
+  },
+  "daebu": {
+    "status": "OFFICIAL_SOURCE_SCOPE_CLARIFIED_COORDINATES_STILL_MISSING",
+    "sourceUrl": "https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002088",
+    "sourceAddress": "경기도 안산시 단원구 대부북동 산191-1번지 일원",
+    "nearbyResourcesSeparatelyListed": [
+      "뻐꾹산 도시숲",
+      "북동저수지",
+      "그랑꼬또와이너리"
+    ],
+    "targetCoordinatesObtained": false,
+    "targetCoordinateCrsConfirmed": false,
+    "fullParcelListObtained": false,
+    "san191_7RelationshipConfirmed": false,
+    "originalApprovalNoticeObtained": false,
+    "coordinateOrGeometryExtractedFromPhotos": false
+  },
+  "bounds": {
+    "publicAnonymousHtmlOnly": true,
+    "sourcePhotosOrFullHtmlRedistributed": false,
+    "apiKeysUsed": false,
+    "institutionContacted": false,
+    "databaseConnected": false,
+    "sqlCreatedOrExecuted": false,
+    "environmentCollection": false,
+    "serversOrLlmStarted": false,
+    "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_STATUS_API_REQUERY",
+    "actual3Sample1": "LAST_VERIFIED_IN_PREVIOUS_REGISTRATION_NOT_REQUERIED"
+  },
+  "nextCandidate": "DRAFT_OFFICIAL_INFORMATION_REQUEST_FOR_REPRESENTATIVE_POINT_CRS_SURVEY_DATE_AND_FACILITY_PARCEL_LAYOUT_NO_SENDING",
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
