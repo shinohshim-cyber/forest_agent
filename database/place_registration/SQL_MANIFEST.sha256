@@ -1,0 +1,3 @@
+# Review draft only: design point adopted, SQL execution NOT approved / NOT EXECUTED.
+# Do not attach to automatic schema/seed or the SQL08 runner.
+fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02  database/place_registration/10_insert_chilbo_representative_point.sql

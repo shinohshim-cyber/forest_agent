@@ -1,0 +1,70 @@
+{
+  "preparedOnKst": "2026-12-14",
+  "baselineCommit": "2f5ac8c6aad213df870e812b168f823fc76ac507",
+  "status": "MAP_POINT_ADOPTED_REGISTRATION_PREPARATION_ONLY",
+  "designAdoptionApproved": true,
+  "sqlExecutionApproved": false,
+  "databaseConnected": false,
+  "databaseRegistrationPerformed": false,
+  "databaseCurrentStateVerified": false,
+  "proposedRow": {
+    "name": "칠보산",
+    "address": null,
+    "latitude": "37.260598",
+    "longitude": "126.932081",
+    "operating_info": null,
+    "source_url": "https://www.google.com/maps/d/viewer?mid=1JMjjwovscyIrdd_oKKLZ9YQMtgJA254&usp=sharing",
+    "source_updated_at": null,
+    "is_sample": false,
+    "id": "DATABASE_IDENTITY_DEFAULT_NOT_FIXED",
+    "created_at": "EXISTING_DATABASE_DEFAULT"
+  },
+  "coordinateMeaning": {
+    "role": "MAP_REPRESENTATIVE_SUMMIT_SIGNPOST",
+    "sourcePlacemark": "칠보1-4",
+    "sourceDescription": "칠보산 정상",
+    "horizontalCrs": "WGS84",
+    "routeDestinationApproved": false,
+    "accessPointRegistered": false,
+    "parcelAddressConfirmed": false
+  },
+  "sql": {
+    "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+    "sha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+    "status": "REVIEW_DRAFT_NOT_EXECUTED",
+    "expectedRealRowsBefore": 2,
+    "expectedRealRowsAfter": 3,
+    "existingRealIds": [
+      1,
+      2
+    ],
+    "lockTimeout": "5s",
+    "statementTimeout": "30s",
+    "lockMode": "SHARE ROW EXCLUSIVE",
+    "newPlaceRows": 1,
+    "updateOrDeleteExistingRows": false,
+    "schemaOrPermissionChanges": false,
+    "sequenceReset": false,
+    "sql08Reused": false,
+    "liveSyntaxAndBehaviorVerified": false,
+    "automaticRunnerIntegrated": false,
+    "newExecutorImplemented": false
+  },
+  "expectedNullDisplay": [
+    "주소 미확인",
+    "운영 미확인",
+    "안전 미확인",
+    "갱신 미확인"
+  ],
+  "expectedNewId": null,
+  "environmentMappingChanged": false,
+  "environmentCollection": false,
+  "llmCalled": false,
+  "servicesStarted": false,
+  "monitoringActivated": false,
+  "monitoringStatusRequeried": false,
+  "productSourceChanged": false,
+  "environmentFilesChanged": false,
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
