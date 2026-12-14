@@ -520,3 +520,10 @@
 자동 모니터링은 시작/종료 전 상태 API 모두 enabled/executionAllowed/timerRegistered=false·trial DISABLED·cycle/HTTP 시도0이다. 브라우저 API 경계는 GET /forests 3건/200만 전달했다. FastAPI/LLM·실제 환경 수집·일정/제안/알림 쓰기·ID12 재조회/변경·전체 DB 감사는 하지 않았다. 소유 Spring/Vite 종료·포트 해제, 부모환경/보호파일/모니터링 상태 디렉터리 불변과 토큰 로그 검출없음을 확인했다. 브라우저 탭을 닫고 viewport override를 해제했다.
 
 추가 제품 소스/의존성/환경파일/키/콘솔 변경은 없다. 이번에는 기존 소스의 Vite 실행 화면을 확인했으며 빌드/자동 테스트/스타일 검사를 다시 수행하지 않았다. 과거 401과 정상 표시 미확인 기록은 당시 이력으로 보존한다. [재확인 JSON](map_display_recheck_verification.json)에 실제 결과를 기록했다. 도메인 등록은 사용자가 수행했고 Codex가 변경하지 않았다.
+
+## 2026-12-14 — 남은 항목·다음 작업 계획 작성
+
+- main9a1780b/사용자 .gitignore 변경을 확인하고 README/PLAN/PROGRESS/DECISIONS/VERIFICATION·RELEASE_STATUS 및 장소 등록/시연/R2 근거와 관련 소스 경로를 대조했다.
+- NEXT_WORK_PLAN에 미완료 항목/완료 조건·N1~N5 우선순위·필요 승인/변경 예정 파일·수동 확인·제외 범위를 작성했다. 다음 권고는 남은3곳의 공식 자료 검토이며 근거 미확정 시 DB 등록을 제안하지 않는다.
+- 지도 정상 표시를 최신 결과로 반영하고 RELEASE_STATUS 후속 표의 오래된 지도 진단 항목을 정정했다. 원본 설계/과거 실패 기록은 보존했다.
+- 이번 DB/서버/API/LLM/브라우저·토큰·SQL/제품소스/키/환경 변경·자동 관측은 없다. 자동 비활성은 마지막 실행 확인/현행 소스 기준이며 이번 상태 API 재조회가 아니다. 기존ID12/계정/보호파일·전체감사/원격전송 거절을 유지한다.
