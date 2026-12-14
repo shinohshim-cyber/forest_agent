@@ -1,5 +1,17 @@
 # 수동 기능 확인 기록
 
+## 2026-12-14 — SQL10 칠보산 등록·목록/지도 확인
+
+|확인|실제 결과|한계|
+|---|---|---|
+|실행 전/등록|고정 SQL 해시·DB/SSL·구조/SELECT/INSERT/시퀀스 권한·잠금 후 기존2/샘플1·후보0 통과.15:33:34KST 종료0/APPLIED_AND_VERIFIED|기존 계정·개발SSLdisable 예외. 동일SQL 재실행 없음|
+|커밋/보존|commitAcknowledged/freshConnectionVerified/preservedRowsUnchanged=true, ID3·실제3/샘플1·좌표/NULL/출처 검증|보존 대상은 forests ID1/2/900001이며 전체DB 감사 아님|
+|API|실제목록/칠보 raw 상세/샘플목록 모두200, 총3/1·ID3의 수종/주소/운영/갱신NULL|상세 화면/forecast·환경/분석·일정 호출 없음|
+|브라우저|지도 타일/실제3마커·칠보 마커 클릭→카드 지도선택true·선택테두리·미확인 표시 확인. 화면2장 보관|접근성 마커 링크의 layout 부재는 새 화면 좌표 클릭으로 확인. 다른Origin/새리사이즈/샘플UI 미재검증|
+|비활성/정리|시작/종료 자동상태 enabled/executionAllowed/timerRegistered=false·trial DISABLED·cycle/HTTP/예약행0. 브라우저 경계 GET /forests1건/200. 소유Spring/Vite/탭 종료·포트 해제|FastAPI/LLM·공급원 자격정보 전달 없음. 모니터링 상태 디렉터리 확인은 존재 여부 보존 기준|
+
+[결과](CHILBO_REGISTRATION_RESULT.md)·[정제 보고](chilbo_registration_verification.json)가 근거다. 부모환경/보호파일 불변·토큰 로그 검출없음도 확인했다. 기존 소스/SQL/manifest·계정/환경/연구 설정을 보존했고 빌드/자동 테스트/스타일 검사는 새로 수행하지 않았다. 로컬 결과 커밋/소스 백업만 수행하고 GitHub/Drive 전송 거절은 유지한다.
+
 ## 2026-12-14 — SQL10 전용 DB 읽기 사전 점검
 
 |확인|실제 결과|한계|

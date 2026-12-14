@@ -1,0 +1,227 @@
+{
+  "phase": "CHILBO_SQL10_REGISTERED_MAP_VERIFIED",
+  "baselineCommit": "52a1079a53362e04a27654ef1ee6e4f04fe7701e",
+  "checkedDateKst": "2026-12-14",
+  "applyExitCode": 0,
+  "applyReport": {
+    "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+    "credentialsRead": true,
+    "connectionAttempted": true,
+    "mutationsAttempted": true,
+    "commitAttempted": true,
+    "commitAcknowledged": true,
+    "applicationStarted": false,
+    "monitoringStarted": false,
+    "mode": "--apply-approved-chilbo-sql10",
+    "verifiedSha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+    "ssl": false,
+    "beforePreservedRowsSha256": "af18e5e6f9465ad65cc02990a3099f676a5c2203301091054761b31e170ebdd8",
+    "freshConnectionVerified": true,
+    "newForestId": "3",
+    "realPlaces": 3,
+    "samplePlaces": 1,
+    "preservedRowsUnchanged": true,
+    "status": "APPLIED_AND_VERIFIED",
+    "checkedAt": "2026-12-14T06:33:34.306539100Z",
+    "wrapperMode": "ApplyApprovedSql10",
+    "envFileRead": true,
+    "dbEnvironmentPassed": true,
+    "parentEnvironmentModified": false
+  },
+  "apiReads": {
+    "realList": {
+      "http": 200,
+      "total": 3,
+      "items": [
+        {
+          "id": "1",
+          "name": "광교산 산림욕장"
+        },
+        {
+          "id": "2",
+          "name": "노적봉공원"
+        },
+        {
+          "id": "3",
+          "name": "칠보산"
+        }
+      ]
+    },
+    "chilboDetail": {
+      "http": 200,
+      "body": {
+        "id": "3",
+        "name": "칠보산",
+        "address": null,
+        "latitude": 37.260598,
+        "longitude": 126.932081,
+        "operatingInfo": null,
+        "sourceUrl": "https://www.google.com/maps/d/viewer?mid=1JMjjwovscyIrdd_oKKLZ9YQMtgJA254&usp=sharing",
+        "sourceUpdatedAt": null,
+        "isSample": false,
+        "speciesVersion": null,
+        "speciesRatios": {
+          "conifer": null,
+          "broadleaf": null,
+          "mixed": null,
+          "unknown": null
+        },
+        "analysisRadiusM": null,
+        "speciesSourceUrl": null
+      }
+    },
+    "sampleList": {
+      "http": 200,
+      "total": 1,
+      "ids": [
+        "900001"
+      ]
+    }
+  },
+  "browser": {
+    "url": "http://127.0.0.1:5173/forests",
+    "realPlaces": 3,
+    "visibleTilesAndMarkers": 3,
+    "markerTitles": [
+      "광교산 산림욕장",
+      "노적봉공원",
+      "칠보산"
+    ],
+    "chilboMarkerClickSelectedCard": true,
+    "nullableFieldsDisplayedUnknown": true,
+    "detailScreenNotOpened": true,
+    "httpBoundary": [
+      {
+        "method": "GET",
+        "path": "/forests",
+        "forwarded": true,
+        "status": 200
+      }
+    ],
+    "screenshots": [
+      "chilbo_registration_map.jpg",
+      "chilbo_registration_selected.jpg"
+    ],
+    "createdTabClosed": true,
+    "limitations": [
+      "NO_NEW_RESIZE_OR_SECOND_ORIGIN_VERIFICATION",
+      "NO_ENVIRONMENT_COLLECTION_OR_LLM_CALLS"
+    ]
+  },
+  "serviceSession": {
+    "startedAt": "2026-12-14T15:34:06.514420+09:00",
+    "status": "REVIEW_FINISHED",
+    "services": [
+      {
+        "name": "Spring",
+        "pid": 15352,
+        "port": 18081
+      },
+      {
+        "name": "Vite",
+        "pid": 4876,
+        "port": 5173
+      }
+    ],
+    "auth": [
+      {
+        "port": 18081,
+        "kind": "missing",
+        "http": 401,
+        "expected": 401
+      },
+      {
+        "port": 18081,
+        "kind": "wrong",
+        "http": 401,
+        "expected": 401
+      },
+      {
+        "port": 18081,
+        "kind": "shared",
+        "http": 404,
+        "expected": 404
+      }
+    ],
+    "monitoringEnabled": false,
+    "supplierCredentialsPassed": false,
+    "monitoringStatus": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "listenerOwnershipConfirmed": true,
+    "ownedListenerPorts": [
+      18081,
+      5173
+    ],
+    "aiStarted": false,
+    "tokenOnlyInChildEnvironment": true,
+    "cleanup": [
+      {
+        "name": "Vite",
+        "pid": 4876,
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "name": "Spring",
+        "pid": 15352,
+        "stopped": true,
+        "portReleased": true
+      }
+    ],
+    "childLogTokenDetected": false,
+    "startupExceptionKinds": [],
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "monitoringStateDirectoryUnchanged": true,
+    "finishedAt": "2026-12-14T15:35:55.468597+09:00"
+  },
+  "finalMonitoring": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "backupKind": "SOURCE_ARCHIVE_NOT_DATABASE_DUMP"
+}

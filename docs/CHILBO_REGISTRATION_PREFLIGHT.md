@@ -1,5 +1,7 @@
 # SQL10 전용 DB 읽기 사전 점검 결과
 
+후속 승인·실행(2026-12-14): [칠보산 등록 결과](CHILBO_REGISTRATION_RESULT.md)에서 SQL10 신규1행·ID3·기존행 보존·새 연결/목록/raw 상세/지도3마커 확인을 완료했다. 아래 등록 미승인/미실행은 읽기 점검 당시 이력이다. 동일 SQL 재실행은 하지 않는다.
+
 2026-12-14 15:29:15 KST | **READ_ONLY_PREFLIGHT_PASSED / 등록 미승인·미실행**
 
 직전 [실행기 구현 결과](CHILBO_REGISTRATION_RUNNER_RESULT.md)에서 제시한 DB 읽기 사전 점검에 대한 사용자의 후속 진행 지시를 해당 범위 승인으로 적용했다. 기준 main은 `251e75eb9c00a2afb86132f13dccc6b249dbdc90`이며 시작 시 사용자 `.gitignore` 변경만 있었다. 지정 origin을 로컬 대조했다.
