@@ -16,7 +16,7 @@ R2 실제 자동 관측·추가3곳/수종/운영자료·실제 연구 운영·�
 
 [카카오맵 재확인 결과](docs/MAP_DISPLAY_RESULT.md): 도메인 등록 후 두 개발 주소의 SDK200, 실제 지도·마커2개·목록/마커 선택 연동과 크기 변경 후 표시를 확인했다. 자동 모니터링은 비활성이다.
 
-[공식 공간자료 추가 검토](docs/REMAINING_PLACES_SPATIAL_REVIEW.md): 부곡의 변경 편입 필지와 칠보산 공식 KML의 WGS84·정상/입구 지점을 확인했다. 대표점 채택/등록은 하지 않았고 부곡 좌표·필지 계보/대부도 공간자료는 미결이다. DB 등록·환경 수집 없이 자동 비활성을 유지했다. [후속 계획](docs/NEXT_WORK_PLAN.md)을 참고한다.
+[칠보산 대표점 선택안](docs/CHILBO_REPRESENTATIVE_POINT_REVIEW.md): 정상 이정표를 지도 표시용 대표점으로 권고하고 용화사 입구는 접근점 후보로 보존한다. 채택/등록은 미실행이며 길찾기 목적지로 자동 사용하지 않는다. [공간자료 근거](docs/REMAINING_PLACES_SPATIAL_REVIEW.md)와 [후속 계획](docs/NEXT_WORK_PLAN.md)을 참고한다. DB 등록·환경 수집 없이 자동 비활성을 유지했다.
 
 ## 이전 단계별 기록
 
