@@ -1,0 +1,99 @@
+{
+  "status": "DRAFT_NOT_READY",
+  "activationApproved": false,
+  "createdDateKst": "2026-12-14",
+  "baselineCommit": "5eaaed41336d4214a504b70e25c162a7b252d808",
+  "lastVerifiedTarget": {
+    "id": "12",
+    "version": "0",
+    "forestId": "1",
+    "status": "SCHEDULED",
+    "isSample": false,
+    "purpose": "OBSERVATION_TRIAL",
+    "policyVersion": "plan-observation-trial-v1",
+    "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836",
+    "startAt": "2026-12-16T10:00:00+09:00",
+    "endAt": "2026-12-16T11:00:00+09:00",
+    "checkedAt": "2026-12-14T10:04:27+09:00"
+  },
+  "proposedSettings": {
+    "approval-reference": "r2-id12-20261214-once",
+    "workspace": "D:/Projects/forest_agent",
+    "plan-ids": "12",
+    "starts-at": "2026-12-14T14:00:00+09:00",
+    "ends-at": "2026-12-14T14:05:00+09:00",
+    "initial-delay-ms": 60000,
+    "interval-ms": 3600000,
+    "max-cycles": 1,
+    "targets-per-cycle": 1,
+    "cycle-ms": 60000,
+    "plan-ms": 35000,
+    "storage-reserve-ms": 5000,
+    "http-attempts-cycle": 10,
+    "http-attempts-trial": 10,
+    "weather-http-attempts-cycle": 9,
+    "weather-http-attempts-trial": 9,
+    "air-http-attempts-cycle": 1,
+    "air-http-attempts-trial": 1,
+    "snapshot-rows-cycle": 100,
+    "snapshot-rows-trial": 100,
+    "analysis-rows-cycle": 2,
+    "analysis-rows-trial": 2,
+    "log-rows-cycle": 1,
+    "log-rows-trial": 1,
+    "weather-daily-remaining": null,
+    "air-daily-remaining": null
+  },
+  "quotaFacts": {
+    "weatherActualRemaining": null,
+    "airActualRemaining": null,
+    "weatherServiceExpiresAt": null,
+    "airServiceExpiresAt": null,
+    "publicReferenceValuesAreNotRemaining": true
+  },
+  "releaseJarSha256": "9d8abf1eb115e88ddb43e415246faa2c238189f698f457c2507186a7b713bc37",
+  "missingConditions": [
+    "CURRENT_TARGET_VERSION_AND_STATE",
+    "ACCOUNT_REMAINING_AND_VALIDITY",
+    "FRESH_SHARED_INTERNAL_SESSION_AND_OWNED_PORTS",
+    "R2_SESSION_LAUNCH_AND_CLEANUP_SCOPE",
+    "CURRENT_CLAIM_STOP_AND_WORKSPACE_STATE",
+    "FORECAST_AVAILABILITY",
+    "FINAL_SIDE_EFFECT_TIME_AND_BUDGET_APPROVAL"
+  ],
+  "currentRuntimeChanges": "NONE",
+  "monitoringEnabled": false,
+  "databaseAccessedThisTurn": false,
+  "sourcesChanged": false,
+  "noAutomaticReschedule": true,
+  "planAfterTrial": "KEEP_ID12_NO_CANCELLATION_APPROVAL",
+  "recommendation": "HOLD_R2_AND_APPROVE_STEP14_DISABLED_MANUAL_INTEGRATION",
+  "sourceReview": {
+    "kind": "STATIC_CONTRACT_COMPARISON_ONLY",
+    "files": [
+      "backend/src/main/java/com/forestagent/config/MonitoringSettings.java",
+      "backend/src/main/java/com/forestagent/config/MonitoringExecutionGate.java",
+      "backend/src/main/java/com/forestagent/service/MonitoringTrial.java",
+      "backend/src/main/java/com/forestagent/scheduler/MonitoringScheduler.java",
+      "backend/src/main/java/com/forestagent/service/MonitoringBudget.java"
+    ],
+    "hashes": {
+      "backend/src/main/java/com/forestagent/config/MonitoringSettings.java": "82e0b9ce1180a2be661cd1f5e6794252d531063b20c1d397a9927863b2520915",
+      "backend/src/main/java/com/forestagent/config/MonitoringExecutionGate.java": "9886a96b3e97e1af781b020fcb21d06a631fe5710abbe1e6d860f615f279766f",
+      "backend/src/main/java/com/forestagent/service/MonitoringTrial.java": "511f4d0c558b1d772eeeea5e498aa8f775ee9a15fae546ef322d32fd6221e33c",
+      "backend/src/main/java/com/forestagent/scheduler/MonitoringScheduler.java": "c2bbca332d44d9f4ae146ffeac1eb26c85228817a4c9f4620408f332f18f5e12",
+      "backend/src/main/java/com/forestagent/service/MonitoringBudget.java": "fda83f775805ff7ce454d04e26092022dd074d0093c98287ce9adf02fc2b0615"
+    }
+  },
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "finalDocumentReview": {
+    "scopedDocuments": 8,
+    "brokenLinks": 0,
+    "gitDiffCheck": "PASSED",
+    "secretOrCrLfFindings": 0,
+    "protectedHashesUnchanged": true,
+    "pinnedJarMatches": true,
+    "noRuntimeExecution": true
+  }
+}
