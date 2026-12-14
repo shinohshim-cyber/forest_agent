@@ -1095,3 +1095,9 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 [등록 준비안](CHILBO_REGISTRATION_PREPARATION.md)/[검토값](chilbo_registration_preparation.json)과 신규 SQL/manifest만 작성했다. PostgreSQL 시퀀스의 롤백 시 번호 공백 가능성을 공식 문서와 대조했으며 DB 버전을 확인한 것은 아니다. 원본 SQL/환경/계정·연구·자동비활성을 유지한다.
 
 최종 준비 산출물12개 파일의 로컬 링크 누락0·diff 공백 오류0·알려진 비밀값/LF 검사 이상0, 보호3파일 지문 불변을 확인했다. SQL10/JSON/manifest 해시·1개INSERT/좌표리터럴과 원본SQL08/manifest/DDL/실행기/환경매핑 파일의 HEAD 대비 불변을 대조했다. 이는 DB 문법/실행 검증이 아니다. 사용자 .gitignore 변경은 커밋에서 제외한다.
+
+## 2026-12-14 — 전용 실행기 계획 정적 검토
+
+최신AGENTS/README/PLAN/PROGRESS/DECISIONS·등록준비안을 읽고 다음 승인 범위를 소스 구현·DB 없는 수동 확인으로 정리했다. 신규 실행기/스크립트는 아직 없고 현재동작 검증 결과로 표시하지 않는다. 이번DB연결/SQL실행·코드/환경 변경·컴파일/preview·서비스/LLM/환경수집·자동활성화/상태API재조회는 없다. SQL10/manifest/검토JSON의 해시와 문서링크·변경범위를 정적으로 대조한다. 실제 등록 승인/연결 권한·SQL 문법/실행 검증은 여전히 미확인이다.
+
+최종 문서6개 파일의 로컬 링크 누락0·diff 공백 오류0·알려진 비밀값/LF 검사 이상0, 보호3파일 지문 불변을 확인했다. SQL10/manifest/검토JSON의 해시 일치와 원본SQL/실행기/환경매핑 불변도 대조했다. 사용자 .gitignore 변경은 커밋에서 제외한다.
