@@ -1,5 +1,17 @@
 # 수동 기능 확인 기록
 
+## 2026-12-14 — SQL10 실행기 DB 없는 수동 확인
+
+|확인|실제 결과|한계|
+|---|---|---|
+|빌드|Java21/Gradle8.14.3 bootJar -x test --offline 최종 성공|새 의존성·자동 테스트·스타일 검사 없음. 서버 기동 아님|
+|Preview|Wrapper 기본/명시·Java 기본3건 종료0/PREVIEW_VERIFIED, 자격정보 읽기/연결/변경/커밋/앱/모니터링 시작 false|DB SQL 문법·권한·실제 데이터 검증 아님|
+|거부 동작|Preview EnvFile/SSL2건·알 수 없는 모드/초과 인자2건·누락SQL/변조SQL/manifest3건 모두 종료1, 연결 전 중단|SQL 전용 임시 복사본 사용. 실제/모의 DB 실행 없음|
+|수정 후 재확인|PATH 복수 Java 결과 중 첫 Application 선택 후 Wrapper Preview2건 통과|읽기/등록·환경파일 live 분기·네트워크/커밋/timeout 실패는 미실행|
+|보존/범위|SQL10 고정 해시·원본/기존 실행기·보호 설정 보존, origin 로컬 대조|실제 DB 현재 상태·일정ID12·상태 API·지도3마커 재확인 없음. 원격 조회/전송 없음|
+
+[실행 절차·한계](CHILBO_REGISTRATION_RUNNER_RESULT.md)와 [정제 CLI10건](chilbo_runner_verification.json)이 근거다. 자동 모니터링은 비활성 설정을 유지했으며 상태 API를 새로 호출하지 않았다. 로컬 커밋/소스 백업만 수행하고 기존 GitHub/Drive 전송 거절을 유지한다. 다음 DB 읽기/등록은 별도 승인이다.
+
 ## 2026-12-11 — C3-B 구현 범위·승인 사항 검토
 
 |확인|실제 결과|한계|

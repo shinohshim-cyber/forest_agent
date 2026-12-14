@@ -1,5 +1,13 @@
 # 진행 이력
 
+## 2026-12-14 — SQL10 전용 실행기 구현·DB 없는 확인 완료
+
+- 사용자 후속 진행 지시를 직전 실행기 계획의 구현·빌드·DB 없는 확인 승인으로 적용했다. 기준 main8d9e973, 시작 시 기존 사용자 .gitignore만 변경돼 있었고 지정 origin을 로컬 대조했다.
+- 신규 ChilboRegistration Java CLI와 Invoke-ChilboRegistration.ps1을 구현했다. 기본 preview는 SQL10/manifest 해시만 확인하며 DB 자격정보·연결 없이 종료한다. 명시 읽기/등록 분기는 준비했지만 호출하지 않았다.
+- 오프라인 bootJar(-x test) 최종 빌드 성공. 수동 CLI10건에서 미리보기3건 성공, 잘못된 인자/파일/DB입력7건 연결 전 중단을 확인했다. PATH의 복수 Java 경로로 인한 초기 실행기 오류는 수정 후 재확인했다. [상세 결과](CHILBO_REGISTRATION_RUNNER_RESULT.md)·[정제 JSON](chilbo_runner_verification.json)을 보관한다.
+- SQL10/manifest·기존 실행기/SQL08·.editorconfig·계정/.env/연구/환경 매핑·자동 비활성을 보존했다. 실제/모의 DB 접속·등록·환경 수집·서버/LLM/상태 API·지도 재확인은 하지 않았다. DB 문법/권한/트랜잭션과 신규 마커는 미확인이다.
+- 승인 변경만 로컬 커밋·비밀값 제외 소스 ZIP/manifest로 보관한다. GitHub push/Drive 업로드는 기존 거절 유지. 다음 권고는 별도 승인한 SQL10 전용 읽기 사전 점검이며 실제 등록은 포함하지 않는다.
+
 ## 2026-12-11 — C3-B 비활성 구현 범위·승인안
 
 - 사용자 요청은 C3-B 구현 범위/필요승인 정리이며 자동 활성화 금지다. 최신규칙/문서·C3-A대상/Coordinator·설정차단·평가Store의샘플중심최종검증·수동정책조회/Frontend·외부조회/Client를대조했다. HEAD4937bd5·기존사용자.gitignore변경만있는시작상태와origin을확인했다.

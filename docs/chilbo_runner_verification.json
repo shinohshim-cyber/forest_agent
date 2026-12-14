@@ -1,0 +1,227 @@
+{
+  "phase": "CHILBO_SQL10_RUNNER_IMPLEMENTED_DB_FREE",
+  "checkedDateKst": "2026-12-14",
+  "baselineCommit": "8d9e9739566f0be26db15f46b2fd1fe5663c083e",
+  "build": {
+    "command": "./backend/gradlew.bat -p backend bootJar -x test --offline",
+    "result": "BUILD_SUCCESSFUL",
+    "java": 21,
+    "springBoot": "3.5.16",
+    "gradle": "8.14.3",
+    "newDependencies": false
+  },
+  "manualCliExecutions": [
+    {
+      "name": "wrapper_default",
+      "exitCode": 0,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--preview",
+        "verifiedSha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+        "status": "PREVIEW_VERIFIED",
+        "proposedName": "칠보산",
+        "latitude": "37.260598",
+        "longitude": "126.932081",
+        "newPlaceRows": 1,
+        "address": null,
+        "operatingInfo": null,
+        "sourceUpdatedAt": null,
+        "databaseSyntaxVerified": false,
+        "checkedAt": "2026-12-14T06:23:44.399905900Z",
+        "wrapperMode": "Preview",
+        "envFileRead": false,
+        "dbEnvironmentPassed": false,
+        "parentEnvironmentModified": false
+      }
+    },
+    {
+      "name": "wrapper_preview",
+      "exitCode": 0,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--preview",
+        "verifiedSha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+        "status": "PREVIEW_VERIFIED",
+        "proposedName": "칠보산",
+        "latitude": "37.260598",
+        "longitude": "126.932081",
+        "newPlaceRows": 1,
+        "address": null,
+        "operatingInfo": null,
+        "sourceUpdatedAt": null,
+        "databaseSyntaxVerified": false,
+        "checkedAt": "2026-12-14T06:23:44.395904900Z",
+        "wrapperMode": "Preview",
+        "envFileRead": false,
+        "dbEnvironmentPassed": false,
+        "parentEnvironmentModified": false
+      }
+    },
+    {
+      "name": "preview_env_rejected",
+      "exitCode": 1,
+      "report": {
+        "status": "WRAPPER_STOPPED",
+        "reason": "PREVIEW_DB_INPUT_REJECTED",
+        "childStarted": false,
+        "databaseOutcome": "NO_APPLY_MODE_STARTED",
+        "parentEnvironmentModified": false
+      }
+    },
+    {
+      "name": "preview_ssl_rejected",
+      "exitCode": 1,
+      "report": {
+        "status": "WRAPPER_STOPPED",
+        "reason": "PREVIEW_DB_INPUT_REJECTED",
+        "childStarted": false,
+        "databaseOutcome": "NO_APPLY_MODE_STARTED",
+        "parentEnvironmentModified": false
+      }
+    },
+    {
+      "name": "java_default",
+      "exitCode": 0,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--preview",
+        "verifiedSha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+        "status": "PREVIEW_VERIFIED",
+        "proposedName": "칠보산",
+        "latitude": "37.260598",
+        "longitude": "126.932081",
+        "newPlaceRows": 1,
+        "address": null,
+        "operatingInfo": null,
+        "sourceUpdatedAt": null,
+        "databaseSyntaxVerified": false,
+        "checkedAt": "2026-12-14T06:23:48.363360900Z"
+      }
+    },
+    {
+      "name": "unknown_mode",
+      "exitCode": 1,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "status": "STOPPED_BEFORE_MUTATION",
+        "reason": "MODE_REJECTED",
+        "nextAction": "REVIEW_INPUT_NO_MUTATION_ATTEMPTED",
+        "checkedAt": "2026-12-14T06:23:42.056152800Z"
+      }
+    },
+    {
+      "name": "extra_argument",
+      "exitCode": 1,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "status": "STOPPED_BEFORE_MUTATION",
+        "reason": "ARGUMENTS_REJECTED",
+        "nextAction": "REVIEW_INPUT_NO_MUTATION_ATTEMPTED",
+        "checkedAt": "2026-12-14T06:23:43.006808800Z"
+      }
+    },
+    {
+      "name": "missing_sql",
+      "exitCode": 1,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--preview",
+        "status": "STOPPED_BEFORE_MUTATION",
+        "reason": "SQL_FILE_REQUIRED",
+        "nextAction": "REVIEW_INPUT_NO_MUTATION_ATTEMPTED",
+        "checkedAt": "2026-12-14T06:23:45.025010900Z"
+      }
+    },
+    {
+      "name": "tampered_sql",
+      "exitCode": 1,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--preview",
+        "status": "STOPPED_BEFORE_MUTATION",
+        "reason": "SQL_HASH_MISMATCH",
+        "nextAction": "REVIEW_INPUT_NO_MUTATION_ATTEMPTED",
+        "checkedAt": "2026-12-14T06:23:46.131503100Z"
+      }
+    },
+    {
+      "name": "tampered_manifest",
+      "exitCode": 1,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": false,
+        "connectionAttempted": false,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--preview",
+        "status": "STOPPED_BEFORE_MUTATION",
+        "reason": "MANIFEST_MISMATCH",
+        "nextAction": "REVIEW_INPUT_NO_MUTATION_ATTEMPTED",
+        "checkedAt": "2026-12-14T06:23:47.310201Z"
+      }
+    }
+  ],
+  "limitations": [
+    "LIVE_INSPECT_NOT_RUN",
+    "LIVE_APPLY_NOT_RUN",
+    "DATABASE_SQL_SYNTAX_UNVERIFIED",
+    "DATABASE_PRIVILEGES_AND_TRANSACTION_UNVERIFIED",
+    "THIRD_MAP_MARKER_UNVERIFIED",
+    "NO_SERVERS_OR_ENVIRONMENT_COLLECTION_STARTED"
+  ],
+  "automaticMonitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_STATUS_API_CALL",
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

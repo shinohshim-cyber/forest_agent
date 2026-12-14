@@ -197,3 +197,7 @@
 ## 2026-12-14 — 다음 작업: SQL10 전용 실행기 승인안
 
 [전용 실행기 계획](CHILBO_REGISTRATION_RUNNER_PLAN.md)을 구체화했다. 기존SQL08 실행기를 재사용하지 않고 신규Java/PowerShell·기본preview/명시읽기/등록 모드를 준비하는 안이다. 다음 권고 승인은 소스 구현·빌드·DB 없는 수동 확인만이며 실제 DB 연결/등록 금지는 유지한다. 이번 계획만 작성했고 구현/실행은 시작하지 않았다.
+
+## 2026-12-14 — SQL10 전용 실행기 구현 완료
+
+후속 진행 승인 범위로 Java CLI/PowerShell 실행기와 [수동 결과](CHILBO_REGISTRATION_RUNNER_RESULT.md)를 작성했다. 기본 preview·잘못된 입력/파일의 DB 없는10건 및 오프라인 bootJar를 확인했다. 실제 읽기/등록 코드는 준비했지만 호출하지 않았다. SQL10/manifest·기존 제품/설정·자동 비활성은 보존한다. 다음 권고는 지정 DB의 연결/권한/forests·관련 행 한정 읽기 사전 점검의 별도 승인이다. INSERT·환경 수집·서버/LLM·자동 활성화는 포함하지 않는다.
