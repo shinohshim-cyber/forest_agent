@@ -1,0 +1,256 @@
+{
+  "checkedOnKst": "2026-12-14",
+  "status": "ADDITIONAL_SPATIAL_REVIEW_COMPLETE",
+  "baselineCommit": "cf81bb45cd45359f5b29d42c0c502dec214e72b3",
+  "publicDownloads": [
+    {
+      "file": "daebu_2023.hwpx",
+      "url": "https://www.gg.go.kr/cmmn/download.do?idx=810041",
+      "http": 200,
+      "bytes": 48999,
+      "sha256": "62a245c000698261509bd7684c66923939c80c5ec3e1435ded075bfcff7b0c0a"
+    },
+    {
+      "file": "chilbo_map_notice.html",
+      "url": "https://paldal.suwon.go.kr/bbsplus/view.asp?bd_gubn=all&code=tbl_bbs_sub0101&dong_gubn=&menuid=sub0101&mnuflag=&no=MTg2NDEg&page=10",
+      "http": 200,
+      "bytes": 96483,
+      "sha256": "c0251e282012c1c987a8b6f65591bad6f601c71885173460344ea5334450e686"
+    },
+    {
+      "file": "suwon_map_notice.html",
+      "url": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1042&seq=20250930180235991",
+      "http": 200,
+      "bytes": 431583,
+      "sha256": "ed4676520bab8c8a6fb152dd91ab3223e4a35b6fc6827de38cfcb8d9b2eb5aee"
+    },
+    {
+      "file": "bugok_notice.html",
+      "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=239658837&bsIdx=469&menuId=1547",
+      "http": 200,
+      "bytes": 653942,
+      "sha256": "8d4f5e2d0f1059ddd3edce0ac8bd3464c0957d1ee01b3732c6292c8701601fc6"
+    },
+    {
+      "file": "bugok_eum.html",
+      "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=635252",
+      "http": 200,
+      "bytes": 24514,
+      "sha256": "da8e31d1126b351067fadc48bd11aace32e78b7251ebf6be760922cb839fedb1"
+    },
+    {
+      "file": "suwon_map_qr.png",
+      "url": "https://www.suwon.go.kr/webcontent/ckeditor/2025/9/30/8ee638ec-210b-484c-882d-fd5e57899825.png",
+      "http": 200,
+      "bytes": 1762766,
+      "sha256": "cba155da02da77e97776ad591de8ef6253e3971af711368d6a96912f4f2d7b09"
+    },
+    {
+      "file": "bugok_2026.hwpx",
+      "url": "https://www.gg.go.kr/cmmn/download.do?idx=894414",
+      "http": 200,
+      "bytes": 74197,
+      "sha256": "caa82a135e593b9ced86869914028db3bbe16bd334bfb6a6b296a3a7891e50d0"
+    },
+    {
+      "file": "bugok_eum.pdf",
+      "url": "https://www.eum.go.kr/web/FileDownload.do",
+      "method": "POST",
+      "http": 200,
+      "bytes": 138588,
+      "sha256": "8d0fe7198a2780a125ccd8714f16b32586b053acda0e9509981ed165ff2a7acd",
+      "finalUrl": "https://www.eum.go.kr/web/FileDownload.do",
+      "pdfSignature": true
+    },
+    {
+      "file": "qr_destination.html",
+      "url": "https://m.site.naver.com/1QgL2",
+      "method": "GET",
+      "http": 200,
+      "bytes": 267785,
+      "sha256": "5d50c41df95b1bfafc5a89145993db10c7199533c4e4b492a827e78337d5abca",
+      "finalUrl": "https://www.google.com/maps/d/viewer?mid=1JMjjwovscyIrdd_oKKLZ9YQMtgJA254&usp=sharing",
+      "pdfSignature": false
+    },
+    {
+      "source": "KML_EXPORT_LINK_OBSERVED_IN_OFFICIAL_QR_DESTINATION",
+      "url": "https://www.google.com/maps/d/kml?mid=1JMjjwovscyIrdd_oKKLZ9YQMtgJA254&resourcekey",
+      "http": 200,
+      "bytes": 50722,
+      "sha256": "8564c36257f085aabb2411575353c3a9b737fa381ce41fd0077a6e0655fbf25c",
+      "contentType": "application/vnd.google-earth.kmz",
+      "kmlFiles": [
+        "doc.kml"
+      ]
+    }
+  ],
+  "downloadCount": 10,
+  "bugok": {
+    "sourceNotice": "경기도2026-123",
+    "noticeDate": "2026-05-18",
+    "approvalDate": "2026-05-12",
+    "sourceUrl": "https://www.gg.go.kr/bbs/boardView.do?bIdx=239658837&bsIdx=469&menuId=1547",
+    "approvedAreaM2": 351231,
+    "parcelRows": [
+      {
+        "parcel": "부곡동 산5-1",
+        "beforeIncludedM2": 346833,
+        "changedIncludedM2": 348142
+      },
+      {
+        "parcel": "부곡동 산5-6",
+        "beforeIncludedM2": 28559,
+        "changedIncludedM2": null,
+        "sourceChangedNotation": "-"
+      },
+      {
+        "parcel": "부곡동 산5-13",
+        "beforeIncludedM2": 2070,
+        "changedIncludedM2": null,
+        "sourceChangedNotation": "-",
+        "sourceRemark": "산5-6에서 분할"
+      },
+      {
+        "parcel": "부곡동 산5-7",
+        "beforeIncludedM2": 3089,
+        "changedIncludedM2": 3089
+      }
+    ],
+    "changedActiveParcels": [
+      "부곡동 산5-1",
+      "부곡동 산5-7"
+    ],
+    "changedActiveAreaSumM2": 351231,
+    "legacyParcelSan51_1RelationshipConfirmed": false,
+    "gpsCandidateCrsConfirmed": false,
+    "officialRepresentativePointConfirmed": false,
+    "parcelBoundaryGeometryObtained": false,
+    "individualOwnerNamesIncluded": false,
+    "visualChecks": [
+      "HWPX_FIRST_PAGE_PREVIEW",
+      "EUM_PDF_FILE_PAGES_1_2"
+    ]
+  },
+  "daebu": {
+    "sourceNotice": "경기도2023-121",
+    "sourceUrl": "https://www.gg.go.kr/cmmn/download.do?idx=810041",
+    "sourceLocation": "대부북동 산191-1 외2필지",
+    "sourceParcelStatement": "필지별 내역 변동없음",
+    "fullParcelListObtained": false,
+    "san191_7RelationConfirmed": false,
+    "coordinatesObtained": false,
+    "coordinateDiagramInRetrievedAttachment": false,
+    "embeddedFigureResourcesBesidesPreview": 0,
+    "sourceAreaBodyNotation": "29,8016㎡",
+    "sourceFacilityTableTotalM2": "29,801.0",
+    "officialAreaCorrectionVerified": false,
+    "visualChecks": [
+      "HWPX_FIRST_PAGE_PREVIEW"
+    ]
+  },
+  "chilbo": {
+    "officialNotice": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1042&seq=20250930180235991",
+    "noticeDate": "2025-09-30",
+    "officialQrImageUrl": "https://www.suwon.go.kr/webcontent/ckeditor/2025/9/30/8ee638ec-210b-484c-882d-fd5e57899825.png",
+    "qrUrl": "https://m.site.naver.com/1QgL2",
+    "qrCodewordConsistency": {
+      "codewords": 70,
+      "syndromesChecked": 26,
+      "allZero": true
+    },
+    "qrFormatBchBitDifferences": 0,
+    "publicMapUrl": "https://www.google.com/maps/d/viewer?mid=1JMjjwovscyIrdd_oKKLZ9YQMtgJA254&usp=sharing",
+    "documentName": "광교산 칠보산 등산로(수원시청 공식)",
+    "kmlNamespace": "http://www.opengis.net/kml/2.2",
+    "kmlSha256": "65e0a90647332808e8402dfa71fdb06092b840879707c8943659bfbba93dd812",
+    "kmlHorizontalCrsBasis": {
+      "standard": "OGC07-147r2",
+      "sections": [
+        "6.2",
+        "Annex B"
+      ],
+      "url": "https://docs.ogc.org/is/07-147r2/07-147r2.pdf",
+      "horizontalDatum": "WGS84",
+      "tupleOrder": [
+        "longitude",
+        "latitude",
+        "altitude"
+      ],
+      "surveyOriginalDatumOrAccuracyVerified": false
+    },
+    "layerCounts": [
+      {
+        "name": "광교산 이정표",
+        "placemarks": 55
+      },
+      {
+        "name": "광교산 등산로",
+        "placemarks": 10
+      },
+      {
+        "name": "칠보산_이정표",
+        "placemarks": 18
+      },
+      {
+        "name": "칠보산_등산로",
+        "placemarks": 7
+      }
+    ],
+    "geometryCounts": {
+      "Point": 73,
+      "LineString": 17,
+      "Polygon": 0,
+      "NetworkLink": 0
+    },
+    "candidatePoints": [
+      {
+        "name": "칠보1-4",
+        "description": "칠보산 정상",
+        "sourceTupleLongitudeLatitudeAltitude": "126.932081,37.260598,0",
+        "latitude": "37.260598",
+        "longitude": "126.932081",
+        "sourceAltitude": "0",
+        "actualElevationVerified": false,
+        "horizontalCrs": "WGS84_KML_LONGITUDE_LATITUDE",
+        "sourceRole": "SIGNPOST",
+        "selectedForProjectRepresentativePoint": false,
+        "parcelId": null,
+        "coordinateAccuracyVerified": false
+      },
+      {
+        "name": "칠보3-1",
+        "description": "용화사 입구",
+        "sourceTupleLongitudeLatitudeAltitude": "126.940675,37.26262,0",
+        "latitude": "37.26262",
+        "longitude": "126.940675",
+        "sourceAltitude": "0",
+        "actualElevationVerified": false,
+        "horizontalCrs": "WGS84_KML_LONGITUDE_LATITUDE",
+        "sourceRole": "SIGNPOST",
+        "selectedForProjectRepresentativePoint": false,
+        "parcelId": null,
+        "coordinateAccuracyVerified": false
+      }
+    ],
+    "dataUpdatedAt": null,
+    "parcelBoundaryOrPnuObtained": false,
+    "previousTourismAndNieCoordinatesReplaced": false
+  },
+  "placesWithNewCrsAndNamedPointEvidence": 1,
+  "approvedDatabaseRegistrationCount": 0,
+  "databaseConnected": false,
+  "sqlWrittenOrExecuted": false,
+  "environmentCollection": false,
+  "authenticatedApiCalled": false,
+  "geocodingCalled": false,
+  "llmCalled": false,
+  "servicesStarted": false,
+  "monitoringActivated": false,
+  "monitoringStatusRequeried": false,
+  "productSourceChanged": false,
+  "environmentFilesChanged": false,
+  "originalPublicDocumentsCommitted": false,
+  "individualOwnerNamesCommitted": false,
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
