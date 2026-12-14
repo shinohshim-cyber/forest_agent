@@ -1,0 +1,75 @@
+{
+  "phase": "STEP15_DOCUMENTATION_CLOSEOUT",
+  "status": "DOCUMENTATION_COMPLETED_WITH_PRODUCT_LIMITATIONS",
+  "dateKst": "2026-12-14",
+  "baselineCommit": "53b46213d9976a1c04b50a3b7fe297630cdadc63",
+  "authorization": "User next-step instruction after STEP14 result; documentation/demo guide and local archival only",
+  "documents": [
+    "docs/DEMO_RUNBOOK.md",
+    "docs/DEMO_SCRIPT.md",
+    "docs/RELEASE_STATUS.md",
+    "docs/STEP15_RESULT.md"
+  ],
+  "staticReview": [
+    "AGENTS_AND_LATEST_PLAN_PROGRESS_DECISIONS",
+    "STEP14_RESULTS_AND_EVIDENCE",
+    "PRD_FEATURE_MAPPING",
+    "EXISTING_SERVER_AND_AUTH_LAUNCHERS",
+    "VITE_MAP_KEY_AND_API_CONFIGURATION",
+    "PINNED_DEPENDENCIES",
+    "PRIOR_SOURCE_ARCHIVE_MANIFEST"
+  ],
+  "powershellSyntaxOnly": [
+    {
+      "block": "step15-runbook-block-1.ps1",
+      "parserErrors": 0
+    },
+    {
+      "block": "step15-runbook-block-2.ps1",
+      "parserErrors": 0
+    }
+  ],
+  "runbookCommandsExecuted": false,
+  "priorArchiveReview": {
+    "commitId": "53b46213d9976a1c04b50a3b7fe297630cdadc63",
+    "archive": "forest_agent_step14_53b4621.zip",
+    "sha256Matches": true,
+    "zipCommitCommentMatches": true
+  },
+  "productSourceChanged": false,
+  "environmentFileWritesPerformed": false,
+  "databaseAccessed": false,
+  "servicesStarted": false,
+  "tokensGenerated": false,
+  "llmCalled": false,
+  "monitoringActivated": false,
+  "plan12Changed": false,
+  "automatedTestsOrStyleChecks": false,
+  "buildOrInstallRun": false,
+  "notReverified": [
+    "NORMAL_MAP_SDK_MARKERS",
+    "CURRENT_DATABASE_OR_PLAN12_STATE",
+    "ACTUAL_RESEARCH_OPERATION",
+    "R2_QUOTA_AND_ACTIVATION",
+    "GENERAL_NATURAL_LANGUAGE_STABILITY",
+    "NEW_RUNBOOK_COMBINED_LAUNCH_RUNTIME"
+  ],
+  "step14EvidenceReference": "docs/step14_verification.json",
+  "wholePrdOrProductionComplete": false,
+  "publicDeploymentApproved": false,
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "finalDocumentReview": {
+    "scopedFiles": 10,
+    "brokenLocalLinks": 0,
+    "gitDiffCheck": "PASSED",
+    "knownSecretOrCrLfFindings": 0,
+    "productSourcesChanged": false,
+    "protectedHashes": {
+      ".editorconfig": "6f5df5b29b1149eb14e13b8260332ebeef9e5dc9ed5cb7103b6d6f47edbdf0c4",
+      ".gitignore": "ad61a990ba79086a7460ce86daebfbdd6910fb9b5f13399cce9f2e3e36673ea7",
+      "ai-server/app/config/analysis_config.yaml": "6e03949badc047727704527762a3f0cab0965b916d533b0c5bb32d7b46377903"
+    },
+    "userGitignoreExcluded": true
+  }
+}
