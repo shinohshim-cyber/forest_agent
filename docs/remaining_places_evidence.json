@@ -1,0 +1,244 @@
+{
+  "checkedOnKst": "2026-12-14",
+  "status": "REVIEW_COMPLETE_ADDITIONAL_EVIDENCE_REQUIRED",
+  "databaseRegistrationReadyCount": 0,
+  "additionalEvidenceRequiredCount": 3,
+  "scope": "N1_PUBLIC_SOURCE_REVIEW_ONLY",
+  "publicSourceDownloads": [
+    {
+      "name": "daebu_tour",
+      "url": "https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002088",
+      "http": 200,
+      "bytes": 73214,
+      "sha256": "9e44f0d02965b73317e56b2b9bb4fce9d82a0076b1283cef2afc8763b328cea4",
+      "file": "daebu_tour.html",
+      "contentAccepted": true,
+      "acceptedUse": "OFFICIAL_SOURCE_CONTEXT_ONLY"
+    },
+    {
+      "name": "chilbo_tour",
+      "url": "https://www.suwon.go.kr/sw-www/sw-visitsuwon/sw-visitsuwon-01/sw-visitsuwon-01-07/sw-visitsuwon-01-07-02/sw-visitsuwon-01-07-02-02.jsp",
+      "http": 200,
+      "bytes": 139186,
+      "sha256": "ab75b94e2cf705049754cf43b10f8821493380af473a2b533d2a5d2c139ebb80",
+      "file": "chilbo_tour.html",
+      "contentAccepted": true,
+      "acceptedUse": "OFFICIAL_SOURCE_CONTEXT_ONLY"
+    },
+    {
+      "name": "bugok_opening",
+      "url": "https://www.ansan.go.kr/ansantalktalk/content/ansantalk/cityNews.html?fidx=8095&pg=vv",
+      "http": 200,
+      "bytes": 71423,
+      "sha256": "4ea281ba909d3745ec1eca940a14015a751ab934e28fd40fafe7b2910649fe50",
+      "file": "bugok_opening.html",
+      "contentAccepted": false,
+      "acceptedUse": "REJECTED_WRONG_ARTICLE_OR_LIST"
+    },
+    {
+      "name": "nie_assets",
+      "url": "https://www.nie.re.kr/nie/cmmn/file/fileDown.do?atchFileId=MFILE_0001TRJSK0e55p0&fileSn=4",
+      "http": 200,
+      "bytes": 25284328,
+      "sha256": "91233eb860a9b394ad287cbc5d5788dfc5e88b934899a4e4da4b8e7b4e0325cd",
+      "file": "nie_assets.pdf",
+      "contentAccepted": true,
+      "acceptedUse": "OFFICIAL_SOURCE_CONTEXT_ONLY"
+    },
+    {
+      "name": "bugok_opening_3923",
+      "url": "https://www.ansan.go.kr/ansantalktalk/content/ansantalk/cityNews.html?fidx=3923&opt=&page=1926&pg=vv&sword=",
+      "http": 200,
+      "bytes": 80943,
+      "sha256": "2bbc9bab1869982536c932fe2fe6a630d77342aaf2871d2c7fef27ee16f5a737",
+      "file": "bugok_opening_3923.html",
+      "contentAccepted": true,
+      "acceptedUse": "OFFICIAL_SOURCE_CONTEXT_ONLY"
+    },
+    {
+      "name": "daebu_notice",
+      "url": "https://www.gg.go.kr/bbs/boardView.do?bIdx=75360538&bcIdx=601&bsIdx=469&menuId=1547&page=4",
+      "http": 200,
+      "bytes": 654357,
+      "sha256": "93a9870471389b3311170e4d0e96c713d157769616d3ab7576312a2ceea8018f",
+      "file": "daebu_notice.html",
+      "contentAccepted": true,
+      "acceptedUse": "OFFICIAL_SOURCE_CONTEXT_ONLY"
+    },
+    {
+      "name": "suwon_tour_retrieved",
+      "url": "https://www.suwon.go.kr/webcontent/ckeditor/2022/7/18/59ea7803-2adb-4b2b-982f-4610e1e3e41e.pdf",
+      "http": 200,
+      "bytes": 15088163,
+      "sha256": "85a5576a670d264f5d9de1845bcee9fee69e2e9113f54b07a8bca04bef32535d",
+      "file": "suwon_tour_retrieved.pdf",
+      "contentAccepted": true,
+      "acceptedUse": "OFFICIAL_SOURCE_CONTEXT_ONLY"
+    }
+  ],
+  "legacyEvidence": {
+    "file": "gg_forest_1.json",
+    "sha256": "133cfeb0a1c3fd265fc2c1194ae427585339b8a709f7705afc6b0972ea78390b",
+    "collectedOn": "2026-12-09",
+    "refetched": false,
+    "ansanTargetCoordinatesNull": true
+  },
+  "suwonPdfIdenticalToPreviouslyReviewed": true,
+  "niePublicationDate": "2020-10-30",
+  "niePublicationPdfPageOneBased": 110,
+  "suwonPublicationDate": null,
+  "suwonHostingPathDate": "2022-07-18",
+  "places": [
+    {
+      "name": "부곡동산림욕장",
+      "aliases": [
+        "부곡산림욕장",
+        "부곡동"
+      ],
+      "placeCategory": "산림욕장",
+      "reviewStatus": "ADDITIONAL_EVIDENCE_REQUIRED",
+      "addresses": {
+        "legacyGg": "경기도 안산시 상록구 부곡동 산51-1외2",
+        "nieAndCityArticle": "경기도 안산시 상록구 부곡동 산5-1"
+      },
+      "sourceEvaluationDate": "2017-06-26",
+      "cityArticleDate": "2018-11-22",
+      "sourceDmsLongitudeFirst": {
+        "longitude": "126°52′53″",
+        "latitude": "37°20′26″"
+      },
+      "coordinateCandidates": [
+        {
+          "source": "nie_assets",
+          "latitudeDecimalNotation": "37.3405555556",
+          "longitudeDecimalNotation": "126.8813888889",
+          "sourceCrsExplicitlyConfirmed": false,
+          "registeredWgs84": null,
+          "pointContext": "ECOLOGICAL_ASSET_EVALUATION_POINT",
+          "pdfPageOneBased": 18,
+          "printedPage": "16",
+          "selectedForRegistration": false
+        }
+      ],
+      "unresolved": [
+        "ADDRESS_PARCEL_RELATION",
+        "DATUM_NOT_CONFIRMED",
+        "ENTRANCE_OR_MANAGEMENT_REPRESENTATIVE_POINT_NOT_CONFIRMED"
+      ]
+    },
+    {
+      "name": "대부도 산림욕장",
+      "aliases": [
+        "안산 대부도 산림욕장(공립)"
+      ],
+      "placeCategory": "산림욕장",
+      "reviewStatus": "ADDITIONAL_EVIDENCE_REQUIRED",
+      "addresses": {
+        "legacyGg": "경기도 안산시 단원구 대부북동 산191-7외2",
+        "cityTourismAndNotice": "경기도 안산시 단원구 대부북동 산191-1 일원/외2필지"
+      },
+      "noticeDate": "2023-04-26",
+      "noticeApprovalDate": "2023-04-18",
+      "tourismPageUpdatedAt": null,
+      "coordinateCandidates": [],
+      "registeredWgs84": null,
+      "rejectedCoordinateContext": "GYEONGGI_GOVERNMENT_JOB_MAP_NAVIGATION_NOT_DAEBU",
+      "unresolved": [
+        "FACILITY_COORDINATES_NOT_FOUND_IN_REVIEWED_SOURCES",
+        "ADDRESS_PARCEL_RELATION",
+        "OFFICIAL_POINT_ROLE_AND_CRS"
+      ],
+      "noticeAttachmentReviewed": false,
+      "areaUsedForSpeciesOrCalculation": false
+    },
+    {
+      "name": "칠보산",
+      "placeCategory": "일반 산림",
+      "reviewStatus": "ADDITIONAL_EVIDENCE_REQUIRED",
+      "addresses": {
+        "suwonTourism": "경기도 수원시 권선구 호매실동, 당수동, 오목천동 일원",
+        "nieEvaluation": "경기도 안산시 상록구 사사동295"
+      },
+      "sourceEvaluationDate": "2017-07-11",
+      "coordinateCandidates": [
+        {
+          "source": "suwon_tour_retrieved",
+          "latitudeDecimalNotation": "37.263416",
+          "longitudeDecimalNotation": "126.942737",
+          "sourceCrsExplicitlyConfirmed": false,
+          "registeredWgs84": null,
+          "pointContext": "TOURISM_LOCATION_ROLE_NOT_SPECIFIED",
+          "pdfPageOneBased": 26,
+          "printedPage": "52-53",
+          "selectedForRegistration": false
+        },
+        {
+          "source": "nie_assets",
+          "latitudeDecimalNotation": "37.2833333333",
+          "longitudeDecimalNotation": "126.9222222222",
+          "sourceCrsExplicitlyConfirmed": false,
+          "registeredWgs84": null,
+          "pointContext": "ANSAN_ECOLOGICAL_ASSET_EVALUATION_POINT",
+          "pdfPageOneBased": 32,
+          "printedPage": "30",
+          "selectedForRegistration": false
+        }
+      ],
+      "sourceDmsLongitudeFirst": {
+        "longitude": "126°55′20″",
+        "latitude": "37°17′0″"
+      },
+      "unresolved": [
+        "DIFFERENT_POINT_CONTEXTS",
+        "DATUM_NOT_CONFIRMED",
+        "SUWON_REPRESENTATIVE_POINT_ROLE_NOT_CONFIRMED"
+      ]
+    }
+  ],
+  "manualChecks": {
+    "officialBodyAndPlaceIdentityCompared": true,
+    "sourceDmsOrderAndRangesChecked": true,
+    "decimalNotationArithmeticChecked": true,
+    "koreaRangePlausibilityChecked": true,
+    "coordinateAccuracyVerified": false,
+    "datumTransformationPerformed": false,
+    "relevantPdfPagesVisuallyInspected": [
+      {
+        "source": "nie_assets",
+        "pages": [
+          1,
+          18,
+          32,
+          110
+        ]
+      },
+      {
+        "source": "suwon_tour_retrieved",
+        "pages": [
+          26
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "PARTIAL_PDF_FONT_TEXT_EXTRACTION_FAILURE_VISUAL_REVIEW_USED",
+    "WEB_TOOL_PAGE_ACCESS_FAILURE_PUBLIC_HTTP_FALLBACK",
+    "FIRST_BUGOK_URL_REJECTED_TARGET_BODY_NOT_MATCHING",
+    "NO_GLOBAL_ABSENCE_OF_OTHER_OFFICIAL_COORDINATE_SOURCES_CLAIMED"
+  ],
+  "schemaObservation": "Forest.latitude/longitude required; ForestType is tree composition, not facility category",
+  "databaseConnected": false,
+  "sqlWrittenOrExecuted": false,
+  "authenticatedApiCalled": false,
+  "geocodingCalled": false,
+  "environmentCollection": false,
+  "servicesStarted": false,
+  "llmCalled": false,
+  "monitoringActivated": false,
+  "monitoringStatusRequeried": false,
+  "productSourceChanged": false,
+  "environmentFilesChanged": false,
+  "originalDocumentsCommitted": false,
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}
