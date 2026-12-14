@@ -1,0 +1,257 @@
+{
+  "phase": "STEP13_C3_PREPARATION_C_READ_ONLY",
+  "baselineCommit": "124d831f8eef4eef842bdc1c84090691bd384302",
+  "dateKst": "2026-12-14",
+  "javaBuild": "PASSED_BOOTJAR_OFFLINE_TEST_EXCLUDED",
+  "powershellParserErrors": 0,
+  "offlineCases": {
+    "caseCount": 6,
+    "cases": [
+      {
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "externalCallsAttempted": false,
+          "monitoringEnabled": false,
+          "rollbackCompleted": false,
+          "connectionClosed": false,
+          "stage": "VALIDATING",
+          "status": "NOT_EXECUTED"
+        },
+        "name": "java-default",
+        "exitCode": 0
+      },
+      {
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "externalCallsAttempted": false,
+          "monitoringEnabled": false,
+          "rollbackCompleted": false,
+          "connectionClosed": false,
+          "stage": "VALIDATING",
+          "status": "STOPPED",
+          "errorClass": "IllegalArgumentException",
+          "code": "PREPARATION_C_READ_NOT_COMPLETED"
+        },
+        "name": "java-invalid-option",
+        "exitCode": 1
+      },
+      {
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "externalCallsAttempted": false,
+          "monitoringEnabled": false,
+          "rollbackCompleted": false,
+          "connectionClosed": false,
+          "stage": "VALIDATING",
+          "status": "STOPPED",
+          "errorClass": "IllegalArgumentException",
+          "code": "PREPARATION_C_READ_NOT_COMPLETED"
+        },
+        "name": "java-inspect-without-read-marker",
+        "exitCode": 1
+      },
+      {
+        "report": {
+          "mutationsAttempted": false,
+          "status": "NOT_EXECUTED",
+          "databaseAccessAttempted": false,
+          "monitoringEnabled": false
+        },
+        "name": "wrapper-default",
+        "exitCode": 0
+      },
+      {
+        "report": {
+          "errorClass": "RuntimeException",
+          "status": "STOPPED",
+          "mutationsAttempted": false,
+          "databaseAccessAttempted": false,
+          "monitoringEnabled": false,
+          "code": "TRIAL_READ_RUNNER_NOT_COMPLETED"
+        },
+        "name": "wrapper-inspect-without-envfile",
+        "exitCode": 1
+      },
+      {
+        "report": {
+          "mutationsAttempted": false,
+          "code": "TRIAL_READ_RUNNER_NOT_COMPLETED",
+          "databaseAccessAttempted": false,
+          "status": "STOPPED",
+          "monitoringEnabled": false,
+          "errorClass": "ItemNotFoundException"
+        },
+        "name": "wrapper-inspect-nonexistent-envfile",
+        "exitCode": 1
+      }
+    ],
+    "status": "PASSED_NO_DATABASE"
+  },
+  "offlineMappingAndUnicodeRoundTrip": {
+    "mappingMatches": true,
+    "asciiTransport": true,
+    "unicodeRoundTrip": true,
+    "databaseAccess": false
+  },
+  "sandboxFailure": {
+    "exitCode": 1,
+    "finishedAt": "2026-12-14T00:52:07.6387264+00:00",
+    "protectedAndEnvFilesUnchanged": true,
+    "jarSha256": "839033d451ad043de9994ea17f76c38e6d3d34ad8d222bf2b9df4f743b207f73",
+    "result": {
+      "databaseAccessAttempted": true,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "monitoringEnabled": false,
+      "rollbackCompleted": false,
+      "connectionClosed": false,
+      "stage": "CONNECTING",
+      "approvedMappingMatches": true,
+      "status": "STOPPED",
+      "errorClass": "PSQLException",
+      "code": "PREPARATION_C_READ_NOT_COMPLETED",
+      "sqlState": "08001"
+    },
+    "wrapperSha256": "6938542e05865268bbe562e4f420ded7635f75c45e87023d33cc357119341931",
+    "startedAt": "2026-12-14T00:52:05.6547659+00:00",
+    "parentProcessEnvironmentUnchanged": true
+  },
+  "initialReadBeforeEncodingFix": {
+    "startedAt": "2026-12-14T00:52:51.2618985+00:00",
+    "result": {
+      "databaseAccessAttempted": true,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "monitoringEnabled": false,
+      "rollbackCompleted": true,
+      "connectionClosed": true,
+      "stage": "COMPLETE",
+      "approvedMappingMatches": true,
+      "database": "forest_agent",
+      "readOnly": "on",
+      "checkedAt": "2026-12-14T00:52:50.811864Z",
+      "transactionIsolation": "REPEATABLE_READ",
+      "sslMode": "disable",
+      "requiredColumnsPresent": true,
+      "privileges": {
+        "forestsSelect": true,
+        "phytoncide_modelsSelect": true,
+        "visit_plansSelect": true,
+        "plan_recommendationsSelect": true,
+        "visitPlansInsert": true,
+        "visitPlansUpdate": true,
+        "identitySequencePresent": true,
+        "identitySequenceUsageOrUpdate": true
+      },
+      "candidateForest": {
+        "id": "1",
+        "is_sample": false,
+        "nameTransportStatus": "UNVERIFIED_BEFORE_ASCII_JSON_FIX"
+      },
+      "model": {
+        "status": "DRAFT",
+        "version": "research-2021-v1"
+      },
+      "trialChecks": {
+        "proposalLinks": 0,
+        "matchedRows": 0,
+        "duplicateReferences": 0,
+        "activeTrials": 0
+      },
+      "candidateActivePeriods": [],
+      "registrationReadiness": "READ_CHECKS_PASSED_WRITE_CARD_PENDING",
+      "status": "INSPECTED_READ_ONLY"
+    },
+    "exitCode": 0,
+    "jarSha256": "839033d451ad043de9994ea17f76c38e6d3d34ad8d222bf2b9df4f743b207f73",
+    "finishedAt": "2026-12-14T00:52:54.4683481+00:00",
+    "parentProcessEnvironmentUnchanged": true,
+    "protectedAndEnvFilesUnchanged": true,
+    "wrapperSha256": "6938542e05865268bbe562e4f420ded7635f75c45e87023d33cc357119341931"
+  },
+  "finalRead": {
+    "protectedAndEnvFilesUnchanged": true,
+    "finishedAt": "2026-12-14T00:54:25.4554728+00:00",
+    "wrapperSha256": "5e6ac7508e69e500191786308f60cb2f52b9ff68356d277ab1c689bcf30cb343",
+    "jarSha256": "9d8abf1eb115e88ddb43e415246faa2c238189f698f457c2507186a7b713bc37",
+    "parentProcessEnvironmentUnchanged": true,
+    "exitCode": 0,
+    "startedAt": "2026-12-14T00:54:22.8927465+00:00",
+    "result": {
+      "databaseAccessAttempted": true,
+      "mutationsAttempted": false,
+      "externalCallsAttempted": false,
+      "monitoringEnabled": false,
+      "rollbackCompleted": true,
+      "connectionClosed": true,
+      "stage": "COMPLETE",
+      "approvedMappingMatches": true,
+      "database": "forest_agent",
+      "readOnly": "on",
+      "checkedAt": "2026-12-14T00:54:22.14317Z",
+      "transactionIsolation": "REPEATABLE_READ",
+      "sslMode": "disable",
+      "requiredColumnsPresent": true,
+      "privileges": {
+        "forestsSelect": true,
+        "phytoncide_modelsSelect": true,
+        "visit_plansSelect": true,
+        "plan_recommendationsSelect": true,
+        "visitPlansInsert": true,
+        "visitPlansUpdate": true,
+        "identitySequencePresent": true,
+        "identitySequenceUsageOrUpdate": true
+      },
+      "candidateForest": {
+        "id": "1",
+        "name": "광교산 산림욕장",
+        "is_sample": false
+      },
+      "model": {
+        "version": "research-2021-v1",
+        "status": "DRAFT"
+      },
+      "trialChecks": {
+        "proposalLinks": 0,
+        "activeTrials": 0,
+        "duplicateReferences": 0,
+        "matchedRows": 0
+      },
+      "candidateActivePeriods": [],
+      "registrationReadiness": "READ_CHECKS_PASSED_WRITE_CARD_PENDING",
+      "status": "INSPECTED_READ_ONLY"
+    }
+  },
+  "successfulReadSessions": 2,
+  "simultaneousConnectionsPerSession": 1,
+  "writesAttempted": false,
+  "fullAuditExecuted": false,
+  "springOrFastapiServersStarted": false,
+  "providerApiOrLlmCalls": false,
+  "tokensGenerated": false,
+  "monitoringEnabled": false,
+  "unverified": [
+    "DML_JPA_VALIDATE_TRANSACTIONS_LOCKS",
+    "ALL_EXISTING_ROWS_DTO_COMPATIBILITY",
+    "REFERENCE_REUSE_CANCELLATION",
+    "FUTURE_FORECAST_AVAILABILITY",
+    "R2_QUOTA_AND_EXECUTION_WINDOW",
+    "TIMEOUT_FORCED_CLEANUP_AND_EXCESS_ROW_BRANCHES"
+  ],
+  "registrationProposal": "step13_c3_preparation_c_registration_proposal.json",
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "finalSourceReview": {
+    "scopedFiles": 11,
+    "brokenLinks": 0,
+    "gitDiffCheck": "PASSED",
+    "knownSecretOrCrLfFindings": 0,
+    "protectedFilesUnchanged": true,
+    "writeProvenanceHashesMatch": true,
+    "registrationNotApproved": true,
+    "userGitignoreExcluded": true
+  }
+}

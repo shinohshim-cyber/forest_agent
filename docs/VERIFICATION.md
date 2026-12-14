@@ -901,3 +901,21 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 전체 감사/원격 전송 거절, 저장량 산정·전면 정책 검토 제외와 보호 파일/.env/계정/연구 정책을 유지한다. 승인 문서만 로컬 커밋·비밀값 제외 소스ZIP/manifest로 보관한다. 다음 실행 승인 권고는 C-읽기 사전 확인만이다.
 
 이번 승인 문서6개 파일의 링크·diff/공백·비밀값/LF 확인에서 이상0, 보호3개 파일의 시작 지문 불변을 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.
+
+## 2026-12-14 — 준비 C 읽기 전용 진단
+
+[절차/실제 결과/한계](STEP13_C3_PREPARATION_C_READ.md) · [정제 증거](step13_c3_preparation_c_read_verification.json).
+
+|확인|실제 결과|한계|
+|---|---|---|
+|기본/빌드|Java bootJar -x test --offline 성공·PS Parser0·DB 없는 기본/거부6경우 예상일치·매핑/ASCII JSON 한글복원 확인|새 자동테스트/의존성·Frontend/Python빌드 없음|
+|첫 실패|09:52:05~07KST CONNECTING/08001·DB SQL 전 중단·파일/환경 불변|원문예외/비밀값 미출력, 실패 보존|
+|최초 읽기|09:52:51~54KST 제한밖 단일연결·readOnly/rollback/close성공. 장소명 출력 손상 발견|손상 문자열은 DB 이름 근거로 쓰지 않음|
+|최종 읽기|09:54:22~25KST 인코딩 보완 후 성공·DB시각09:54:22·forest_agent/readOnlyon/REPEATABLE_READ/SSLdisable·광교산ID1실제·모델DRAFT|별도 예보/수종/안전/계정쿼터 확인 아님|
+|권한/범위|필요열/SELECT·visit_plans INSERT/UPDATE·identity존재/USAGE또는UPDATE true, 시험/활성/참조중복/제안연결0·후보활성기간0|권한메타데이터만, DML/nextval·전체JPA/감사 미실행|
+|정리/격리|성공읽기2세션 순차실행·각단일연결/rollback/close·보호3파일/.env/부모관련환경 불변|DB 전체 전후불변/다른프로세스 쓰기까지 확인한 결과 아님|
+|등록 제안|광교산12/16 10~11시·고정참조·최대1건·유지안, 미승인/동의false/쓰기카드해시null|실제등록/취소·SQL락/재사용/롤백·전체행DTO/timeout/초과행 분기·R2 미확인|
+
+등록/취소·전체감사·Spring/FastAPI웹서버·공급원/LLM/토큰/자동모니터링은 실행하지 않았다. .env/계정·보호파일/사용자 .gitignore·원본SQL/연구정책과 기존 원격 전송/감사 거절을 유지한다. 다음 쓰기는 명시 승인 후이며 불확실한 결과를 무변경으로 보고하지 않는다.
+
+최종 승인 범위11개 파일의 링크·diff/공백·비밀값/LF 확인에서 이상0, 보호3개 파일 지문과 등록용 코드/JAR 지문 일치를 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.

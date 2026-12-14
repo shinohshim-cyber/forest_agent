@@ -1,0 +1,41 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "purpose": "OBSERVATION_TRIAL",
+  "policyVersion": "plan-observation-trial-v1",
+  "dateKst": "2026-12-14",
+  "database": "forest_agent",
+  "candidateName": "광교산 산림욕장",
+  "registrationInput": {
+    "forestId": "1",
+    "startAt": "2026-12-16T10:00:00+09:00",
+    "endAt": "2026-12-16T11:00:00+09:00",
+    "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836",
+    "acknowledgeUnconfirmed": false
+  },
+  "acknowledgementAfterExplicitApproval": true,
+  "registrationDeadlineKst": "2026-12-15T18:00:00+09:00",
+  "maxRegistrationInvocations": 1,
+  "maxNewRows": 1,
+  "duplicatePolicy": "EXACT_REFERENCE_REUSE_ONLY_NO_BLIND_RETRY",
+  "afterRegistration": "KEEP_FOR_SEPARATE_R2_APPROVAL",
+  "cancellationApproved": false,
+  "monitoringApproved": false,
+  "sslMode": "disable",
+  "envFile": "D:/Projects/forest_agent/.env",
+  "credentialsChanged": false,
+  "writeRunnerJarSha256": "9d8abf1eb115e88ddb43e415246faa2c238189f698f457c2507186a7b713bc37",
+  "writeSourceHashes": {
+    "backend/src/main/java/com/forestagent/utils/ObservationTrialPlanRegistration.java": "cea23b42a6ce63f158f947663298787128bdb9f09f2e3ca6329736c3305ba63c",
+    "backend/src/main/java/com/forestagent/service/ObservationTrialPlanStore.java": "f9294400c3f5ccee292e28827cfe9d6896083f82d70e05bb8e5466517cc13b8d",
+    "backend/src/main/java/com/forestagent/service/ObservationTrialPolicy.java": "c4e792698abeecf799ea7d512c8ab1f2976acf6ffdafaa4adcd3ca4344ab46ef",
+    "backend/src/main/java/com/forestagent/config/ObservationTrialRegistrationConfig.java": "efebbb3892d78a0f1dc1c14277c6de1c1119cd8ccdcb43bbc6ce00374a3c7e5d",
+    "backend/src/main/java/com/forestagent/repository/PlanReadMapper.java": "942156ccb4477e0c184f2e08f6bc5ee2c2bcff067d00e18c9ed0efb2b558d515",
+    "backend/src/main/resources/forest_sources.yml": "1ae3366d742a8733bdfc47d5e671a777fc21f71f09658fa55aaf12cbd943081e",
+    "scripts/Invoke-ObservationTrialPlan.ps1": "0ba03401f94c930b3ee6cad44a00e0be2b103b1f4435f708ef4d74807607b156"
+  },
+  "writeCardHash": null,
+  "finalizationAfterApproval": "Use these exact five registration fields; change only acknowledgeUnconfirmed to true; record exact UTF-8 LF input bytes and SHA256 before invoking the approved CLI once. No date/place/reference substitution.",
+  "readSnapshotAt": "2026-12-14T00:54:22.14317Z",
+  "forecastAvailability": "NOT_CHECKED",
+  "r2QuotaAndTimeApproval": "NOT_READY"
+}

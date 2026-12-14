@@ -451,3 +451,14 @@
 - 문서6개만 변경했다. DB/전체 감사·제품 소스/빌드/서버/토큰·실제 등록/취소·공급원/LLM/자동 모니터링은 실행하지 않았다. 과거 대상0/샘플11이나 B 확인을 현재 DB 성공으로 재사용하지 않는다. 보호 파일/.env/계정/연구 정책·저장량 산정 제외·기존 원격 전송/감사 거절을 유지한다.
 
 이번 승인 문서6개 파일의 링크·diff/공백·비밀값/LF 확인에서 이상0, 보호3개 파일의 시작 지문 불변을 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.
+
+## 2026-12-14 — 준비 C 제한 DB 읽기 진단
+
+- 후속 진행 지시를 C-읽기 승인으로 적용했다. 시작 main124d831·기존 사용자 .gitignore 변경만 확인했고 최신 규칙/설계·준비C 카드·등록/조회/대상 코드를 대조했다.
+- ObservationTrialPreflight/Invoke-ObservationTrialPreflight를 추가했다. 기본 무실행·명시DB환경의 자식전용 읽기표식/비활성·고정DB·제한 SELECT·REPEATABLE_READ/readOnly·각쿼리5초/50+1행 상한·rollback/연결정리와 정제JSON을 구현했다. 기존 등록/일반 서비스·연구/매핑/SQL/Frontend는 변경하지 않았다.
+- Java bootJar -x test --offline·Parser오류0·DB없는경계6경우·매핑/ASCIIJSON 한글복원 확인을 통과했다. 첫 샌드박스08001실패를 보존하고 승인된 제한밖 읽기에 성공했으나 출력 인코딩을 보완해 최종 재확인했다. 실제 성공읽기는 순차2세션이다.
+- 최종09:54:22KST forest_agent/readOnlyon/REPEATABLE_READ·개발SSLdisable·광교산ID1실제·research-2021-v1 DRAFT·필요권한/열·시험0/제안연결0/후보활성기간0·rollback/close·환경/보호파일불변을 확인했다. 전체 감사나 모든 기존 행/DB 전체 불변 검증은 아니다.
+- [결과/한계/다음 승인](STEP13_C3_PREPARATION_C_READ.md), [정제 증거](step13_c3_preparation_c_read_verification.json), [등록 제안](step13_c3_preparation_c_registration_proposal.json)을 기록했다. 광교산12/16 10~11시·고정참조/최대1건·등록후유지안을 제시했으나 동의false/쓰기해시null·미승인이다. 실제 일정 생성/취소·전체 감사/공급원/LLM/서버/토큰·자동 활성화는 없다.
+- 기존 계정/비밀번호/.env/보호파일·저장량 산정/전면 정책 검토 제외·기존 push/Drive/감사 거절은 유지한다. 승인파일만 로컬 커밋·소스ZIP/manifest로 보관하고 다음 실제 쓰기는 별도 승인 전이다.
+
+최종 승인 범위11개 파일의 링크·diff/공백·비밀값/LF 확인에서 이상0, 보호3개 파일 지문과 등록용 코드/JAR 지문 일치를 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.
