@@ -505,3 +505,10 @@
 - 보호파일/계정/.env/원본SQL/사용자 .gitignore·저장량산정/전면정책검토제외·기존전체감사/push/Drive거절을유지한다. 문서만로컬커밋·비밀값제외소스ZIP/manifest로보관하고 이후기능/실행은자동진행하지않는다.
 
 최종 승인 문서10개 파일의 링크·diff/공백·비밀값/LF 확인에서 이상0, 보호3개 파일의 시작 지문 불변을 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.
+
+## 2026-12-14 — 카카오맵 도메인 거부 확인·수동 재시도 보완
+
+- 기존 키로 127.0.0.1:5173/localhost:5173 두 Origin을 진단해 SDK HTTP401·AccessDeniedError/domain mismatched를 확인했다. 키 값/응답 원문/키 포함 URL은 보관하지 않았다.
+- 지도 로더의 완료/실패 정리·늦은 콜백 방어·동기 오류 처리를 보완하고 컴포넌트에 수동 재시도 버튼/상태 안내를 추가했다. Frontend 빌드 성공, 실제 목록2곳·오류/재시도·목록 선택·샘플 위치 차단을 브라우저로 확인했다.
+- 상태 API enabled/executionAllowed/timerRegistered=false·trial DISABLED·cycle/HTTP 시도0을 확인했다. FastAPI/LLM·실제 기상/대기 수집·일정/제안/알림 쓰기·ID12 변경은 수행하지 않았다. 소유 Spring/Vite 종료와 포트 해제·보호파일/부모환경 불변을 확인했다.
+- 정상 지도 타일/마커/지도 이동은 미확인이다. 카카오 콘솔에서 현재 JavaScript 키에 정확한 SDK 도메인을 등록해야 한다. [결과·설정 절차](MAP_DISPLAY_RESULT.md)와 [정제 결과](map_display_verification.json)를 참고한다. 기존 GitHub push/Drive 업로드 거절을 유지하고 로컬 소스 백업으로 보관한다.

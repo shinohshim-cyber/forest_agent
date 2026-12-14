@@ -12,7 +12,7 @@
 |FR-02 기상/대기질|기존 승인 실제 매핑·최초 저장/중복 방지, 샘플 출처/시각 표시|현재 공급원 가용성·계정잔여/기간·산림 내부 대표성|[환경 매핑](ENVIRONMENT_MAPPING_REVIEW.md)|
 |FR-03 연구 엔진|샘플 연구식/상대지수·DRAFT 실제 차단·저장/재사용|실제 적용범위/수종·측정 비교·운영 승인|[연구 모델](PHYTONCIDE_MODEL.md), [STEP14](STEP14_RESULT.md)|
 |FR-04 종합 적합도|결측/위험 우선·미래 대기질 없으면null·UNKNOWN 유지|실제 미래대기질/운영/안전 조건을 충족한 종합 추천|[API 계약](API_SPEC_STEP13.md)|
-|FR-05 지도|SDK 로더·목록 유지·루트 공개JS키 전달 수정|정상SDK·2마커/지도pan 연동 미확인|[STEP14](STEP14_RESULT.md)|
+|FR-05 지도|SDK 로더·루트 공개JS키 전달·실패 안내/수동 재시도|SDK401/domain mismatched: 해당 JS키 도메인 등록 후 정상지도·2마커/이동 재확인|[지도 진단](MAP_DISPLAY_RESULT.md), [STEP14](STEP14_RESULT.md)|
 |FR-06 시간대|샘플3시간 차트/표·시각/출처·결측 표시|실제 예보 기반 전체 동선의 최신 확인|[STEP14](STEP14_RESULT.md)|
 |FR-07 AI|단일Agent·완전한 샘플문장 참고3개·제한 조건변경/대화저장|일반 자연어/명확화 후속/콜드스타트 전반 안정성|[시연 범위](STEP12_DEMO_SCOPE_REVIEW.md), [STEP14](STEP14_RESULT.md)|
 |FR-08 비교|샘플1곳/3시간 참고·모드분리·이동미확인 표시|실제 다수 장소의 충분한 조건 비교·실제 이동시간|[STEP14](STEP14_RESULT.md)|

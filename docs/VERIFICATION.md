@@ -986,3 +986,18 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 기존전체감사·push/Drive거절과저장량산정/전면정책검토제외를유지한다. 새로생성한STEP15소스ZIP/manifest의커밋/해시는보관시기록하며원격업로드성공을주장하지않는다. 후속과제는RELEASE_STATUS의별도승인범위를따른다.
 
 최종 승인 문서10개 파일의 링크·diff/공백·비밀값/LF 확인에서 이상0, 보호3개 파일의 시작 지문 불변을 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.
+
+## 2026-12-14 — 카카오맵 표시 진단·복구 보완
+
+|수동 확인|실제 결과|
+|---|---|
+|SDK HTTP 진단|127.0.0.1:5173/localhost:5173 모두401·AccessDeniedError/domain mismatched. sandbox 네트워크 실패 후 승인 실행에서 확인|
+|빌드|npm --prefix frontend run build 성공, TypeScript/Vite|
+|화면|실제 장소2곳, 실패 안내/수동 재시도 후 오류 상태 복귀, 노적봉 목록 선택, 샘플1곳 지도 차단/실제 모드 복귀 확인|
+|읽기 경계|브라우저에서 전달한 API는 GET /forests 3건/200. 실제 상세/환경·AI/쓰기 호출 없음|
+|자동 비활성|enabled/executionAllowed/timerRegistered=false, trial DISABLED·cycle/HTTP 시도0|
+|인증/정리|토큰없음/오류401·정상토큰 내부미존재404. 소유2프로세스 종료·포트 해제·보호파일/부모환경 불변|
+|실패 기록|첫 sandbox Spring 기동 BeanCreationException 후 정리, 승인 실행에서 기동 성공|
+|미확인|도메인 등록 후 실제 지도 타일·마커2개·지도 선택 이동·리사이즈. 현재 정상 표시 성공 아님|
+
+[상세 결과](MAP_DISPLAY_RESULT.md)/[정제 JSON](map_display_verification.json). 콘솔/키/.env/계정/연구 정책을 변경하지 않았다. 전체 DB 감사·ID12 재조회/변경·원격 push/Drive 업로드는 수행하지 않았다.

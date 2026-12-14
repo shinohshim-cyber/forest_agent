@@ -1,0 +1,127 @@
+{
+  "dateKst": "2026-12-14",
+  "result": "BLOCKED_EXTERNAL_SDK_DOMAIN",
+  "normalMapMarkersVerified": false,
+  "sdkProbe": [
+    {
+      "origin": "http://127.0.0.1:5173",
+      "keyPresent": true,
+      "http": 401,
+      "sdkContent": false,
+      "domainMismatch": true,
+      "disabled": false,
+      "invalidKey": false,
+      "errorType": "AccessDeniedError",
+      "messageCategory": "domain"
+    },
+    {
+      "origin": "http://localhost:5173",
+      "keyPresent": true,
+      "http": 401,
+      "sdkContent": false,
+      "domainMismatch": true,
+      "disabled": false,
+      "invalidKey": false,
+      "errorType": "AccessDeniedError",
+      "messageCategory": "domain"
+    }
+  ],
+  "frontendBuild": "PASSED_TSC_VITE",
+  "manualBrowser": [
+    "ACTUAL_FORESTS_2",
+    "ERROR_GUIDANCE",
+    "RETRY_RETURNS_TO_ERROR",
+    "LIST_SELECTION",
+    "SAMPLE_LOCATION_BLOCKED",
+    "ACTUAL_MODE_RETURN"
+  ],
+  "monitoringStatus": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "browserApiRequests": [
+    {
+      "method": "GET",
+      "path": "/forests",
+      "forwarded": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forests",
+      "forwarded": true,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/forests",
+      "forwarded": true,
+      "status": 200
+    }
+  ],
+  "auth": [
+    {
+      "port": 18081,
+      "kind": "missing",
+      "http": 401,
+      "expected": 401
+    },
+    {
+      "port": 18081,
+      "kind": "wrong",
+      "http": 401,
+      "expected": 401
+    },
+    {
+      "port": 18081,
+      "kind": "shared",
+      "http": 404,
+      "expected": 404
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "Vite",
+      "pid": 20648,
+      "stopped": true,
+      "portReleased": true
+    },
+    {
+      "name": "Spring",
+      "pid": 15644,
+      "stopped": true,
+      "portReleased": true
+    }
+  ],
+  "protectedFilesUnchanged": true,
+  "parentEnvironmentUnchanged": true,
+  "monitoringStateDirectoryUnchanged": true,
+  "childLogTokenDetected": false,
+  "consoleSettingsChanged": false,
+  "environmentFilesChanged": false,
+  "aiStarted": false,
+  "actualEnvironmentCollection": false,
+  "scheduleWrites": false,
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

@@ -6,6 +6,7 @@ export default function KakaoMap({ forests, selected, onSelect, sample }: { fore
   const container = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let alive = true;
     const clean: (() => void)[] = [];
@@ -34,10 +35,10 @@ export default function KakaoMap({ forests, selected, onSelect, sample }: { fore
       setReady(true);
     }).catch(value => { if (alive) setError(value instanceof Error ? value.message : '지도 연결을 확인해주세요.'); });
     return () => { alive = false; clean.forEach(fn => fn()); container.current?.replaceChildren(); };
-  }, [forests, selected, sample, onSelect]);
+  }, [forests, selected, sample, onSelect, attempt]);
   return <section className="map-panel" aria-label="장소 지도">
     <div ref={container} className="map-canvas" />
-    {!ready && <div className="map-placeholder"><span aria-hidden="true">↟</span><h3>{sample ? '샘플 위치는 지도에 표시하지 않습니다' : error ? '지도를 이용할 수 없습니다' : forests.length ? '지도를 준비하고 있습니다' : '표시할 장소가 없습니다'}</h3><p>{sample ? '가상 자료의 좌표를 실제 산림 위치로 표시하지 않습니다. 목록에서 연구 엔진의 참고 결과를 살펴보세요.' : error || '확인된 장소만 지도에 표시합니다.'}</p></div>}
+    {!ready && <div className="map-placeholder" role="status"><span aria-hidden="true">↟</span><h3>{sample ? '샘플 위치는 지도에 표시하지 않습니다' : error ? '지도를 이용할 수 없습니다' : forests.length ? '지도를 준비하고 있습니다' : '표시할 장소가 없습니다'}</h3><p>{sample ? '가상 자료의 좌표를 실제 산림 위치로 표시하지 않습니다. 목록에서 연구 엔진의 참고 결과를 살펴보세요.' : error || '확인된 장소만 지도에 표시합니다.'}</p>{error && !sample && <button className="button subtle" onClick={() => setAttempt(value => value + 1)}>지도 다시 시도</button>}</div>}
     <div className="map-caption">{sample ? '시연용 가상 자료' : '실제 장소 대표점 · 산림 내부 환경 실측 위치와 다를 수 있습니다'}</div>
   </section>;
 }
