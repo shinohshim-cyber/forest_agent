@@ -141,3 +141,7 @@ $env:AIR_MAX_AGE_MINUTES = '120'
 ## 2026-12-14 — 준비 B 관측 시험 정책·비활성 구현
 
 [구현·수동 확인](docs/STEP13_C3_PREPARATION_B_IMPLEMENTATION.md): plan-observation-trial-v1/OBSERVATION_TRIAL 전용 로컬 CLI·일반 동작 차단·목적별 DTO/화면·감사 코드를 준비했다. 기본 무실행/자동 비활성이며 DB 없는 객체54항목·Frontend30항목·실행기9경우와 빌드·안내 컴포넌트를 확인했다. 실제 DB/등록/취소·감사·자동 관측은 실행하지 않았다. 다음은 준비 C 승인 카드 작성이며 실제 쓰기/R2는 별도 승인이다.
+
+## 2026-12-14 — 준비 C 실제 일정 승인 카드
+
+[준비 C 카드](docs/STEP13_C3_PREPARATION_C_REVIEW.md)에 제한 DB 읽기 사전 확인과 이후 실제 시험1건 등록/유지·논리 취소의 승인 범위를 정리했다. 다음 권고는 C-읽기만이며, 쓰기 카드는 현재 장소/중복·정확한 기간/참조/취소 시점 확인 전 DRAFT_NOT_READY다. 이번에는 문서만 작성했고 DB/일정/자동 모니터링을 실행하지 않았다.
