@@ -20,6 +20,8 @@ R2 실제 자동 관측·추가3곳/수종/운영자료·실제 연구 운영·�
 
 [SQL10 전용 실행기](docs/CHILBO_REGISTRATION_RUNNER_RESULT.md)는 구현·오프라인 빌드·DB 없는 수동 CLI10건 확인을 완료했다. `pwsh -NoProfile -File scripts/Invoke-ChilboRegistration.ps1`은 기본 미리보기만 수행한다. 실제 DB 읽기/등록은 실행하지 않았으며 다음 권고는 별도 승인한 읽기 사전 점검이다. 자동 모니터링은 비활성으로 유지한다.
 
+후속 승인으로 [DB 읽기 사전 점검](docs/CHILBO_REGISTRATION_PREFLIGHT.md)을 완료했다. 2026-12-14 15:29 KST 기준 실제2/샘플1·칠보 중복 후보0·forests 구조/SELECT 검사 통과, 읽기 롤백 종료다. 실제 INSERT·시퀀스 권한/등록·지도3마커는 미확인이며 실제 등록/사후 확인은 별도 승인 대상이다. 환경 수집·자동 활성화는 하지 않았다.
+
 ## 이전 단계별 기록
 
 아래 내용은 당시 계획/승인/확인을 보존한 이력이다. 과거의 “현재/다음 승인” 표현이나 실행 명령은 새 실행 권한을 뜻하지 않는다. 최신 사실/제한은 위 문서와 DECISIONS·PROGRESS·VERIFICATION의 최신 절을 따른다.

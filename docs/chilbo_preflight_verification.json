@@ -1,0 +1,76 @@
+{
+  "phase": "CHILBO_SQL10_READ_ONLY_PREFLIGHT",
+  "checkedDateKst": "2026-12-14",
+  "baselineCommit": "251e75eb9c00a2afb86132f13dccc6b249dbdc90",
+  "command": "pwsh -NoProfile -File scripts/Invoke-ChilboRegistration.ps1 -Mode Inspect -EnvFile .env -SslMode disable",
+  "attempts": [
+    {
+      "context": "SANDBOX",
+      "exitCode": 1,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": true,
+        "connectionAttempted": true,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--inspect-chilbo",
+        "verifiedSha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+        "status": "STOPPED_BEFORE_MUTATION",
+        "reason": "OPERATION_OR_VERIFICATION_FAILED",
+        "sqlState": "08001",
+        "nextAction": "REVIEW_INPUT_NO_MUTATION_ATTEMPTED",
+        "checkedAt": "2026-12-14T06:29:02.175158100Z",
+        "wrapperMode": "Inspect",
+        "envFileRead": true,
+        "dbEnvironmentPassed": true,
+        "parentEnvironmentModified": false
+      }
+    },
+    {
+      "context": "APPROVED_OUTSIDE_SANDBOX",
+      "exitCode": 0,
+      "report": {
+        "file": "database/place_registration/10_insert_chilbo_representative_point.sql",
+        "credentialsRead": true,
+        "connectionAttempted": true,
+        "mutationsAttempted": false,
+        "commitAttempted": false,
+        "commitAcknowledged": false,
+        "applicationStarted": false,
+        "monitoringStarted": false,
+        "mode": "--inspect-chilbo",
+        "verifiedSha256": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02",
+        "ssl": false,
+        "realPlaces": 2,
+        "samplePlaces": 1,
+        "chilboCandidates": 0,
+        "readyForInsert": true,
+        "preservedRowsSha256": "af18e5e6f9465ad65cc02990a3099f676a5c2203301091054761b31e170ebdd8",
+        "readOnlyRolledBack": true,
+        "status": "INSPECTED",
+        "checkedAt": "2026-12-14T06:29:15.968848700Z",
+        "wrapperMode": "Inspect",
+        "envFileRead": true,
+        "dbEnvironmentPassed": true,
+        "parentEnvironmentModified": false
+      }
+    }
+  ],
+  "interpretation": {
+    "databaseIdentityEncodingTimezone": "PASSED_FOREST_AGENT_UTF8_ASIA_SEOUL",
+    "forestsSchemaAndReadPrivilege": "PASSED",
+    "baselineAndDuplicateConditions": "PASSED_AT_CHECK_TIME",
+    "insertAndSequencePrivileges": "NOT_VERIFIED_INSPECT_DOES_NOT_REQUIRE_THEM",
+    "sql10Executed": false,
+    "applicationStarted": false,
+    "environmentCollection": false,
+    "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_STATUS_API_CALL",
+    "sqlSyntaxAndMutationTransaction": "UNVERIFIED",
+    "thirdMapMarker": "UNVERIFIED"
+  },
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL"
+}

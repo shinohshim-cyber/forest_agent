@@ -1,5 +1,16 @@
 # 수동 기능 확인 기록
 
+## 2026-12-14 — SQL10 전용 DB 읽기 사전 점검
+
+|확인|실제 결과|한계|
+|---|---|---|
+|최초/재실행|15:29:02KST 샌드박스08001/종료1, 네트워크 제한 밖 승인 재실행15:29:15KST 종료0/INSPECTED|최초 원인 상세는 미확정, 원문 오류 미출력|
+|대상/스키마|고정 forest_agent·UTF8·Asia/Seoul·forests 타입/NULL/identity/now·RLS/사용자트리거/규칙 없음·SELECT 검사 통과|ssl=false는 기존 개발용 명시 예외. INSERT/시퀀스 권한 승인조건은 Inspect에서 미확인|
+|현재 관련 행|실제2·샘플1, ID1/2 이름·좌표/구분·샘플900001 조건 통과, 칠보 후보0·readyForInsert=true|읽기 시점 baseline/중복 조건만 충족. 실제 SQL10/등록 성공 아님|
+|종료/범위|readOnlyRolledBack=true, mutation/commit/app/monitoring 시작 false·부모 환경 수정 false|일정/스냅샷·전체DB·상태 API·지도 재확인 없음. 자동 비활성 설정 보존|
+
+[결과/승인안](CHILBO_REGISTRATION_PREFLIGHT.md)·[실제 정제 보고2건](chilbo_preflight_verification.json)을 근거로 한다. SQL10·기존 소스/계정/환경/연구 설정을 변경하지 않았으며 실제 등록·환경 수집·서버/LLM·빌드/자동 테스트/스타일 검사는 실행하지 않았다. 로컬 결과 커밋/소스 백업만 수행하고 기존 GitHub/Drive 전송 거절을 유지한다.
+
 ## 2026-12-14 — SQL10 실행기 DB 없는 수동 확인
 
 |확인|실제 결과|한계|
