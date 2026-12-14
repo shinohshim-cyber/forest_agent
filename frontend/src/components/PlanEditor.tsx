@@ -5,8 +5,14 @@ import { usePlanEditor } from '../controllers/usePlanEditor';
 import { Empty, ErrorNotice, Loading } from './DataStatus';
 import PlanConfirmDialog from './PlanConfirmDialog';
 import { useApp } from '../controllers/AppContext';
+import { isObservationTrial } from '../services/planPurpose';
 
 export default function PlanEditor({ plan, close }: { plan?: Plan; close?: () => void }) {
+  if (plan && isObservationTrial(plan)) return <Empty>관측 시험 일정은 일반 편집 대상이 아닙니다.</Empty>;
+  return <OrdinaryPlanEditor plan={plan} close={close} />;
+}
+
+function OrdinaryPlanEditor({ plan, close }: { plan?: Plan; close?: () => void }) {
   const { sample } = useApp();
   const edit = usePlanEditor(plan);
   const navigate = useNavigate();

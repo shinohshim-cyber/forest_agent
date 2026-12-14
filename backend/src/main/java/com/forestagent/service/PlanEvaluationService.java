@@ -34,6 +34,7 @@ public class PlanEvaluationService {
         if (budget == null || collection == null) throw new IllegalArgumentException("Automatic budget required");
         budget.checkWork();
         var plan = plans.detail(id, false);
+        ObservationTrialPolicy.isTrial(plan);
         if (!plan.version().equals(Long.toString(PlanPolicy.version(version)))) throw PlanPolicy.failure("PLAN_VERSION_CONFLICT", "일정이 변경되었습니다.");
         if (!"SCHEDULED".equals(plan.status()) || !plan.startAt().isAfter(Instant.now())) throw PlanPolicy.failure("PLAN_NOT_ACTIVE", "미래 활성 실제 일정만 관측할 수 있습니다.");
         return evaluateServer(plan, requestId, budget, collection);
@@ -44,6 +45,7 @@ public class PlanEvaluationService {
                 || !body.path("acknowledgeSampleEvaluation").isBoolean()) throw ApiFailure.badRequest();
         long version = PlanPolicy.version(body.path("expectedVersion").asText());
         PlanDto plan = plans.detail(id, body.path("isSample").booleanValue());
+        ObservationTrialPolicy.ordinaryOnly(plan);
         if (!plan.version().equals(Long.toString(version))) throw PlanPolicy.failure("PLAN_VERSION_CONFLICT", "최신 일정 버전을 확인해주세요.");
         if (!"SCHEDULED".equals(plan.status()) || !plan.startAt().isAfter(Instant.now())) throw PlanPolicy.failure("PLAN_NOT_ACTIVE", "미래의 활성 일정만 평가할 수 있습니다.");
         if (plan.isSample() && !body.path("acknowledgeSampleEvaluation").booleanValue()) throw PlanPolicy.failure("SAMPLE_ACKNOWLEDGEMENT_REQUIRED", "가상 샘플 수동 평가에 동의해주세요.");

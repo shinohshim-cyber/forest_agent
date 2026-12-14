@@ -28,6 +28,7 @@ public class PlanService {
     public PlanDto update(String id, JsonNode body, String requestId) {
         PlanCommand command = PlanPolicy.command(body, true);
         PlanDto before = store.detail(id, command.isSample());
+        ObservationTrialPolicy.ordinaryOnly(before);
         if (!before.version().equals(command.expectedVersion().toString())) throw PlanPolicy.failure("PLAN_VERSION_CONFLICT", "일정이 변경되었습니다. 최신 일정을 확인해주세요.");
         forests.require(Long.toString(command.forestId()), command.isSample());
         PlanPolicy.writable(command);

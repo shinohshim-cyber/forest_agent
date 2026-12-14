@@ -100,3 +100,7 @@ DB 연결/읽기 진단·전체 감사·실제 등록/취소/락·원천 경합/
 AGENTS/README/PLAN/PROGRESS/DECISIONS·API_SPEC/AGENT_DESIGN·준비 A/대상 준비 계획과 PlanPolicy/Store/샘플 근거·실제 평가/제안 경로·DTO/Frontend 타입·감사/기존 스키마를 대조했다. 시작 main HEAD1455ea1·기존 사용자.gitignore 변경·지정 origin을 확인했다.
 
 이번에는 검토안과 README·PLAN·PROGRESS·VERIFICATION·기존 대상/토큰 준비 계획의 후속 링크 등6개 문서만 변경한다. DB/API/브라우저·서버/토큰/빌드·제품 소스/정책 적용·일정/자동 실행은 수행하지 않는다. 문서 diff/공백·비밀값/LF·보호 지문 검사 후 승인 문서만 로컬 커밋·소스ZIP/manifest로 보관한다. 기존 push/Drive 업로드·감사 실행 거절을 유지한다.
+
+## 8. 후속 진행 지시 적용 — 2026-12-14
+
+위 본문은 당시 승인 전 검토안으로 보존한다. 후속 사용자의 “다음 작업을 진행해주세요”를 이 문서의 준비 B 정책 계약·기본 비활성 코드·DB 없는 수동 확인 진행 승인으로 적용해 [구현 결과](STEP13_C3_PREPARATION_B_IMPLEMENTATION.md)를 기록했다. 정책 코드는 준비했으나 실제 DB/정책 행·일정 생성/취소·감사·자동 활성화는 실행하지 않았다. 준비 C/R2는 별도 승인 전이다.

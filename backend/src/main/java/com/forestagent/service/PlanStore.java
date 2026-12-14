@@ -51,6 +51,7 @@ public class PlanStore {
         lockForests(Long.parseLong(before.forestId()), command.forestId(), command.isSample());
         VisitPlan plan = plans.lock(id, command.isSample()).orElseThrow(PlanPolicy::missing);
         check(plan, command.expectedVersion(), before);
+        ObservationTrialPolicy.ordinaryOnly(dto(plan));
         if (plan.getStatus() != PlanStatus.SCHEDULED) throw PlanPolicy.failure("PLAN_NOT_ACTIVE", "활성 일정만 수정할 수 있습니다.");
         PlanPolicy.writable(command);
         evidence.origin(command, plan.getSession() == null ? null : plan.getSession().getId(), false);
@@ -67,6 +68,8 @@ public class PlanStore {
         lockForest(Long.parseLong(before.forestId()), sample);
         VisitPlan plan = plans.lock(id, sample).orElseThrow(PlanPolicy::missing);
         check(plan, expectedVersion, before);
+        if (ObservationTrialPolicy.isTrial(dto(plan)) && jdbc.queryForObject("SELECT count(*) FROM plan_recommendations WHERE plan_id=?", Long.class, id) != 0)
+            throw ObservationTrialPolicy.invalid();
         if (plan.getStatus() == PlanStatus.CANCELLED) return;
         if (plan.getStatus() != PlanStatus.SCHEDULED) throw PlanPolicy.failure("PLAN_NOT_ACTIVE", "완료된 일정은 취소할 수 없습니다.");
         plan.cancel();
@@ -95,10 +98,12 @@ public class PlanStore {
         for (long id : java.util.stream.LongStream.of(oldId, newId).distinct().sorted().toArray()) lockForest(id, sample);
     }
     private PlanDto dto(VisitPlan row) {
-        return new PlanDto(row.getId().toString(), row.getForest().getId().toString(), row.getForest().getName(),
+        PlanDto result = new PlanDto(row.getId().toString(), row.getForest().getId().toString(), row.getForest().getName(),
                 row.getSession() == null ? null : row.getSession().getId().toString(), row.getStartAt(), row.getEndAt(), row.getStatus().name(),
                 row.getVersion().toString(), row.getPreferences().deepCopy(), row.getVisitScore() == null ? null : row.getVisitScore().getId().toString(),
                 row.getLastEvaluatedAt(), row.getCreatedAt(), row.getUpdatedAt(), row.getForest().getIsSample(),
                 row.getPreferences().path("policyVersion").asText(null), "UNKNOWN");
+        ObservationTrialPolicy.isTrial(result);
+        return result;
     }
 }

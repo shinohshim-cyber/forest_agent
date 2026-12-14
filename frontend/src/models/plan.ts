@@ -1,13 +1,15 @@
 import type { Conditions } from './domain';
 
 export const PLAN_POLICY = 'plan-storage-v1';
+export const TRIAL_PLAN_POLICY = 'plan-observation-trial-v1';
 export type PlanStatus = 'SCHEDULED' | 'CANCELLED' | 'COMPLETED';
 export type Preferences = Conditions & { policyVersion: typeof PLAN_POLICY };
+export type TrialPreferences = Omit<Preferences, 'policyVersion' | 'profile'> & { policyVersion: typeof TRIAL_PLAN_POLICY; profile: 'BALANCED'; purpose: 'OBSERVATION_TRIAL'; trialReference: string; acknowledgedUnconfirmed: true };
 export interface Plan {
   id: string; forestId: string; forestName: string; sessionId: string | null;
-  startAt: string; endAt: string; status: PlanStatus; version: string; preferences: Preferences;
+  startAt: string; endAt: string; status: PlanStatus; version: string; preferences: Preferences | TrialPreferences;
   visitScoreId: string | null; lastEvaluatedAt: string | null; createdAt: string; updatedAt: string;
-  isSample: boolean; storagePolicyVersion: string | null; safetyStatus: string;
+  isSample: boolean; storagePolicyVersion: string | null; safetyStatus: string; purpose: 'VISIT_PLAN' | 'OBSERVATION_TRIAL'; trialReference: string | null;
 }
 export interface PlanDraft {
   forestId: string; forestName: string; startAt: string; endAt: string; preferences: Preferences;

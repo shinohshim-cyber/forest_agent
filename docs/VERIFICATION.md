@@ -870,3 +870,21 @@ GitHub/Drive 상태는 이전 사용자 거절을 유지해 push·업로드·원
 |수행범위|문서만변경·소스/설정/DB/API/서버/토큰/빌드·일정/자동활성화없음|과거대상0/준비A인증성공을이번재확인결과로표시하지않음|
 
 변경6개문서diff/공백검사통과·비밀값/LF이상0·보호3파일지문불변을확인했다. 승인파일만로컬커밋·비밀값제외소스ZIP/manifest로보관한다. 자동테스트/스타일검사/CI/CD·저장량산정·기존감사/push/Drive실행거절을유지한다.
+
+## 2026-12-14 — 준비 B 비활성 구현·DB 없는 확인
+
+[상세 절차/한계](STEP13_C3_PREPARATION_B_IMPLEMENTATION.md) · [정제 증거](step13_c3_preparation_b_verification.json).
+
+|확인|실제 결과|한계|
+|---|---|---|
+|빌드|Java bootJar -x test --offline·Frontend tsc/Vite 성공|DB/JPA validate·업무 API 미실행|
+|정책 객체|54항목 통과, 12키/유효성·null 참조/상태·legacy9키/일반 실제 차단·샘플 입력 허용|미저장 객체, 실제 장소/시간 승인 아님|
+|Frontend|30항목 통과, 쓰기6경로 Axios adapter 이전 거부·HTTP0|실제 API 오류/취소/전체 화면 통합 미확인|
+|CLI/wrapper|Parser오류0·9경우 예상일치. 기본 무실행/Validate·오류 입력/미승인 쓰기 모두 DB/쓰기 이전 종료|쓰기 표식/승인 해시/DB 환경 주입 없음; 실제 SQL·timeout 미확인|
+|표시/정리|Vite 단독 미저장 객체 안내 표시, 모바일390px scrollWidth390·버튼0. viewport복원/탭닫음·Vite종료·15173 리스너 없음|실제 목록/상세 API 성공 주장 아님|
+|초기 실패|루트 npm package.json 부재·JSX 닫힘, 임시 Java 람다·격리 확인 환경 PATHEXT 누락을 보완 후 재확인|실패를 숨기지 않음|
+|실행 제외|DB/감사·Spring/FastAPI·공급원/LLM·토큰/실제 일정 생성/취소·자동 모니터링 미실행|SQL/잠금/참조 재사용/전역1건 경합·롤백·기존 DB 호환 미확인|
+
+새 의존성/자동 테스트/스타일 검사/CI/CD는 없다. .env/계정/보호 파일·사용자 .gitignore/원본 SQL과 연구 정책은 유지한다. 실제 수행 범위만 기록하며 준비 C/R2는 별도 승인이다. 기존 push/Drive 거절을 유지해 로컬 커밋·비밀값 제외 소스ZIP/manifest로 보관한다.
+
+최종 승인 범위34개 파일의 diff/공백 검사와 비밀값/LF 확인에서 이상0, 보호3개 파일의 시작 지문 불변을 확인했다. 사용자 .gitignore 변경은 stage/commit에서 제외한다.

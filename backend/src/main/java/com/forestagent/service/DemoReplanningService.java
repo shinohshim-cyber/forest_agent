@@ -58,6 +58,7 @@ public class DemoReplanningService {
         if (!config.enabled()) throw PlanPolicy.failure("DEMO_NOT_ENABLED", "가상 시연은 비활성입니다.");
         if (!body.path("acknowledgeSyntheticScenario").booleanValue()) throw PlanPolicy.failure("SYNTHETIC_ACKNOWLEDGEMENT_REQUIRED", "가상 운영 시나리오임을 확인해주세요.");
         var plan = plans.detail(id, body.path("isSample").booleanValue());
+        ObservationTrialPolicy.ordinaryOnly(plan);
         if (!plan.version().equals(Long.toString(version))) throw PlanPolicy.failure("PLAN_VERSION_CONFLICT", "최신 일정 버전을 확인해주세요.");
         if (!"SCHEDULED".equals(plan.status()) || !plan.startAt().isAfter(Instant.now())) throw PlanPolicy.failure("PLAN_NOT_ACTIVE", "미래의 활성 일정만 시연할 수 있습니다.");
         if (!eligible(plan)) throw PlanPolicy.failure("DEMO_PLAN_NOT_ELIGIBLE", "승인된 가상 산림·기간·조건만 시연할 수 있습니다.");

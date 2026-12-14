@@ -1,0 +1,189 @@
+{
+  "phase": "STEP13_C3_PREPARATION_B_DISABLED_IMPLEMENTATION",
+  "dateKst": "2026-12-14",
+  "baselineCommit": "ca2a15e532ad0e3a46f6341ae6c7e24ad79dc29c",
+  "policyVersion": "plan-observation-trial-v1",
+  "purpose": "OBSERVATION_TRIAL",
+  "javaBuild": "PASSED_BOOTJAR_OFFLINE_TEST_EXCLUDED",
+  "frontendBuild": "PASSED_TSC_AND_VITE",
+  "manualPolicyObjectInspection": {
+    "checks": 54,
+    "status": "PASSED_NO_DATABASE",
+    "databaseAccess": false,
+    "fixtureKind": "OFFLINE_POLICY_OBJECT_NOT_SAVED"
+  },
+  "manualFrontendInspection": {
+    "status": "PASSED_NO_DATABASE",
+    "checks": 30,
+    "httpAttempts": 0,
+    "fixtureKind": "JAVA_DTO_OFFLINE_POLICY_OBJECT"
+  },
+  "manualCliInspection": {
+    "tokensGenerated": false,
+    "status": "PASSED_NO_DATABASE",
+    "parserErrors": 0,
+    "databaseAccess": false,
+    "cases": [
+      {
+        "name": "java-default",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "NOT_EXECUTED"
+        },
+        "exitCode": 0
+      },
+      {
+        "name": "java-validate",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "VALIDATED_NO_DATABASE"
+        },
+        "exitCode": 0
+      },
+      {
+        "name": "java-invalid-ack",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "STOPPED",
+          "errorClass": "ApiFailure",
+          "code": "TRIAL_POLICY_INVALID"
+        },
+        "exitCode": 1
+      },
+      {
+        "name": "java-duplicate-json",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "STOPPED",
+          "errorClass": "JsonParseException",
+          "code": "TRIAL_OPERATION_NOT_COMPLETED"
+        },
+        "exitCode": 1
+      },
+      {
+        "name": "java-trailing-json",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "STOPPED",
+          "errorClass": "MismatchedInputException",
+          "code": "TRIAL_OPERATION_NOT_COMPLETED"
+        },
+        "exitCode": 1
+      },
+      {
+        "name": "java-unapproved-register",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "STOPPED",
+          "errorClass": "IllegalStateException",
+          "code": "TRIAL_OPERATION_NOT_COMPLETED"
+        },
+        "exitCode": 1
+      },
+      {
+        "name": "wrapper-default",
+        "report": {
+          "databaseAccessAttempted": false,
+          "monitoringEnabled": false,
+          "status": "NOT_EXECUTED",
+          "mutationsAttempted": false
+        },
+        "exitCode": 0
+      },
+      {
+        "name": "wrapper-validate-no-env-read",
+        "report": {
+          "databaseAccessAttempted": false,
+          "mutationsAttempted": false,
+          "monitoringEnabled": false,
+          "stage": "VALIDATING",
+          "status": "VALIDATED_NO_DATABASE"
+        },
+        "exitCode": 0
+      },
+      {
+        "name": "wrapper-register-missing-hash",
+        "report": {
+          "errorClass": "RuntimeException",
+          "outcome": "Inspect approved card and any uncertain DB result before retry",
+          "code": "TRIAL_RUNNER_NOT_COMPLETED",
+          "status": "STOPPED"
+        },
+        "exitCode": 1
+      }
+    ]
+  },
+  "componentPreview": {
+    "kind": "OFFLINE_UNSAVED_JAVA_DTO",
+    "defaultViewport": "NOTICE_VISIBLE",
+    "mobileWidth": 390,
+    "mobileScrollWidth": 390,
+    "buttons": 0,
+    "tabClosed": true,
+    "viewportRestored": true,
+    "ownedViteStopped": true,
+    "port15173ListenerAfter": false
+  },
+  "notExecuted": [
+    "DATABASE_CONNECTION",
+    "AUDIT",
+    "REGISTRATION_TRANSACTION",
+    "CANCELLATION_TRANSACTION",
+    "PUBLIC_PROVIDER_API",
+    "SPRING_FASTAPI_SERVERS",
+    "INTERNAL_TOKEN_GENERATION",
+    "LLM",
+    "AUTOMATIC_MONITORING"
+  ],
+  "initialFailuresCorrected": [
+    "ROOT_NPM_NO_PACKAGE_JSON",
+    "JSX_EXTRA_CLOSING_BRACE",
+    "TEMPORARY_JAVA_INSPECTOR_LAMBDA",
+    "TEMPORARY_ISOLATED_INSPECTOR_MISSING_PATHEXT"
+  ],
+  "unverified": [
+    "SQL_AND_LOCKS",
+    "REFERENCE_REUSE",
+    "GLOBAL_ACTIVE_LIMIT_RACE",
+    "ROLLBACK",
+    "EXISTING_DB_ROWS_DTO_COMPATIBILITY",
+    "REAL_CANCELLATION_VERSION_CONFLICT",
+    "ARMED_CLI_TIMEOUT_CLEANUP",
+    "FULL_API_SCREEN_INTEGRATION"
+  ],
+  "newDependencies": false,
+  "automatedTestsOrStyleOrCi": false,
+  "realPlansCreated": false,
+  "monitoringEnabled": false,
+  "githubPush": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "googleDriveUpload": "NOT_ATTEMPTED_PRIOR_USER_DENIAL",
+  "finalSourceReview": {
+    "scopedFiles": 34,
+    "gitDiffCheck": "PASSED",
+    "knownSecretOrCrLfFindings": 0,
+    "protectedHashes": {
+      ".editorconfig": "6f5df5b29b1149eb14e13b8260332ebeef9e5dc9ed5cb7103b6d6f47edbdf0c4",
+      ".gitignore": "ad61a990ba79086a7460ce86daebfbdd6910fb9b5f13399cce9f2e3e36673ea7",
+      "ai-server/app/config/analysis_config.yaml": "6e03949badc047727704527762a3f0cab0965b916d533b0c5bb32d7b46377903"
+    },
+    "userGitignoreExcluded": true
+  }
+}

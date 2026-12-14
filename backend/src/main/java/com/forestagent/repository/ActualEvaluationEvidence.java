@@ -32,6 +32,7 @@ public class ActualEvaluationEvidence {
     }
     public void current(PlanDto plan, List<AnalysisSlotDto> slots, JsonNode context) {
         if (plan.isSample()) throw stale();
+        com.forestagent.service.ObservationTrialPolicy.isTrial(plan);
         jdbc.queryForMap("SELECT model_version FROM phytoncide_models WHERE model_version='research-2021-v1' FOR SHARE");
         var mapping = sources.forForest(Long.parseLong(plan.forestId()));
         Instant now = Instant.now();

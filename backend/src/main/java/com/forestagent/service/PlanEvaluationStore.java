@@ -78,6 +78,10 @@ public class PlanEvaluationStore {
         forests.lock(Long.parseLong(before.forestId())).orElseThrow(com.forestagent.exception.ApiFailure::notFound);
         VisitPlan row = plans.lock(Long.parseLong(before.id()), before.isSample()).orElseThrow(PlanPolicy::missing);
         current(row, before);
+        boolean trial = ObservationTrialPolicy.isTrial(before);
+        if (trial && !AUTO_POLICY.equals(policy)) throw ObservationTrialPolicy.invalid();
+        if (!row.getPreferences().equals(before.preferences())) throw ObservationTrialPolicy.invalid();
+        if (trial && jdbc.queryForObject("SELECT count(*) FROM plan_recommendations WHERE plan_id=?", Long.class, Long.parseLong(before.id())) != 0) throw ObservationTrialPolicy.invalid();
         if (!context.equals(context(before))) throw PlanPolicy.failure("PLAN_EVIDENCE_CHANGED", "평가 중 장소·모델·조건 근거가 변경되었습니다.");
         if (before.isSample()) {
             var data = weather.findByForestIdAndIsSampleAndValidAtGreaterThanEqualAndValidAtLessThanOrderByIssuedAtDescValidAtAsc(

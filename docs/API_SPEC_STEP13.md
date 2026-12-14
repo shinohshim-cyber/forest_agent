@@ -145,3 +145,13 @@ R1승인후구현으로위C3-B의항상거부Gate/타이머미구현설명을갱
 trial객체추가: state(DISABLED/PREPARED/WAITING/RUNNING/STOPPED/COMPLETED/EXPIRED), timerRegistered, nextAt/endsAt(nullable Instant), cyclesStarted/httpAttempts/weatherHttpAttempts/airHttpAttempts, snapshotRowsReserved/analysisRowsReserved/logRowsReserved, stopReason(nullable정제코드), active. 기본DISABLED·시각null/수치0/activefalse다. 예약행은신규INSERT수가아니다. 중지상태에서도active=true면진행중작업종료대기다. 실행허용은검증/타이머등록/시간범위/중지상태를반영하며WAITING에서도첫실행시각전일수있다.
 
 공개시작/중지/실행쓰기API·시작버튼/폴링없음. 수동/자동평가출처와샘플제외계약유지. 조건부타이머/운영필수입력·제한은STEP13_C3_R1_RELEASE를따르며실제시험은R2별도승인전이다.
+
+## 준비 B — 관측 시험 목적 읽기·쓰기 경계
+
+2026-12-14 적용 코드 계약은 [구현 문서](STEP13_C3_PREPARATION_B_IMPLEMENTATION.md)를 따른다. 실제 행/DB 통합 검증 전이다.
+
+PlanDto에 purpose(VISIT_PLAN 또는 OBSERVATION_TRIAL), trialReference(일반null/시험정규UUID)를 추가한다. 일반 preferences/plan-storage-v1과 별도 시험 preferences/plan-observation-trial-v1을 구분한다. 시험은 정확한12키·실제모드·정시1시간·SCHEDULED/CANCELLED·BALANCED/null조건·null세션/기준점/최근평가·UNKNOWN만 읽을 수 있다. 지원하지 않는 정책/목적 조합은 실패 처리하며 일반 폼으로 변환하지 않는다.
+
+일반 POST/PUT의 기존 입력/실제 차단은 유지한다. 시험 등록/CLI취소용 신규 HTTP endpoint는 없다. 기존 상세/목록·자동평가 기록 GET과 현재 If-Match의 명시 DELETE 취소는 유지한다. 시험의 일반 수정/수동 evaluate/replan·제안 승인/거절·가상 시연은 거부하며 유효한 시험에서는 TRIAL_OPERATION_NOT_ALLOWED409, 정책 자체가 잘못되면 TRIAL_POLICY_INVALID409다. 그 밖의 기본 비활성/동의/요청형식 검증이 먼저 거부할 수 있다. 자동 평가 코드는 기존 최종 R2 Gate/대상 whitelist/예산을 요구하며 이번 활성화하지 않았다.
+
+로컬 CLI는 기본 NOT_EXECUTED, 명시 Validate는 VALIDATED_NO_DATABASE(형식만), 오류는 STOPPED다. 실제 쓰기는 별도 승인 카드/SHA256·전용 자식 환경·고정 DB 검사 후 비웹 컨텍스트에서 수행하도록 준비했다. CLI의 COMPLETED/DB 결과·실제 취소는 이번 확인하지 않았다. Step12Audit는 정책별 엄격검사 및 excess_active_trials/duplicate_trial_references/trial_proposal_links 코드를 추가했으며 이번 실행하지 않았다.

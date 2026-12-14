@@ -115,16 +115,16 @@ public final class Step12Audit {
                           AS invalid_links,
                         (SELECT count(*) FROM public.visit_plans p JOIN public.forests f ON f.id=p.forest_id
                           WHERE f.is_sample AND (p.visit_score_id IS NOT NULL OR p.last_evaluated_at IS NOT NULL)) AS sample_baseline_or_evaluation,
-                        (SELECT count(*) FROM public.visit_plans p WHERE jsonb_typeof(p.preferences)<>'object'
-                          OR p.preferences->>'policyVersion' IS DISTINCT FROM 'plan-storage-v1'
-                          OR EXISTS (SELECT 1 FROM jsonb_object_keys(CASE WHEN jsonb_typeof(p.preferences)='object' THEN p.preferences ELSE '{}'::jsonb END) k
-                            WHERE k NOT IN ('departureArea','startDate','endDate','transportType','maxTravelMinutes','preferredTime','avoidRain','profile','policyVersion')))
-                          AS unsupported_preferences,
+                        0::bigint AS unsupported_preferences,
                         (SELECT coalesce(sum(n-1),0) FROM (SELECT count(*) n FROM public.visit_plans WHERE status='SCHEDULED'
                           GROUP BY forest_id,start_at,end_at,session_id,preferences HAVING count(*)>1) d) AS active_duplicates,
                         (SELECT count(*) FROM public.plan_recommendations r JOIN public.visit_plans p ON p.id=r.plan_id
                           WHERE r.status='PENDING' AND p.status<>'SCHEDULED') AS pending_on_inactive
                         """));
+                var policyCounts = policyChecks(connection);
+                @SuppressWarnings("unchecked")
+                var checkedPlans = (List<Map<String, Object>>) report.get("planChecks");
+                checkedPlans.getFirst().putAll(policyCounts);
                 report.put("messages", rows(connection, "SELECT role,count(*) AS row_count FROM public.chat_messages GROUP BY role"));
                 report.put("executionLogs", rows(connection, """
                         SELECT status,provider,model_name,error_code,count(*) AS row_count
@@ -165,6 +165,37 @@ public final class Step12Audit {
         }
         System.out.println(new ObjectMapper().writeValueAsString(report));
         if (exit != 0) System.exit(exit);
+    }
+
+    private static Map<String, Object> policyChecks(Connection connection) throws SQLException {
+        long invalid = 0, active = 0, duplicate = 0;
+        Set<String> references = new HashSet<>();
+        try (var statement = connection.prepareStatement(com.forestagent.repository.PlanReadMapper.SELECT)) {
+            statement.setQueryTimeout(5);
+            try (var result = statement.executeQuery()) {
+                while (result.next()) {
+                    try {
+                        var plan = com.forestagent.repository.PlanReadMapper.read(result, 0);
+                        if (com.forestagent.service.ObservationTrialPolicy.isTrial(plan)) {
+                            if ("SCHEDULED".equals(plan.status())) active++;
+                            if (!references.add(plan.preferences().path("trialReference").asText())) duplicate++;
+                        }
+                    } catch (RuntimeException error) { invalid++; }
+                }
+            }
+        }
+        long links;
+        try (var statement = connection.prepareStatement("""
+                SELECT count(*) FROM plan_recommendations r JOIN visit_plans p ON p.id=r.plan_id
+                WHERE p.preferences->>'policyVersion'=? OR p.preferences->>'purpose'=? OR jsonb_exists(p.preferences,'trialReference')
+                """)) {
+            statement.setQueryTimeout(5);
+            statement.setString(1, com.forestagent.service.ObservationTrialPolicy.VERSION);
+            statement.setString(2, com.forestagent.service.ObservationTrialPolicy.PURPOSE);
+            try (var result = statement.executeQuery()) { result.next(); links = result.getLong(1); }
+        }
+        return Map.of("unsupported_preferences", invalid, "excess_active_trials", Math.max(0, active - 1),
+                "duplicate_trial_references", duplicate, "trial_proposal_links", links);
     }
 
     private static List<Map<String, Object>> rows(Connection connection, String sql) throws SQLException {

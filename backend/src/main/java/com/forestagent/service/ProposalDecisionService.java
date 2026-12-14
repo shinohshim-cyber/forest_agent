@@ -27,6 +27,7 @@ public class ProposalDecisionService {
         if (!body.path("acknowledgeApproval").booleanValue())
             throw PlanPolicy.failure("APPROVAL_ACKNOWLEDGEMENT_REQUIRED", "제안 승인 요청을 명시적으로 확인해주세요.");
         var before = planStore.detail(id, body.path("isSample").booleanValue());
+        ObservationTrialPolicy.ordinaryOnly(before);
         return transaction.execute(before, proposal, version, true);
     }
     public ProposalDto reject(String id, JsonNode body) {
@@ -35,6 +36,7 @@ public class ProposalDecisionService {
         long proposal = RequestValues.id(body.path("proposalId").asText());
         long version = PlanPolicy.version(body.path("expectedVersion").asText());
         var before = planStore.detail(id, body.path("isSample").booleanValue());
+        ObservationTrialPolicy.ordinaryOnly(before);
         return rejectLocked(before, proposal, version);
     }
     // Called through the separate transactional delegate, not through a self-invoked @Transactional method.
@@ -57,6 +59,7 @@ public class ProposalDecisionService {
         }
         @Transactional(timeout = 5)
         public ProposalDto execute(com.forestagent.dto.PlanDto before, long proposalId, long version, boolean approval) {
+            ObservationTrialPolicy.ordinaryOnly(before);
             forests.lock(Long.parseLong(before.forestId())).orElseThrow(ApiFailure::notFound);
             var plan = plans.lock(Long.parseLong(before.id()), before.isSample()).orElseThrow(PlanPolicy::missing);
             if (plan.getVersion() != version || !plan.getForest().getId().toString().equals(before.forestId())) throw PlanPolicy.failure("PLAN_VERSION_CONFLICT", "최신 일정 버전을 확인해주세요.");

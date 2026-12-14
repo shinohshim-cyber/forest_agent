@@ -5,6 +5,7 @@ import { defaultPreferences, localParts, planPeriod } from '../services/planDraf
 import { listForests } from '../api/forestApi';
 import { useResource } from './useResource';
 import { useApp } from './AppContext';
+import { ordinaryPreferences } from '../services/planPurpose';
 
 export function usePlanEditor(plan?: Plan) {
   const app = useApp();
@@ -24,7 +25,7 @@ export function usePlanEditor(plan?: Plan) {
       if (!selected) throw new Error('등록된 장소를 선택해주세요.');
       const period = planPeriod(date, hour, hours);
       setDraft({ forestId: selected.id, forestName: selected.name, isSample: app.sample, startAt: period.startAt, endAt: period.endAt,
-        preferences: { ...(plan?.preferences || defaultPreferences(date)), startDate: date, endDate: period.endDate, profile } });
+        preferences: { ...(plan ? ordinaryPreferences(plan) : defaultPreferences(date)), startDate: date, endDate: period.endDate, profile } });
     } catch (value) { setError(value instanceof Error ? value : new Error('입력 조건을 확인해주세요.')); }
   }
   return { date, setDate, hour, setHour, hours, setHours, forestId, setForestId, profile, setProfile, forests, draft, setDraft, error, review };
