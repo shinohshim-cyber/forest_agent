@@ -1,0 +1,98 @@
+{
+  "phase": "SPATIAL_DATA_CONTACT_AND_SUBMISSION_ROUTE_REVIEW",
+  "checkedDateKst": "2026-12-15",
+  "baselineCommit": "e8c01987ea39c5c033ae9e5d4f798eb54edd3388",
+  "sources": [
+    {
+      "url": "https://www.ansan.go.kr/www/common/cntnts/deptMngList.do",
+      "check": "PUBLIC_PAGE_BODY_RETRIEVED",
+      "facts": [
+        "녹지과 부곡 산림욕장 보완조성 및 유지관리 031-481-2406",
+        "대부개발과 대부도 산림욕장 조성 및 관리 031-481-6992"
+      ]
+    },
+    {
+      "url": "https://edu.forest.go.kr/eis/ils/selectEdctnInsttMapList.do?pageIndex=78",
+      "check": "PUBLIC_PAGE_BODY_RETRIEVED",
+      "facts": [
+        "부곡 산림욕장 유아숲체험원 문의 031-481-2406"
+      ]
+    },
+    {
+      "url": "https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002088",
+      "check": "PUBLIC_PAGE_BODY_RETRIEVED",
+      "facts": [
+        "대부도 산림욕장 안산시 대부개발과 문의 031-481-6992"
+      ]
+    },
+    {
+      "url": "https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001478",
+      "check": "PUBLIC_PAGE_BODY_AND_OUTBOUND_LINK_RETRIEVED",
+      "facts": [
+        "일반 민원신청 국민신문고 연결",
+        "시 홈페이지와 별도 본인인증 안내"
+      ]
+    },
+    {
+      "url": "https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001211",
+      "check": "PUBLIC_PAGE_BODY_AND_OUTBOUND_LINK_RETRIEVED",
+      "facts": [
+        "보유 관리 기관에 정보공개청구",
+        "정보공개포털 링크 안내"
+      ]
+    }
+  ],
+  "contacts": {
+    "bugok": {
+      "organization": "안산시",
+      "department": "녹지과",
+      "publicBusinessPhone": "031-481-2406",
+      "confirmedViaTwoOfficialSources": true,
+      "email": null,
+      "telephoneCallMade": false
+    },
+    "daebu": {
+      "organization": "안산시",
+      "department": "대부개발과",
+      "publicBusinessPhone": "031-481-6992",
+      "confirmedViaTwoOfficialSources": true,
+      "email": null,
+      "telephoneCallMade": false
+    }
+  },
+  "routes": {
+    "generalInquiry": {
+      "officialEntry": "https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001478",
+      "portal": "https://www.epeople.go.kr/",
+      "observedDestination": "https://www.epeople.go.kr/nep/cmmn/selectFrmSvcRjctInfoView.npaid",
+      "toolOutcome": "REDIRECT_TO_SERVICE_INFORMATION_OR_REJECTION_PATH_NO_FORM_BODY",
+      "submissionFormVerified": false
+    },
+    "existingDocumentRequest": {
+      "officialEntry": "https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001211",
+      "observedPortal": "https://www.open.go.kr/",
+      "toolOutcome": "PORTAL_URL_ONLY_NO_APPLICATION_BODY",
+      "submissionFormVerified": false
+    }
+  },
+  "draftReview": {
+    "bodies": 2,
+    "namesCoordinatesAndParcelUncertaintyPreserved": true,
+    "recipientDepartmentUpdated": true,
+    "senderPersonalDataEntered": false,
+    "submissionChannelChosen": false
+  },
+  "status": "PUBLIC_CONTACTS_AND_OFFICIAL_ENTRY_ROUTES_VERIFIED_NOT_SUBMITTED",
+  "notPerformed": [
+    "LOGIN_OR_IDENTITY_VERIFICATION",
+    "CALL_OR_MESSAGE",
+    "FORM_INPUT_OR_SUBMISSION",
+    "PERSONAL_DATA_TRANSMISSION",
+    "DATABASE_OR_SQL",
+    "ENVIRONMENT_COLLECTION",
+    "SERVERS_LLM_OR_MONITOR_ACTIVATION"
+  ],
+  "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_STATUS_API_CALL",
+  "github": "NORMAL_PUSH_AUTHORIZATION_RETAINED",
+  "googleDrive": "UPLOAD_DENIAL_RETAINED"
+}
