@@ -1,0 +1,79 @@
+{
+  "phase": "D3_C_MANUAL_COLLECTION_PLAN_ONLY",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "84d970889b762a8262d3b69b4ec875513f6f3bcd",
+  "status": "PLAN_READY_EXECUTION_NOT_APPROVED",
+  "proposedTarget": {
+    "forestId": "3",
+    "isSample": false,
+    "nx": 59,
+    "ny": 120,
+    "stationName": "호매실",
+    "mappingVersion": "public-env-20261215-chilbo-v1"
+  },
+  "proposedProcessPolicy": {
+    "publicationDelayMinutes": 10,
+    "weatherMaxAgeMinutes": 240,
+    "airMaxAgeMinutes": 120,
+    "environmentFileChanged": false,
+    "processTimeoutSeconds": 180
+  },
+  "derivedExistingCodeLimits": {
+    "weatherPageSize": 1000,
+    "acceptedRawTotalMax": 10000,
+    "maxWeatherPagesPerFetch": 10,
+    "attemptsPerPageMax": 2,
+    "weatherFetchDeadlineSeconds": 20,
+    "airPagesPerFetch": 1,
+    "airAttemptsMax": 2,
+    "airFetchDeadlineSeconds": 20,
+    "maxLogicalCallsPerSupplier": 2,
+    "weatherHttpAttemptsUpperBound": 40,
+    "airHttpAttemptsUpperBound": 4,
+    "totalHttpAttemptsUpperBound": 44,
+    "actualHttpAttemptsMeasured": false,
+    "accountQuotaVerified": false
+  },
+  "proposedWrites": {
+    "tables": [
+      "weather_forecasts",
+      "air_quality"
+    ],
+    "forestId": "3",
+    "mode": "EXISTING_INSERT_ON_CONFLICT_DO_NOTHING",
+    "requestedWeatherResponseHours": 3,
+    "weatherPersistenceCanIncludeOtherForecastHours": true,
+    "unavailableCanFollowCommit": true,
+    "wholeOperationAtomic": false,
+    "deleteOrUpdateOrDdl": false
+  },
+  "proposedNewFiles": [
+    "backend/src/main/java/com/forestagent/utils/ManualEnvironmentCollection.java",
+    "scripts/Invoke-ManualEnvironmentCollection.ps1"
+  ],
+  "uiConnectionIncluded": false,
+  "readOnlyUiWillNotAutomaticallyShowCollectedValues": true,
+  "actualWork": {
+    "sourceAndDocsReviewed": true,
+    "sourceChanged": false,
+    "networkProviderRequests": 0,
+    "databaseConnectionOrWrites": false,
+    "environmentFileLoaded": false,
+    "buildOrApplicationStarted": false,
+    "automatedTestsOrStyleChecks": false
+  },
+  "monitoring": "DISABLED_CONFIGURATION_PRESERVED",
+  "governmentDataRequest": "ON_HOLD",
+  "googleDriveUpload": "ON_HOLD",
+  "approvalCard": "IMPLEMENT_MANUAL_RUNNER_AND_OFFLINE_CHECK_THEN_ID3_FIRST_AND_CONDITIONAL_DUPLICATE_COLLECTION_SUBJECT_TO_EXPLICIT_APPROVAL",
+  "inputSha256": {
+    "backend/src/main/java/com/forestagent/client/WeatherClient.java": "a4432e017c9305d10676d5668dba2085e9547aad800961d3471f1ce14237fdf2",
+    "backend/src/main/java/com/forestagent/client/ExternalJsonClient.java": "9959cfced064f2d833542fd6d07ad11b2a95dab9f442baa3906c2e5be3eacee8",
+    "backend/src/main/java/com/forestagent/client/AirQualityClient.java": "8d9081537f2abbf72abc021a2afad7563583ef81365a0a1802c37b8af3c2b499",
+    "backend/src/main/java/com/forestagent/service/EnvironmentStore.java": "b607ab193339557fe51bff71f7db2f07da6ddab69f636657e0160ebe01134a16",
+    "backend/src/main/java/com/forestagent/service/WeatherService.java": "6de3786922522e46556c8540a00c384ef9dcac2fdfdd9ff7fe8cf9be0ec75534",
+    "backend/src/main/java/com/forestagent/service/AirQualityService.java": "059645254daecce62bed7b31831e6b8928d0470735e67d74981f11e6b3bc4d3e",
+    "backend/src/main/resources/forest_sources.yml": "f26fe20d20b3c96c7e8daee2d387b344f70e94b20730a4afde0007647aba1f6e",
+    "scripts/run_readonly_demo.py": "185bd12a94ba434892094d206ed4b0317c7cfc83b2b4bb8b072c640d89339872"
+  }
+}
