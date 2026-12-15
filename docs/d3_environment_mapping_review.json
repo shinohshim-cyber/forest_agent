@@ -1,0 +1,176 @@
+{
+  "phase": "D3_MANUAL_ENVIRONMENT_MAPPING_REVIEW_ONLY",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "d1be14fd1b3fb3d258aa99e1fb8616b8082f451b",
+  "databaseAccess": false,
+  "environmentProviderApiCalls": 0,
+  "sourceDocumentsBrowsed": true,
+  "runtimeMappingChanged": false,
+  "envFileLoaded": false,
+  "servicesStarted": 0,
+  "existingMappings": [
+    {
+      "forestId": "1",
+      "name": "광교산 산림욕장",
+      "grid": {
+        "nx": 61,
+        "ny": 121
+      },
+      "station": "신풍동",
+      "distanceKmApprox": 2.282,
+      "mappingVersion": "public-env-20261209-v1",
+      "existingApprovedConfigurationRetained": true,
+      "currentAvailability": "UNCONFIRMED"
+    },
+    {
+      "forestId": "2",
+      "name": "노적봉공원",
+      "grid": {
+        "nx": 58,
+        "ny": 121
+      },
+      "station": "부곡동1",
+      "distanceKmApprox": 1.507,
+      "mappingVersion": "public-env-20261209-v1",
+      "existingApprovedConfigurationRetained": true,
+      "currentAvailability": "UNCONFIRMED"
+    }
+  ],
+  "chilbo": {
+    "forestId": "3",
+    "pointRole": "ADOPTED_MAP_REPRESENTATIVE_SIGNPOST_NOT_ENVIRONMENT_SENSOR",
+    "latitude": 37.260598,
+    "longitude": 126.932081,
+    "gridCandidate": {
+      "nx": 59,
+      "ny": 120
+    },
+    "sameCityStationCandidates": [
+      {
+        "city": "수원",
+        "name": "호매실",
+        "network": "도시대기",
+        "latitude": 37.26894,
+        "longitude": 126.93609,
+        "distanceKmApprox": 0.993
+      },
+      {
+        "city": "수원",
+        "name": "고색동",
+        "network": "도시대기",
+        "latitude": 37.252226,
+        "longitude": 126.976304,
+        "distanceKmApprox": 4.023
+      },
+      {
+        "city": "수원",
+        "name": "천천동",
+        "network": "도시대기",
+        "latitude": 37.284067,
+        "longitude": 126.979892,
+        "distanceKmApprox": 4.971
+      },
+      {
+        "city": "수원",
+        "name": "신풍동",
+        "network": "도시대기",
+        "latitude": 37.283798,
+        "longitude": 127.010472,
+        "distanceKmApprox": 7.401
+      },
+      {
+        "city": "수원",
+        "name": "인계동",
+        "network": "도시대기",
+        "latitude": 37.26334,
+        "longitude": 127.02863,
+        "distanceKmApprox": 8.55
+      },
+      {
+        "city": "수원",
+        "name": "경수대로(동수원)",
+        "network": "도로변대기",
+        "latitude": 37.2778,
+        "longitude": 127.0306,
+        "distanceKmApprox": 8.925
+      },
+      {
+        "city": "수원",
+        "name": "영통동",
+        "network": "도시대기",
+        "latitude": 37.246927,
+        "longitude": 127.056315,
+        "distanceKmApprox": 11.1
+      },
+      {
+        "city": "수원",
+        "name": "광교동",
+        "network": "도시대기",
+        "latitude": 37.29083,
+        "longitude": 127.064092,
+        "distanceKmApprox": 12.155
+      }
+    ],
+    "recommendedReferenceStation": {
+      "city": "수원",
+      "name": "호매실",
+      "network": "도시대기",
+      "latitude": 37.26894,
+      "longitude": 126.93609,
+      "distanceKmApprox": 0.993
+    },
+    "proposedMappingVersion": "public-env-20261215-chilbo-v1",
+    "runtimeApproved": false,
+    "forestInteriorRepresentativeness": "UNCONFIRMED",
+    "currentStationAvailability": "UNCONFIRMED"
+  },
+  "calculation": {
+    "method": "EXISTING_OFFICIAL_GUIDE_FLOAT_GRID_AND_HAVERSINE_NO_FORMULA_CHANGES",
+    "guideZipSha256": "9dfd7dc2d422318154d3484fb00142afa3c5271fc14d079adf997043a14b86ba",
+    "matchedAdministrativeReferences": 11,
+    "stationSnapshotCheckedAt": "2026-12-09T06:44:48.897240400Z",
+    "distanceUnit": "km",
+    "roundingDigits": 3,
+    "nationwideNearestClaim": false
+  },
+  "publicDocumentSources": [
+    "https://www.data.go.kr/data/15084084/openapi.do",
+    "https://www.data.go.kr/data/15073877/openapi.do",
+    "https://www.data.go.kr/data/15073861/openapi.do",
+    "https://deva.airkorea.or.kr/web/contents/contentView/?cntnts_no=2&pMENU_NO=92"
+  ],
+  "inputSha256": {
+    "scripts/review_environment_mapping.py": "92f582825054f4c15c5630264ead3ba114f94222698b73f6dd6dc55cf4735a61",
+    "docs/station_evidence_review.json": "b9e8adad66f1e5012fed6ea36e441e0f1b44182f7e35eda1b1181e90293433b9",
+    "docs/grid_evidence_review.json": "75d72cde0d36f5b28e9c8cdc8fc615b8ebe2680b731914aacc42d2979a5cb317",
+    "docs/forest_candidates_review.json": "683ae9c2ad93ea6086fb754a93221dbf32feeb44d040b2af9a198bbc81ead9f2",
+    "backend/src/main/resources/forest_sources.yml": "1ae3366d742a8733bdfc47d5e671a777fc21f71f09658fa55aaf12cbd943081e",
+    "database/place_registration/10_insert_chilbo_representative_point.sql": "fadc7c893ff7f470d3865262431c305962ca49dd0838cdf05bde6c8e4862cb02"
+  },
+  "futureImpact": [
+    "mapping-only change does not collect until live routes are invoked",
+    "foreground weather and air GETs can insert snapshots",
+    "weather stores fetched forecast slots before requested-range filter",
+    "air can store stale/empty-value observations before unavailable result",
+    "analysis endpoints may store analysis after environment fetch; excluded from initial collection proposal"
+  ],
+  "preserved": [
+    "automatic monitoring disabled",
+    "no Spring/DB diagnosis retry",
+    "sample900001 separation",
+    "research DRAFT actual UNAVAILABLE",
+    "future-air missing visitScore null",
+    "safety UNKNOWN unless confirmed evidence",
+    "schedule12 unchanged",
+    "government requests on hold",
+    "Google Drive upload on hold"
+  ],
+  "notVerified": [
+    "current DB contents",
+    "provider authentication or current responses",
+    "station operation or relocation after snapshot",
+    "forest-interior representativeness",
+    "current freshness environment settings"
+  ],
+  "nextProposedScope": "D3_B_MAPPING_CONFIGURATION_ONLY_SEPARATE_APPROVAL_NO_COLLECTION_OR_DB"
+}
