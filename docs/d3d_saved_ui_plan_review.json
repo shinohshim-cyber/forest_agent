@@ -1,0 +1,73 @@
+{
+  "phase": "D3_D_SAVED_ENVIRONMENT_UI_PLAN_ONLY",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "8485b8b6c4be14b28dcec438176c042c916115fd",
+  "status": "PLAN_READY_IMPLEMENTATION_NOT_APPROVED",
+  "proposedEndpoint": "GET /api/forests/{id}/saved-environment?from&to&isSample",
+  "proposedReadMode": "STORED_ONLY",
+  "proposedDisplayLocation": "Forest list -> existing detail link -> separate saved environment panel",
+  "actualDetailLegacyForecastRequestReplaced": true,
+  "sampleLegacyFlowPreserved": true,
+  "comparisonAndListMetricExpansionIncluded": false,
+  "sourceSelection": {
+    "weather": "latest stored issue across matching forest/mode/source/grid, then requested period; no older fallback",
+    "air": "latest stored matching forest/mode/source/station observation",
+    "maxRequestedHours": 72,
+    "maxWeatherRows": 100,
+    "availableRangeMeaning": "minimum/maximum stored validAt timestamps; request to remains exclusive"
+  },
+  "proposedReferencePolicy": {
+    "version": "saved-env-view-v1",
+    "publicationDelayMinutes": 10,
+    "weatherIssueAgeMinutes": 240,
+    "airObservationAgeMinutes": 120,
+    "latestProviderConfirmed": false,
+    "changesCollectionEnvironment": false,
+    "labels": [
+      "WITHIN_REFERENCE_AGE",
+      "STALE",
+      "UNKNOWN",
+      "INVALID_TIME",
+      "SAMPLE_NOT_CURRENT"
+    ]
+  },
+  "explicitAvailableTimeButton": true,
+  "automaticDateChange": false,
+  "proposedImplementationIncludes": [
+    "new DTO/read-only Service/reference policy",
+    "thin controller and bounded repository queries",
+    "shared Axios/types/controller hook/panel",
+    "GET allowlist extension",
+    "API addendum preserving base v1.2",
+    "offline builds and DB SELECT/API/UI manual checks",
+    "ID3 before/after snapshot fingerprints and owned-process cleanup"
+  ],
+  "excluded": [
+    "provider requests",
+    "snapshot or analysis writes",
+    "FastAPI/LLM calls for new view",
+    "plan/notification mutations",
+    "DDL/accounts/dependency changes",
+    "automatic monitoring",
+    "government requests",
+    "Drive upload"
+  ],
+  "actualWork": {
+    "sourceAndDocsReviewed": true,
+    "productSourceChanged": false,
+    "databaseOrApiOrBuildExecuted": false,
+    "environmentFileLoaded": false,
+    "automaticTestsOrStyleChecks": false
+  },
+  "inputSha256": {
+    "frontend/src/controllers/useForestDetailController.ts": "22f79895cfe3074e3adb971b67f4236a79ff4b03703f45eec42f2173368d695c",
+    "frontend/src/views/ForestDetailView.tsx": "7db54d86b72a3e987915248e981d56fb4e6c3a020fe80a19fa64ad85073d1e2d",
+    "frontend/src/models/domain.ts": "47a3b64782477b487b7c7bb21f83c25712e60295d24989d4b1d85bbccd35e51c",
+    "frontend/vite.readonly.config.ts": "2d6ff35c84d156f9527b4d7e9bc6be3be090921844e03cc4b98b4a169fa31123",
+    "backend/src/main/java/com/forestagent/repository/WeatherForecastRepository.java": "baf623e4240c487e7fd0dc5eaf0e5dd9e914b8efc3116e84a9bd3d2d687a4537",
+    "backend/src/main/java/com/forestagent/repository/AirQualityRepository.java": "cb943f80e92bfc65a4356ad25d3279f4b8e180c7c35fa637f65b7dcdee77d3d0",
+    "backend/src/main/java/com/forestagent/service/WeatherService.java": "6de3786922522e46556c8540a00c384ef9dcac2fdfdd9ff7fe8cf9be0ec75534",
+    "backend/src/main/java/com/forestagent/service/AirQualityService.java": "059645254daecce62bed7b31831e6b8928d0470735e67d74981f11e6b3bc4d3e",
+    "scripts/run_readonly_demo.py": "185bd12a94ba434892094d206ed4b0317c7cfc83b2b4bb8b072c640d89339872"
+  }
+}
