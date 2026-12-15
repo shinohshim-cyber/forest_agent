@@ -14,6 +14,7 @@ import threading
 import time
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTS = (18081, 18083, 5173)
@@ -143,6 +144,9 @@ def main():
         jar = ROOT / "backend/build/libs/forest-agent-0.1.0.jar"
         if not java or not node or not python.is_file() or not jar.is_file():
             raise RuntimeError("EXISTING_RUNTIME_REQUIRED")
+        with ZipFile(jar) as packaged:
+            if packaged.read("BOOT-INF/classes/forest_sources.yml") != (ROOT / "backend/src/main/resources/forest_sources.yml").read_bytes():
+                raise RuntimeError("JAR_RESOURCES_OUTDATED")
         launch("FastAPI", [str(python), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1",
                "--port", "18083", "--no-access-log", "--log-level", "critical"], ROOT / "ai-server", ai, 18083, "/health")
         launch("Spring", [java, "-jar", str(jar), "--server.address=127.0.0.1",
@@ -162,7 +166,7 @@ def main():
             raise RuntimeError("MONITORING_NOT_DISABLED")
         probe_date = datetime.now(KST).date().isoformat()
         for forest_id, reason in (("1", "FRESHNESS_POLICY_NOT_CONFIGURED"), ("2", "FRESHNESS_POLICY_NOT_CONFIGURED"),
-                                  ("3", "WEATHER_MAPPING_MISSING")):
+                                  ("3", "FRESHNESS_POLICY_NOT_CONFIGURED")):
             code, body = get(18081, f"/api/forests/{forest_id}/analysis?isSample=false&validAt={probe_date}T10%3A00%3A00%2B09%3A00&profile=BALANCED")
             if code != 200 or body.get("status") != "UNAVAILABLE" or body.get("reason") != reason:
                 raise RuntimeError("READONLY_PRECONDITION_FAILED")
@@ -189,7 +193,7 @@ def main():
     except (Exception, KeyboardInterrupt) as error:
         codes = {"PORT_ALREADY_IN_USE", "ENV_SYNTAX_REJECTED", "TARGET_REJECTED", "CHILD_EXITED",
                  "STARTUP_TIMEOUT", "EXISTING_RUNTIME_REQUIRED", "AUTH_MISMATCH", "MONITORING_NOT_DISABLED",
-                 "READONLY_PRECONDITION_FAILED"}
+                 "READONLY_PRECONDITION_FAILED", "JAR_RESOURCES_OUTDATED"}
         report["failureCode"] = str(error) if str(error) in codes else "STARTUP_OR_SESSION_FAILED"
         report["errorClass"] = type(error).__name__
         report["status"] = "STOPPED"

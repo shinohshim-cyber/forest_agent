@@ -1,0 +1,76 @@
+{
+  "phase": "D3_B_MAPPING_CONFIGURATION_ONLY",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "f34e08fab75108f842288ea171f05d6fc45b2a51",
+  "status": "SOURCE_AND_REVIEW_JAR_BINDING_VERIFIED_LIVE_JAR_NOT_REPLACED",
+  "configuration": {
+    "status": "CONFIG_BINDING_PASSED",
+    "loader": "Spring YamlPropertySourceLoader + Binder + actual ForestSources record",
+    "mappingCount": 4,
+    "previousMappingsUnchanged": true,
+    "chilbo": {
+      "nx": 59,
+      "ny": 120,
+      "stationName": "호매실",
+      "speciesVersion": "",
+      "mappingVersion": "public-env-20261215-chilbo-v1",
+      "sourceUrl": "https://www.data.go.kr/data/15084084/openapi.do"
+    },
+    "databaseAccess": false,
+    "networkAccess": false,
+    "applicationContextStarted": false
+  },
+  "mappingSourceSha256": "f26fe20d20b3c96c7e8daee2d387b344f70e94b20730a4afde0007647aba1f6e",
+  "sourceBindingStatus": "CONFIG_BINDING_PASSED",
+  "build": {
+    "gradle": "8.14.3 existing cached executable",
+    "offline": true,
+    "result": "PASSED_ALTERNATE_OUTPUT",
+    "reviewJar": ".runtime/d3b-package/forest-agent-0.1.0.jar",
+    "sha256": "a75c8d42ec6c8f5a3ec634ba9c780b77df38d307d59e21744475c6edadd0cfb5",
+    "sourceMatchesPackagedYaml": true,
+    "defaultJarReplaced": false,
+    "defaultJarStillOld": true,
+    "initialFailures": [
+      "default JAR overwrite blocked by file lock",
+      "relative init script resolved under backend; corrected to absolute path"
+    ]
+  },
+  "launcherCompatibility": {
+    "id3ExpectedReasonAfterRebuild": "FRESHNESS_POLICY_NOT_CONFIGURED",
+    "staleJarGuard": "JAR_RESOURCES_OUTDATED before application services start",
+    "preview": "NOT_STARTED",
+    "pythonSyntax": "PASSED",
+    "liveLauncherExecuted": false
+  },
+  "speciesVersionAbsence": {
+    "yaml": null,
+    "boundString": "",
+    "sameAsExisting1And2": true,
+    "actualSpeciesDataAdded": false
+  },
+  "preservedUserWork": {
+    "gitignoreUnchanged": true,
+    "wrapperPropertiesUnchanged": true,
+    "untrackedBinNotStaged": true,
+    "changedDuringWork": [
+      "backend/bin/main/forest_sources.yml"
+    ],
+    "note": "bin/main/forest_sources.yml reflects same source resource; not directly edited or staged"
+  },
+  "environmentOrDatabaseCollection": false,
+  "databaseConnectionOrWrites": false,
+  "applicationContextOrServicesStarted": false,
+  "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_RUNTIME_START",
+  "excluded": [
+    "external APIs",
+    "environment snapshots",
+    "LLM",
+    "plans or ID12 changes",
+    "accounts or SSL policy changes",
+    "automatic tests or style checks",
+    "existing process termination",
+    "Drive upload"
+  ],
+  "nextScope": "D3_C_MANUAL_COLLECTION_PLAN_AND_APPROVAL_BEFORE_ACTUAL_COLLECTION"
+}

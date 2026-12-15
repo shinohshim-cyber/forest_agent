@@ -1,5 +1,9 @@
 # Forest Agent 개인 시연 실행·종료 안내
 
+## 2026-12-15 후속 — D3-B 설정 반영
+
+D3-B로 칠보 매핑을 소스에 반영했다. 새 JAR에서는3곳 모두 수집 차단 조건의 FRESHNESS_POLICY_NOT_CONFIGURED를 기대한다. 기존 기본 JAR는 잠금으로 갱신하지 못했으므로 운영자가 기존 콘솔에서 종료 후 [D3-B 안내](D3B_MAPPING_RESULT.md)대로 재빌드해야 한다. 소스/JAR 매핑이 다르면 읽기 실행기는 서버 기동 전 JAR_RESOURCES_OUTDATED로 중단한다. 이번에는 DB/서비스를 기동하지 않았고 아래 성공 결과는 이전 통합 확인 이력이다.
+
 2026-12-15 KST | 현재 실제 장소 범위: **광교산 산림욕장·노적봉공원·칠보산 3곳**
 
 [D2 결과](D2_RESULT.md) · [시연 대본](DEMO_SCRIPT.md) · [현재 검증/미결](RELEASE_STATUS.md)

@@ -1,6 +1,7 @@
 # User-approved 2026-12-09 personal-demo reference mappings. See docs/ENVIRONMENT_MAPPING_REVIEW.md.
 # Policy version includes publication delay 10m, weather age 240m, air age 120m (process env only).
 # Urban stations are same-city reference observations; forest-interior representativeness is unconfirmed.
+# ID3 mapping approved for configuration only on 2026-12-15. No collection approval.
 forest:
   sources:
     mappings:
@@ -17,6 +18,13 @@ forest:
         stationName: 부곡동1
         speciesVersion: null
         mappingVersion: public-env-20261209-v1
+        sourceUrl: https://www.data.go.kr/data/15084084/openapi.do
+      "3":
+        nx: 59
+        ny: 120
+        stationName: 호매실
+        speciesVersion: null
+        mappingVersion: public-env-20261215-chilbo-v1
         sourceUrl: https://www.data.go.kr/data/15084084/openapi.do
       # Approved fictional fixture; sample=true uses DB rows, never public provider calls.
       "900001":

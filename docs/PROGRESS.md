@@ -1,5 +1,14 @@
 # 진행 이력
 
+## 2026-12-15 — D3-B 칠보 설정·DB 없는 바인딩 확인
+
+- 사용자 승인으로 ID3의59,120·호매실·public-env-20261215-chilbo-v1만 추가했다. 시작 mainf34e08f·기존 사용자 .gitignore/Wrapper 변경·backend/bin을 확인하고 보존/커밋 제외했다.
+- 실제 Spring YAML loader/Binder·ForestSources record로 소스와 검증용 JAR의 매핑4개·기존1/2/900001 불변·ID3 필드를 확인했다. YAML null String은 기존1/2와 같은 빈 문자열로 바인딩돼 수동 확인의 Java null 단정을 수정했으며 실제 수종/정책을 추가하지 않았다.
+- 읽기 실행기의 ID3 기대 사유를 FRESHNESS_POLICY_NOT_CONFIGURED로 갱신하고 소스/JAR 리소스 불일치 시 기동 전 차단했다. Python 구문/기본 NOT_STARTED를 확인했으며 시작·DB/외부 HTTP는 실행하지 않았다.
+- 기본 JAR 빌드는 파일 잠금으로 실패해 사용자 프로세스를 종료하지 않고 별도 출력으로 고정 Gradle8.14.3 offline bootJar(-x test)를 성공시켰다. init 상대경로 실패는 절대경로로 정정했다. 검증 JAR의 매핑 바이트 일치/동일 바인딩을 확인했으나 기본 JAR/기존 실행 서버는 미교체다.
+- [결과/재빌드 안내](D3B_MAPPING_RESULT.md)·[정제 결과](d3b_mapping_verification.json)를 기록했다. .env/보호파일·사용자 Wrapper는 불변이고 작업 중 bin의 매핑 복사본 변경은 직접 편집/스테이징하지 않았다. 수집/저장·신선도 주입·LLM·계정/연구/자동 활성화 없음이다.
+- 승인 파일만 커밋·기존 GitHub 일반 push/원격 대조·비밀값 제외 로컬 소스 백업한다. 자료요청/Drive 보류를 유지하고 다음 D3-C는 수집 실행 전 계획/승인 사항 정리부터다.
+
 ## 2026-12-15 — Spring·DB 재기동/현재3곳 읽기 통합 마감
 
 - 사용자 명시 재진단/통합 승인으로 이전 거절을 해당 범위에서 해소했다. main2eae012·규칙/설계·기존 계정/SSL 예외를 확인했고 사용자 .gitignore 변경은 보존했다. 현재 .env로 Spring db/JPA validate가 정상 기동했으며 과거 BeanCreationException은 재현되지 않아 근본 원인은 미확정이다.
