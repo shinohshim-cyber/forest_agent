@@ -1,0 +1,173 @@
+{
+  "phase": "D5_A_CLARIFICATION_IMPLEMENTED",
+  "dateKst": "2026-12-15",
+  "baseCommit": "d574d592422993f58f82b0655a73ee72422f3da0",
+  "frontendBuild": "TSC_VITE_PASSED",
+  "pythonManual": {
+    "kind": "MANUAL_INJECTED_STRUCTURED_INPUTS",
+    "cases": [
+      {
+        "name": "missing_visit_date",
+        "missing": [
+          "startDate"
+        ],
+        "answer": "다음 조건을 확인해주세요: 방문일.",
+        "toolCalls": 0
+      },
+      {
+        "name": "reversed_dates",
+        "missing": [
+          "dateRangeWithin72Hours"
+        ],
+        "answer": "다음 조건을 확인해주세요: 72시간 이내의 올바른 날짜 범위.",
+        "toolCalls": 0
+      },
+      {
+        "name": "over_72_hours",
+        "missing": [
+          "dateRangeWithin72Hours"
+        ],
+        "answer": "다음 조건을 확인해주세요: 72시간 이내의 올바른 날짜 범위.",
+        "toolCalls": 0
+      },
+      {
+        "name": "past_date",
+        "missing": [
+          "futureDate"
+        ],
+        "answer": "다음 조건을 확인해주세요: 미래 방문일.",
+        "toolCalls": 0
+      },
+      {
+        "name": "travel_without_origin_transport",
+        "missing": [
+          "departureAreaAndTransportType"
+        ],
+        "answer": "다음 조건을 확인해주세요: 출발지와 교통수단.",
+        "toolCalls": 0
+      },
+      {
+        "name": "explicit_false_and_omitted_preserved",
+        "conditions": {
+          "departureArea": "수원",
+          "startDate": "2026-12-16",
+          "endDate": null,
+          "transportType": null,
+          "maxTravelMinutes": 60,
+          "preferredTime": null,
+          "avoidRain": false,
+          "profile": "PHYTONCIDE"
+        },
+        "source": "TYPED_FIXTURE_NOT_LLM"
+      },
+      {
+        "name": "explicit_cancel_null",
+        "conditions": {
+          "departureArea": null,
+          "startDate": "2026-12-16",
+          "endDate": null,
+          "transportType": null,
+          "maxTravelMinutes": 60,
+          "preferredTime": null,
+          "avoidRain": true,
+          "profile": "PHYTONCIDE"
+        },
+        "source": "TYPED_FIXTURE_NOT_LLM"
+      },
+      {
+        "name": "injected_LLM_OUTPUT_INVALID",
+        "code": "LLM_OUTPUT_INVALID",
+        "http": 502,
+        "localModelStubCalls": 2
+      },
+      {
+        "name": "injected_LLM_TIMEOUT",
+        "code": "LLM_TIMEOUT",
+        "http": 504,
+        "localModelStubCalls": 1
+      },
+      {
+        "name": "zero_rejected",
+        "schemaRejected": true
+      },
+      {
+        "name": "undeclared_change_rejected",
+        "schemaRejected": true
+      },
+      {
+        "name": "missing_explicit_value_rejected",
+        "schemaRejected": true
+      },
+      {
+        "name": "duplicates_unknown_prototype_keys",
+        "answer": "다음 조건을 확인해주세요: 방문일, 종료일, 비 피하기 여부, 추가 조건.",
+        "machineFieldsUnchanged": true
+      },
+      {
+        "name": "empty_missing",
+        "answer": "요청 조건을 다시 확인해주세요."
+      }
+    ],
+    "realLlmInvoked": false,
+    "databaseAccess": false,
+    "status": "PASSED",
+    "networkAttempts": 0
+  },
+  "uiRequests": [
+    {
+      "method": "POST",
+      "path": "/api/ai/recommend",
+      "isSample": true,
+      "hasSessionId": false,
+      "response": "CLARIFICATION"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/recommend",
+      "isSample": true,
+      "hasSessionId": false,
+      "response": "INVALID_FORMAT"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/recommend",
+      "isSample": true,
+      "hasSessionId": false,
+      "response": "INJECTED_TIMEOUT"
+    }
+  ],
+  "uiCleanupImmediate": {
+    "cleanup": {
+      "stopped": true,
+      "treeStopped": true,
+      "terminationRequested": true,
+      "jobTerminationSucceeded": true,
+      "jobHandleClosed": true,
+      "errorCode": null
+    },
+    "portReleased": false,
+    "databaseStarted": false,
+    "llmStarted": false
+  },
+  "fixturePortReleasedOnIndependentRecheck": true,
+  "uiChecks": [
+    "KOREAN_ANSWER_AND_MISSING_LABELS",
+    "DUPLICATE_AND_UNKNOWN_LABELS",
+    "INVALID_FORMAT_ERROR",
+    "INJECTED_504",
+    "MODE_CHANGE_CLEARS_PREVIOUS"
+  ],
+  "actualLlmOrSpringDatabaseAccess": false,
+  "providerCalls": 0,
+  "databaseReadsOrWrites": false,
+  "sampleNewConversationPolicyChanged": false,
+  "missingFieldsContractChanged": false,
+  "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_STATUS_QUERY",
+  "automatedTestsOrStyleChecks": false,
+  "notVerified": [
+    "REAL_LLM_EXTRACTION_COLD_START",
+    "LIVE_API_DATABASE_INTEGRATION",
+    "REAL_MODEL_TIMEOUT"
+  ],
+  "drive": "ON_HOLD"
+}

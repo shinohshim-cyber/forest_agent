@@ -55,8 +55,19 @@ def route(state: AgentState):
     return "collect"
 
 
+CONDITION_NAMES = {
+    "startDate": "방문일", "endDate": "종료일", "departureArea": "출발지",
+    "transportType": "교통수단", "maxTravelMinutes": "최대 이동 시간", "preferredTime": "선호 시간",
+    "avoidRain": "비 피하기 여부", "profile": "선호 기준",
+    "departureAreaAndTransportType": "출발지와 교통수단", "forestName": "산림 이름",
+    "dateRangeWithin72Hours": "72시간 이내의 올바른 날짜 범위", "futureDate": "미래 방문일",
+}
+
+
 def clarification(state: AgentState):
-    return {"status": "CLARIFICATION", "answer": "장소·날짜·이동 조건을 확인해주세요: " + ", ".join(state["missing"])}
+    labels = list(dict.fromkeys(CONDITION_NAMES.get(key, "추가 조건") for key in state["missing"]))
+    answer = "다음 조건을 확인해주세요: " + ", ".join(labels) + "." if labels else "요청 조건을 다시 확인해주세요."
+    return {"status": "CLARIFICATION", "answer": answer}
 
 
 def guidance(state: AgentState):

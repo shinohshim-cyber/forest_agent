@@ -1,5 +1,13 @@
 # 수동 기능 확인 기록
 
+## 2026-12-15 — D5-A 한국어 명확화·조건 처리 수동 확인
+
+[결과](D5_SAMPLE_CLARIFICATION_RESULT.md)/[정제 기록](d5_sample_clarification_verification.json) 기준이다. 기존 Python 구문/import·실제 함수14사례와 Frontend npm run build 성공. 날짜/이동 누락의 clarification/도구0, explicit false/null/미언급 보존, 기존 스키마 거부3종, 중복/미지/빈 키 안내, 주입 형식오류502/시간초과504를 확인했다. 초기 확인 도구의 Windows asyncio 로컬 socketpair 차단은 도구만 수정 후 재실행했으며 제품 장애가 아니다.
+
+임시15175 화면에서 한국어 answer/누락 조건·미지 키 미노출·잘못된 status 오류·주입504·모드 전환 초기화를 확인했다. 수동 POST3건 모두 샘플/sessionId 없음, upstream/DB/실제LLM 연결 없음. 소유 트리/핸들 종료, 즉시 포트 검사는false였으나 별도 재확인 연결 실패/배타 bind 가능으로 해제 확인, 탭 종료다.
+
+실제 모델의 날짜 추출/명확화·콜드스타트·FastAPI/Spring HTTP/DB 통합·실제 모델 오류/지연은 미확인. 모니터링은 기존 비활성 설정 보존이며 이번 상태 API 조회/실제 서버 기동 없음이다. DB/공급원/LLM/대화·일정 쓰기·자동 테스트/스타일 검사·Java 빌드는 수행하지 않았다.
+
 ## 2026-12-15 — D5-A 계획 정적 확인
 
 chat_nodes.clarification의 내부 missing 키 직접 표시·validate_intent/explicitFields 병합, PlannerView의 일부 한국어 이름/미지 키 fallback과 usePlannerController의 샘플 sessionId 제외를 정적으로 대조했다. Spring AgentService가 모델 호출 전에 ChatStore.session/begin을 호출하고 메시지/실행로그를 저장할 수 있어 실제 /ai 호출을 읽기 작업으로 취급하지 않았다. nlp_service의 제한된 보정 경로와 클라이언트 자동 재전송 금지를 구분했다.

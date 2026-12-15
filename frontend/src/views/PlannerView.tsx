@@ -9,7 +9,12 @@ import type { PlanDraft } from '../models/plan';
 import { recommendationDraft } from '../services/planDraft';
 import PlanConfirmDialog from '../components/PlanConfirmDialog';
 
-const conditionNames: Record<string, string> = { startDate: '방문일', departureAreaAndTransportType: '출발지와 교통수단', forestName: '산림 이름', dateRangeWithin72Hours: '72시간 이내 날짜 범위', futureDate: '미래 방문일' };
+const conditionNames: Record<string, string> = {
+  startDate: '방문일', endDate: '종료일', departureArea: '출발지', transportType: '교통수단',
+  maxTravelMinutes: '최대 이동 시간', preferredTime: '선호 시간', avoidRain: '비 피하기 여부', profile: '선호 기준',
+  departureAreaAndTransportType: '출발지와 교통수단', forestName: '산림 이름',
+  dateRangeWithin72Hours: '72시간 이내의 올바른 날짜 범위', futureDate: '미래 방문일',
+};
 export default function PlannerView() {
   const { sample, date } = useApp();
   const chat = usePlannerController();
@@ -34,7 +39,7 @@ export default function PlannerView() {
         <dl className="condition-summary"><div><dt>해석된 방문일</dt><dd>{response.conditions.startDate || '미확인'}</dd></div><div><dt>프로필</dt><dd>{response.conditions.profile}</dd></div><div><dt>출발지</dt><dd>{response.conditions.departureArea || '미확인'}</dd></div><div><dt>이동 제한</dt><dd>{response.conditions.maxTravelMinutes === null ? '지정 없음' : `${response.conditions.maxTravelMinutes}분`}</dd></div></dl>
         <dl className="condition-summary"><div><dt>종료일</dt><dd>{response.conditions.endDate || '지정 없음'}</dd></div><div><dt>교통수단</dt><dd>{response.conditions.transportType || '미확인'}</dd></div><div><dt>선호 시간</dt><dd>{response.conditions.preferredTime || '지정 없음'}</dd></div><div><dt>비 피하기</dt><dd>{response.conditions.avoidRain === null ? '지정 없음' : response.conditions.avoidRain ? '예' : '아니요'}</dd></div></dl>
         {response.warnings.length > 0 && <div className="notice">{response.warnings.map((warning, index) => <p key={index}>{reason(warning)}</p>)}</div>}
-        {response.missingFields.length > 0 && <p className="notice">확인할 조건: {response.missingFields.map(k => conditionNames[k] || k).join(', ')}</p>}
+        {response.missingFields.length > 0 && <p className="notice">확인할 조건: {Array.from(new Set(response.missingFields.map(k => Object.hasOwn(conditionNames, k) ? conditionNames[k] : '추가 조건'))).join(', ')}</p>}
         {chat.mismatch && <p className="notice error">선택한 방문일/프로필과 해석 결과가 다릅니다. 참고 결과를 선택 조건에 맞는 추천으로 표시하지 않습니다.</p>}
         <small className="muted">요청 {response.requestId}</small></div>
         {!chat.mismatch && response.recommendations.map(r => <RecommendationCard key={`${r.forestId}:${r.startAt}`} item={r} name={names.get(r.forestId) || `장소 ${r.forestId}`} save={sample && !chat.pending ? () => setDraft(recommendationDraft(r, names.get(r.forestId) || `장소 ${r.forestId}`, response.conditions, response.sessionId, response.messageId)) : undefined} />)}

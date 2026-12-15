@@ -1,5 +1,7 @@
 # D5-A — 샘플 AI 명확화 안내·조건 처리 수동 확인 계획
 
+후속 상태: 사용자 승인으로 [D5-A 구현·수동 확인](D5_SAMPLE_CLARIFICATION_RESULT.md)을 완료했다. 아래 PLAN_ONLY/구현 승인 요청은 계획 작성 시점 이력이며 실제 추론/DB 쓰기 D5-B는 여전히 별도 승인 전이다.
+
 2026-12-15 KST · PLAN_ONLY · 코드/DB/LLM 실행 없음
 
 main `4a0a863`의 규칙·현재 상태와 [원래3곳 계획](THREE_FOREST_DEVELOPMENT_PLAN.md)의 미완료 AI 항목을 대조했다. 원래 계획의 “D4 샘플 AI 안정성”은 후속 종료 보완 D4와 이름이 겹치므로 이 후속 범위를 **D5**로 구분한다. [읽기 시연 D4](D4_READONLY_SHUTDOWN_RESULT.md)는 완료됐고 다시 구현하지 않는다.
