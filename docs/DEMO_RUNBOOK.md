@@ -1,5 +1,11 @@
 # Forest Agent 개인 시연 실행·종료 안내
 
+## 2026-12-15 최신 — D4 종료 처리 보완
+
+[D4 확인 결과](D4_READONLY_SHUTDOWN_RESULT.md): 기존 명령 그대로 실행한다. Windows CPython에서 각 서버를 소유 Job에 등록한 뒤 시작하며 Enter/명시 duration/입력 EOF로 종료한다. EOF는 더 이상 일반 실행 실패가 아니며 이번 실제 세 서버 시연에서 STDIN_EOF·VERIFIED/exit0·자체 포트 해제를 확인했다. 실제 서버 Enter/duration 반복과 물리 Ctrl+C는 이번에 재확인하지 않았고, 해당 분기는 DB 없는 사례로 확인했다.
+
+최종 JSON의 cleanup에서 stopped/treeStopped/jobHandleClosed/portReleased=true·errorCode=null, logReadersStopped와 보호/모니터링 필드를 확인한다. PID는 소유 bootstrap PID이며 다른 프로세스를 PID/포트로 찾아 종료하지 않는다. Job 권한/할당 실패는 대상 실행 전에 차단한다. 자연 종료 대기 후 남은 Job은 강제 종료하므로 쓰기/운영 서버의 정상 종료 훅을 보장하는 실행기가 아니다. 자동 모니터링·환경 수집/쓰기·AI는 계속 제외한다. 아래 D3-D 자체 정리 실패 안내는 당시 이력이다.
+
 ## 2026-12-15 후속 — D3-D 저장 환경 상세 연결 완료
 
 [D3-D 결과](D3D_SAVED_ENVIRONMENT_RESULT.md)대로 아래 공통 읽기 시연을 시작한 후 숲 찾기 → 자료 살펴보기에서 “저장된 환경 자료”를 확인한다. 기본10시가 저장 구간 밖이면 부재/가용 범위가 표시되며 “저장 예보 시작 시각 보기”를 누를 때만 조회 시각이 바뀐다. 재읽기는 DB SELECT이며 새 수집이 아니다. 오래됨·결측과 안전/실제 점수 미산출을 함께 안내한다. 샘플 분석 차단은 유지한다. 검증 서버는 종료했다.

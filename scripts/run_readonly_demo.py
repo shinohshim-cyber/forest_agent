@@ -15,6 +15,10 @@ import time
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 from zipfile import ZipFile
+try:
+    from .readonly_processes import OwnedProcess, wait_for_shutdown
+except ImportError:
+    from readonly_processes import OwnedProcess, wait_for_shutdown
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTS = (18081, 18083, 5173)
@@ -72,7 +76,6 @@ def main():
                  (".env", ".editorconfig", ".gitignore", "ai-server/app/config/analysis_config.yaml")
                  if (ROOT / name).exists()}
     token = secrets.token_urlsafe(40)
-    creation = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     try:
         if not all(available(port) for port in PORTS):
             raise RuntimeError("PORT_ALREADY_IN_USE")
@@ -110,9 +113,9 @@ def main():
                 ai[name] = values[name]
 
         def launch(name, command, cwd, environment, port, health):
-            process = subprocess.Popen(command, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
-                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=creation)
-            processes.append((name, process, port))
+            owner = OwnedProcess(command, cwd, environment)
+            process = owner.process
+            processes.append((name, owner, port))
             report["services"].append({"name": name, "pid": process.pid, "port": port})
             log = bytearray()
             logs.append(log)
@@ -175,16 +178,8 @@ def main():
                dict(base, VITE_API_BASE_URL="/api", FOREST_READONLY_DEMO="verified-session"), 5173, None)
         report["status"] = "READY"
         print(json.dumps({"status": "READY", "url": "http://127.0.0.1:5173", "ports": PORTS}), flush=True)
-        if args.duration_seconds:
-            deadline = time.monotonic() + args.duration_seconds
-            while time.monotonic() < deadline:
-                if any(process.poll() is not None for _, process, _ in processes):
-                    raise RuntimeError("CHILD_EXITED")
-                time.sleep(0.2)
-            report["shutdownReason"] = "DURATION_ELAPSED"
-        else:
-            input("읽기 시연 종료: 이 콘솔에서 Enter를 누르세요.\n")
-            report["shutdownReason"] = "ENTER"
+        report["shutdownReason"] = wait_for_shutdown(args.duration_seconds,
+                [owner.process for _, owner, _ in processes])
         code, status = get(18081, "/api/monitoring/status")
         report["finalMonitoring"] = status
         if code != 200 or not disabled(status):
@@ -194,24 +189,26 @@ def main():
         codes = {"PORT_ALREADY_IN_USE", "ENV_SYNTAX_REJECTED", "TARGET_REJECTED", "CHILD_EXITED",
                  "STARTUP_TIMEOUT", "EXISTING_RUNTIME_REQUIRED", "AUTH_MISMATCH", "MONITORING_NOT_DISABLED",
                  "READONLY_PRECONDITION_FAILED", "JAR_RESOURCES_OUTDATED"}
+        codes.update({"PROCESS_OWNERSHIP_FAILED", "WINDOWS_OWNERSHIP_REQUIRED", "PROCESS_ACCOUNTING_FAILED"})
         report["failureCode"] = str(error) if str(error) in codes else "STARTUP_OR_SESSION_FAILED"
         report["errorClass"] = type(error).__name__
+        if isinstance(error, KeyboardInterrupt):
+            report["shutdownReason"] = "INTERRUPTED_DURING_STARTUP"
         report["status"] = "STOPPED"
     finally:
-        for name, process, port in reversed(processes):
-            if process.poll() is None:
-                if os.name == "nt":
-                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=creation)
-                else:
-                    process.terminate()
-            try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                pass
-            report["cleanup"].append({"name": name, "stopped": process.poll() is not None, "portReleased": available(port)})
+        for name, owner, port in reversed(processes):
+            result = owner.close()
+            deadline = time.monotonic() + 3
+            while not available(port) and time.monotonic() < deadline:
+                time.sleep(0.05)
+            report["cleanup"].append({"name": name, "pid": owner.process.pid,
+                                      **result, "portReleased": available(port)})
         for thread in threads:
             thread.join(timeout=1)
+        report["logReadersStopped"] = all(not thread.is_alive() for thread in threads)
+        for _, owner, _ in processes:
+            if report["logReadersStopped"]:
+                owner.process.stdout.close()
         report["protectedFilesUnchanged"] = all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
                                                 for name, digest in protected.items())
         report["parentEnvironmentUnchanged"] = dict(os.environ) == parent
@@ -219,7 +216,9 @@ def main():
         report["startupExceptionKinds"] = [name for name in ("BeanCreationException", "PSQLException", "BindException")
                                             if any(name.encode() in log for log in logs)]
         if (not report["protectedFilesUnchanged"] or not report["parentEnvironmentUnchanged"]
-                or report["childLogTokenDetected"] or any(not row["stopped"] or not row["portReleased"] for row in report["cleanup"])):
+                or not report["logReadersStopped"] or report["childLogTokenDetected"]
+                or any(not row["stopped"] or not row["treeStopped"] or not row["jobHandleClosed"]
+                       or row["errorCode"] or not row["portReleased"] for row in report["cleanup"])):
             report["status"] = "CLEANUP_OR_ISOLATION_UNCONFIRMED"
         token = None
         print(json.dumps(report, ensure_ascii=True), flush=True)

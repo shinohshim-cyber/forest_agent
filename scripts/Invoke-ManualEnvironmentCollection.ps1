@@ -39,8 +39,16 @@ try {
   if ($Mode -ne 'Validate' -and -not $EnvFile) { throw 'EXPLICIT_ENV_FILE_REQUIRED' }
   $plan = Get-Content -LiteralPath (Join-Path $workspacePath 'docs/d3c_collection_plan_review.json') -Raw -Encoding UTF8 | ConvertFrom-Json
   foreach ($entry in $plan.inputSha256.PSObject.Properties) {
-    if ((Get-FileHash -LiteralPath (Join-Path $workspacePath $entry.Name) -Algorithm SHA256).Hash -ine $entry.Value) {
-      throw 'REVIEWED_SOURCE_CHANGED'
+    $currentHash = (Get-FileHash -LiteralPath (Join-Path $workspacePath $entry.Name) -Algorithm SHA256).Hash
+    if ($currentHash -ine $entry.Value) {
+      if ($entry.Name -cne 'scripts/run_readonly_demo.py') { throw 'REVIEWED_SOURCE_CHANGED' }
+      # D3-C historical evidence stays immutable; D4 approves only this launcher revision and its helper.
+      $runtime = Get-Content -LiteralPath (Join-Path $workspacePath 'docs/d4_readonly_runtime_review.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+      if ($runtime.schema -cne 'd4-readonly-runtime-v1' -or $runtime.previousLauncherSha256 -ine $entry.Value -or
+          $runtime.launcherSha256 -ine $currentHash -or
+          (Get-FileHash -LiteralPath (Join-Path $workspacePath 'scripts/readonly_processes.py') -Algorithm SHA256).Hash -ine $runtime.helperSha256) {
+        throw 'REVIEWED_SOURCE_CHANGED'
+      }
     }
   }
   $jarPath = if ([IO.Path]::IsPathRooted($JarFile)) { $JarFile } else { Join-Path $workspacePath $JarFile }

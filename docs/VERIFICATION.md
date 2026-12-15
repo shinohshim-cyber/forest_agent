@@ -1,5 +1,13 @@
 # 수동 기능 확인 기록
 
+## 2026-12-15 — D4 EOF 종료·소유 트리 수동 확인
+
+[실제 결과](D4_READONLY_SHUTDOWN_RESULT.md)/[정제 기록](d4_readonly_shutdown_verification.json) 기준이다. AST/직접·모듈 preview/PowerShell Validate와 DB 없는 Enter·duration·EOF·주입 KeyboardInterrupt/소유 트리·부분 실패·중복 종료를 확인했다. Job 등록 실패는 target 실행0, 별도 포트 보존, 부모 종료 시 Kill-on-close, 종료 API 실패 시 성공 미표시를 확인했다. 승인 해시2종 통과·미승인 launcher/helper/매핑3종 차단·잘못된 env/시간/점유 포트 사전 차단을 확인했다.
+
+실제 세 서버1회 기동에서 내부 인증6건·실제3곳 저장 GET200·칠보 명시15시 이동/재읽기/KST/출처를 확인했다. 실제 입력 파이프 EOF 후 STDIN_EOF·VERIFIED/exit0, 소유 Job3개 stopped/treeStopped/핸들닫힘/포트해제 true·로그 스레드 종료, 외부 taskkill 없음. 시작/종료 모니터링 false·trial DISABLED/자동 카운터0·보호파일/부모환경 불변·내부토큰 로그검출 없음이다. 별도 Inspect에서 ID3 기상66/대기1 선택 지문60427c7b…/f95644f4… 전후 동일·수집 Service0·컨텍스트/자식 종료를 확인했다.
+
+물리 Ctrl+C·실제 서버 Enter/duration 반복·타 OS/Python/모든 Job권한/반복인터럽트는 미확인. 주입 사례와 실제 서버 종료를 구분했다. 이번 Java/Frontend 빌드·새 수집/DB 쓰기·LLM·자동 테스트/스타일 검사·전체DB 감사는 없다. 실제 연구·안전/미래 종합 제한을 유지한다.
+
 ## 2026-12-15 — D4 종료 보완 계획 정적 대조
 
 D3-D의 EOFError/자체 정리 미확인·사후 소유 PID 종료 기록과 현재 실행기의 input()/taskkill 반환값 미확인/유한 대기/실패 상태 분기를 읽었다. 수집 래퍼가 D3-C inputSha256의 run_readonly_demo.py까지 검사해 실행기 수정만으로 Inspect가 막힐 수 있음을 확인했다. [D4 계획](D4_READONLY_SHUTDOWN_PLAN.md)에 이를 해결할 제한된 새 해시 승인과 기존 증거/다른 검사 보존을 명시했다.

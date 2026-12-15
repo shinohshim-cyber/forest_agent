@@ -1,5 +1,14 @@
 # 진행 이력
 
+## 2026-12-15 — D4 읽기 시연 종료 보완 구현·확인 완료
+
+- 승인된 EOF/소유 트리 정리를 Windows Job Object·실행 전 GO 게이트·유한 종료/활성0/핸들/포트 검사로 구현했다. EOF/Enter/duration/중단과 검증·정리 실패를 구분하며 포트/PID 재조회에 의한 타 프로세스 종료를 하지 않는다.
+- 기존 D3-C 해시 증거를 보존하고 별도 D4 launcher/helper 해시만 수집 래퍼가 추가 인정한다. DB 없는 Validate·기존/신규 승인 및 변조3종 차단을 확인했다. Collect는 실행하지 않았다.
+- DB 없는 3단계 트리 종료/중복·이미 종료/부분 실패·소유권 실패/타 포트 보존·부모 강제 종료/종료 API 실패 주입·사전 차단을 확인했다. 물리 Ctrl+C는 미확인이며 KeyboardInterrupt 주입과 구분한다.
+- 실제 읽기 세 서버를1회 기동해 실제3곳 saved GET·칠보 명시 시작/재읽기를 확인했다. 실제 stdin EOF 후 외부 정리 없이 VERIFIED/exit0·세 Job/핸들/포트 해제, 시작/종료 모니터링 false·trial DISABLED/카운터0·ID3 기상66/대기1 지문 전후 불변이다.
+- [결과/한계](D4_READONLY_SHUTDOWN_RESULT.md)·[고정 해시](d4_readonly_runtime_review.json)·[정제 검증](d4_readonly_shutdown_verification.json)을 기록했다. Backend/Frontend·수집/DB 쓰기/LLM/자동 활성화·계정/연구/보호파일·사용자 변경은 보존했다. 새 빌드/자동 테스트/스타일 검사는 없다.
+- 승인 파일만 커밋·GitHub 일반 push/원격 대조·로컬 소스 백업한다. Drive/자료요청은 보류하고 다음 단계는 자동 진행하지 않는다.
+
 ## 2026-12-15 — D4 읽기 실행기 종료 보완 계획 작성
 
 - main0759e0e·AGENTS/README/PLAN/PROGRESS/DECISIONS·D3-D 결과/계약·실행기와 수집 래퍼 해시 검사를 대조했다. 사용자 .gitignore/Wrapper/bin 변경을 보존했다.

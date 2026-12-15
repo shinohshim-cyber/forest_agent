@@ -1,0 +1,10 @@
+{
+  "schema": "d4-readonly-runtime-v1",
+  "dateKst": "2026-12-15",
+  "baseCommit": "de117c63468a229d2dfe9859b931d1e990b851be",
+  "previousLauncherSha256": "185bd12a94ba434892094d206ed4b0317c7cfc83b2b4bb8b072c640d89339872",
+  "launcherSha256": "ea70030433b3830230e580a883a7c7daac5c0c4e29d901650e6e6571180cf279",
+  "helperSha256": "73faee5716057f7464d7e49c30d7ae3e2c062cf8e5176734126ea51c0e507c0e",
+  "scope": "OWNED_JOB_SHUTDOWN_ONLY_NO_COLLECTION_POLICY_CHANGE",
+  "historicalD3cManifestPreserved": true
+}

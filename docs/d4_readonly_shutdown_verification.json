@@ -1,0 +1,387 @@
+{
+  "phase": "D4_READONLY_SHUTDOWN_IMPLEMENTED",
+  "dateKst": "2026-12-15",
+  "baseCommit": "de117c63468a229d2dfe9859b931d1e990b851be",
+  "offline": {
+    "kind": "MANUAL_OFFLINE_EXERCISES",
+    "cases": [
+      {
+        "name": "enter",
+        "reason": "ENTER",
+        "threeLevelTreeClosed": true,
+        "portReleased": true,
+        "duplicateCloseStable": true,
+        "cleanup": {
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null
+        }
+      },
+      {
+        "name": "duration",
+        "reason": "DURATION_ELAPSED",
+        "threeLevelTreeClosed": true,
+        "portReleased": true,
+        "duplicateCloseStable": true,
+        "cleanup": {
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null
+        }
+      },
+      {
+        "name": "eof",
+        "reason": "STDIN_EOF",
+        "threeLevelTreeClosed": true,
+        "portReleased": true,
+        "duplicateCloseStable": true,
+        "cleanup": {
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null
+        }
+      },
+      {
+        "name": "injected_keyboard_interrupt",
+        "reason": "INTERRUPTED",
+        "threeLevelTreeClosed": true,
+        "portReleased": true,
+        "duplicateCloseStable": true,
+        "cleanup": {
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null
+        }
+      },
+      {
+        "name": "already_exited",
+        "exitCode": 7,
+        "cleanup": {
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": false,
+          "jobTerminationSucceeded": null,
+          "jobHandleClosed": true,
+          "errorCode": null
+        }
+      },
+      {
+        "name": "partial_startup_failure",
+        "reason": "CHILD_EXITED",
+        "cleanup": [
+          {
+            "stopped": true,
+            "treeStopped": true,
+            "terminationRequested": false,
+            "jobTerminationSucceeded": null,
+            "jobHandleClosed": true,
+            "errorCode": null
+          },
+          {
+            "stopped": true,
+            "treeStopped": true,
+            "terminationRequested": true,
+            "jobTerminationSucceeded": true,
+            "jobHandleClosed": true,
+            "errorCode": null
+          }
+        ]
+      },
+      {
+        "name": "injected_assignment_failure",
+        "targetNeverStarted": true
+      },
+      {
+        "name": "unrelated_port_owner",
+        "unrelatedFixturePreserved": true,
+        "portReleased": false
+      },
+      {
+        "name": "launcher_preflight",
+        "arguments": [],
+        "exitCode": 0
+      },
+      {
+        "name": "launcher_preflight",
+        "arguments": [
+          "--duration-seconds",
+          "1801"
+        ],
+        "exitCode": 2
+      },
+      {
+        "name": "launcher_preflight",
+        "arguments": [
+          "--start",
+          "--env-file",
+          ".runtime/d4-invalid.env"
+        ],
+        "exitCode": 1
+      }
+    ],
+    "status": "PASSED"
+  },
+  "extraOffline": {
+    "parentAbruptExit": {
+      "portReleased": true,
+      "externalTreeKill": false
+    },
+    "injectedTerminationFailure": {
+      "cleanup": {
+        "stopped": false,
+        "treeStopped": false,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": false,
+        "jobHandleClosed": true,
+        "errorCode": "OWNED_TREE_TERMINATION_FAILED"
+      },
+      "successNotClaimed": true,
+      "killOnCloseReleasedPort": true
+    }
+  },
+  "hashCases": [
+    {
+      "name": "d4_approved",
+      "status": "NOT_EXECUTED",
+      "failureCode": null,
+      "childStarted": true
+    },
+    {
+      "name": "historical_approved",
+      "status": "NOT_EXECUTED",
+      "failureCode": null,
+      "childStarted": true
+    },
+    {
+      "name": "unknown_launcher",
+      "status": "WRAPPER_STOPPED",
+      "failureCode": "REVIEWED_SOURCE_CHANGED",
+      "childStarted": false
+    },
+    {
+      "name": "unknown_helper",
+      "status": "WRAPPER_STOPPED",
+      "failureCode": "REVIEWED_SOURCE_CHANGED",
+      "childStarted": false
+    },
+    {
+      "name": "unknown_mapping",
+      "status": "WRAPPER_STOPPED",
+      "failureCode": "REVIEWED_SOURCE_CHANGED",
+      "childStarted": false
+    }
+  ],
+  "live": {
+    "startedAt": "2026-12-15T15:09:28.877114+09:00",
+    "status": "VERIFIED",
+    "services": [
+      {
+        "name": "FastAPI",
+        "pid": 22752,
+        "port": 18083
+      },
+      {
+        "name": "Spring",
+        "pid": 14440,
+        "port": 18081
+      },
+      {
+        "name": "Vite",
+        "pid": 2676,
+        "port": 5173
+      }
+    ],
+    "auth": [
+      {
+        "port": 18081,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "shared",
+        "http": 404
+      },
+      {
+        "port": 18083,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "shared",
+        "http": 404
+      }
+    ],
+    "monitoringEnabled": false,
+    "supplierCredentialsPassed": false,
+    "llmInvoked": false,
+    "cleanup": [
+      {
+        "name": "Vite",
+        "pid": 2676,
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      },
+      {
+        "name": "Spring",
+        "pid": 14440,
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      },
+      {
+        "name": "FastAPI",
+        "pid": 22752,
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      }
+    ],
+    "initialMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "shutdownReason": "STDIN_EOF",
+    "finalMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "logReadersStopped": true,
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "childLogTokenDetected": false,
+    "startupExceptionKinds": []
+  },
+  "savedApi": [
+    {
+      "forestId": "1",
+      "mode": "STORED_ONLY",
+      "weatherCount": 0,
+      "weatherStatus": "MISSING",
+      "airStatus": "STORED"
+    },
+    {
+      "forestId": "2",
+      "mode": "STORED_ONLY",
+      "weatherCount": 0,
+      "weatherStatus": "MISSING",
+      "airStatus": "STORED"
+    },
+    {
+      "forestId": "3",
+      "mode": "STORED_ONLY",
+      "weatherCount": 3,
+      "weatherStatus": "STORED",
+      "airStatus": "STORED"
+    }
+  ],
+  "snapshotBefore": {
+    "airRows": 1,
+    "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+    "weatherRows": 66,
+    "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96"
+  },
+  "snapshotAfter": {
+    "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96",
+    "airRows": 1,
+    "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+    "weatherRows": 66
+  },
+  "snapshotUnchanged": true,
+  "inspectCleanupConfirmed": true,
+  "occupiedFixedPortPreflight": {
+    "failureCode": "PORT_ALREADY_IN_USE",
+    "servicesStarted": 0
+  },
+  "browser": [
+    "CHILBO_DEFAULT_EMPTY",
+    "EXPLICIT_SAVED_START",
+    "THREE_SLOTS_AIR_SOURCE_KST",
+    "MANUAL_RELOAD"
+  ],
+  "realAppLaunches": 1,
+  "newCollection": false,
+  "databaseWrites": false,
+  "llmInvoked": false,
+  "monitoringActivated": false,
+  "javaFrontendBuildRepeated": false,
+  "physicalConsoleCtrlC": "NOT_VERIFIED",
+  "realAppEnterDurationRepeat": "NOT_RUN_OFFLINE_CASES_ONLY",
+  "drive": "ON_HOLD"
+}
