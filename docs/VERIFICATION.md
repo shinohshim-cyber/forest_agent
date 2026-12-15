@@ -1,5 +1,19 @@
 # 수동 기능 확인 기록
 
+## 2026-12-15 — D3-C 실제 수집·저장·중복/별도 읽기 확인
+
+|수동 확인|실제 결과|한계|
+|---|---|---|
+|오프라인|기본 NOT_EXECUTED, 미리보기 DB입력 거부, EnvFile 없는 Collect/Java 다른 대상 인자 거부·DB0, Validate JAR main DB0, PS 구문 오류0|실제 장애 유발 테스트/자동 테스트 없음|
+|빌드|고정 Gradle8.14.3 offline bootJar(-x test) 별도 출력 성공|초기 init 준비 누락 실패 후 정상 빌드. 기존 웹 JAR 미교체|
+|최초 수집|실제ID3·59,120·호매실·14:00 KST 발표/관측, 기상66/대기1 INSERT·14:25:06 KST 수집|요청14~17시 응답2슬롯, 전체 예보 저장과 구분|
+|중복|Weather/Air Service 각최초1+중복1,66/1행·ID/선택 값 지문 동일|물리 HTTP 미계측. 코드상 상한44회와 자동 카운터0은 별개|
+|별도 읽기|Inspect는 Service각0·66/1·신규0·수집 직후 지문 일치, DB 관측소 호매실·발표/관측/수집 시각 확인|다른 테이블/장소 전체 불변 감사 아님|
+|정리/비활성|수집/읽기 각각 enabled/executionAllowed/timerRegistered=false·trial DISABLED/자동시도0·context/자식 종료·보호파일/부모환경 불변|Web서버·자동 실행 미기동|
+|보고서 수정|첫 관측소명 출력 깨짐→보고 전용 ASCII JSON escape. 재빌드 후 Inspect 한글/DB 지문 정상|초기 깨진 원문을 정상으로 주장하지 않고 실제 수집 재시도 없음|
+
+[결과](D3C_COLLECTION_RESULT.md)·[정제 확인](d3c_collection_verification.json)을 따른다. 첫 수집의 출력 인코딩과 실제 대상 검증/저장 성공을 구분했다. 새 UI·FastAPI/LLM·분석/대화/일정·DDL/계정·자동 테스트/스타일/자동 활성화는 실행하지 않았다. 기존 개발 SSL 예외/.env 계정 유지·자료요청/Drive 보류·사용자 작업 보존이다. 실제 연구/안전/미래대기질 부족과 읽기 UI 미연결은 남는다.
+
 ## 2026-12-15 — D3-C 실행 계획 정적 확인
 
 |확인|실제 결과|한계|

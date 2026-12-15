@@ -1,0 +1,254 @@
+{
+  "phase": "D3_C_MANUAL_COLLECTION_COMPLETED",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "18db4690fd984024411acf4afe48895bc6bf1cae",
+  "status": "COLLECTED_DUPLICATES_VERIFIED",
+  "target": {
+    "forestId": "3",
+    "isSample": false,
+    "grid": "59,120",
+    "stationName": "호매실",
+    "mappingVersion": "public-env-20261215-chilbo-v1"
+  },
+  "collection": {
+    "from": "2026-12-15T14:00:00+09:00",
+    "to": "2026-12-15T17:00:00+09:00",
+    "weatherServiceCalls": 2,
+    "airServiceCalls": 2,
+    "httpAttemptsUpperBound": 44,
+    "actualPhysicalHttpCountMeasured": false,
+    "before": {
+      "weatherRows": 0,
+      "weatherSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "airRows": 0,
+      "airSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "afterInitial": {
+      "weatherRows": 66,
+      "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+      "airRows": 1,
+      "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96"
+    },
+    "afterDuplicate": {
+      "weatherRows": 66,
+      "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+      "airRows": 1,
+      "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96"
+    },
+    "newWeatherRows": 66,
+    "newAirRows": 1,
+    "weatherReturnedSlots": 2,
+    "weatherIssuedAt": "2026-12-15T05:00:00Z",
+    "airObservedAt": "2026-12-15T05:00:00Z",
+    "pm10Available": true,
+    "pm25Available": true,
+    "weatherDuplicate": "SAME_ROWS_AND_IDS",
+    "airDuplicate": "SAME_ROWS_AND_IDS",
+    "initialMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "finalMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "contextClosed": true,
+    "cleanupConfirmed": true,
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "executedJarSha256": "b7516ab8de3c51ed9d5e611849af741095ffa9277456640529d7ba0befc9d898"
+  },
+  "independentRead": {
+    "status": "INSPECTED_READ_ONLY",
+    "mode": "Inspect",
+    "forestId": "3",
+    "childStarted": true,
+    "monitoringEnabled": false,
+    "processTimeoutSeconds": 180,
+    "cleanupConfirmed": true,
+    "jarSha256": "5ce5c38340ba078d2d0f4968a80c5a3c0854d0ffc61ec52daf6eae57c76a4736",
+    "result": {
+      "forestId": "3",
+      "isSample": false,
+      "databaseAccessAttempted": true,
+      "weatherServiceCalls": 0,
+      "airServiceCalls": 0,
+      "httpAttemptsUpperBound": 44,
+      "actualHttpAttemptsMeasured": false,
+      "mode": "INSPECT_ID3_READ_ONLY",
+      "status": "INSPECTED_READ_ONLY",
+      "mapping": {
+        "ny": 120,
+        "mappingVersion": "public-env-20261215-chilbo-v1",
+        "stationName": "호매실",
+        "nx": 59
+      },
+      "initialMonitoring": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "before": {
+        "airRows": 1,
+        "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+        "weatherRows": 66,
+        "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96"
+      },
+      "after": {
+        "airRows": 1,
+        "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+        "weatherRows": 66,
+        "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96"
+      },
+      "storedEvidence": {
+        "air": [
+          {
+            "id": 9,
+            "station_name": "호매실",
+            "observed_at": "2026-12-15T05:00:00Z",
+            "fetched_at": "2026-12-15T05:25:06.993755Z",
+            "source": "AIRKOREA_STATION"
+          }
+        ],
+        "weather": [
+          {
+            "id": 613,
+            "issued_at": "2026-12-15T05:00:00Z",
+            "valid_at": "2026-12-15T06:00:00Z",
+            "fetched_at": "2026-12-15T05:25:06.587479Z",
+            "source": "KMA_VILAGE_FCST",
+            "location_code": "59,120"
+          }
+        ]
+      },
+      "newWeatherRows": 0,
+      "newAirRows": 0,
+      "previousRowsPreserved": true,
+      "finalMonitoring": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "contextClosed": true
+    },
+    "envFileRead": true,
+    "sslMode": "disable",
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true
+  },
+  "hashesStillMatchAfterSeparateContext": true,
+  "reportEncoding": {
+    "initialStationNameOutputCorrupted": true,
+    "fix": "ASCII JSON escaping only for reports; internal row fingerprint serialization preserved",
+    "stationNameVerifiedFromStoredRow": "호매실",
+    "noProviderRecollectionAfterOutputFix": true
+  },
+  "offlineVerification": {
+    "wrapperDefault": "NOT_EXECUTED",
+    "previewWithEnvFile": "INPUT_REJECTED",
+    "collectWithoutEnvFile": "EXPLICIT_ENV_FILE_REQUIRED_NO_CHILD",
+    "javaWrongTargetArgument": "ARGUMENT_REJECTED_DATABASE_FALSE",
+    "validateJar": "NOT_EXECUTED",
+    "validateDatabaseAccess": false,
+    "powerShellSyntaxErrors": 0,
+    "build": "PASSED_GRADLE_8_14_3_OFFLINE_BOOTJAR_X_TEST_ALTERNATE_OUTPUT",
+    "initialBuildFailure": "temporary init file missing; created before successful build",
+    "finalBuildPassedAfterEncodingFix": true,
+    "finalJarSha256": "5ce5c38340ba078d2d0f4968a80c5a3c0854d0ffc61ec52daf6eae57c76a4736"
+  },
+  "unchangedScope": [
+    "existing web demo JAR not replaced",
+    "UI not changed",
+    "FastAPI/LLM not invoked",
+    "no DDL/account/SSL policy change",
+    "no other forest collection",
+    "no analysis/chat/plan/proposal/notification writes",
+    "automatic monitoring disabled",
+    "government requests on hold",
+    "Drive upload on hold"
+  ],
+  "limits": [
+    "selected ID3 snapshot columns only; not whole database audit",
+    "no actual physical HTTP attempt counter",
+    "no fresh UI data connection",
+    "no automated tests/style checks"
+  ]
+}

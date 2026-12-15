@@ -1,5 +1,14 @@
 # 진행 이력
 
+## 2026-12-15 — D3-C 칠보 수집·저장·중복 확인 완료
+
+- 구체 D3-C 승인 카드 이후 사용자 진행 요청으로 실행기 구현/오프라인 확인/실제 수집을 수행했다. main18db469·규칙/계약/매핑·코드상 상한을 재대조하고 사용자 .gitignore/Wrapper/bin·기존 서버를 보존했다.
+- Java ManualEnvironmentCollection·PowerShell Invoke-ManualEnvironmentCollection을 추가했다. 고정ID3·대상/정책/소스해시/JAR 전제·기존 Service/Store·최초/조건부 중복 각최대2회·180초·WebNONE/자동false·단계별 지문/중단·Inspect·정제 보고를 구현했다. 새 REST/의존성·모니터링 예산/LLM·UI 변경은 없다.
+- 고정 Gradle8.14.3 offline bootJar(-x test)를 별도 출력으로 빌드했다. 초기 init 파일 준비 누락 실패 후 성공했다. 미리보기·DB입력 미리보기 거부·환경파일 없는 Collect 거부·Validate DB0·다른 Java 인자 거부/DB0·PowerShell 구문 오류0을 수동 확인했다.
+- 실제 수집은 ID3 기상0/대기0에서66/1로 저장됐다. 14:00 KST 발표/관측·14:25:06 KST 수집이며 요청14~17시의 기상 응답은2슬롯이다. 최초/중복 Service 호출 각2회 후 행/ID/선택 값 지문이 유지됐다. 물리 HTTP는 미계측, 코드상 상한44회다.
+- 첫 보고서 한글 인코딩 깨짐을 보고 전용 JSON escape로 수정/재빌드했다. 재수집하지 않고 공급원 키 없는 Inspect로 DB 호매실·저장 시각·66/1·동일 지문/신규행0·Service호출0을 확인했다. 수집/별도 읽기 모두 자동false·timerfalse·trial DISABLED/자동시도0·context/자식 종료·부모환경/보호파일 불변이다.
+- [실제 결과](D3C_COLLECTION_RESULT.md)·[정제 검증](d3c_collection_verification.json)에 오류/한계·두 패키지 해시와 현재 UI 미연결을 구분했다. 타장소·연구/AI/일정/알림·DDL/계정·자동 활성화/자료요청 없음이다. 승인 파일만 GitHub 커밋/push·원격 대조·소스 백업하며 사용자 변경/비밀값/빌드 산출물·Drive 업로드는 제외한다.
+
 ## 2026-12-15 — D3-C 수동 수집 계획·승인 카드 작성
 
 - 사용자 다음 작업 지시를 D3-B 후속 수동 수집 계획으로 적용했다. main84d9708·규칙/설계·현재 매핑/Client/저장/조회 경로를 대조하고 기존 사용자 .gitignore/Wrapper/bin을 보존했다.
