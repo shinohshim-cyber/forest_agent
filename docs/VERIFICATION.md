@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-15 — D4 종료 보완 계획 정적 대조
+
+D3-D의 EOFError/자체 정리 미확인·사후 소유 PID 종료 기록과 현재 실행기의 input()/taskkill 반환값 미확인/유한 대기/실패 상태 분기를 읽었다. 수집 래퍼가 D3-C inputSha256의 run_readonly_demo.py까지 검사해 실행기 수정만으로 Inspect가 막힐 수 있음을 확인했다. [D4 계획](D4_READONLY_SHUTDOWN_PLAN.md)에 이를 해결할 제한된 새 해시 승인과 기존 증거/다른 검사 보존을 명시했다.
+
+이번 문서의 로컬 링크·변경 범위/diff·알려진 비밀값·보호파일 지문을 정적으로 확인한다. 프로세스/포트·DB/API·모니터링/환경 수집·브라우저·빌드/종료 재현·OS 작업 객체/권한 동작은 실행하지 않았다. 구현/실제 실행 성공은 미확인이고 기존 비활성 설정만 유지한다. 자동 테스트/스타일 검사 없음이다.
+
 ## 2026-12-15 — D3-D 저장 환경 API·화면 수동 확인
 
 [상세 결과](D3D_SAVED_ENVIRONMENT_RESULT.md)/[정제 기록](d3d_saved_environment_verification.json) 기준이다. 고정 Gradle8.14.3 offline bootJar -x test와 npm run build 성공. 실제 DB에서3곳 저장 조회200, 칠보3슬롯·대기1, 광교/노적봉 선택 구간 MISSING·STALE, 샘플 저장조회 SAMPLE_NOT_CURRENT를 확인했다. 교차모드404·잘못된 입력400·시연 경계의 수집/POST/샘플분석403을 확인했다. invalid id0은 Spring 직접400이며 시연 프록시는403으로 선차단한다.
