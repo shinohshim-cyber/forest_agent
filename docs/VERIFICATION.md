@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-15 — D5-A 계획 정적 확인
+
+chat_nodes.clarification의 내부 missing 키 직접 표시·validate_intent/explicitFields 병합, PlannerView의 일부 한국어 이름/미지 키 fallback과 usePlannerController의 샘플 sessionId 제외를 정적으로 대조했다. Spring AgentService가 모델 호출 전에 ChatStore.session/begin을 호출하고 메시지/실행로그를 저장할 수 있어 실제 /ai 호출을 읽기 작업으로 취급하지 않았다. nlp_service의 제한된 보정 경로와 클라이언트 자동 재전송 금지를 구분했다.
+
+[D5-A 계획](D5_SAMPLE_CLARIFICATION_PLAN.md)의 로컬 링크·diff/범위·비밀값·보호파일을 확인한다. 이번 코드/정책 변경·조건 fixture 실행·실제 LLM/DB/REST·브라우저/서버·빌드·모니터링 상태 재조회는 없다. 한국어 안내 구현/실제 모델 이해 정확도·콜드스타트/후속 대화 성공은 미확인이다. 기존 자동 비활성 설정을 유지한다.
+
 ## 2026-12-15 — D4 EOF 종료·소유 트리 수동 확인
 
 [실제 결과](D4_READONLY_SHUTDOWN_RESULT.md)/[정제 기록](d4_readonly_shutdown_verification.json) 기준이다. AST/직접·모듈 preview/PowerShell Validate와 DB 없는 Enter·duration·EOF·주입 KeyboardInterrupt/소유 트리·부분 실패·중복 종료를 확인했다. Job 등록 실패는 target 실행0, 별도 포트 보존, 부모 종료 시 Kill-on-close, 종료 API 실패 시 성공 미표시를 확인했다. 승인 해시2종 통과·미승인 launcher/helper/매핑3종 차단·잘못된 env/시간/점유 포트 사전 차단을 확인했다.

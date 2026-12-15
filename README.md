@@ -1,5 +1,9 @@
 # Forest Agent — Harness v1.4
 
+## 다음 작업 — D5-A 명확화 안내 계획
+
+[D5-A 계획](docs/D5_SAMPLE_CLARIFICATION_PLAN.md)을 작성했다. 기존 샘플 새 대화 정책을 유지하면서 startDate 같은 내부 필드명이 안내문에 그대로 표시되는 부분을 한국어로 정리하고 조건 처리 분기를 DB/실제 LLM 없이 확인하는 안이다. 아직 구현/실행하지 않았으며 실제 AI·대화 저장은 별도 승인 대상이다.
+
 ## D4 완료 — 읽기 시연 EOF 종료 보완
 
 [D4 결과](docs/D4_READONLY_SHUTDOWN_RESULT.md): Windows 소유 프로세스 트리 관리와 EOF/종료 실패 처리를 보완했다. 실제3곳 읽기·칠보 저장 화면 확인 후 입력 EOF로 세 서버/포트가 자체 정리돼 VERIFIED를 확인했다. 새 수집/DB 쓰기·LLM·자동 모니터링은 실행하지 않았고 검증 서버는 종료했다.
