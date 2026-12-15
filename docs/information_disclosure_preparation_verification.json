@@ -1,0 +1,81 @@
+{
+  "phase": "INFORMATION_DISCLOSURE_TWO_REQUEST_PREPARATION_ONLY",
+  "checkedDateKst": "2026-12-15",
+  "baselineCommit": "c06271f10cae5ffb95ee72811a339dc5a28e47bd",
+  "userSelectedPlan": {
+    "channel": "정보공개포털",
+    "organization": "안산시",
+    "requests": 2,
+    "preparationAuthorized": true,
+    "actualSubmissionAuthorized": false,
+    "monitoringActivationAuthorized": false
+  },
+  "browserObserved": {
+    "entry": "https://www.open.go.kr/com/main/mainView.do",
+    "requestLink": "https://www.open.go.kr/rqestMlrd/rqestReg/rqestRegWritingForm.do",
+    "redirect": "https://www.open.go.kr/com/login/memberLogin.do",
+    "guestTypePage": "https://www.open.go.kr/com/login/guestLoginByPersion.do",
+    "guestInputPage": "https://www.open.go.kr/com/login/guestLogin.do",
+    "inspectedBranch": "개인(내국인) 비회원 — 사용자 신분/인증수단 선택 아님",
+    "requiredFieldsDisplayed": [
+      "성명",
+      "생년월일 6자리·성별 1자리",
+      "주소(우편번호 찾기·기본/상세)",
+      "전화번호(휴대전화번호)",
+      "전자우편"
+    ],
+    "noticeAcknowledgementsDisplayed": [
+      "개인정보 수집/이용 안내 확인",
+      "고유식별정보 수집 안내 확인"
+    ],
+    "acknowledgementsChecked": false,
+    "guestRetrievalNotice": "비회원 청구는 비회원 로그인 시 처리조회 가능",
+    "loginOrAuthenticationCompleted": false,
+    "applicantValuesEntered": false,
+    "requestFormAfterAuthenticationVerified": false,
+    "captchaSolved": false,
+    "createdTabClosed": true
+  },
+  "preparedTexts": [
+    {
+      "file": "docs/submissions/bugok_information_request.txt",
+      "title": "부곡동 산림욕장 대표점·시설배치도·편입 필지 관련 보유 자료 공개 요청",
+      "titleCharacters": 39,
+      "bodyCharactersIncludingLf": 1170,
+      "bodyUtf8BytesIncludingLf": 2483,
+      "sha256": "71820a488c2cd4dfd6b8f5b36e28d87de7fc3a4abd14ed4a9a005f271c7c656b"
+    },
+    {
+      "file": "docs/submissions/daebu_information_request.txt",
+      "title": "대부도 산림욕장 대표점·전체 편입 필지·원 조성 배치도 관련 보유 자료 공개 요청",
+      "titleCharacters": 45,
+      "bodyCharactersIncludingLf": 1134,
+      "bodyUtf8BytesIncludingLf": 2420,
+      "sha256": "28d185ee3a992f499c2ea08e2f696dc71af206b14f31e519d8cbf757a0b62113"
+    }
+  ],
+  "textMeasurements": "Unicode characters and UTF-8 bytes including LF; actual portal counter/limit unverified",
+  "postAuthenticationPlan": {
+    "organizationSearch": "안산시",
+    "bugokDepartmentReference": "녹지과",
+    "daebuDepartmentReference": "대부개발과",
+    "proposedDisclosureMethod": "전자파일",
+    "proposedReceiptMethod": "정보통신망(정보공개포털)",
+    "suggestedAttachments": 0,
+    "liveControlsOrMandatoryFieldsVerified": false
+  },
+  "notPerformed": [
+    "PERSONAL_DATA_ENTRY",
+    "ACKNOWLEDGEMENT_OR_CONSENT",
+    "LOGIN_AUTHENTICATION",
+    "REQUEST_FORM_FILLING",
+    "ATTACHMENT_UPLOAD",
+    "SERVER_SIDE_DRAFT_SAVE",
+    "FINAL_SUBMISSION_OR_RECEIPT",
+    "INSTITUTION_CONTACT",
+    "DB_SQL_ENVIRONMENT_COLLECTION_LLM_MONITOR_ACTIVATION"
+  ],
+  "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_STATUS_API_CALL",
+  "github": "NORMAL_PUSH_AUTHORIZATION_RETAINED",
+  "googleDrive": "UPLOAD_DENIAL_RETAINED"
+}
