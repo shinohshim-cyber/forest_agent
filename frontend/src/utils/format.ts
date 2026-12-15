@@ -35,6 +35,9 @@ export function idPath(id: string): string {
   return encodeURIComponent(id);
 }
 export const reasons: Record<string, string> = {
+  WEATHER_MAPPING_MISSING: '이 장소의 기상 자료 연결이 준비되지 않았습니다.',
+  AIR_STATION_MAPPING_MISSING: '참고 대기 관측소 연결이 준비되지 않았습니다.',
+  FORECAST_RANGE_UNAVAILABLE: '선택한 시간대에 제공된 기상 예보가 없습니다.',
   FRESHNESS_POLICY_NOT_CONFIGURED: '환경 자료의 유효 기간 설정이 준비되지 않았습니다.',
   VISIT_TIME_AIR_QUALITY_MISSING: '방문 시점의 대기질 자료가 없습니다.',
   MODEL_NOT_APPROVED_FOR_LIVE: '실제 자료의 연구 모델 적용은 검증 대기입니다.',

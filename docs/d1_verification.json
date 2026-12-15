@@ -1,0 +1,99 @@
+{
+  "phase": "D1_DETAIL_COMPARE_PARTIAL_FAILURE",
+  "dateKst": "2026-12-15",
+  "status": "IMPLEMENTED_MANUALLY_VERIFIED_WITH_INJECTED_RESPONSES",
+  "build": {
+    "command": "npm run build",
+    "result": "PASSED",
+    "node": "v24.22.1",
+    "dependenciesChanged": false
+  },
+  "scope": {
+    "liveForestIds": [
+      "1",
+      "2",
+      "3"
+    ],
+    "sampleForestId": "900001",
+    "governmentRequests": "ON_HOLD",
+    "monitoring": "DISABLED_CONFIGURATION_PRESERVED_RUNTIME_UNCONFIRMED"
+  },
+  "springAttempt": {
+    "result": "CHILD_EXITED",
+    "exceptionKinds": [
+      "BeanCreationException"
+    ],
+    "retry": "REJECTED_BY_USER_NO_RETRY",
+    "cleanup": [
+      {
+        "name": "Spring",
+        "pid": 4176,
+        "stopped": true,
+        "portReleased": true
+      }
+    ]
+  },
+  "manualBrowser": {
+    "backendConnected": false,
+    "allApiResponsesInjected": true,
+    "fixtureNote": "Prior list shape/coordinates reused; names explicitly set and address/species fields null for UI checks; not current DB evidence.",
+    "scenariosPassed": [
+      "analysis_http_failure_keeps_forest_name_source_detail_link",
+      "detail_and_analysis_failure_show_separate_errors",
+      "retry_replaces_prior_error",
+      "detail_http_failure_keeps_unavailable_result",
+      "weather_station_and_forecast_reason_translation",
+      "sample_mode_mismatch_rejected",
+      "delayed_requests_then_mode_and_time_change_no_old_live_cards",
+      "detail_missing_environment_keeps_basic_information",
+      "desktop_three_cards_and_narrow_view_no_horizontal_overflow",
+      "fixture_coordinates_three_kakao_markers_collapse_restore_and_narrow_view"
+    ],
+    "mobileViewportRequested": {
+      "width": 390,
+      "height": 844
+    },
+    "observedDocumentWidth": 375,
+    "observedScrollWidth": 375,
+    "viewportReset": true,
+    "tabClosed": true
+  },
+  "httpBoundary": {
+    "requestCount": 51,
+    "forwardedCount": 0,
+    "nonGetCount": 0,
+    "injectedCount": 51,
+    "scenarios": [
+      "all-failure",
+      "delayed",
+      "detail-failure",
+      "mode-mismatch",
+      "partial"
+    ]
+  },
+  "notVerified": [
+    "current_db_rows_and_raw_detail",
+    "spring_monitoring_status_and_runtime_counters",
+    "actual_supplier_availability_or_analysis",
+    "available_analysis_slot_with_detail_failure",
+    "id_and_validAt_mismatch_runtime_injection"
+  ],
+  "unchanged": [
+    "backend",
+    "fastapi",
+    "external_api_contract",
+    "database_sql",
+    "environment_files",
+    "research_config",
+    "monitoring_config",
+    "useResource_cancellation_and_stale_response_guard"
+  ],
+  "cleanup": {
+    "springStopped": true,
+    "springPortReleased": true,
+    "viteStoppedWithCtrlC": true,
+    "ports18081And5173Released": true
+  },
+  "noAutomatedTestsOrStyleChecks": true,
+  "googleDriveUpload": "ON_HOLD_PREVIOUS_USER_DENIAL"
+}

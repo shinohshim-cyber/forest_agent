@@ -8,8 +8,21 @@ export function useCompareController() {
   const { sample, date, hour, compared } = useApp();
   return useResource(compared.length && validDate(date) ? `compare:${sample}:${date}:${hour}:${compared.join(',')}` : null, async signal => {
     return Promise.all(compared.map(async id => {
-      try { const [forest, slot] = await Promise.all([forestDetail(id, sample, signal), analysis(id, sample, atKst(date, hour), signal)]); return { id, forest, slot, error: null }; }
-      catch (error) { return { id, forest: null, slot: null, error: error instanceof Error ? error : new Error('비교 자료 조회 실패') }; }
+      const [detail, analysisResult] = await Promise.allSettled([
+        forestDetail(id, sample, signal),
+        analysis(id, sample, atKst(date, hour), signal),
+      ]);
+      return {
+        id,
+        forest: detail.status === 'fulfilled' ? detail.value : null,
+        slot: analysisResult.status === 'fulfilled' ? analysisResult.value : null,
+        detailError: detail.status === 'rejected' ? asError(detail.reason, '장소 정보 조회 실패') : null,
+        analysisError: analysisResult.status === 'rejected' ? asError(analysisResult.reason, '분석 자료 조회 실패') : null,
+      };
     }));
   });
+}
+
+function asError(value: unknown, fallback: string): Error {
+  return value instanceof Error ? value : new Error(fallback);
 }
