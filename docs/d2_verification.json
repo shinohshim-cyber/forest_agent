@@ -1,0 +1,128 @@
+{
+  "phase": "D2_OFFLINE_START_STOP_AND_DEMO_GUIDE",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "f077467b6698cd51db7729b453d102eff1fbedf7",
+  "status": "OFFLINE_PATH_IMPLEMENTED_AND_MANUALLY_VERIFIED_INTEGRATION_UNVERIFIED",
+  "newRuntimeFiles": [
+    "scripts/Invoke-DemoRehearsal.ps1",
+    "frontend/vite.rehearsal.config.ts"
+  ],
+  "defaultPreview": {
+    "status": "NOT_STARTED",
+    "servicesStarted": 0,
+    "httpRequests": 0
+  },
+  "finalDurationSession": {
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "session": {
+      "status": "VERIFIED",
+      "stage": "COMPLETE",
+      "mode": "FRONTEND_ONLY_OFFLINE",
+      "port": 5173,
+      "pid": 15620,
+      "backendStarted": false,
+      "monitoringStarted": false,
+      "environmentFileLoaded": false,
+      "httpRequests": 4,
+      "sessionMatched": true,
+      "rootHttp": 200,
+      "boundaryHttp": 503,
+      "boundaryCode": "OFFLINE_REHEARSAL",
+      "shutdownReason": "DURATION_ELAPSED",
+      "stopped": true,
+      "portReleased": true
+    }
+  },
+  "enterSession": {
+    "status": "VERIFIED",
+    "pid": 6868,
+    "shutdownReason": "ENTER",
+    "rootHttp": 200,
+    "boundaryHttp": 503,
+    "sessionMatched": true,
+    "stopped": true,
+    "portReleased": true
+  },
+  "occupiedPort": {
+    "failureCode": "PORT_ALREADY_IN_USE",
+    "pid": null,
+    "httpRequests": 0,
+    "existingRehearsalRemainedResponsive": true
+  },
+  "boundaryRequests": [
+    {
+      "method": "GET",
+      "path": "/__demo/status",
+      "http": 200,
+      "mode": "FRONTEND_ONLY_OFFLINE"
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests",
+      "http": 503,
+      "code": "OFFLINE_REHEARSAL"
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/3/analysis",
+      "http": 503,
+      "code": "OFFLINE_REHEARSAL"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 503,
+      "code": "OFFLINE_REHEARSAL"
+    },
+    {
+      "method": "GET",
+      "path": "/internal/forests",
+      "http": 503,
+      "code": "OFFLINE_REHEARSAL"
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/status",
+      "http": 503,
+      "code": "OFFLINE_REHEARSAL"
+    }
+  ],
+  "manualBrowser": {
+    "rootOfflineNotice": true,
+    "forestListOfflineNotice": true,
+    "comparisonEmptySelection": true,
+    "tabClosed": true,
+    "currentForestRowsOrMapVerified": false
+  },
+  "manualChecks": {
+    "powerShellSyntaxErrors": 0,
+    "normalFrontendBuild": "PASSED",
+    "nodeVersion": "v24.22.1",
+    "dependencyChanges": false,
+    "automatedTestsOrStyleChecks": false
+  },
+  "developmentIssue": {
+    "initialStartup": "Win32Exception code 2; multiple Node paths were coerced into one invalid executable path",
+    "resolution": "Select first installed Node application path; subsequent duration and Enter sessions passed"
+  },
+  "excluded": {
+    "springOrFastApiStarted": false,
+    "databaseConnectionAttempted": false,
+    "dbOrAccountOrEnvFileChanged": false,
+    "supplierRestOrLlmInvoked": false,
+    "scheduleId12Changed": false,
+    "governmentRequestResumed": false,
+    "googleDriveUploaded": false
+  },
+  "monitoring": "DISABLED_CONFIGURATION_UNCHANGED_NO_MONITORING_RUNTIME_STARTED",
+  "unverified": [
+    "Spring/DB startup failure diagnosis after previous rejection",
+    "current database rows and map",
+    "full Spring/FastAPI/Frontend startup and shutdown",
+    "real monitoring status API and counters",
+    "Ctrl+C/forced console close",
+    "fresh research calculation or AI inference"
+  ],
+  "nextProposedScope": "D3_MANUAL_ENVIRONMENT_MAPPING_REVIEW_PLAN_SEPARATE_APPROVAL"
+}

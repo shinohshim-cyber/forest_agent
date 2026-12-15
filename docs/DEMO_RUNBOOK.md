@@ -1,25 +1,91 @@
-# Forest Agent 개인 시연 실행 안내
+# Forest Agent 개인 시연 실행·종료 안내
 
-2026-12-14 KST. [최종 상태/미결](RELEASE_STATUS.md) · [시연 대본](DEMO_SCRIPT.md) · [실제 통합 확인](STEP14_RESULT.md).
+2026-12-15 KST | 현재 실제 장소 범위: **광교산 산림욕장·노적봉공원·칠보산 3곳**
 
-이 안내는 현재 구현과 기존 실행기 소스를 대조해 작성했다. STEP15에서 새 기동/DB/AI 요청을 실행하지 않았다. 아래의 운영자용 시작 예시는 구문만 확인했으며, 조합 전체를 이번에 실행한 결과는 아니다. 실제 기동·인증·샘플/화면 확인 증거는 STEP14의18081/18083/5173 세션이다.
+[D2 결과](D2_RESULT.md) · [시연 대본](DEMO_SCRIPT.md) · [현재 검증/미결](RELEASE_STATUS.md)
 
-## 환경과 산출물
+## 지금 실행할 수 있는 경로
 
-|항목|기준|
-|---|---|
-|작업 폴더|D:\Projects\forest_agent|
-|실행 환경|Windows·PowerShell7.2 이상, JDK21, Node24, Python3.12. 정확한 고정 의존성은 [DEPENDENCIES](DEPENDENCIES.md)|
-|설치/빌드|Frontend package-lock.json, Python requirements.txt, Gradle Wrapper8.14.3/Boot3.5.16. STEP14에서 빌드/기동 확인. 최신 버전으로 무단 갱신하지 않음|
-|필수 로컬 산출물|backend/build/libs/forest-agent-0.1.0.jar, ai-server/.venv, frontend/node_modules. 소스 ZIP에는 포함하지 않음|
-|DB|지정 Cloudtype forest_agent만·기존 .env 계정 그대로·JPA validate. DB/테이블/계정 재생성이나 seed 재실행 없음|
-|모델|기존 Ollama·설치된 gemma4:e2b를 명시. Provider/model 자동 전환·다운로드 없음|
-|기본 포트|Spring8080 / FastAPI8000 / Vite5173, 모두127.0.0.1. 점유 시 기존 사용자 프로세스를 종료하지 않음|
+D2에서 확인한 기본 경로는 **DB 없는 Frontend 오프라인 리허설**이다. 화면 시작·오류/빈 상태·종료를 확인한다. 실제 장소/샘플 데이터·지도·연구 수치·AI 결과를 새로 제공하는 모드가 아니다. 실제3곳은 마지막 DB 검증의 개발 범위이며 이 실행의 화면에서3곳이 조회됐다는 뜻이 아니다.
 
-처음 소스만 복원한 환경의 설치/빌드 명령은 다음과 같다. 이번 STEP15에서 설치/다운로드하지 않았으며 다른 PC/OS의 동일 재현을 보장하지 않는다. 기존 환경에서는 설치를 반복하지 않는다.
+기존 통합 시작 예시는 전체 조합이 검증되지 않았고 D1에서 Spring 기동 실패·진단 재실행 거절이 발생했다. 기존 예시를 현재 권장 실행 절차에서 제거했다. D2는 그 DB 기동/진단을 재시도하거나 거절을 우회하지 않는다. 실제 서버 기반 시연은 아래 별도 준비 조건을 충족한 후 진행한다.
+
+## 오프라인 리허설 시작
+
+Windows·PowerShell7.2 이상·기존 Node/Vite 설치를 사용한다. 프로젝트 루트에서 실행한다. 다른 폴더에서는 루트로 먼저 이동한다.
 
 ```powershell
-# 프로젝트 루트에서, 해당 산출물이 없는 경우에만 수동 수행
+Set-Location D:\Projects\forest_agent
+# 미리보기: 프로세스·HTTP·환경파일 로딩 없음
+pwsh -NoProfile -File scripts/Invoke-DemoRehearsal.ps1
+
+# 시작: 준비 후 같은 콘솔에서 Enter를 누르면 종료
+pwsh -NoProfile -File scripts/Invoke-DemoRehearsal.ps1 -Start
+```
+
+준비 완료가 출력된 뒤 [로컬 화면](http://127.0.0.1:5173/)을 연다. 준비 완료는 실행마다 생성한 세션 식별자 일치·루트200·차단 API503을 확인한 결과다. Backend/DB/LLM/모니터링 준비 완료라는 뜻이 아니다. 식별자는 인증 토큰으로 사용하지 않는다.
+
+|옵션|의미|
+|---|---|
+|생략|NOT_STARTED·EXPLICIT_START_REQUIRED 미리보기만 반환|
+|-Start|Frontend 한 프로세스만 시작. 자동 브라우저 열기 없음|
+|-DurationSeconds 10|준비 완료 이후10초 후 소유 프로세스 종료. 생략/0은 Enter 대기|
+|-Port 5174|운영자가 명시한 다른 loopback 포트. 자동 포트 전환 없음|
+|-StartupTimeoutSeconds 30|준비 대기 상한, 기본30초·허용5~60초|
+
+```powershell
+# 짧은 시작/종료 확인
+pwsh -NoProfile -File scripts/Invoke-DemoRehearsal.ps1 -Start -DurationSeconds 10
+```
+
+실행기는 기존 frontend/node_modules를 사용한다. 누락이면 EXISTING_RUNTIME_REQUIRED로 종료하며 설치/다운로드·다른 Node/Provider 자동 전환은 하지 않는다. PATH에서 반환된 첫 Node 실행 파일만 사용한다. D2 확인 환경은 Node v24.22.1이다.
+
+## 이 모드에서 확인하는 화면
+
+1. 개요: 조회 실패 안내와 OFFLINE_REHEARSAL 코드가 표시된다. 등록 수량은 미확인이다.
+2. 숲 찾기: 오프라인 안내·재조회 경로를 확인한다. DB 장소나 가짜3곳을 만들어 보여주지 않는다.
+3. 자료 비교: 선택0/3·빈 상태 안내를 확인한다.
+4. 샘플 모드 전환: 시연 날짜/모드 안내를 확인할 수 있지만 연구 차트/추천 성공을 주장하지 않는다.
+
+frontend/vite.rehearsal.config.ts가 .env 파일 로딩을 끄고 API 주소를 로컬 /api로 고정한다. 지도 JS 키도 빈 값으로 고정한다. 실행기의 자식 환경은 OS 실행 필수 항목만 선택하며 DB/API/LLM 비밀값과 기존 VITE_API_BASE_URL을 상속하지 않는다. /api와 /internal의 모든 메서드는503 OFFLINE_REHEARSAL을 반환한다. upstream proxy·샘플 fixture·SQL·타이머를 만들지 않는다. 일반 frontend/vite.config.ts와 Backend 설정에는 영향을 주지 않는다.
+
+**오프라인 차단503은 의도된 응답이다.** /api/monitoring/status도 차단된다. 이 화면/결과로 Spring의 enabled/executionAllowed/timerRegistered나 공급원 요청0을 새로 확인했다고 설명하지 않는다. 이 모드에서는 Spring 자체를 시작하지 않는다.
+
+## 종료와 실패 처리
+
+- 준비 후 같은 콘솔에서 Enter를 누른다. 또는 지정 시간이 지나면 종료한다. 소유 Node와 하위 프로세스만 종료하고 정제된 JSON을 출력한다.
+- status=VERIFIED·stage=COMPLETE·stopped=true·portReleased=true와 종료코드0을 확인한다. 이는 오프라인 시작/종료 확인 결과다.
+- PORT_ALREADY_IN_USE면 자식/HTTP 요청을 시작하지 않는다. 기존 Ollama/IDE/서버를 종료하지 않고, 필요한 경우 운영자가 다른 포트를 명시한다.
+- CHILD_EXITED·STARTUP_TIMEOUT·SESSION_MISMATCH 등은 실패다. 준비 상태를 정상으로 주장하지 않는다. 원문 자식 로그/환경값을 출력·저장하지 않는다.
+- CLEANUP_UNCONFIRMED는 소유 프로세스 종료나 loopback 포트 반환을 확인하지 못했다는 뜻이다. 출력된 소유 PID를 확인하고 원래 실행 콘솔을 사용한다. 포트만 보고 모든 java/node/python 프로세스를 일괄 종료하지 않는다.
+- Ctrl+C는 finally 정리를 시도하지만 D2에서 별도 검증하지 않았다. 콘솔 강제 종료·OS 종료는 정리 보장이 없으므로 Enter/지정 시간 종료를 권장한다.
+
+.env·계정/비밀번호·OS 영구 환경·연구/모니터링 설정·.runtime/monitoring의 claim/STOP을 바꾸거나 지우지 않는다. 일정ID12는 마지막 확인의 SCHEDULED/version0·2026-12-16 10~11시다. 취소/재등록·기간 변경 권한은 이 안내에 포함되지 않는다.
+
+## 실제 서버 시연을 다시 준비할 때
+
+다음은 운영자가 검토할 조건이며 **D2에서 실행한 명령이 아니다**. Spring/DB 진단 재시도는 기존 거절 이후 새 명시 승인이 필요하다. 단순히 다음 개발을 요청했다는 이유로 재개하지 않는다.
+
+|대상|기존 실행기/필요 조건|확인 후 진행할 기준|
+|---|---|---|
+|Spring|scripts/Invoke-Step12Server.ps1의 Service Spring·SpringProfile db. 지정 forest_agent DB와 기존 .env 계정. 기본 SSL require, 승인된 개발 예외에만 SslMode disable 명시|JDK21·현재 JAR·ddl-auto=validate/sql init never·공급원 비밀/신선도 옵션 제외·비활성 설정과 준비 실패 원인 진단 승인|
+|FastAPI|동일 실행기의 Service Ai. 기존 LLM_PROVIDER=ollama와 명시 OllamaModel gemma4:e2b|기존 Python3.12/.venv·동일 내부 토큰·주소. Provider/model 자동 전환·다운로드 없음. 새 추론/로그 쓰기는 별도 범위|
+|Frontend|일반 frontend/vite.config.ts. 기본 /api→8080·카카오 JS 도메인/키|실제 조회/쓰기 경계부터 확정. 현재 오프라인 설정으로 API/지도 성공을 검증할 수 없음|
+|공통|기본 Spring8080/FastAPI8000/Vite5173. 과거 STEP14/칠보 확인은18081/18083/5173|포트 점유 확인·같은 INTERNAL_API_TOKEN·프로세스별 환경 선택·시간 제한 준비 확인·소유 PID 정리|
+
+Spring/Python은 .env를 자동 로딩하지 않는다. 기존 실행기에 EnvFile 경로를 명시하며, 두 서버가 동일 토큰을 받도록 한다. .env에 비어 있지 않은 토큰이 있으면 기존 실행기가 그 값을 우선 사용하므로 다른 임시 토큰 주입과 혼용하지 않는다. 비밀값은 명령 인자/로그/스크린샷·커밋/Drive에 넣지 않는다.
+
+FOREST_MONITOR_ENABLED=false·FOREST_MONITOR_PROPOSALS_ENABLED=false·FOREST_REPLAN_DEMO_ENABLED=false를 유지하고 실행창/주기/claim 활성 옵션을 상속하지 않는다. 정상 기동 후 모니터링 상태를 시작/종료에 읽고 비활성·타이머 미등록을 확인해야 통합 검증에 기록할 수 있다. health의 설정 있음은 DB/LLM 실제 요청 성공을 대신하지 않는다.
+
+자동 모니터링 비활성만으로 조회의 저장 부작용이 없어지지는 않는다. 실제 상세의 forecast·비교의 analysis는 환경 수집/분석 저장을, 샘플 상세도 분석 저장/캐시를, AI 요청은 세션/메시지/로그 저장을 일으킬 수 있다. 따라서 DB 기반 목록/raw 상세·지도만 허용하는 경계부터 따로 정하고, 샘플 계산/AI/일정 시연은 구체 요청/쓰기 상한 승인 후 추가한다. 변경/취소·평가·제안/알림 읽음 버튼은 누르지 않는다.
+
+실제3곳/샘플1의 마지막 DB/지도 증거는 [칠보 등록](CHILBO_REGISTRATION_RESULT.md), D1의 결측·부분 실패와 지도/반응형은 [주입 응답 수동 확인](D1_RESULT.md), 샘플 연구/AI 수치는 [STEP14](STEP14_RESULT.md)의 과거 결과다. 현재 상태·회신/안전·연구 운영 승인으로 확대하지 않는다.
+
+## 소스만 복원한 환경
+
+기존 환경에서는 설치를 반복하지 않는다. 아래는 별도 설치 작업의 참고이며 D2에서 실행하지 않았다.
+
+```powershell
 npm --prefix frontend ci
 python -m venv ai-server/.venv
 ./ai-server/.venv/Scripts/python.exe -m pip install -r ai-server/requirements.txt
@@ -27,118 +93,4 @@ python -m venv ai-server/.venv
 npm --prefix frontend run build
 ```
 
-자동 테스트·스타일 검사·CI/CD 명령은 추가하지 않는다. 기존 .editorconfig와 고정 버전을 유지한다. 소스 백업에서 .env가 없다고 예시 비밀번호/다른 DB로 실행하지 않는다.
-
-## 환경변수 준비
-
-Spring/Python은 .env를 자동으로 읽지 않는다. 기존 실행기는 `-EnvFile .env`라는 명시 경로의 허용 키만 선택한다. 비밀값을 채팅/명령 인자/로그/스크린샷에 넣지 않으며 루트 .env.example은 사용자 삭제 상태를 유지한다.
-
-|구분|필요한 키/처리|
-|---|---|
-|Spring|DB_HOST/PORT/NAME/USERNAME/PASSWORD, 필요 시 DB_SSL_ROOT_CERT, AI_SERVER_URL. db 프로필/지정 DB/ddl-auto=validate|
-|FastAPI|LLM_PROVIDER=ollama, OLLAMA_BASE_URL, 실행 시 OLLAMA_MODEL=gemma4:e2b 명시. Spring 내부 읽기 주소는 기본8080|
-|공통 인증|동일한 비어 있지 않은 INTERNAL_API_TOKEN을 두 자식에 제공. 준비A 인증기는 확인 후 종료하므로 앱을 계속 실행하는 도구가 아님|
-|지도|VITE_KAKAO_MAP_JS_KEY는 공개 브라우저용 키. Frontend 설정의 비어 있지 않은 값 우선, 루트 설정의 해당 키만 fallback. REST 키를 대입하지 않음|
-|Frontend API|기본/api→Vite proxy8080. VITE_API_BASE_URL을 다른 서버로 설정하면 그 서버를 사용하는 것이므로 대상 대조 필요|
-|자동 실행 차단|FOREST_MONITOR_ENABLED=false, FOREST_MONITOR_PROPOSALS_ENABLED=false, FOREST_REPLAN_DEMO_ENABLED=false. interval/실행창/claim 설정을 상속하지 않음|
-
-DB_SSL_MODE의 기본은 require다. 기존 개발 예외를 사용하는 개인 시연에만 `-SslMode disable`을 명시한다. 계정/비밀번호·OS 영구 환경·.env를 이 안내 때문에 변경하지 않는다. 신선도 옵션 `-EnvironmentReferencePolicy`는 실제 환경 참고 연결용이며, STEP14 샘플 재현 명령에 추가하지 않는다.
-
-## 시작 예시 — 한 부모 콘솔에서 공유하고 종료하기
-
-다음 블록은 세 자식의 환경을 분리하고 메모리의 임시 토큰을 공유한다. 기존 .env에 비어 있지 않은 INTERNAL_API_TOKEN이 있으면 기존 실행기가 두 서버에서 그 값을 우선 사용한다. 공란이면 주입한 임시 값이 유지된다. 토큰값은 어느 경우도 출력하지 않는다. 이미 다른 토큰/서버가 사용 중이면 덮어쓰지 않고 기존 세션의 실행 방식을 먼저 확인한다.
-
-자식은 숨김으로 시작하고 로그는 메모리에만 캡처한다. Enter로 끝내면 이 블록이 만든 프로세스 트리만 종료한다. 강제로 부모 콘솔을 닫으면 finally 정리가 보장되지 않으므로 정상 종료를 사용한다.
-
-```powershell
-$ErrorActionPreference = 'Stop'
-$demoRoot = 'D:\Projects\forest_agent'
-$demoOwned = [Collections.Generic.List[object]]::new()
-$demoToken = $null
-try {
-  foreach ($port in @(8080, 8000, 5173)) {
-    $socket = [Net.Sockets.TcpClient]::new()
-    try {
-      if ($socket.ConnectAsync('127.0.0.1', $port).Wait(200) -and $socket.Connected) {
-        throw 'PORT_ALREADY_IN_USE'
-      }
-    } catch [AggregateException] {
-      # A refused connection means there is no TCP listener at this check.
-    } finally { $socket.Dispose() }
-  }
-  foreach ($file in @('AGENTS.md', '.env', 'scripts/Invoke-Step12Server.ps1',
-      'backend/build/libs/forest-agent-0.1.0.jar', 'ai-server/.venv/Scripts/python.exe',
-      'frontend/node_modules/vite/bin/vite.js')) {
-    if (-not (Test-Path -LiteralPath (Join-Path $demoRoot $file))) { throw 'LOCAL_RUNTIME_REQUIRED' }
-  }
-  $demoToken = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-  $pwshPath = (Get-Command pwsh -CommandType Application | Select-Object -First 1).Source
-  $nodePath = (Get-Command node -CommandType Application | Select-Object -First 1).Source
-  $serverScript = Join-Path $demoRoot 'scripts/Invoke-Step12Server.ps1'
-  $envPath = Join-Path $demoRoot '.env'
-  $jobs = @(
-    @{ Name='FastAPI'; File=$pwshPath; Args=@('-NoProfile','-File',$serverScript,
-        '-Service','Ai','-EnvFile',$envPath,'-OllamaModel','gemma4:e2b') },
-    @{ Name='Spring'; File=$pwshPath; Args=@('-NoProfile','-File',$serverScript,
-        '-Service','Spring','-EnvFile',$envPath,'-SpringProfile','db','-SslMode','disable') },
-    @{ Name='Vite'; File=$nodePath; Args=@((Join-Path $demoRoot 'frontend/node_modules/vite/bin/vite.js'),'frontend') }
-  )
-  foreach ($job in $jobs) {
-    $info = [Diagnostics.ProcessStartInfo]::new()
-    $info.FileName = $job.File
-    $info.WorkingDirectory = $demoRoot
-    $info.UseShellExecute = $false
-    $info.CreateNoWindow = $true
-    $info.RedirectStandardOutput = $true
-    $info.RedirectStandardError = $true
-    $info.Environment.Clear()
-    foreach ($name in @('SystemRoot','SystemDrive','WINDIR','PATH','PATHEXT','TEMP','TMP',
-        'USERPROFILE','APPDATA','LOCALAPPDATA','PROGRAMDATA','COMSPEC','JAVA_HOME','OS',
-        'PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS')) {
-      $value = [Environment]::GetEnvironmentVariable($name, 'Process')
-      if ($null -ne $value) { $info.Environment[$name] = $value }
-    }
-    if ($job.Name -ne 'Vite') { $info.Environment['INTERNAL_API_TOKEN'] = $demoToken }
-    $info.Environment['FOREST_MONITOR_ENABLED'] = 'false'
-    $info.Environment['FOREST_MONITOR_PROPOSALS_ENABLED'] = 'false'
-    $info.Environment['FOREST_REPLAN_DEMO_ENABLED'] = 'false'
-    if ($job.Name -eq 'Vite') { $info.Environment['VITE_API_BASE_URL'] = '/api' }
-    foreach ($argument in $job.Args) { $info.ArgumentList.Add($argument) }
-    $process = [Diagnostics.Process]::new()
-    $process.StartInfo = $info
-    if (-not $process.Start()) { throw 'CHILD_START_FAILED' }
-    $entry = @{ Name=$job.Name; Process=$process;
-      Stdout=$process.StandardOutput.ReadToEndAsync(); Stderr=$process.StandardError.ReadToEndAsync() }
-    $demoOwned.Add($entry)
-    Write-Host ($job.Name + ' PID ' + $process.Id)
-  }
-  Write-Host '연결 상태를 확인하고, 종료할 때 이 콘솔에서 Enter를 누르세요.'
-  [void](Read-Host)
-} finally {
-  foreach ($entry in $demoOwned) {
-    try {
-      if (-not $entry.Process.HasExited) { $entry.Process.Kill($true) }
-      if (-not $entry.Process.WaitForExit(10000)) { throw 'CHILD_STOP_UNCONFIRMED' }
-      $entry.Process.StartInfo.Environment.Clear()
-      $entry.Process.Dispose()
-    } catch {
-      Write-Warning ($entry.Name + ': cleanup unconfirmed; inspect the owned PID and port')
-    }
-  }
-  $demoToken = $null
-}
-```
-
-이 예시에는 STEP14 임시 요청 경계나 AI 요청 수 제한이 들어 있지 않다. 실제 목록→샘플 상세/비교→샘플 추천→일정/알림 읽기만 수행하고, 저장/수정/취소·평가·제안/읽음 버튼을 누르지 않는다. 실제 상세/분석은 자동 공급원 호출/스냅샷 저장이 발생할 수 있으므로 이 제한 시연에서 열지 않는다.
-
-## 연결 확인과 시연
-
-브라우저는 `http://127.0.0.1:5173/health`에서 두 서버 연결됨을 확인한 뒤 [시연 대본](DEMO_SCRIPT.md)을 따른다. health의 LLM 설정 있음은 실제 추론 성공을 뜻하지 않는다. 시작이 오래 걸리면 최대60초 안에 연결을 확인하고 자식이 종료됐거나 준비되지 않았으면 정상 종료한다. 원문 로그를 채팅/문서에 붙여 넣지 않고 정제된 오류/미확인으로 남긴다.
-
-기존 실행기를 개별 터미널에서 사용할 수도 있지만 동일 토큰·주소·비활성 환경을 별도로 맞춰야 한다. 이 안내의 기본8080/8000과 STEP14 증거의18081/18083을 섞지 않는다. 이번 단계에서 기동 예시의 정상 실행이나 DB 통합을 새로 확인한 것은 아니다.
-
-## 종료와 보존
-
-정상 종료 후 생성한 PID가 멈췄는지,8080/8000/5173이 해제됐는지 확인한다. 기존 사용자 Ollama/IDE·다른 서비스는 종료하지 않는다. .env·계정/비밀번호·연구/모니터링 설정을 바꾸거나 `.runtime/monitoring`의 claim/STOP을 지우지 않는다.
-
-시연이 남긴 샘플 대화/로그는 임의 삭제하지 않는다. 일정ID12의12/16 10~11시가 지나도 이 안내가 취소/기간변경/재등록 승인이 되는 것은 아니다. 자동 관측도 별도 R2 승인 전에는 실행하지 않는다.
+고정 버전/지원 환경은 [DEPENDENCIES](DEPENDENCIES.md)를 따른다. 자동 테스트·스타일 검사·CI/CD를 추가하지 않는다. 소스 ZIP에는 node_modules/.venv/JAR/.env가 없으므로 백업 복원을 곧 실행 준비 완료라고 주장하지 않는다.
