@@ -17,11 +17,14 @@ public class ForestController {
     private final ForestService forests;
     private final WeatherService weather;
     private final AirQualityService air;
+    private final com.forestagent.service.SavedEnvironmentService saved;
 
-    public ForestController(ForestService forests, WeatherService weather, AirQualityService air) {
+    public ForestController(ForestService forests, WeatherService weather, AirQualityService air,
+            com.forestagent.service.SavedEnvironmentService saved) {
         this.forests = forests;
         this.weather = weather;
         this.air = air;
+        this.saved = saved;
     }
 
     @GetMapping
@@ -40,6 +43,13 @@ public class ForestController {
     public Object weather(@PathVariable String id, @RequestParam OffsetDateTime from,
             @RequestParam OffsetDateTime to, @RequestParam(defaultValue = "false") boolean isSample) {
         return weather.get(id, from, to, isSample);
+    }
+
+    @GetMapping("/{id}/saved-environment")
+    public com.forestagent.dto.SavedEnvironmentDto saved(@PathVariable String id,
+            @RequestParam OffsetDateTime from, @RequestParam OffsetDateTime to,
+            @RequestParam(defaultValue = "false") boolean isSample) {
+        return saved.get(id, from, to, isSample);
     }
 
     @GetMapping("/{id}/air-quality")

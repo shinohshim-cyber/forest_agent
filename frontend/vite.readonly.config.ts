@@ -19,7 +19,8 @@ export default (environment: Parameters<typeof baseFactory>[0]) => {
             || /^\/forests\/[1-9]\d*$/.test(url.pathname);
           const liveUnavailable = /^\/forests\/(1|2|3)\/(forecast|analysis)$/.test(url.pathname)
             && url.searchParams.get('isSample') === 'false';
-          if (request.method !== 'GET' || (!basic && !liveUnavailable)) {
+          const saved = /^\/forests\/[1-9]\d*\/saved-environment$/.test(url.pathname);
+          if (request.method !== 'GET' || (!basic && !liveUnavailable && !saved)) {
             response.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
             response.end(JSON.stringify({ code: 'READONLY_DEMO_BLOCKED',
               message: '읽기 시연에서는 환경 수집·샘플 분석·AI·일정 변경 요청을 차단합니다.', requestId: null }));

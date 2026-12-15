@@ -1,0 +1,223 @@
+{
+  "phase": "D3D_SAVED_ENVIRONMENT_IMPLEMENTATION",
+  "dateKst": "2026-12-15",
+  "baseCommit": "d23b8bb22ce43c9f83ddd8b5c774c8905865ab2a",
+  "build": {
+    "gradle": "8.14.3_OFFLINE_BOOTJAR_SKIP_TEST_SUCCESS",
+    "frontend": "TSC_VITE_SUCCESS"
+  },
+  "manualApi": {
+    "kind": "MANUAL_READ_ONLY_API_CHECK",
+    "cases": [
+      {
+        "name": "chilbo_valid",
+        "http": 200,
+        "expected": 200,
+        "forestId": "3",
+        "isSample": false,
+        "readMode": "STORED_ONLY",
+        "weatherStatus": "STORED",
+        "weatherReason": null,
+        "weatherFreshness": "WITHIN_REFERENCE_AGE",
+        "weatherCount": 3,
+        "availableFrom": "2026-12-15T06:00:00Z",
+        "availableTo": "2026-12-18T15:00:00Z",
+        "latestStoredIssuedAt": "2026-12-15T05:00:00Z",
+        "airStatus": "STORED",
+        "airFreshness": "WITHIN_REFERENCE_AGE"
+      },
+      {
+        "name": "gwanggyo",
+        "http": 200,
+        "expected": 200,
+        "forestId": "1",
+        "isSample": false,
+        "readMode": "STORED_ONLY",
+        "weatherStatus": "MISSING",
+        "weatherReason": "SAVED_PERIOD_MISSING",
+        "weatherFreshness": "STALE",
+        "weatherCount": 0,
+        "availableFrom": "2026-12-10T00:00:00Z",
+        "availableTo": "2026-12-13T15:00:00Z",
+        "latestStoredIssuedAt": "2026-12-09T23:00:00Z",
+        "airStatus": "STORED",
+        "airFreshness": "STALE"
+      },
+      {
+        "name": "nojeok",
+        "http": 200,
+        "expected": 200,
+        "forestId": "2",
+        "isSample": false,
+        "readMode": "STORED_ONLY",
+        "weatherStatus": "MISSING",
+        "weatherReason": "SAVED_PERIOD_MISSING",
+        "weatherFreshness": "STALE",
+        "weatherCount": 0,
+        "availableFrom": "2026-12-09T06:00:00Z",
+        "availableTo": "2026-12-12T15:00:00Z",
+        "latestStoredIssuedAt": "2026-12-09T05:00:00Z",
+        "airStatus": "STORED",
+        "airFreshness": "STALE"
+      },
+      {
+        "name": "outside_period",
+        "http": 200,
+        "expected": 200,
+        "forestId": "3",
+        "isSample": false,
+        "readMode": "STORED_ONLY",
+        "weatherStatus": "MISSING",
+        "weatherReason": "SAVED_PERIOD_MISSING",
+        "weatherFreshness": "WITHIN_REFERENCE_AGE",
+        "weatherCount": 0,
+        "availableFrom": "2026-12-15T06:00:00Z",
+        "availableTo": "2026-12-18T15:00:00Z",
+        "latestStoredIssuedAt": "2026-12-15T05:00:00Z",
+        "airStatus": "STORED",
+        "airFreshness": "WITHIN_REFERENCE_AGE"
+      },
+      {
+        "name": "cross_mode",
+        "http": 404,
+        "expected": 404
+      },
+      {
+        "name": "sample_as_actual",
+        "http": 404,
+        "expected": 404
+      },
+      {
+        "name": "sample_stored_only",
+        "http": 200,
+        "expected": 200,
+        "forestId": "900001",
+        "isSample": true,
+        "readMode": "STORED_ONLY",
+        "weatherStatus": "STORED",
+        "weatherReason": null,
+        "weatherFreshness": "SAMPLE_NOT_CURRENT",
+        "weatherCount": 3,
+        "availableFrom": "2027-07-10T01:00:00Z",
+        "availableTo": "2027-07-10T03:00:00Z",
+        "latestStoredIssuedAt": "2027-07-09T17:00:00Z",
+        "airStatus": "STORED",
+        "airFreshness": "SAMPLE_NOT_CURRENT"
+      },
+      {
+        "name": "invalid_id",
+        "http": 400,
+        "expected": 400
+      },
+      {
+        "name": "missing_forest",
+        "http": 404,
+        "expected": 404
+      },
+      {
+        "name": "inverted",
+        "http": 400,
+        "expected": 400
+      },
+      {
+        "name": "over_72_hours",
+        "http": 400,
+        "expected": 400
+      },
+      {
+        "name": "invalid_time",
+        "http": 400,
+        "expected": 400
+      },
+      {
+        "name": "readonly_boundary",
+        "path": "/forests/3/weather",
+        "method": "GET",
+        "http": 403
+      },
+      {
+        "name": "readonly_boundary",
+        "path": "/forests/3/saved-environment",
+        "method": "POST",
+        "http": 403
+      },
+      {
+        "name": "readonly_boundary",
+        "path": "/forests/900001/forecast?isSample=true",
+        "method": "GET",
+        "http": 403
+      }
+    ],
+    "monitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "status": "PASSED"
+  },
+  "id3SelectedSnapshotBefore": {
+    "weatherRows": 66,
+    "airRows": 1,
+    "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+    "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96"
+  },
+  "id3SelectedSnapshotAfter": {
+    "airSha256": "f95644f4a38ad3538a9698663eddec874c18cfb33d96be0db94668768de82a96",
+    "airRows": 1,
+    "weatherSha256": "60427c7b1b8754f6bf8e83f7cf37ca98a8f7c5ea408a760ddf53b5f3bffe1410",
+    "weatherRows": 66
+  },
+  "id3SnapshotUnchanged": true,
+  "inspectorContextClosed": true,
+  "inspectorCleanupConfirmed": true,
+  "newCollection": false,
+  "databaseWrites": false,
+  "llmInvoked": false,
+  "monitoringActivated": false,
+  "supervisorStatus": "EOF_ERROR_CLEANUP_UNCONFIRMED_RECOVERED_BY_OWN_PROCESS_TERMINATION",
+  "ownedProcessesStoppedWithChildren": true,
+  "portsClosed": [
+    18081,
+    18083,
+    5173
+  ],
+  "protectedFilesUnchanged": true,
+  "parentEnvironmentUnchanged": true,
+  "browserChecks": [
+    "CHILBO_EMPTY_10H",
+    "EXPLICIT_START_15H_THREE_SLOTS",
+    "AIR_SOURCE_KST",
+    "RELOAD",
+    "MOBILE_NO_HORIZONTAL_OVERFLOW",
+    "GWANGGYO_STALE",
+    "CROSS_MODE_CLEARS_ACTUAL"
+  ],
+  "notVerified": [
+    "BROWSER_NETWORK_TRACE",
+    "INJECTED_FAILURE_OR_DELAY",
+    "ALL_NULL_OR_FUTURE_TIME_FIXTURE",
+    "OVER_100_ROWS",
+    "QUERY_PLAN_OR_LOAD",
+    "SAMPLE_ANALYSIS_RECALCULATION"
+  ],
+  "driveUpload": "ON_HOLD_PRIOR_USER_DENIAL"
+}

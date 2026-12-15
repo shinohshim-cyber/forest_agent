@@ -1,5 +1,13 @@
 # 진행 이력
 
+## 2026-12-15 — D3-D 저장 환경 조회·실제 상세 구현 완료
+
+- 승인된 저장 전용 GET/REPEATABLE_READ 읽기 Service·현재 출처/매핑 필터·최신 발표 우선/구간/상한 조회와 saved-env-view-v1을 구현했다. 실제 상세 자동 forecast를 새 GET으로 대체하고 샘플 기존 흐름을 유지했다.
+- 별도 패널에 실제값·KST/단위/출처·경과/오래됨/결측과 명시 가용 시작 시각 이동/재읽기를 추가했다. 연구/종합 점수·안전 판정은 만들지 않으며 새 수집·DB 쓰기·LLM·자동 활성화는 없다.
+- 고정 Gradle8.14.3 offline bootJar(-x test)/Frontend build와 실제3곳/샘플 저장 조회·입력/교차모드·차단 경계 수동 확인이 통과했다. 칠보15~18시3슬롯·호매실 관측, 광교/노적봉 오래됨·구간 부재, 모바일/모드 분리를 확인했다.
+- 최초 실행기는 콘솔 EOF 및 자체 종료 실패로 VERIFIED가 아니었다. 확인 후 소유3프로세스/자식만 권한 있는 종료로 정리하고 세 포트 닫힘을 별도 확인했다. 모니터링 시작/종료 직전 false·trial DISABLED/카운터0, ID3 기상66/대기1 선택 지문 전후 불변이다.
+- [구현 결과](D3D_SAVED_ENVIRONMENT_RESULT.md)·[API 확장](API_SPEC_SAVED_ENVIRONMENT.md)·[정제 검증](d3d_saved_environment_verification.json)에 한계와 실행 안내를 기록했다. 사용자 .gitignore/Wrapper/bin·보호파일을 보존한다. 승인 파일만 커밋/push·원격 대조·비밀값 제외 로컬 소스 백업하며 Drive/자료요청 보류를 유지한다. 다음 단계는 자동 진행하지 않는다.
+
 ## 2026-12-15 — D3-D 저장 환경 조회·상세 UI 계획 작성
 
 - 사용자 다음 작업 요청을 D3-C 후속 저장 자료 읽기/화면 계획으로 적용했다. main8485b8b·규칙/최신 설계·API/Repository·상세 Controller/View·읽기 경계를 대조하고 사용자 .gitignore/Wrapper/bin을 보존했다.

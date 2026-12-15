@@ -5,18 +5,20 @@ import { Empty, ErrorNotice, Loading } from '../components/DataStatus';
 import ForecastChart from '../components/ForecastChart';
 import ScoreCard from '../components/ScoreCard';
 import SourceInfo from '../components/SourceInfo';
+import SavedEnvironmentPanel from '../components/SavedEnvironmentPanel';
 import { number, reason, time } from '../utils/format';
 
 export default function ForestDetailView() {
   const { id = '' } = useParams();
   const { sample, compared, toggleCompare } = useApp();
-  const { forest, slots } = useForestDetailController(id);
+  const { forest, slots, saved } = useForestDetailController(id);
   const data = forest.data;
   const rows = Array.isArray(slots.data) ? slots.data : [];
   const slot = rows[0];
   return <><Link className="back-link" to="/forests">← 숲 목록</Link><ErrorNotice error={forest.error} retry={forest.refresh} />{forest.loading && <Loading />}
     {data && <><header className="page-heading"><p className="eyebrow">FOREST DETAILS · {sample ? 'SAMPLE' : 'LIVE'}</p><h1>{data.name}</h1><p>{data.address || '주소 미확인'}</p><div className="inline-actions"><SourceInfo url={data.sourceUrl} updatedAt={data.sourceUpdatedAt} /><button className="text-button" disabled={!compared.includes(id) && compared.length >= 3} onClick={() => toggleCompare(id)}>{compared.includes(id) ? '비교 해제' : '비교에 추가'}</button></div></header>
       <div className="notice">운영 정보 {data.operatingInfo ? '제공 자료 확인 필요' : '미확인'} · 산림 내부 환경 대표성 미확인 · 위험 미확인은 안전 확인이 아닙니다.</div>
+      {!sample && <><ErrorNotice error={saved.error} retry={saved.refresh} />{saved.loading && <Loading text="저장된 환경 자료를 읽고 있습니다" />}{saved.data && <SavedEnvironmentPanel data={saved.data} refresh={saved.refresh} />}</>}
       <ErrorNotice error={slots.error} retry={slots.refresh} />{slots.loading && <Loading text="선택한 3시간의 환경·분석 자료를 확인하고 있습니다" />}
       {slots.data && !Array.isArray(slots.data) && <Empty>환경·분석 자료 산출 불가: {reason(slots.data.reason)}</Empty>}
       {Array.isArray(slots.data) && !rows.length && <Empty>선택한 기간에 제공된 예보가 없습니다.</Empty>}

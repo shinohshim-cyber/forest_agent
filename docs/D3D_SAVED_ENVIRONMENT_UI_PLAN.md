@@ -1,5 +1,7 @@
 # D3-D — 저장 환경 자료 조회 API·상세 화면 연결 계획
 
+후속 상태: 사용자 승인으로 이 계획의 구현·수동 확인을 완료했다. 최신 상태는 [결과](D3D_SAVED_ENVIRONMENT_RESULT.md)·[계약](API_SPEC_SAVED_ENVIRONMENT.md)을 따른다. 아래 PLAN_ONLY/미실행 문구는 계획 작성 시점의 기록이다.
+
 2026-12-15 KST | **PLAN_ONLY / 새 수집·분석/DB 쓰기 없음 / 자동 모니터링 비활성**
 
 사용자의 다음 작업 요청을 [D3-C 수집 완료](D3C_COLLECTION_RESULT.md) 후속인 저장 자료 읽기/화면 계획으로 적용했다. main `8485b8b`의 규칙·최신 설계/정책·Repository/Controller·Frontend 상세/시연 경계를 대조했다. 이번은 문서만 작성했으며 DB/외부 API·빌드/서버/화면·구현은 실행하지 않았다. 기존 사용자 .gitignore/Wrapper 변경·backend/bin을 보존한다.

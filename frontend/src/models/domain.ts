@@ -18,6 +18,21 @@ export interface Air {
   id: string; forestId: string; stationName: string; observedAt: string; fetchedAt: string;
   pm10: number | null; pm25: number | null; source: string; isSample: boolean;
 }
+export type SavedFreshness = 'WITHIN_REFERENCE_AGE' | 'STALE' | 'UNKNOWN' | 'INVALID_TIME' | 'SAMPLE_NOT_CURRENT';
+export interface SavedEnvironment {
+  forestId: string; isSample: boolean; from: string; to: string; readAt: string;
+  readMode: 'STORED_ONLY'; referencePolicyVersion: 'saved-env-view-v1'; latestProviderConfirmed: false;
+  weather: {
+    status: 'STORED' | 'MISSING'; reason: string | null; latestStoredIssuedAt: string | null;
+    expectedIssuedAt: string | null; availableFrom: string | null; availableTo: string | null;
+    freshness: SavedFreshness; issueAgeMinutes: number | null; locationCode: string | null;
+    sourceUrl: string; truncated: boolean; slots: Weather[];
+  };
+  air: {
+    status: 'STORED' | 'MISSING'; reason: string | null; freshness: SavedFreshness;
+    observationAgeMinutes: number | null; stationName: string | null; sourceUrl: string; observation: Air | null;
+  };
+}
 export interface Phytoncide {
   id: string | null; status: string; concentrationNgSm3: number | null; score: number | null;
   modelVersion: string; modelStatus: string; reason: string | null; sourceUrl: string;
