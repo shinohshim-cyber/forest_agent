@@ -1,0 +1,39 @@
+{
+  "phase": "D3_B_DEFAULT_JAR_REBUILD",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "b04a95744fbcf4ff18b6f883ce93ce15c7f43d65",
+  "status": "DEFAULT_JAR_REBUILT_AND_BINDING_VERIFIED",
+  "gradleVersion": "8.14.3 cached executable; user Wrapper untouched",
+  "build": "offline --no-daemon bootJar -x test",
+  "buildResult": "BUILD_SUCCESSFUL in 25s",
+  "defaultJar": "backend/build/libs/forest-agent-0.1.0.jar",
+  "bytes": 54424242,
+  "sha256": "c3de6426026194d68af6c2b7c581d2de8de2d6f3f2e321d3c1f098b2b16eb430",
+  "mappingMatchesSource": true,
+  "binding": {
+    "status": "CONFIG_BINDING_PASSED",
+    "loader": "Spring YamlPropertySourceLoader + Binder + actual ForestSources record",
+    "mappingCount": 4,
+    "previousMappingsUnchanged": true,
+    "chilbo": {
+      "nx": 59,
+      "ny": 120,
+      "stationName": "호매실",
+      "speciesVersion": "",
+      "mappingVersion": "public-env-20261215-chilbo-v1",
+      "sourceUrl": "https://www.data.go.kr/data/15084084/openapi.do"
+    },
+    "databaseAccess": false,
+    "networkAccess": false,
+    "applicationContextStarted": false
+  },
+  "launcherPreview": "NOT_STARTED",
+  "servicesStarted": 0,
+  "databaseConnectionOrWrites": false,
+  "environmentCollection": false,
+  "monitoring": "DISABLED_CONFIGURATION_PRESERVED_NO_RUNTIME_START",
+  "existingProcessTerminated": false,
+  "userGitignoreWrapperAndBinExcluded": true,
+  "automatedTestsOrStyleChecks": false,
+  "googleDriveUpload": "ON_HOLD"
+}

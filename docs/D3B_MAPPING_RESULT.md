@@ -1,5 +1,9 @@
 # D3-B — 칠보산 환경 매핑 설정 반영
 
+## 2026-12-15 후속 — 기본 JAR 재빌드 성공
+
+사용자가 기본 JAR 재빌드를 명시 요청해 고정 Gradle8.14.3 캐시로 offline bootJar(-x test)를 실행했고25초 BUILD SUCCESSFUL로 완료했다. backend/build/libs/forest-agent-0.1.0.jar의 매핑이 소스와 바이트 일치하고 Spring Binder에서4개/기존 항목 보존을 확인했다. [정제 결과](d3b_rebuild_verification.json)를 따른다. 아래 기본 JAR 미교체/재빌드 필요 문구는 이전 작업 당시 이력이며 이번에 해소됐다. 사용자 프로세스 종료·서버 기동/DB/API·수집/저장은 하지 않았다.
+
 2026-12-15 KST | **소스·검증용 JAR 바인딩 확인 완료 / 기존 실행 JAR 미교체 / 실제 수집 없음**
 
 사용자가 D3-B 설정만 반영·DB 없는 확인을 승인했다. 시작 main은 `f34e08f`다. 기존 사용자 .gitignore·Gradle Wrapper 변경과 backend/bin을 보존하고 커밋에서 제외한다. 작업 중 추가된 일반 “다음 작업” 지시는 진행 중인 D3-B 마무리로 적용했으며 실제 수집/저장 권한으로 확장하지 않았다.

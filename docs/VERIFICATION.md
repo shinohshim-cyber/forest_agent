@@ -1,5 +1,16 @@
 # 수동 기능 확인 기록
 
+## 2026-12-15 — 기본 JAR 재빌드 확인
+
+|확인|실제 결과|
+|---|---|
+|빌드|고정 Gradle8.14.3 캐시·offline bootJar(-x test),25초 BUILD SUCCESSFUL|
+|기본 산출물|backend/build/libs/forest-agent-0.1.0.jar,54,424,242바이트, 매핑 소스와 바이트 일치|
+|실제 설정 로딩|추출 리소스의 Spring YAML loader/Binder·제품 record 확인:4개/ID3 정상·기존1/2/샘플 보존|
+|실행 범위|기본 미리보기 NOT_STARTED만 확인. 서버/DB/API·실제 수집/저장·LLM·기존 프로세스 종료 없음|
+
+[정제 결과/해시](d3b_rebuild_verification.json)를 따른다. 임시 수동 Java main만 사용하고 ApplicationContext를 시작하지 않았다. 자동 테스트/스타일/의존성 변경 없음이다. 자동 비활성 설정을 보존했으며 새 runtime 상태/화면은 미확인이다. 이전 기본 JAR 잠금·미교체는 이번 재빌드로 해소됐다.
+
 ## 2026-12-15 — D3-B 설정 바인딩·오프라인 패키징
 
 |확인|실제 결과|한계|

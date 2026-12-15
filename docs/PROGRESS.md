@@ -1,5 +1,11 @@
 # 진행 이력
 
+## 2026-12-15 — 기본 JAR 재빌드 성공
+
+- 사용자 재빌드 요청으로 기존 Gradle8.14.3 캐시·offline bootJar(-x test)를 실행해25초 BUILD SUCCESSFUL을 확인했다. 사용자 .gitignore/Wrapper 변경·bin은 보존/커밋 제외했다. 기존 프로세스 종료·서버 재기동은 하지 않았다.
+- 기본 backend/build/libs/forest-agent-0.1.0.jar의 forest_sources.yml이 소스와 바이트 일치했고 실제 Spring Binder로4개 매핑·칠보59,120/호매실·기존1/2/샘플 보존을 확인했다. 실행기는 기본 미리보기 NOT_STARTED만 실행했다.
+- [재빌드 결과](d3b_rebuild_verification.json)와 최신 안내를 갱신했다. DB/실제 환경/LLM·자동 모니터링·일정 쓰기·자동 테스트/스타일 검사 없음이다. 문서만 기존 GitHub 커밋/push·원격 대조·로컬 소스 백업하며 JAR/사용자 변경은 제외하고 Drive 업로드 보류를 유지한다.
+
 ## 2026-12-15 — D3-B 칠보 설정·DB 없는 바인딩 확인
 
 - 사용자 승인으로 ID3의59,120·호매실·public-env-20261215-chilbo-v1만 추가했다. 시작 mainf34e08f·기존 사용자 .gitignore/Wrapper 변경·backend/bin을 확인하고 보존/커밋 제외했다.
