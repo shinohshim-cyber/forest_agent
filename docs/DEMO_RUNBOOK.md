@@ -4,7 +4,29 @@
 
 [D2 결과](D2_RESULT.md) · [시연 대본](DEMO_SCRIPT.md) · [현재 검증/미결](RELEASE_STATUS.md)
 
-## 지금 실행할 수 있는 경로
+## 현재 권장 경로 — 실제3곳 읽기 시연 (2026-12-15)
+
+사용자가 Spring/DB 재진단과 통합 확인을 새로 승인했고 [읽기 통합 마감](READONLY_INTEGRATION_RESULT.md)을 완료했다. 이전 거절/통합 미확인 문구는 당시 이력이다. 현재 명령은 실제 DB 읽기·지도/상세·비교의 결측 표시와 세 서버 시작/종료를 확인한 경로이며 새 환경 수집·연구 계산·AI 추론/일정 저장은 제외한다.
+
+```powershell
+Set-Location D:\Projects\forest_agent
+# 기본은 미리보기만 수행
+python scripts/run_readonly_demo.py
+# 기존 개발용 SSL 예외를 이 프로세스에 명시. 준비 후 Enter로 종료.
+python scripts/run_readonly_demo.py --start --env-file .env --ssl-mode disable
+# 준비 완료 이후 지정 시간 종료가 필요할 때
+python scripts/run_readonly_demo.py --start --env-file .env --ssl-mode disable --duration-seconds 30
+```
+
+준비 완료 후 [연결 상태](http://127.0.0.1:5173/health)에서 두 서버 연결됨, [숲 찾기](http://127.0.0.1:5173/forests)에서 실제3곳/지도3마커를 확인한다. 세 곳을 비교에 넣으면 이름/출처와 신선도 설정 미준비 또는 칠보 기상 연결 미준비가 표시된다. 이는 의도한 수집 차단 조건이며 점수0/안전확인으로 바꾸지 않는다. 샘플 목록/raw 상세만 허용하고 샘플 분석·AI·내 일정/알림 요청은 차단하므로 해당 시연은 과거 기록으로 설명한다.
+
+고정 포트는 Spring18081/FastAPI18083/Vite5173이다. 점유 시 중단하며 사용자 서비스를 종료하지 않는다. 현재 .env의 지정 DB 계정은 유지하고 외부 공급원 키/신선도 정책은 자식에게 전달하지 않는다. 내부 공유 토큰은 메모리에서만 생성한다. 지도 JS 키는 기존 Vite의 명시 로딩 동작을 사용한다. .env 자동 로딩이나 Provider/model 전환은 가정하지 않는다.
+
+종료 후 정제 JSON의 VERIFIED·cleanup 세 항목 stopped/portReleased=true와 시작/종료 모니터링 false·trial DISABLED를 확인한다. 실패하면 정제 failureCode/exception 종류만 기록하며 원문 로그나 비밀값을 출력하지 않는다. 기존 사용자의 Ollama/IDE·모니터링 claim/STOP은 건드리지 않는다. 이 경로를 쓰려면 기존 JDK21/JAR·Python/.venv·Node/node_modules가 필요하며 설치/빌드는 자동 실행하지 않는다. 기본 SSL require이고 disable은 기존 승인된 개발 예외의 명시 선택이다.
+
+아래 D2 오프라인 경로는 DB 연결이 필요 없는 대안으로 보존한다. 원래 일반 npm dev나 Backend 직접 포트로 경계를 우회하면 다른 읽기/쓰기 동작이 가능하므로 현재 읽기 시연에서는 위 공통 실행기와5173 주소를 사용한다.
+
+## D2 당시 오프라인 경로 — 대안으로 보존
 
 D2에서 확인한 기본 경로는 **DB 없는 Frontend 오프라인 리허설**이다. 화면 시작·오류/빈 상태·종료를 확인한다. 실제 장소/샘플 데이터·지도·연구 수치·AI 결과를 새로 제공하는 모드가 아니다. 실제3곳은 마지막 DB 검증의 개발 범위이며 이 실행의 화면에서3곳이 조회됐다는 뜻이 아니다.
 

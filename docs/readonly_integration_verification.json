@@ -1,0 +1,308 @@
+{
+  "phase": "READONLY_THREE_SERVICE_INTEGRATION_CLOSEOUT",
+  "dateKst": "2026-12-15",
+  "baselineCommit": "2eae01296135f55cf7093f3d4da5a66d600f350a",
+  "status": "READONLY_INTEGRATION_VERIFIED",
+  "previousStartupFailure": {
+    "historical": "BeanCreationException without root cause captured",
+    "current": "Not reproduced; current .env dedicated DB startup/JPA validate succeeds",
+    "rootCauseConfirmed": false
+  },
+  "finalSession": {
+    "startedAt": "2026-12-15T10:20:54.657450+09:00",
+    "status": "VERIFIED",
+    "services": [
+      {
+        "name": "FastAPI",
+        "pid": 10860,
+        "port": 18083
+      },
+      {
+        "name": "Spring",
+        "pid": 5656,
+        "port": 18081
+      },
+      {
+        "name": "Vite",
+        "pid": 15056,
+        "port": 5173
+      }
+    ],
+    "auth": [
+      {
+        "port": 18081,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "shared",
+        "http": 404
+      },
+      {
+        "port": 18083,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "shared",
+        "http": 404
+      }
+    ],
+    "monitoringEnabled": false,
+    "supplierCredentialsPassed": false,
+    "llmInvoked": false,
+    "cleanup": [
+      {
+        "name": "Vite",
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "name": "Spring",
+        "stopped": true,
+        "portReleased": true
+      },
+      {
+        "name": "FastAPI",
+        "stopped": true,
+        "portReleased": true
+      }
+    ],
+    "initialMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "shutdownReason": "DURATION_ELAPSED",
+    "finalMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "childLogTokenDetected": false,
+    "startupExceptionKinds": []
+  },
+  "interactiveEnterSession": {
+    "status": "VERIFIED",
+    "threeProcessesStopped": true,
+    "threePortsReleased": true,
+    "initialAndFinalMonitoringDisabled": true
+  },
+  "apiChecks": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/ai",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests?isSample=false",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests?isSample=true",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/1?isSample=false",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/2?isSample=false",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/3?isSample=false",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/1/analysis?isSample=false&validAt=2026-12-15T10%3A00%3A00%2B09%3A00&profile=BALANCED",
+      "http": 200,
+      "reason": "FRESHNESS_POLICY_NOT_CONFIGURED",
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/2/analysis?isSample=false&validAt=2026-12-15T10%3A00%3A00%2B09%3A00&profile=BALANCED",
+      "http": 200,
+      "reason": "FRESHNESS_POLICY_NOT_CONFIGURED",
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/3/analysis?isSample=false&validAt=2026-12-15T10%3A00%3A00%2B09%3A00&profile=BALANCED",
+      "http": 200,
+      "reason": "WEATHER_MAPPING_MISSING",
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/900001?isSample=false",
+      "http": 404,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/3?isSample=true",
+      "http": 404,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitoring/status",
+      "http": 200,
+      "reason": null,
+      "code": null,
+      "total": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/plans",
+      "http": 403,
+      "reason": null,
+      "code": "READONLY_DEMO_BLOCKED",
+      "total": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "http": 403,
+      "reason": null,
+      "code": "READONLY_DEMO_BLOCKED",
+      "total": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/forests/900001/forecast?isSample=true",
+      "http": 403,
+      "reason": null,
+      "code": "READONLY_DEMO_BLOCKED",
+      "total": null
+    }
+  ],
+  "manualUi": {
+    "actualDatabaseList3": true,
+    "actualKakaoMap3Markers": true,
+    "compare3NamesAddressesSourcesAndUnavailableReasons": true,
+    "chilboActualDetailWithMissingEnvironmentAndSpecies": true,
+    "springAndFastApiConnected": true,
+    "tabClosed": true,
+    "injectedResponsesUsed": false
+  },
+  "build": "PASSED_FRONTEND_TSC_AND_VITE_INCLUDING_BOTH_DEMO_CONFIGS",
+  "changes": [
+    "read-only three-service supervisor",
+    "fixed loopback read-only Vite boundary",
+    "TypeScript checks include both demo configs"
+  ],
+  "preserved": [
+    "environment files/accounts",
+    "forest_sources.yml including no ID3 mapping",
+    "research DRAFT/null/UNKNOWN",
+    "automatic monitoring disabled",
+    "sample/actual separation",
+    "schedule12",
+    "government data request hold",
+    "Drive upload hold"
+  ],
+  "notExecuted": [
+    "supplier environment collection",
+    "snapshot/analysis/chat/schedule writes",
+    "new LLM inference",
+    "automatic monitoring activation",
+    "database DDL/seed/account changes",
+    "whole database unchanged audit",
+    "automated tests or style checks"
+  ],
+  "completionScope": "Current three-forest read-only startup/UI/shutdown; not whole PRD or actual research/recommendation operation"
+}

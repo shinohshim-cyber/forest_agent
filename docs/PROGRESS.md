@@ -1,5 +1,14 @@
 # 진행 이력
 
+## 2026-12-15 — Spring·DB 재기동/현재3곳 읽기 통합 마감
+
+- 사용자 명시 재진단/통합 승인으로 이전 거절을 해당 범위에서 해소했다. main2eae012·규칙/설계·기존 계정/SSL 예외를 확인했고 사용자 .gitignore 변경은 보존했다. 현재 .env로 Spring db/JPA validate가 정상 기동했으며 과거 BeanCreationException은 재현되지 않아 근본 원인은 미확정이다.
+- 재사용 가능한 scripts/run_readonly_demo.py·frontend/vite.readonly.config.ts를 추가하고 두 시연 설정을 tsconfig 검사에 포함했다. 공급원 키/신선도 없이 세 서버·공유 토큰/인증·실제 UNAVAILABLE 전제·GET 경계·모니터링 전후·Enter/시간 종료·소유 프로세스 정리를 제공한다. 일반/오프라인 실행기는 보존했다.
+- 실제3곳/샘플1 목록·raw 상세·교차모드404·Spring→FastAPI health200과 내부 인증6건을 확인했다. 실제 지도 타일/3마커·비교3카드 이름/주소/출처/한국어 결측·칠보 상세 미확인 표시와 두 서버 연결 UI를 확인했다. 주입 응답은 사용하지 않았다.
+- Enter 세션과 최종1초 세션 모두 VERIFIED·세 프로세스/포트 종료true. 전후 enabled/executionAllowed/timerRegistered=false·trial DISABLED·cycle/HTTP/예약행0, 부모환경/보호파일 불변·토큰 로그 검출 없음이다. 새 설정의 optional plugins 타입 오류 수정 후 최종 Frontend build 통과, 의존성/자동 테스트/스타일 변경 없음.
+- [통합 마감 결과](READONLY_INTEGRATION_RESULT.md)·[정제 확인](readonly_integration_verification.json)과 실행/시연 안내를 갱신했다. 실제 수집·스냅샷/새 분석/대화/일정 저장·LLM 추론·칠보 매핑 반영·자동/자료요청은 미실행이다. 현재3곳 읽기 통합 목표를 마감하고 다음 단계를 자동 진행하지 않는다.
+- 승인 범위만 커밋·기존 GitHub main 일반 push/원격 대조·비밀값 제외 로컬 백업한다. 사용자 .gitignore와 Drive 업로드 보류는 유지한다.
+
 ## 2026-12-15 — D3 수동 환경정보 연결 검토안 작성
 
 - 사용자 D3 검토안 승인 후 maind1be14f·규칙/계획/기존 매핑·대표점/저장 Service와 공식 소개 문서를 대조했다. 기존 .gitignore 변경을 보존했다. 실제 환경 수집·DB 연결/저장·서비스/LLM 기동은 하지 않았다.
