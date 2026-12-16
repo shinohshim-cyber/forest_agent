@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — PC 이동 인계 사전 확인
+
+Git 상태에서 사용자 .gitignore/Gradle Wrapper 수정·untracked backend/bin을 확인했다. 원본을 수정/삭제하지 않고 두 tracked 변경은 별도 패치, bin은 재생성 산출물 목록으로 보존한다. 기존0바이트12/16 관측claim을 보존하고 복사본을 인계한다. 포트5173/18081/18083/8080/8000은 모두 bind 가능했다. 프로젝트 프로세스를 종료할 필요가 없었고 사용자 앱/원본/백업을 정리 명목으로 삭제하지 않았다.
+
+실제 Python3.12.6/Java21.0.13.1/Node24.22.1/npm11.19.1과 고정 의존성 파일·Git 저장 Wrapper8.14.3/로컬 미커밋9.7.1 URL·체크섬 불일치를 대조했다. 새 PC 빌드/설치는 미실행이다. Drive 지정 폴더 ID/이름/폴더 MIME 메타데이터를 확인했다. 업로드 전 비밀값/제외 경로·ZIP/hash 검사를 수행하고 완료 후 Drive 읽기 대조 결과를 추가 기록한다. 현재DB/Groq/새추론·수집/관측은 이번 미실행이다.
+
 ## 2026-12-16 — E3 노적봉공원 실제 실행·저장 확인
 
 [E3 결과](PERSONAL_DEMO_SELECTED_LIVE_RESULT.md)/[정제 증거](personal_demo_selected_live_verification.json) 기준이다. 기존 정식 실행기1회 시작10:24:49 KST·서비스3개/내부 인증6건·실제3곳/대상ID2/isSample=false·모니터링 비활성 사전 확인을 통과했다. 실제 플래너에서 노적봉공원을 선택해 준비 문장1회만 전송하고 SEARCH_FOREST/ANSWERED·실제ID2 근거·추천0·선택/추가전송 disabled를 확인했다.
