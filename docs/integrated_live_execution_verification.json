@@ -1,0 +1,254 @@
+{
+  "phase": "ACTUAL_INFERENCE_AND_STORAGE_VERIFIED_MONITORING_BLOCKED",
+  "recordedDateKst": "2026-12-16",
+  "baseCommit": "2e3e265690e783b9ddc56396783f2346bb2fa7f4",
+  "additionalSampleValidation": "ON_HOLD",
+  "logicalAiRequests": 2,
+  "ollama": {
+    "model": "gemma2",
+    "http": 504,
+    "elapsedSeconds": 41.8,
+    "sessionId": "64",
+    "dbCheck": {
+      "status": "READ_VERIFIED",
+      "sessionId": "64",
+      "executionStatus": "FAILED",
+      "provider": null,
+      "model": null,
+      "errorCode": "LLM_TIMEOUT",
+      "isSample": false,
+      "userMessages": 1,
+      "assistantMessages": 0,
+      "executionRows": 1,
+      "readOnly": true
+    },
+    "controls": {
+      "startedAt": "2026-12-15T15:32:13.677256+09:00",
+      "status": "VERIFIED",
+      "shutdownReason": "STDIN_EOF",
+      "cleanup": [
+        {
+          "name": "Vite",
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null,
+          "portReleased": true
+        },
+        {
+          "name": "Spring",
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null,
+          "portReleased": true
+        },
+        {
+          "name": "FastAPI",
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null,
+          "portReleased": true
+        }
+      ],
+      "initialMonitoring": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "finalMonitoring": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "logReadersStopped": true,
+      "protectedFilesUnchanged": true,
+      "parentEnvironmentUnchanged": true,
+      "childLogTokenDetected": false
+    }
+  },
+  "groq": {
+    "model": "qwen/qwen3.8-27b",
+    "http": 200,
+    "elapsedSeconds": 2.28,
+    "intent": "SEARCH_FOREST",
+    "status": "ANSWERED",
+    "sessionId": "65",
+    "messageId": "127",
+    "requestId": "1e8f4d64-8d99-4717-bae1-45be38152575",
+    "evidenceForests": [
+      {
+        "id": "3",
+        "name": "칠보산",
+        "isSample": false
+      }
+    ],
+    "recommendations": 0,
+    "storedMessageRoles": [
+      "USER",
+      "ASSISTANT"
+    ],
+    "storedMessageTotal": 2,
+    "latestIndependentSqlLogCheck": {
+      "status": "READ_UNCONFIRMED",
+      "errorClass": "PSQLException",
+      "sqlState": "08001"
+    },
+    "controls": {
+      "startedAt": "2026-12-15T15:40:21.195097+09:00",
+      "status": "VERIFIED",
+      "shutdownReason": "STDIN_EOF",
+      "cleanup": [
+        {
+          "name": "Vite",
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null,
+          "portReleased": true
+        },
+        {
+          "name": "Spring",
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null,
+          "portReleased": true
+        },
+        {
+          "name": "FastAPI",
+          "stopped": true,
+          "treeStopped": true,
+          "terminationRequested": true,
+          "jobTerminationSucceeded": true,
+          "jobHandleClosed": true,
+          "errorCode": null,
+          "portReleased": true
+        }
+      ],
+      "initialMonitoring": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "finalMonitoring": {
+        "implementationStatus": "R1_RELEASE_READY",
+        "enabled": false,
+        "executionAllowed": false,
+        "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+        "timerRegistered": false,
+        "evaluationPolicyVersion": "monitor-auto-observe-v1",
+        "lastCycle": null,
+        "trial": {
+          "state": "DISABLED",
+          "timerRegistered": false,
+          "nextAt": null,
+          "endsAt": null,
+          "cyclesStarted": 0,
+          "httpAttempts": 0,
+          "weatherHttpAttempts": 0,
+          "airHttpAttempts": 0,
+          "snapshotRowsReserved": 0,
+          "analysisRowsReserved": 0,
+          "logRowsReserved": 0,
+          "stopReason": null,
+          "active": false
+        }
+      },
+      "logReadersStopped": true,
+      "protectedFilesUnchanged": true,
+      "parentEnvironmentUnchanged": true,
+      "childLogTokenDetected": false
+    }
+  },
+  "planId12UnchangedDuringBothRuns": true,
+  "monitoringActivated": false,
+  "monitoringBlockers": [
+    "ACCOUNT_REMAINING_AND_VALIDITY_UNCONFIRMED",
+    "CURRENT_DB_CONNECT_08001",
+    "RECHECK_PLAN_TIME_AND_VERSION_ON_2026_12_16"
+  ],
+  "monitoringQuotaPresenceAtRuns": {
+    "FOREST_MONITOR_WEATHER_DAILY_REMAINING": false,
+    "FOREST_MONITOR_AIR_DAILY_REMAINING": false
+  },
+  "supplierRequests": 0,
+  "newSampleConversations": 0,
+  "newRealConversations": 2,
+  "ddlOrAccountChanges": false,
+  "sourceChanged": false,
+  "defaultProviderFileEditedByAgent": false,
+  "modelChoice": "USER_EXPLICIT_GROQ",
+  "physicalModelAttemptsAndCost": "NOT_METERED",
+  "researchDraftPreserved": true,
+  "driveUpload": "ON_HOLD",
+  "automatedTestsOrStyleChecks": false
+}

@@ -1,5 +1,13 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — 실제 추론·DB 저장 통합 결과 마감
+
+[계획](INTEGRATED_LIVE_EXECUTION_PLAN.md)/[결과](INTEGRATED_LIVE_EXECUTION_RESULT.md)/[정제 기록](integrated_live_execution_verification.json)을 따른다. 12/15 실제 DB 사전 readOnly/rollback·ID12/version0·DRAFT를 확인했다. gemma2 논리1요청은41.8초/504·실제 대화64/USER1/FAILED 로그1을 SELECT 확인했다. 이후 사용자 명시 Groq 설정으로 실제 조회1건2.28초/200/ANSWERED·SEARCH_FOREST·칠보ID3/isSample=false를 확인했다. 대화65/답변127/저장 메시지2건은 API 재조회 증거다. 모델 물리 호출/비용은 미계측이다.
+
+12/16 Groq 실행로그 독립 SQL은 확인기 slash 검사 보완 후 PSQLException/08001로 실패했고 샌드박스 외 동일 읽기도08001이다. 이를 DB 저장 실패나 추론 실패로 바꾸지 않고 로그 재조회 미확인으로 남겼다. 현재 DB 정상 접속/전체 감사·연구/안전 추천·새 환경 수집/자동 관측은 확인하지 않았다. 실제 LLM/저장은 성공 경로와 실패 경로를 구분한다.
+
+각 실행의 ID12 전후 동일·시작/종료 모니터링 비활성/trial DISABLED/카운터0·자체 EOF 정리 VERIFIED/소유 트리/핸들/포트 해제·보호파일/부모환경 불변·내부토큰 로그검출 없음이다. 관측 계정 잔여는 미설정/기간 미확인이고12/16 대상 미래성/당일claim을 재확인하지 않았으므로 활성화0이다. 제품/게이트/Provider기본 파일은 수정하지 않았고 추가 샘플·Java/Frontend 빌드/자동 테스트·스타일 검사는 없다.
+
 ## 2026-12-15 — D5-A 한국어 명확화·조건 처리 수동 확인
 
 [결과](D5_SAMPLE_CLARIFICATION_RESULT.md)/[정제 기록](d5_sample_clarification_verification.json) 기준이다. 기존 Python 구문/import·실제 함수14사례와 Frontend npm run build 성공. 날짜/이동 누락의 clarification/도구0, explicit false/null/미언급 보존, 기존 스키마 거부3종, 중복/미지/빈 키 안내, 주입 형식오류502/시간초과504를 확인했다. 초기 확인 도구의 Windows asyncio 로컬 socketpair 차단은 도구만 수정 후 재실행했으며 제품 장애가 아니다.
