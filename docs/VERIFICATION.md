@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — E2 계획 정적 대조
+
+personalDemo.ts의 단일 칠보산 문장, 개인 Vite의 정확한 문장 검증/동일 문장 전달·배타 claim, Controller의 고정문장/시도기록, 숲 목록 API의 실제/샘플 검증 및 Agent SEARCH_FOREST의 Spring 목록 읽기 분기를 확인했다. AGENT_DESIGN/API_SPEC의 세션/모드/쓰기 분리와 E1 결과를 기준으로 E2 제안 범위를 정리했다.
+
+이번은 계획/기록5문서만 변경한다. 링크·UTF-8 LF·diff·보호 해시/승인 경로와 커밋/백업 비밀값 제외를 확인한다. E2 구현/빌드/브라우저·실제DB/Groq/공급원·모니터링 기동/조회/변경은 실행하지 않았다. 다른2문장의 실제 모델 해석/DB 저장 성공과 현재3곳 존재 재확인은 미확인이며 기존 근거의 당시 시점을 유지한다.
+
 ## 2026-12-16 — E1 개인 UI·DB 없는 수동 확인
 
 [E1 결과](PERSONAL_DEMO_UI_RESULT.md) 기준이다. npm run build 성공, 로컬 격리 UI에서 고정 문장/readonly·개인 문구·샘플 전송 disabled·실제 복귀, 정확한 body의 /ai/chat POST1을 확인했다. 주입 성공 후/초기화·날짜 변경 뒤 추가 전송 disabled, 새로고침 후 서버429·추가 upstream0이었다. 별도 주입504/6초 지연 중 날짜 변경 취소 뒤에도 disabled·문장 유지·늦은 응답 미반영이었다. 각 새 격리state의 upstream은1이며 기존 claim을 삭제하지 않았다.
