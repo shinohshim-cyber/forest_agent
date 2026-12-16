@@ -62,36 +62,36 @@ DB 연결 회복/대화65 SUCCESS 로그 확인과 사용자 잔여9/1·이용�
 
 지도는 후속 커밋 `9a1780b`에서 실제 타일·마커/선택/크기 변경을 확인했다. 현재 미완료 목록과 다음 승인안은 [다음 작업 계획](NEXT_WORK_PLAN.md)을 따른다. 과거 STEP15 마감 당시 지도 미확인과 구분한다.
 
-## 기능별 상태
+## 기능별 상태 — 2026-12-16 확인 결과 기준
 
-최신 데이터 후속은 [칠보산 등록 결과](CHILBO_REGISTRATION_RESULT.md)다. 실제3/샘플1·기존행 보존과 지도3마커를 확인했으며 환경 수집/자동 활성화는 하지 않았다.
+현재 지원 경로는 [정식 개인 실행기](PERSONAL_DEMO_LAUNCHER_RESULT.md)다. 이 표는 아래 과거 준비/대기 문구보다 우선한다. 이번에는 문서만 대조했으며 실행 중 서비스/현재 DB 상태를 새로 조회한 결과는 아니다.
 
 |PRD/영역|구현·검증된 범위|남은 범위|주요 근거|
 |---|---|---|---|
-|FR-01 목록/상세|실제3곳/샘플1곳·출처/미확인 표시·칠보 raw 상세/샘플상세. D1 부분 실패/결측 보완·주입 수동 확인|D1 실제 DB 통합 재확인·수종/운영자료. 원목표 나머지2곳은 보류|[D1 결과](D1_RESULT.md), [칠보 등록](CHILBO_REGISTRATION_RESULT.md)|
-|FR-02 기상/대기질|기존 승인 실제 매핑·최초 저장/중복 방지, 샘플 출처/시각 표시|현재 공급원 가용성·계정잔여/기간·산림 내부 대표성|[환경 매핑](ENVIRONMENT_MAPPING_REVIEW.md)|
-|FR-03 연구 엔진|샘플 연구식/상대지수·DRAFT 실제 차단·저장/재사용|실제 적용범위/수종·측정 비교·운영 승인|[연구 모델](PHYTONCIDE_MODEL.md), [STEP14](STEP14_RESULT.md)|
-|FR-04 종합 적합도|결측/위험 우선·미래 대기질 없으면null·UNKNOWN 유지|실제 미래대기질/운영/안전 조건을 충족한 종합 추천|[API 계약](API_SPEC_STEP13.md)|
-|FR-05 지도|칠보 등록 후 실제3마커·칠보 선택 확인. D1 주입 좌표3마커·좁은 폭/접기·복귀 확인|현재 DB 기반3곳 통합·공개 배포/전체 브라우저 호환성 미확인|[D1 결과](D1_RESULT.md), [칠보 등록](CHILBO_REGISTRATION_RESULT.md)|
-|FR-06 시간대|샘플3시간 차트/표·시각/출처·결측 표시|실제 예보 기반 전체 동선의 최신 확인|[STEP14](STEP14_RESULT.md)|
-|FR-07 AI|단일Agent·완전한 샘플문장 참고3개·제한 조건변경/대화저장|일반 자연어/명확화 후속/콜드스타트 전반 안정성|[시연 범위](STEP12_DEMO_SCOPE_REVIEW.md), [STEP14](STEP14_RESULT.md)|
-|FR-08 비교|샘플1곳/3시간 참고·모드분리·이동미확인 표시|실제 다수 장소의 충분한 조건 비교·실제 이동시간|[STEP14](STEP14_RESULT.md)|
-|FR-09 일정|명시 동의 샘플CRUD/버전/모드·실제 관측 시험ID12 등록/읽기|일반 실제 저장은 안전미확인으로 차단, 시험 취소 미실행|[13-B 확인](MANUAL_SCENARIOS_STEP13_B.md), [C등록](STEP13_C3_PREPARATION_C_REGISTRATION.md)|
-|FR-10 자동 모니터링|R1 기본 비활성 코드·상태/Gate/예산·준비 대상 등록|R2 실제 활성 타이머/공급원·양성 저장/중지 미실행|[R1](STEP13_C3_R1_RELEASE.md), [R2 카드](STEP13_C3_R2_ID12_CARD.md)|
-|FR-11~12 재계획/알림|UNKNOWN 방어·명시 합성 시연의 승인/거절/만료 이력·읽기|실제 위험/대안 기반 자동 제안·실제 운영 검증|[가상시연 검증](MANUAL_SCENARIOS_STEP13_C2B.md)|
-|FR-13 길찾기|조건부 과제/이동미확인 표시|실제 경로·시간/권한 통합 미확인, 시연 성공 주장 제외|[PRD](PRD.md)|
-|FR-14 관심 장소|선택 과제|미구현/이번 마감 범위 밖|[PRD](PRD.md)|
+|FR-01 목록/상세|실제3곳/샘플1곳 분리·출처/미확인·DB 읽기 통합·부분 실패/결측 처리. 정식 시연에서 실제3곳 확인|수종/운영자료·보류한 나머지2곳|[읽기 통합](READONLY_INTEGRATION_RESULT.md), [정식 시연](PERSONAL_DEMO_LAUNCHER_RESULT.md)|
+|FR-02 기상/대기질|칠보 수동 저장/중복 확인·저장 조회. ID12 실제 관측1cycle에서 기상72/대기1 저장·HTTP각1|현재 공급원 가용성/계정잔여 상시 보장·산림 내부 대표성|[칠보 수집](D3C_COLLECTION_RESULT.md), [실제 관측](LIMITED_MONITORING_EXECUTION_RESULT.md)|
+|FR-03 연구 엔진|샘플 연구식/상대지수·DRAFT 실제 차단. 실제 관측 분석UNAVAILABLE 저장 확인|실제 적용범위/수종·측정 비교·운영 승인|[연구 모델](PHYTONCIDE_MODEL.md), [실제 관측](LIMITED_MONITORING_EXECUTION_RESULT.md)|
+|FR-04 종합 적합도|결측/위험 우선·미래 대기질 없으면null·UNKNOWN. 실제 방문 분석UNAVAILABLE 확인|충분한 미래 대기질/운영/안전 근거를 갖춘 실제 종합 추천|[API 계약](API_SPEC_STEP13.md), [실제 관측](LIMITED_MONITORING_EXECUTION_RESULT.md)|
+|FR-05 지도|실제3곳 DB 읽기 통합에서3마커·선택. D1 좁은 폭/접기/복귀 주입 확인|공개 배포/전체 브라우저 호환성·현장 SDK 가용성|[읽기 통합](READONLY_INTEGRATION_RESULT.md), [D1](D1_RESULT.md)|
+|FR-06 시간대|저장 환경 API·명시 가용 시간 이동·출처/시각/나이/결측. 정식 시연 광교 저장 기상3슬롯·참고 대기 확인|미래 전 구간의 충분한 실제 예보·방문 대기질/안전|[저장 환경](D3D_SAVED_ENVIRONMENT_RESULT.md), [정식 시연](PERSONAL_DEMO_LAUNCHER_RESULT.md)|
+|FR-07 AI|단일Agent·과거 제한 샘플·한국어 명확화. Groq 실제 SEARCH_FOREST/대화 저장·SUCCESS 독립 확인, 정식 시연1회 제한|일반 자연어/명확화 후속/콜드스타트 전반·실제 방문 추천 안정성|[명확화](D5_SAMPLE_CLARIFICATION_RESULT.md), [실제 추론](INTEGRATED_LIVE_EXECUTION_RESULT.md), [정식 시연](PERSONAL_DEMO_LAUNCHER_RESULT.md)|
+|FR-08 비교|샘플1곳/3시간 참고·실제3곳 기본정보/결측 읽기·모드분리|실제 충분한 조건의 장소 비교/이동시간. 정식 개인 경계에서 분석 요청은 차단|[STEP14](STEP14_RESULT.md), [읽기 통합](READONLY_INTEGRATION_RESULT.md)|
+|FR-09 일정|명시 동의 샘플CRUD/버전/모드·실제 시험ID12 등록/읽기·관측 전후 행 불변|일반 실제 저장은 안전미확인으로 차단·시험 일정 정리는 별도 승인|[13-B](MANUAL_SCENARIOS_STEP13_B.md), [실제 관측](LIMITED_MONITORING_EXECUTION_RESULT.md)|
+|FR-10 자동 모니터링|R1 기본 비활성·Gate/예산·ID12 제한 실제1cycle 저장/중지·타이머 해제·서버 종료 확인|상시 운영/재실행 미승인. 기본 비활성·당일claim 유지|[R1](STEP13_C3_R1_RELEASE.md), [실제 관측](LIMITED_MONITORING_EXECUTION_RESULT.md)|
+|FR-11~12 재계획/알림|UNKNOWN 방어·합성 승인/거절/만료 이력·읽기. 실제 관측UNKNOWN/재계획false·제안0|실제 위험/대안 기반 자동 제안·실제 운영 검증|[가상 시연](MANUAL_SCENARIOS_STEP13_C2B.md), [실제 관측](LIMITED_MONITORING_EXECUTION_RESULT.md)|
+|FR-13 길찾기|조건부 과제/이동미확인 표시|실제 경로/시간/권한 통합 미확인|[PRD](PRD.md)|
+|FR-14 관심 장소|선택 과제|미구현/현재 시연 범위 밖|[PRD](PRD.md)|
 
 ## 유지 중인 자료와 설정
 
-- 실제 시험 일정ID12는 마지막 STEP14 읽기에서 SCHEDULED/version0·광교산ID1·2026-12-16 10~11시KST였다. 참조/조건·createdAt/updatedAt은 등록 직후와 일치했다. 이번 재조회 결과가 아니며 취소/시간변경·재등록 승인이 없다.
+- 실제 시험 일정ID12는12/16 제한 관측 및 정식 개인 시연 확인에서 SCHEDULED/version0·광교산ID1·2026-12-16 10~11시KST였고 전후 행은 불변이었다. 이번 문서 정리의 재조회 결과가 아니며 취소/시간변경·재등록 승인은 없다.
 - 샘플 대화62/63·메시지8개·성공 실행 로그77~80은 STEP14의 검증 이력으로 보존했다. 자동 관측/실제 방문 성공 기록이 아니다.
 - 연구DRAFT·실제UNAVAILABLE·종합null·안전UNKNOWN·샘플분리·임시정규화1500·analysis_config 가중치는 유지한다. ML/RAG/회원인증/Redis/멀티Agent·자동테스트/스타일검사/CI/CD를 새로 포함하지 않았다.
 - 기존 .env 계정/비밀번호 유지·forest_agent_app 생성 금지·지정DB만사용·개발SSLdisable 예외 명시·원본.editorconfig/SQL·사용자 .gitignore 보존을 따른다.
 
 ## 후속 과제와 필요한 범위
 
-현재 활성 개발 순서는 위3곳 계획이 우선이다. 아래 자료요청 관련 항목은 준비가 완료된 과거 이력이며 실제 연락/인증/접수는 사용자 지시로 보류한다. R2/실제 운영·ID12 변경은 별도 승인 대상이다.
+현재 활성 개발 순서는 위3곳 계획이 우선이다. 아래 자료요청 관련 항목은 준비가 완료된 과거 이력이며 실제 연락/인증/접수는 사용자 지시로 보류한다. 제한 실제 관측1회는 완료했다. 재실행/상시 운영·ID12 변경은 별도 승인 대상이다.
 
 |우선 과제|다음 작업의 조건|
 |---|---|
@@ -101,7 +101,7 @@ DB 연결 회복/대화65 SUCCESS 로그 확인과 사용자 잔여9/1·이용�
 |담당/제출 안내 후속|[공식 부서·진입 경로](SPATIAL_DATA_SUBMISSION_GUIDE.md) 확인·수신 후보 갱신 완료. 인증 후 신청 폼/접수는 미검증. 사용자 채널/최종 본문·전달 정보 결정 전 실제 제출 없음|
 |최종 요청 본문 후속|[정보공개포털/안산시/장소별2건 권고·본문](SPATIAL_DATA_FINAL_REQUESTS.md) 정리 완료. 권고는 제출 승인이 아니며 사용자 명시 제출 금지·자동 비활성 유지. 실제 연락/접수·회신 없음|
 |2건 제출 준비 후속|사용자 채널/기관/건수 준비 선택 완료. [현재 빈 입력란·절차/복사파일](INFORMATION_DISCLOSURE_PREPARATION.md) 준비, 실제 입력/인증/임시저장/접수 없음. 인증 이후 청구서/제한은 미검증|
-|R2 실제 시험|계정 실제 잔여/기간·현재대상/버전·새 공통세션/포트·상한/절대시각/부분저장/중지/정리의 완성 카드와 별도 활성화 승인|
+|제한 실제 시험 후속|12/16 승인1cycle 완료·중지 확인. 기존 카드는 재실행 권한이 아니며 당일claim 유지. 향후 실행은 새로운 대상/계정잔여/기간·상한/절대시각·별도 승인 필요|
 |ID12 정리|해당ID/참조·현재버전·논리취소 시점을 별도 승인. 기간 경과를 자동 정리 권한으로 해석하지 않음|
 |초기3곳/연구자료|공식 좌표/대표점·수종면적·운영/안전 근거와 등록 범위를 검토. 직접 seed 재실행/추정치 입력 없음|
 |자연어 안정성|현재 모델/시간/실패 증거를 기준으로 구체 문장·요청 상한을 정해 후속 확인. 자동 모델 전환/다운로드 없음|
@@ -113,13 +113,13 @@ R2 카드의12/14 14시 후보는 미승인 검토값이며 실행 일정/예약
 
 소스 기준 저장소는 Git main이다. STEP14 커밋53b4621의 소스 ZIP/manifest에서 커밋·SHA256/제외 경로·알려진 비밀값 검사를 확인했다. STEP15도 같은 방식의 별도 로컬 커밋/ZIP/manifest에 기록한다. 자신의 커밋 ID를 본문에 미리 쓰지 않으며 생성 후 manifest와 최종 전달에 남긴다.
 
-GitHub origin은 `https://github.com/shinohshim-cyber/forest_agent.git`이다. 기존 push 거절을 유지해 이번 원격 조회/전송은 하지 않는다. Google Drive 업로드도 기존 거절을 유지한다. 로컬 `backups`의 STEP15 ZIP과 같은 이름의 manifest를 수동 업로드할 목적지는 [지정 Drive 폴더](https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z)다. 업로드 성공으로 표시하지 않는다.
+GitHub origin은 `https://github.com/shinohshim-cyber/forest_agent.git`이다. 후속 사용자 push 지시로 main 일반 push를 재개했으며 정식 실행기 커밋5a44b1f의 원격 일치를 확인했다. 이번 문서 커밋/백업의 정확한 ID와 전송 결과는 생성 후 manifest와 최종 전달에 남긴다. Google Drive 업로드도 기존 거절을 유지한다. 로컬 `backups`의 해당 커밋 소스 ZIP과 같은 이름의 manifest를 수동 업로드할 목적지는 [지정 Drive 폴더](https://drive.google.com/drive/folders/1nqOwBMQnK2nAjqvzuVJpAsEZ_VRK-D0Z)다. 업로드 성공으로 표시하지 않는다.
 
 ZIP은 HEAD의 소스/문서 백업이며 DB 덤프·현재 .env/설치된 패키지/모델/빌드 산출물 백업이 아니다. .env/.git/.runtime/.venv/node_modules/build/dist/backups·로그와 실제 비밀값은 제외한다. 복원자는 별도 로컬 자격정보/기존DB·고정 의존성 환경을 준비하고 SQL/seed·과거 승인 카드를 자동 재실행하지 않는다.
 
 ## 문서 읽는 순서
 
 1. [실행 안내](DEMO_RUNBOOK.md) → [시연/발표 대본](DEMO_SCRIPT.md).
-2. [STEP14 결과](STEP14_RESULT.md)/[증거](step14_verification.json) → [VERIFICATION 최신 절](VERIFICATION.md).
+2. [정식 실행기 결과](PERSONAL_DEMO_LAUNCHER_RESULT.md) → [실제 관측 결과](LIMITED_MONITORING_EXECUTION_RESULT.md) → [VERIFICATION 최신 절](VERIFICATION.md). STEP14는 과거 샘플 검증 이력이다.
 3. [DECISIONS](DECISIONS.md)와 API v1.2/Agent v1.3 및 단계별 보완 계약. 설계v1.1 원본은 보존한다.
 4. 후속 작업은 AGENTS와 현재 Git/자료 상태를 다시 확인해 구체 범위 승인 후 진행한다. 이번 마감은 외부 전송/기능 활성화 승인이 아니다.

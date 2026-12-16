@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — 개인 시연 인계 문서 대조
+
+시연 대본·기능별 상태를 PERSONAL_DEMO_LAUNCHER_RESULT, LIMITED_MONITORING_EXECUTION_RESULT, D3D_SAVED_ENVIRONMENT_RESULT 및 READONLY_INTEGRATION_RESULT와 수동 대조했다. 정식 시연의1회 지정 조회/실패 시 한도 소모·실제3곳/저장 조회·관측1cycle 완료/중지와 과거 이력/미완료를 구분했다. 물리 Ctrl+C·최종 실제duration·상시 운영은 새 확인 결과로 올리지 않았다.
+
+이번 변경은 문서6파일이며 소스/환경·연구·모니터링 설정은 변경하지 않았다. 내부 상대 파일 링크392개 존재·UTF-8/LF·git diff --check 통과와 .editorconfig/사용자 .gitignore/analysis_config 보호 해시 불변을 확인했다. 서버 기동/현재DB 재조회·추론/수집·일정 쓰기·모니터링 재활성화·발표/녹화·빌드/자동테스트/스타일 검사는 실행하지 않았다. 과거 검증 성공은 위 결과 문서의 당시 시점 증거이며 현재 실시간 가용성을 보장하지 않는다. 승인 문서만 stage하며 커밋 전송/백업의 비밀값·제외 경로 검사 결과는 생성 후 manifest와 최종 전달에 남긴다.
+
 ## 2026-12-16 — 정식 개인 실행기·실제 화면 조회 확인
 
 [결과](PERSONAL_DEMO_LAUNCHER_RESULT.md)/[정제 기록](personal_demo_launcher_verification.json) 기준이다. Python 구문/import·default preview·Provider/환경파일 누락 거부·Groq 누락 fixture/서비스0, 최종 Frontend build를 확인했다. 로컬 stub에서 잘못된문장/모드/후속·JSON·8KB초과·다른쓰기/분석/샘플 GET11종을 차단했다. 동시2건200/429·upstream1, 같은 state Vite 재시작429를 확인했다.
