@@ -4,10 +4,11 @@ import type { ChatMessage, ChatResponse } from '../models/domain';
 import { validDate } from '../utils/format';
 import { useApp } from './AppContext';
 import { useResource } from './useResource';
+import { personalDemo, personalLookup } from '../utils/personalDemo';
 
 export function usePlannerController() {
   const { sample, date } = useApp();
-  const example = `방문일은 ${date}입니다. 피톤치드 우선으로 산림을 추천해주세요.`;
+  const example = personalDemo ? personalLookup : `방문일은 ${date}입니다. 피톤치드 우선으로 산림을 추천해주세요.`;
   const [message, setMessage] = useState(example);
   const [response, setResponse] = useState<ChatResponse | null>(null);
   const [error, setError] = useState<Error | null>(null);
@@ -16,6 +17,8 @@ export function usePlannerController() {
   const [sessionId, setSessionId] = useState<string | undefined>();
   const active = useRef<AbortController | null>(null);
   const sending = useRef(false);
+  const attempted = useRef(false);
+  const [personalAttempted, setPersonalAttempted] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [sessionPage, setSessionPage] = useState(0);
   const [historyId, setHistoryId] = useState<string | null>(null);
@@ -26,13 +29,15 @@ export function usePlannerController() {
   function reset() { active.current?.abort(); active.current = null; sending.current = false; setPending(false); setResponse(null); setError(null); setSent(''); setSessionId(undefined); setHistoryId(null); }
   useEffect(() => { reset(); setMessage(example); return () => active.current?.abort(); }, [sample, date]);
   async function send() {
-    if (sending.current || !message.trim() || !validDate(date)) return;
+    if (sending.current || (personalDemo ? sample || attempted.current : !message.trim() || !validDate(date))) return;
+    if (personalDemo) { attempted.current = true; setPersonalAttempted(true); }
+    const outgoing = personalDemo ? personalLookup : message.trim();
     const controller = new AbortController();
     active.current = controller;
     sending.current = true;
-    setPending(true); setError(null); setResponse(null); setSent(message.trim());
+    setPending(true); setError(null); setResponse(null); setSent(outgoing);
     try {
-      const result = await sendMessage(message.trim(), sample, sample ? undefined : sessionId, sample, controller.signal);
+      const result = await sendMessage(outgoing, sample, personalDemo || sample ? undefined : sessionId, sample, controller.signal);
       if (controller.signal.aborted || active.current !== controller) return;
       setSessionId(result.sessionId); setResponse(result); history.refresh();
     } catch (value) {
@@ -43,6 +48,7 @@ export function usePlannerController() {
   }
   function selectHistory(id: string) { if (pending) return; setHistoryId(id); setMessagePage(0); }
   const mismatch = !!response && ((response.conditions.startDate !== null && response.conditions.startDate !== date) || (sample && (response.conditions.startDate !== date || response.conditions.profile !== 'PHYTONCIDE')));
-  return { message, setMessage, example, response, error, pending, sent, sessionId, mismatch, send, reset,
+  const canSend = !pending && (personalDemo ? !sample && !personalAttempted : !!message.trim() && validDate(date));
+  return { message, setMessage, example, response, error, pending, sent, sessionId, mismatch, send, reset, canSend, personalDemo, personalAttempted,
     showHistory, setShowHistory, sessionPage, setSessionPage, history, historyId, selectHistory, transcript, messagePage, setMessagePage };
 }

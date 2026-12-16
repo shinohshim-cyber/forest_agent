@@ -3,8 +3,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { personalLookup as lookup } from './src/utils/personalDemo';
 
-const lookup = '칠보산이라는 이름의 등록된 숲 목록을 보여주세요.';
 function inside(parent: string, child: string) {
   const relative = path.relative(parent, child);
   return !!relative && !relative.startsWith('..') && !path.isAbsolute(relative);
@@ -24,7 +24,7 @@ export default (environment: Parameters<typeof baseFactory>[0]) => {
   return {
     ...base,
     envDir: false,
-    define: { ...base.define, 'import.meta.env.VITE_API_BASE_URL': JSON.stringify('/api') },
+    define: { ...base.define, __FOREST_PERSONAL_DEMO__: 'true', 'import.meta.env.VITE_API_BASE_URL': JSON.stringify('/api') },
     server: { ...base.server, host: '127.0.0.1', port: 5173, strictPort: true, proxy: undefined },
     plugins: [...(base.plugins || []), {
       name: 'forest-personal-demo',
