@@ -1,0 +1,354 @@
+{
+  "phase": "LIMITED_ACTUAL_MONITORING_VERIFIED_ONCE",
+  "dateKst": "2026-12-16",
+  "baseCommit": "e891e39afe46992e4fb6816463936ac4a37a38b0",
+  "quotaEvidence": "USER_CONFIRMED_20261216_LOWER_BOUNDS_9_1_VALID_PERIODS",
+  "groqSuccessLogSql": {
+    "status": "READ_VERIFIED",
+    "sessionId": "65",
+    "executionStatus": "SUCCESS",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "errorCode": null,
+    "isSample": false,
+    "userMessages": 1,
+    "assistantMessages": 1,
+    "executionRows": 1,
+    "readOnly": true
+  },
+  "execution": {
+    "startedAt": "2026-12-16T09:21:13.276841+09:00",
+    "status": "VERIFIED",
+    "services": [
+      {
+        "name": "FastAPI",
+        "port": 18083
+      },
+      {
+        "name": "Spring",
+        "port": 18081
+      }
+    ],
+    "auth": [
+      {
+        "port": 18081,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "shared",
+        "http": 404
+      },
+      {
+        "port": 18083,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "shared",
+        "http": 404
+      }
+    ],
+    "monitoringEnabled": true,
+    "supplierCredentialsPassed": true,
+    "llmInvoked": false,
+    "cleanup": [
+      {
+        "name": "Spring",
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      },
+      {
+        "name": "FastAPI",
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      }
+    ],
+    "executionCard": {
+      "approval-reference": "integrated-id12-20261216-once",
+      "starts-at": "2026-12-16T09:23:13.279831+09:00",
+      "ends-at": "2026-12-16T09:28:13.279831+09:00",
+      "plan-ids": "12",
+      "workspace": "D:\\Projects\\forest_agent",
+      "initial-delay-ms": "60000",
+      "interval-ms": "3600000",
+      "max-cycles": "1",
+      "targets-per-cycle": "1",
+      "cycle-ms": "60000",
+      "plan-ms": "35000",
+      "storage-reserve-ms": "5000",
+      "http-attempts-cycle": "10",
+      "http-attempts-trial": "10",
+      "weather-http-attempts-cycle": "9",
+      "weather-http-attempts-trial": "9",
+      "air-http-attempts-cycle": "1",
+      "air-http-attempts-trial": "1",
+      "snapshot-rows-cycle": "100",
+      "snapshot-rows-trial": "100",
+      "analysis-rows-cycle": "2",
+      "analysis-rows-trial": "2",
+      "log-rows-cycle": "1",
+      "log-rows-trial": "1",
+      "weather-daily-remaining": "9",
+      "air-daily-remaining": "1"
+    },
+    "quotaEvidence": "USER_CONFIRMED_20261216_LOWER_BOUNDS_9_1_VALID_PERIODS",
+    "initialMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": true,
+      "executionAllowed": false,
+      "disabledReason": null,
+      "timerRegistered": true,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "WAITING",
+        "timerRegistered": true,
+        "nextAt": "2026-12-16T00:23:13.279831Z",
+        "endsAt": "2026-12-16T00:28:13.279831Z",
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "planBefore": {
+      "id": "12",
+      "forestId": "1",
+      "forestName": "광교산 산림욕장",
+      "sessionId": null,
+      "startAt": "2026-12-16T01:00:00Z",
+      "endAt": "2026-12-16T02:00:00Z",
+      "status": "SCHEDULED",
+      "version": "0",
+      "preferences": {
+        "endDate": null,
+        "profile": "BALANCED",
+        "purpose": "OBSERVATION_TRIAL",
+        "avoidRain": null,
+        "startDate": "2026-12-16",
+        "departureArea": null,
+        "policyVersion": "plan-observation-trial-v1",
+        "preferredTime": null,
+        "transportType": null,
+        "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836",
+        "maxTravelMinutes": null,
+        "acknowledgedUnconfirmed": true
+      },
+      "visitScoreId": null,
+      "lastEvaluatedAt": null,
+      "createdAt": "2026-12-14T01:03:24.006672Z",
+      "updatedAt": "2026-12-14T01:03:24.006672Z",
+      "isSample": false,
+      "storagePolicyVersion": "plan-observation-trial-v1",
+      "safetyStatus": "UNKNOWN",
+      "purpose": "OBSERVATION_TRIAL",
+      "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836"
+    },
+    "shutdownReason": "LIMITED_TRIAL_ENDED",
+    "planAfter": {
+      "id": "12",
+      "forestId": "1",
+      "forestName": "광교산 산림욕장",
+      "sessionId": null,
+      "startAt": "2026-12-16T01:00:00Z",
+      "endAt": "2026-12-16T02:00:00Z",
+      "status": "SCHEDULED",
+      "version": "0",
+      "preferences": {
+        "endDate": null,
+        "profile": "BALANCED",
+        "purpose": "OBSERVATION_TRIAL",
+        "avoidRain": null,
+        "startDate": "2026-12-16",
+        "departureArea": null,
+        "policyVersion": "plan-observation-trial-v1",
+        "preferredTime": null,
+        "transportType": null,
+        "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836",
+        "maxTravelMinutes": null,
+        "acknowledgedUnconfirmed": true
+      },
+      "visitScoreId": null,
+      "lastEvaluatedAt": null,
+      "createdAt": "2026-12-14T01:03:24.006672Z",
+      "updatedAt": "2026-12-14T01:03:24.006672Z",
+      "isSample": false,
+      "storagePolicyVersion": "plan-observation-trial-v1",
+      "safetyStatus": "UNKNOWN",
+      "purpose": "OBSERVATION_TRIAL",
+      "trialReference": "ae865ddd-a5f3-4f48-a843-03ecdc9c9836"
+    },
+    "planUnchanged": true,
+    "finalMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": true,
+      "executionAllowed": false,
+      "disabledReason": "MAX_CYCLES",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": {
+        "startedAt": "2026-12-16T00:23:13.313457700Z",
+        "finishedAt": "2026-12-16T00:23:16.152374500Z",
+        "status": "COMPLETED",
+        "selected": 1,
+        "completed": 1,
+        "reused": 0,
+        "failed": 0,
+        "httpAttempts": 2,
+        "errorCode": null
+      },
+      "trial": {
+        "state": "COMPLETED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": "2026-12-16T00:28:13.279831Z",
+        "cyclesStarted": 1,
+        "httpAttempts": 2,
+        "weatherHttpAttempts": 1,
+        "airHttpAttempts": 1,
+        "snapshotRowsReserved": 73,
+        "analysisRowsReserved": 2,
+        "logRowsReserved": 1,
+        "stopReason": "MAX_CYCLES",
+        "active": false
+      }
+    },
+    "logReadersStopped": true,
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "childLogTokenDetected": false,
+    "startupExceptionKinds": []
+  },
+  "databaseBefore": {
+    "plan": {
+      "id": 12,
+      "endAt": "2026-12-16T11:00:00+09:00",
+      "status": "SCHEDULED",
+      "startAt": "2026-12-16T10:00:00+09:00",
+      "version": 0,
+      "fingerprint": "e293936feccfadc26f87dbbf2de6c9dd",
+      "lastEvaluatedAt": null
+    },
+    "airRows": 2,
+    "readOnly": "on",
+    "checkedAt": "2026-12-16T09:21:02.396413+09:00",
+    "weatherRows": 138,
+    "proposalRows": 0,
+    "evaluationLogs": [],
+    "targetPhytoRows": 0,
+    "targetVisitRows": 0
+  },
+  "databaseAfter": {
+    "plan": {
+      "id": 12,
+      "endAt": "2026-12-16T11:00:00+09:00",
+      "status": "SCHEDULED",
+      "startAt": "2026-12-16T10:00:00+09:00",
+      "version": 0,
+      "fingerprint": "e293936feccfadc26f87dbbf2de6c9dd",
+      "lastEvaluatedAt": null
+    },
+    "airRows": 3,
+    "readOnly": "on",
+    "checkedAt": "2026-12-16T09:24:17.955997+09:00",
+    "phytoncide6": {
+      "id": 6,
+      "score": null,
+      "reason": "MODEL_DRAFT_NOT_OPERATIONAL",
+      "status": "UNAVAILABLE",
+      "isSample": false,
+      "concentration": null
+    },
+    "visitScore9": {
+      "id": 9,
+      "score": null,
+      "reason": "VISIT_TIME_AIR_QUALITY_MISSING",
+      "status": "UNAVAILABLE",
+      "isSample": false
+    },
+    "weatherRows": 210,
+    "proposalRows": 0,
+    "evaluationLogs": [
+      {
+        "id": 83,
+        "status": "SUCCESS",
+        "error_code": null,
+        "finished_at": "2026-12-16T09:23:14.834763+09:00",
+        "tool_summary": {
+          "planId": "12",
+          "reason": "TIME_OR_CONDITIONS_UNCONFIRMED",
+          "status": "UNKNOWN",
+          "trigger": "AUTOMATIC",
+          "evidence": [
+            {
+              "validAt": "2026-12-16T01:00:00Z",
+              "phytoncideId": "6",
+              "visitScoreId": "9"
+            }
+          ],
+          "isSample": false,
+          "planVersion": "0",
+          "policyVersion": "monitor-auto-observe-v1",
+          "requiresReplan": false,
+          "environmentVersion": "682d387cd6d12365e44e94670d163e1deaf54e879e727ef804f4c0a4ccc336bc",
+          "completeWeatherCoverage": true
+        }
+      }
+    ],
+    "targetPhytoRows": 1,
+    "targetVisitRows": 1
+  },
+  "newRows": {
+    "weatherRows": 72,
+    "airRows": 1,
+    "targetPhytoRows": 1,
+    "targetVisitRows": 1
+  },
+  "newAutomaticSuccessLogs": 1,
+  "planRowFingerprintUnchanged": true,
+  "defaultConfigurationChanged": false,
+  "activationOccurred": true,
+  "automaticRunningAtFinish": false,
+  "approvalOnceConsumedClaimRetained": true,
+  "extraLlmRequests": 0,
+  "extraSampleRequests": 0,
+  "productSourceChanged": false,
+  "ddlOrAccountChanges": false,
+  "networkRootCause": "UNCONFIRMED_TRANSIENT_RECOVERY",
+  "governmentRequest": "ON_HOLD",
+  "driveUpload": "ON_HOLD",
+  "notVerified": [
+    "CONTINUOUS_OPERATION",
+    "PRODUCTION_RESEARCH_MODEL",
+    "LONG_TERM_LOAD",
+    "ALL_SUPPLIER_FAILURES"
+  ]
+}

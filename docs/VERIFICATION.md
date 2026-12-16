@@ -1,5 +1,15 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — 실제 관측1cycle·저장/종료 확인
+
+[관측 결과](LIMITED_MONITORING_EXECUTION_RESULT.md)/[정제 기록](limited_monitoring_execution_verification.json) 기준이다. DB 회복 후 Groq 실행 SUCCESS 로그를 독립 조회했다. 사용자 잔여하한9/1·기간 확인과 당일 미래ID12/version0/실제/SCHEDULED·DRAFT 사전 readOnly 점검 후 실제 제한 타이머를 등록했다. 최초 preview는 NOT_STARTED였다.
+
+09:23:13~16KST selected1/completed1/reused0/failed0/error없음, HTTP2(기상1/대기1), 예약73/2/1로 상한 이내였다. DB 전후 기상138→210/대기2→3, 대상 피톤치드6·방문9 각1·자동 평가 SUCCESS 로그83을 확인했다. 연구 결과UNAVAILABLE/MODEL_DRAFT_NOT_OPERATIONAL·농도/점수null, 방문UNAVAILABLE/VISIT_TIME_AIR_QUALITY_MISSING·score null, 평가UNKNOWN/자동변경false를 확인했다.
+
+일정 지문e293936feccfadc26f87dbbf2de6c9dd·version0·10~11시·lastEvaluatedAt null이 동일하며 제안0이다. MAX_CYCLES·timerRegistered/executionAllowed/active=false, 이후 소유 Spring/FastAPI 트리/핸들/포트 종료·VERIFIED·부모환경/보호파일 불변·내부토큰 로그검출 없음이다. 활성화는 이 프로세스1회뿐이며 기본 비활성/당일claim을 보존했다. READY의5173 안내는 임시 래퍼 상속 문구이고 Vite/웹시연은 실행하지 않았다.
+
+새 채팅 추론/샘플·제품코드/DDL/계정/연구 변경·전체DB 감사·장기운영/부하·제품빌드·자동테스트/스타일 검사 없음이다. SQL은 대상한정 readOnly로 전후 조회했다. 네트워크 오류 근본 원인·상시 운영/실제 연구 점수 성공은 미확인이다.
+
 ## 2026-12-16 — 실제 추론·DB 저장 통합 결과 마감
 
 [계획](INTEGRATED_LIVE_EXECUTION_PLAN.md)/[결과](INTEGRATED_LIVE_EXECUTION_RESULT.md)/[정제 기록](integrated_live_execution_verification.json)을 따른다. 12/15 실제 DB 사전 readOnly/rollback·ID12/version0·DRAFT를 확인했다. gemma2 논리1요청은41.8초/504·실제 대화64/USER1/FAILED 로그1을 SELECT 확인했다. 이후 사용자 명시 Groq 설정으로 실제 조회1건2.28초/200/ANSWERED·SEARCH_FOREST·칠보ID3/isSample=false를 확인했다. 대화65/답변127/저장 메시지2건은 API 재조회 증거다. 모델 물리 호출/비용은 미계측이다.

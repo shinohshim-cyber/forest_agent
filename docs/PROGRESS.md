@@ -1,5 +1,14 @@
 # 진행 이력
 
+## 2026-12-16 — 제한 자동 관측1회·통합 실행 확인 완료
+
+- 초기08001/TCP시간초과 후 동일주소의 TCP/SQL이 회복됐다. DBeaver 접속 성공 답변을 받았고 대화65의 SUCCESS/groq/qwen/qwen3.8-27b·실제모드·USER1/ASSISTANT1/로그1을 독립 SELECT로 확인했다. 네트워크 근본 원인은 미확정이다.
+- 사용자가 오늘 기상9회·대기1회 이상 잔여/이용기간 유효를 확인했다. 기존 승인/상한·R1Gate/당일claim을 사용해 ID12/version0/광교산1개에09:23:13~16KST 실제 자동 관측1cycle을 수행했다. selected1/completed1/failed0, 실제HTTP 기상1/대기1·총2회다.
+- 대상 한정 DB 전후 SELECT에서 기상72/대기1·피톤치드6/방문9 각1·자동평가 SUCCESS 로그83을 확인했다. 분석은 DRAFT 실제UNAVAILABLE/null·미래종합null, 평가summary UNKNOWN·requiresReplan=false다. 일정 전체행 지문/버전·시각/lastEvaluatedAt 불변, 제안0이다.
+- MAX_CYCLES로 타이머/실행권한 해제·active=false 후 소유 두 서버/핸들/포트를 정리했다. 프로세스만 일시 enabled=true였고 기본 비활성/.env·제품/원R2/연구/계정은 보존했다. 당일claim은 유지하며 같은 날 자동 재실행하지 않는다.
+- [관측 결과](LIMITED_MONITORING_EXECUTION_RESULT.md)·[정제 확인](limited_monitoring_execution_verification.json)과 통합 문서를 갱신했다. 추가 추론/샘플·일정변경·제안/알림·전체DB 감사/저장량 검토·제품빌드/자동테스트/스타일 검사는 없다. 승인된 실제 추론/저장/한정 관측 통합 범위는 완료했고 상시/연구 운영 완료는 아니다.
+- 승인 파일만 커밋/push·원격 대조·비밀값 제외 로컬 소스 백업한다. Drive/자료요청은 보류하고 다음 실행/기능을 자동 진행하지 않는다.
+
 ## 2026-12-16 — 실제 Groq 추론·대화 저장 확인, 관측 조건 미충족
 
 - 사용자가 추가 샘플 확인을 보류하고 실제 추론/DB 저장·제한 모니터링 실행까지 허용했다. [통합 계획](INTEGRATED_LIVE_EXECUTION_PLAN.md)으로 범위를 묶고 실제 대상ID12/version0·광교산·12/16 10~11시·DRAFT/활성시험1을 읽기 확인했다.

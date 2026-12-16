@@ -1,5 +1,5 @@
 {
-  "phase": "ACTUAL_INFERENCE_AND_STORAGE_VERIFIED_MONITORING_BLOCKED",
+  "phase": "APPROVED_LIVE_INTEGRATION_VERIFIED_ONE_CYCLE",
   "recordedDateKst": "2026-12-16",
   "baseCommit": "2e3e265690e783b9ddc56396783f2346bb2fa7f4",
   "additionalSampleValidation": "ON_HOLD",
@@ -135,9 +135,17 @@
     ],
     "storedMessageTotal": 2,
     "latestIndependentSqlLogCheck": {
-      "status": "READ_UNCONFIRMED",
-      "errorClass": "PSQLException",
-      "sqlState": "08001"
+      "status": "READ_VERIFIED",
+      "sessionId": "65",
+      "executionStatus": "SUCCESS",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "errorCode": null,
+      "isSample": false,
+      "userMessages": 1,
+      "assistantMessages": 1,
+      "executionRows": 1,
+      "readOnly": true
     },
     "controls": {
       "startedAt": "2026-12-15T15:40:21.195097+09:00",
@@ -227,15 +235,16 @@
       "protectedFilesUnchanged": true,
       "parentEnvironmentUnchanged": true,
       "childLogTokenDetected": false
+    },
+    "previousIndependentSqlLogCheck": {
+      "status": "READ_UNCONFIRMED",
+      "errorClass": "PSQLException",
+      "sqlState": "08001"
     }
   },
   "planId12UnchangedDuringBothRuns": true,
-  "monitoringActivated": false,
-  "monitoringBlockers": [
-    "ACCOUNT_REMAINING_AND_VALIDITY_UNCONFIRMED",
-    "CURRENT_DB_CONNECT_08001",
-    "RECHECK_PLAN_TIME_AND_VERSION_ON_2026_12_16"
-  ],
+  "monitoringActivated": true,
+  "monitoringBlockers": [],
   "monitoringQuotaPresenceAtRuns": {
     "FOREST_MONITOR_WEATHER_DAILY_REMAINING": false,
     "FOREST_MONITOR_AIR_DAILY_REMAINING": false
@@ -250,5 +259,27 @@
   "physicalModelAttemptsAndCost": "NOT_METERED",
   "researchDraftPreserved": true,
   "driveUpload": "ON_HOLD",
-  "automatedTestsOrStyleChecks": false
+  "automatedTestsOrStyleChecks": false,
+  "previousMonitoringBlockers": [
+    "ACCOUNT_REMAINING_AND_VALIDITY_UNCONFIRMED",
+    "CURRENT_DB_CONNECT_08001",
+    "RECHECK_PLAN_TIME_AND_VERSION_ON_2026_12_16"
+  ],
+  "followup": {
+    "checkedAt": "2026-12-16T09:24:17.955997+09:00",
+    "monitoringResult": "limited_monitoring_execution_verification.json",
+    "cycles": 1,
+    "httpAttempts": 2,
+    "newRows": {
+      "weatherRows": 72,
+      "airRows": 1,
+      "targetPhytoRows": 1,
+      "targetVisitRows": 1
+    },
+    "automaticEvaluationLogId": 83,
+    "planUnchanged": true,
+    "timerRegisteredAtEnd": false,
+    "executionAllowedAtEnd": false,
+    "servicesStopped": true
+  }
 }
