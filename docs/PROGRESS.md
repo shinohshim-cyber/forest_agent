@@ -1,5 +1,13 @@
 # 진행 이력
 
+## 2026-12-16 — Groq 개인 시연 정식 실행기 구현 완료
+
+- 사용자의 진행 승인으로 run_personal_demo.py/전용 Vite 경계/tsconfig3파일을 구현했다. 명시 start/provider/env·키 역할 분리·새 실제 지정 조회1건·배타 chat.claim/재시작 보존·다른 쓰기 차단과 소유 서비스/입력 종료를 제공한다. 기존 읽기 실행기/해시·업무 API·환경파일/기본Provider는 보존했다.
+- Python 구문/import/preview/Provider·환경파일·Groq 누락 거부와 Frontend build를 확인했다. DB 없는 로컬 경계11종·동시2건200/429/upstream1·Vite 재시작429를 확인했다. 최종 입력 폴링의 ENTER/EOF/CHILD_EXITED도 로컬 자식으로 확인했다.
+- 실제 정식 실행기/플래너 화면에서 지정 문장1건으로 칠보산 실제 근거를 확인했다. 새 대화66·사용자128/답변129·저장 메시지2건, SQL SUCCESS/groq/qwen/qwen3.8-27b/실제모드·로그1을 대조했다. 두 번째 화면 전송은한도오류로 차단했다.
+- 실제3곳 목록·광교산 저장 기상/대기·KST/출처·강수 결측을 확인했다. 모니터링 시작/종료false·카운터0·ID12 불변/당일claim 보존, 세 소유 트리/핸들/포트/탭 종료 VERIFIED·Groq키/내부토큰 로그검출 없음이다. 관측/추가 샘플/공급원 수집·일정 변경은 없다.
+- [결과](PERSONAL_DEMO_LAUNCHER_RESULT.md)·[정제 확인](personal_demo_launcher_verification.json)·실행 안내를 갱신했다. 승인 파일만 커밋/push·원격 대조·비밀값 제외 로컬 소스 백업하며 Drive/자료요청은 보류한다. 상시 운영/모든 자연어·연구 운영 완료는 아니고 새 단계는 자동 진행하지 않는다.
+
 ## 2026-12-16 — 정식 개인 시연 실행기 계획 작성
 
 - main35dd5fc·규칙/현재 설계·실제 통합 성공과 run_readonly_demo/전용 Vite의 AI 차단·Step12 개별 실행기/Planner의 요청 흐름을 정적으로 대조했다. 현재 Groq 성공은 임시 격리 실행 결과이며 일반 읽기 화면에서 AI까지 쓸 수 있는 상태로 확대하지 않았다.

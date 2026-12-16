@@ -1,8 +1,8 @@
 # Forest Agent — Harness v1.4
 
-## 다음 구현 승인안 — 개인 시연 정식 실행기
+## 정식 개인 시연 실행기 완료
 
-[정식 실행기 계획](docs/PERSONAL_DEMO_LAUNCHER_PLAN.md)을 작성했다. 검증용 임시 실행과 달리 저장소에 포함된 한 명령으로 세 서비스·명시 Groq·화면 실제 장소 조회1건/저장·종료를 재현하는 범위다. 아직 구현/실행하지 않았다. 모니터링은 기본 비활성이며 완료한 당일 관측은 재실행하지 않는다.
+[실행 안내](docs/DEMO_RUNBOOK.md)대로 `python scripts/run_personal_demo.py --start --provider groq --env-file .env --ssl-mode disable`을 실행하고 READY 후 http://127.0.0.1:5173/planner 를 연다. [실제 화면/저장 확인](docs/PERSONAL_DEMO_LAUNCHER_RESULT.md)을 완료했다. 지정된 칠보산 조회1회만 허용하며 모니터링은 비활성이다. 검증 서버는 종료했다.
 
 ## 2026-12-16 최신 — 실제 추론·저장·제한 관측1회 확인 완료
 

@@ -1,0 +1,345 @@
+{
+  "phase": "PERSONAL_GROQ_DEMO_LAUNCHER_IMPLEMENTED",
+  "dateKst": "2026-12-16",
+  "baseCommit": "ba0a7f9",
+  "frontendBuild": "TSC_VITE_PASSED",
+  "pythonSyntaxImport": "PASSED",
+  "offlineBoundary": {
+    "status": "PASSED_LOCAL_FIXTURE",
+    "realDatabaseOrLlm": false,
+    "cases": [
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "http": 400,
+        "code": "PERSONAL_REQUEST_OUT_OF_SCOPE"
+      },
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "http": 400,
+        "code": "PERSONAL_REQUEST_OUT_OF_SCOPE"
+      },
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "http": 400,
+        "code": "PERSONAL_REQUEST_OUT_OF_SCOPE"
+      },
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "http": 400,
+        "code": "PERSONAL_INPUT_INVALID"
+      },
+      {
+        "method": "POST",
+        "path": "/ai/chat",
+        "http": 413,
+        "code": "PERSONAL_INPUT_TOO_LARGE"
+      },
+      {
+        "method": "POST",
+        "path": "/plans",
+        "http": 403,
+        "code": "PERSONAL_DEMO_BLOCKED"
+      },
+      {
+        "method": "POST",
+        "path": "/ai/recommend",
+        "http": 403,
+        "code": "PERSONAL_DEMO_BLOCKED"
+      },
+      {
+        "method": "GET",
+        "path": "/forests/1/analysis?isSample=false",
+        "http": 403,
+        "code": "PERSONAL_DEMO_BLOCKED"
+      },
+      {
+        "method": "GET",
+        "path": "/forests?isSample=true",
+        "http": 403,
+        "code": "PERSONAL_DEMO_BLOCKED"
+      },
+      {
+        "method": "GET",
+        "path": "/forests?isSample=TRUE",
+        "http": 403,
+        "code": "PERSONAL_DEMO_BLOCKED"
+      },
+      {
+        "method": "GET",
+        "path": "/forests?isSample=false&isSample=true",
+        "http": 403,
+        "code": "PERSONAL_DEMO_BLOCKED"
+      }
+    ],
+    "concurrentHttp": [
+      200,
+      429
+    ],
+    "upstreamPosts": 1,
+    "restartHttp": 429,
+    "persistentClaimPreserved": true,
+    "cleanup": {
+      "stopped": true,
+      "treeStopped": true,
+      "terminationRequested": true,
+      "jobTerminationSucceeded": true,
+      "jobHandleClosed": true,
+      "errorCode": null
+    }
+  },
+  "stdinAndPreflight": [
+    {
+      "reason": "ENTER",
+      "childStopped": true
+    },
+    {
+      "reason": "STDIN_EOF",
+      "childStopped": true
+    },
+    {
+      "reason": "CHILD_EXITED",
+      "childStopped": true
+    },
+    {
+      "failureCode": "GROQ_CONFIGURATION_REQUIRED",
+      "servicesStarted": 0
+    }
+  ],
+  "missingProviderAndEnvFileRejected": true,
+  "liveSupervisor": {
+    "startedAt": "2026-12-16T09:35:21.875000+09:00",
+    "status": "VERIFIED",
+    "services": [
+      {
+        "name": "FastAPI",
+        "port": 18083
+      },
+      {
+        "name": "Spring",
+        "port": 18081
+      },
+      {
+        "name": "Vite",
+        "port": 5173
+      }
+    ],
+    "auth": [
+      {
+        "port": 18081,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18081,
+        "kind": "shared",
+        "http": 404
+      },
+      {
+        "port": 18083,
+        "kind": "missing",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "wrong",
+        "http": 401
+      },
+      {
+        "port": 18083,
+        "kind": "shared",
+        "http": 404
+      }
+    ],
+    "monitoringEnabled": false,
+    "supplierCredentialsPassed": false,
+    "aiRequestCap": 1,
+    "provider": "groq",
+    "cleanup": [
+      {
+        "name": "Vite",
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      },
+      {
+        "name": "Spring",
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      },
+      {
+        "name": "FastAPI",
+        "stopped": true,
+        "treeStopped": true,
+        "terminationRequested": true,
+        "jobTerminationSucceeded": true,
+        "jobHandleClosed": true,
+        "errorCode": null,
+        "portReleased": true
+      }
+    ],
+    "model": "qwen/qwen3.8-27b",
+    "initialMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "shutdownReason": "STDIN_EOF",
+    "finalMonitoring": {
+      "implementationStatus": "R1_RELEASE_READY",
+      "enabled": false,
+      "executionAllowed": false,
+      "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+      "timerRegistered": false,
+      "evaluationPolicyVersion": "monitor-auto-observe-v1",
+      "lastCycle": null,
+      "trial": {
+        "state": "DISABLED",
+        "timerRegistered": false,
+        "nextAt": null,
+        "endsAt": null,
+        "cyclesStarted": 0,
+        "httpAttempts": 0,
+        "weatherHttpAttempts": 0,
+        "airHttpAttempts": 0,
+        "snapshotRowsReserved": 0,
+        "analysisRowsReserved": 0,
+        "logRowsReserved": 0,
+        "stopReason": null,
+        "active": false
+      }
+    },
+    "logReadersStopped": true,
+    "protectedFilesUnchanged": true,
+    "parentEnvironmentUnchanged": true,
+    "chatRequestClaimed": true,
+    "childProviderKeyDetected": false,
+    "childLogTokenDetected": false,
+    "startupExceptionKinds": []
+  },
+  "actualSessionId": "66",
+  "storedUserMessageId": "128",
+  "storedAssistantMessageId": "129",
+  "storedMessageCount": 2,
+  "sqlLogCheck": {
+    "status": "READ_VERIFIED",
+    "sessionId": "66",
+    "executionStatus": "SUCCESS",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "errorCode": null,
+    "isSample": false,
+    "userMessages": 1,
+    "assistantMessages": 1,
+    "executionRows": 1,
+    "readOnly": true
+  },
+  "planId12Unchanged": true,
+  "monitoringBefore": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "monitoringAfter": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "monitorClaimRetained": true,
+  "browserChecks": [
+    "ACTUAL_PLANNER_BUTTON_QUERY",
+    "CHILBO_ACTUAL_EVIDENCE",
+    "SECOND_REQUEST_LIMIT",
+    "THREE_ACTUAL_FORESTS",
+    "STORED_ENVIRONMENT_NULL_SOURCE_KST"
+  ],
+  "newActualAiRequests": 1,
+  "newSampleRequests": 0,
+  "newSupplierCollection": false,
+  "monitoringActivated": false,
+  "databaseWrites": true,
+  "defaultProviderOrEnvFileEdited": false,
+  "readOnlyLauncherAndHashesChanged": false,
+  "notVerified": [
+    "PHYSICAL_CONSOLE_CTRL_C",
+    "REAL_DURATION_REPEAT",
+    "LONG_TERM_SERVICE",
+    "ALL_MODEL_FAILURES"
+  ],
+  "driveUpload": "ON_HOLD",
+  "automatedTestsOrStyleChecks": false
+}

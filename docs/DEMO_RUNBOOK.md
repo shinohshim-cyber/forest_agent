@@ -1,5 +1,21 @@
 # Forest Agent 개인 시연 실행·종료 안내
 
+## 2026-12-16 권장 — 정식 Groq 개인 시연
+
+[구현/수동 결과](PERSONAL_DEMO_LAUNCHER_RESULT.md)의 정식 실행기를 사용한다. 기존 Groq 키/모델을 로컬 .env에 준비한 뒤 입력 가능한 콘솔에서 실행한다. 기본 Provider/DB 파일은 그대로 유지하고 --provider groq를 프로세스에 명시한다.
+
+```powershell
+Set-Location D:\Projects\forest_agent
+python scripts/run_personal_demo.py
+python scripts/run_personal_demo.py --start --provider groq --env-file .env --ssl-mode disable
+```
+
+READY 후 http://127.0.0.1:5173/planner 를 연다. 실제 자료 모드에서 기존 입력을 **“칠보산이라는 이름의 등록된 숲 목록을 보여주세요.”**로 바꾸고 전송한다. 지정 입력/새 실제 대화1회만 허용되며 성공/실패 뒤 두 번째 요청은 차단된다. 임의 문장/샘플·일정 변경·수집/분석 요청은 이 시연 경계에서 지원하지 않는다. 저장 환경·목록/상세/대화 이력은 GET으로 읽는다.
+
+종료는 콘솔 Enter 또는 입력EOF, 명시 --duration-seconds(최대1800)다. 자식 서비스가 종료되면 전체 세션도 정리한다. 최종 VERIFIED·cleanup의 stopped/treeStopped/jobHandleClosed/portReleased=true·chatRequestClaimed와 키/토큰 검출false를 확인한다. VERIFIED는 기동/정리 확인이고 chatRequestClaimed는 한도 소모 표시다. 실제 AI 성공은 화면 응답/저장 메시지와 따로 확인한다. 실제 조회는 대화/실행로그를 저장하며 취소/실패 후 자동 삭제/재전송하지 않는다. 모니터링은 기본 비활성, 오늘 관측claim은 보존한다. 검증 서버는 종료했다.
+
+아래 run_readonly_demo.py는 AI 쓰기를 차단하는 기존 읽기 전용 대안으로 보존한다. 일반 npm dev/직접 Spring 주소는 이 전용 시연 경계와 다르며 공개 배포/인증은 포함하지 않는다.
+
 ## 2026-12-15 최신 — D4 종료 처리 보완
 
 [D4 확인 결과](D4_READONLY_SHUTDOWN_RESULT.md): 기존 명령 그대로 실행한다. Windows CPython에서 각 서버를 소유 Job에 등록한 뒤 시작하며 Enter/명시 duration/입력 EOF로 종료한다. EOF는 더 이상 일반 실행 실패가 아니며 이번 실제 세 서버 시연에서 STDIN_EOF·VERIFIED/exit0·자체 포트 해제를 확인했다. 실제 서버 Enter/duration 반복과 물리 Ctrl+C는 이번에 재확인하지 않았고, 해당 분기는 DB 없는 사례로 확인했다.

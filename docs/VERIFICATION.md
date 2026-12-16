@@ -1,5 +1,13 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — 정식 개인 실행기·실제 화면 조회 확인
+
+[결과](PERSONAL_DEMO_LAUNCHER_RESULT.md)/[정제 기록](personal_demo_launcher_verification.json) 기준이다. Python 구문/import·default preview·Provider/환경파일 누락 거부·Groq 누락 fixture/서비스0, 최종 Frontend build를 확인했다. 로컬 stub에서 잘못된문장/모드/후속·JSON·8KB초과·다른쓰기/분석/샘플 GET11종을 차단했다. 동시2건200/429·upstream1, 같은 state Vite 재시작429를 확인했다.
+
+실제 세 서비스 정식 기동/인증6건·UI 전송1건의 칠보 실제 근거, 대화66/메시지128·129/저장2건·SQL SUCCESS/groq/qwen/qwen3.8-27b/실제모드 로그1을 확인했다. UI2번째 전송은 PERSONAL_DEMO_LIMIT였다. 실제3곳/광교 저장환경·단위/KST/출처·강수 결측도 확인했고 새 공급원 수집은 없다.
+
+실제 EOF 정리 VERIFIED/모든 소유 트리·핸들·포트·탭 종료, Provider키/내부토큰 로그검출false·부모환경/보호파일 불변·모니터링false/카운터0·ID12/관측claim 보존이다. 실제 UI 확인 뒤 추가한 최종 stdin 자식 감시와 명시 env 검증은 DB 없는 ENTER/EOF/CHILD_EXITED·preview로 확인했으며 실제 추론은 반복하지 않았다. 물리Ctrl+C·최종 실제duration 반복/장기운영·전체 모델장애는 미확인이다. Backend빌드/DDL/연구/기본Provider·환경파일·기존읽기 경계/해시·자동테스트/스타일 검사는 변경/추가하지 않았다.
+
 ## 2026-12-16 — 개인 시연 정식 실행 계획 정적 확인
 
 공통 읽기 Vite가 모든 비GET/AI를403 차단하고 run_readonly_demo가 Groq 키를 전달하지 않는 코드, Step12 개별 실행기의 키/환경 전달과 공유 토큰 필요, Planner가 실제 모드 /ai/chat을 보내는 흐름을 대조했다. 현재 실제 통합 성공을 사용자용 한 명령 AI 화면 경로의 검증으로 주장하지 않았다.

@@ -23,6 +23,7 @@
     "src",
     "vite.config.ts",
     "vite.rehearsal.config.ts",
-    "vite.readonly.config.ts"
+    "vite.readonly.config.ts",
+    "vite.personal.config.ts"
   ]
 }

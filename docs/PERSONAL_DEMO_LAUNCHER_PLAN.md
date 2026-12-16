@@ -1,5 +1,7 @@
 # 개인 시연 정식 실행기 구성 계획
 
+후속 상태: 사용자 진행 승인으로 [구현·수동 확인](PERSONAL_DEMO_LAUNCHER_RESULT.md)을 완료했다. 아래 계획/아직 파일 없음·승인 요청은 작성 당시 이력이며 최신 실행 명령/제한은 결과와 실행 안내를 따른다.
+
 2026-12-16 KST · 계획만 작성 · 기준 main35dd5fc
 
 실제 Groq 조회·DB 대화 저장·제한 관측1회는 [확인 완료](LIMITED_MONITORING_EXECUTION_RESULT.md)다. 그러나 Groq/관측에 사용한 임시 실행기는 .runtime에 있어 소스 백업에 포함되지 않고, 저장소의 run_readonly_demo.py/vite.readonly.config.ts는 AI 쓰기 요청을 차단한다. 현재 성공 증거와 사용자가 다시 실행할 제품 경로를 구분해야 한다.
