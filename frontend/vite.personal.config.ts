@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { personalLookup as lookup } from './src/utils/personalDemo';
+import { personalPlaces } from './src/utils/personalDemo';
 
 function inside(parent: string, child: string) {
   const relative = path.relative(parent, child);
@@ -81,10 +81,12 @@ export default (environment: Parameters<typeof baseFactory>[0]) => {
             let input: unknown;
             try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
             catch { reject(400, 'PERSONAL_INPUT_INVALID', '올바른 요청 형식을 확인해주세요.'); return; }
+            const lookup = personalPlaces.find(place => input && typeof input === 'object'
+              && place.message === (input as { message?: unknown }).message);
             if (!input || typeof input !== 'object' || Array.isArray(input)
               || Object.keys(input).some(key => !['message', 'isSample'].includes(key))
-              || (input as { message?: unknown }).message !== lookup || (input as { isSample?: unknown }).isSample !== false) {
-              reject(400, 'PERSONAL_REQUEST_OUT_OF_SCOPE', `실제 자료 모드에서 다음 문장을 새 대화로 전송해주세요: ${lookup}`); return;
+              || !lookup || (input as { isSample?: unknown }).isSample !== false) {
+              reject(400, 'PERSONAL_REQUEST_OUT_OF_SCOPE', '실제 자료 모드에서 준비된 세 장소 중 하나를 선택해 새 대화로 전송해주세요.'); return;
             }
             try { fs.writeFileSync(claim, JSON.stringify({ consumedAt: new Date().toISOString() }) + '\n', { flag: 'wx' }); }
             catch (error) {
@@ -94,7 +96,7 @@ export default (environment: Parameters<typeof baseFactory>[0]) => {
               return;
             }
             // Atomic claim survives Vite reload/restart within the same launcher session.
-            forward('POST', Buffer.from(JSON.stringify({ message: lookup, isSample: false })));
+            forward('POST', Buffer.from(JSON.stringify({ message: lookup.message, isSample: false })));
           });
         });
       },

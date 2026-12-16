@@ -1,5 +1,9 @@
 # Forest Agent — Harness v1.4
 
+## E2 개인 시연 — 실제3곳 중 하나 선택
+
+[E2 화면 결과](docs/PERSONAL_DEMO_PLACE_SELECTION_RESULT.md): 개인 플래너에서 광교산 산림욕장·노적봉공원·칠보산 중 하나를 선택한다. 실행 명령은 [안내](docs/DEMO_RUNBOOK.md) 그대로이며 세 장소 합계1회·실패/취소 후 추가 전송 금지·모니터링 비활성을 유지한다. E2는 빌드/로컬 주입으로 확인했고 실제DB/Groq를 재실행하지 않았다. 아래 칠보산 단일 문장 제한은 이전 버전 이력이다.
+
 ## 정식 개인 시연 실행기 완료
 
 [실행 안내](docs/DEMO_RUNBOOK.md)대로 `python scripts/run_personal_demo.py --start --provider groq --env-file .env --ssl-mode disable`을 실행하고 READY 후 http://127.0.0.1:5173/planner 를 연다. [실제 화면/저장 확인](docs/PERSONAL_DEMO_LAUNCHER_RESULT.md)을 완료했다. 지정된 칠보산 조회1회만 허용하며 모니터링은 비활성이다. 검증 서버는 종료했다.
