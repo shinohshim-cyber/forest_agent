@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — 개인 시연 정식 실행 계획 정적 확인
+
+공통 읽기 Vite가 모든 비GET/AI를403 차단하고 run_readonly_demo가 Groq 키를 전달하지 않는 코드, Step12 개별 실행기의 키/환경 전달과 공유 토큰 필요, Planner가 실제 모드 /ai/chat을 보내는 흐름을 대조했다. 현재 실제 통합 성공을 사용자용 한 명령 AI 화면 경로의 검증으로 주장하지 않았다.
+
+[새 계획](PERSONAL_DEMO_LAUNCHER_PLAN.md)의 범위/로컬 링크·diff·알려진 비밀값/UTF8LF·보호파일 불변을 확인한다. 이번 새 실행기/경계/tsconfig는 미구현이고 빌드·서버/DB/AI/환경 수집·화면/모니터링 상태를 재조회하지 않았다. 실제 추가 요청/쓰기0, 기본 비활성/당일claim 보존이다. 기능 수동 검증은 승인 후 수행한다.
+
 ## 2026-12-16 — 실제 관측1cycle·저장/종료 확인
 
 [관측 결과](LIMITED_MONITORING_EXECUTION_RESULT.md)/[정제 기록](limited_monitoring_execution_verification.json) 기준이다. DB 회복 후 Groq 실행 SUCCESS 로그를 독립 조회했다. 사용자 잔여하한9/1·기간 확인과 당일 미래ID12/version0/실제/SCHEDULED·DRAFT 사전 readOnly 점검 후 실제 제한 타이머를 등록했다. 최초 preview는 NOT_STARTED였다.
