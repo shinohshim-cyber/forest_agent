@@ -1,5 +1,11 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — E1 계획 정적 대조
+
+usePlannerController의 기본 추천 문장·sample/date 변경 시 초기화, PlannerView의 자유 입력/일반 추천 안내와 vite.personal.config의 정확한 칠보산 문장·실제 새 대화1회/배타 claim을 읽어 대조했다. 현재 문서 제안은 이 코드 불일치에 근거하며 새 화면 실행으로 재현한 결과가 아니다. AGENT_DESIGN/API_SPEC의 조건/세션·모드 분리 계약과 최근 개인 시연 완료 결과를 확인했다.
+
+이번은 계획/기록5문서만 변경한다. 링크·UTF-8/LF·공백 오류와 보호 해시/승인 경로를 확인하고 커밋/백업 비밀값 제외 검사를 수행한다. E1 소스 구현·빌드·브라우저/현재DB 진단·실제추론·공급원 수집·일정 쓰기·모니터링 활성화는 실행하지 않았으며 향후 수동 확인 목록을 이번 통과 결과로 기록하지 않는다.
+
 ## 2026-12-16 — 개인 시연 인계 문서 대조
 
 시연 대본·기능별 상태를 PERSONAL_DEMO_LAUNCHER_RESULT, LIMITED_MONITORING_EXECUTION_RESULT, D3D_SAVED_ENVIRONMENT_RESULT 및 READONLY_INTEGRATION_RESULT와 수동 대조했다. 정식 시연의1회 지정 조회/실패 시 한도 소모·실제3곳/저장 조회·관측1cycle 완료/중지와 과거 이력/미완료를 구분했다. 물리 Ctrl+C·최종 실제duration·상시 운영은 새 확인 결과로 올리지 않았다.
