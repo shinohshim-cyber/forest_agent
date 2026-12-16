@@ -1,0 +1,164 @@
+{
+  "phase": "E3_SELECTED_NOJEOKBONG_LIVE_VERIFIED",
+  "startedAt": "2026-12-16T10:24:49.719141+09:00",
+  "target": {
+    "id": "2",
+    "name": "노적봉공원",
+    "isSample": false
+  },
+  "actualForestCount": 3,
+  "logicalChatRequests": 1,
+  "warmupOrRetryRequests": 0,
+  "requestId": "ef337ca9-d721-421a-9983-e3ef28ca9947",
+  "sessionId": "67",
+  "messages": [
+    {
+      "id": "130",
+      "role": "USER"
+    },
+    {
+      "id": "131",
+      "role": "ASSISTANT"
+    }
+  ],
+  "intent": "SEARCH_FOREST",
+  "responseStatus": "ANSWERED",
+  "evidenceForestIds": [
+    "2"
+  ],
+  "recommendations": 0,
+  "independentSql": {
+    "status": "READ_VERIFIED",
+    "sessionId": "67",
+    "executionStatus": "SUCCESS",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "errorCode": null,
+    "isSample": false,
+    "userMessages": 1,
+    "assistantMessages": 1,
+    "executionRows": 1,
+    "readOnly": true
+  },
+  "monitoringBefore": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "monitoringAfter": {
+    "implementationStatus": "R1_RELEASE_READY",
+    "enabled": false,
+    "executionAllowed": false,
+    "disabledReason": "EXECUTION_APPROVAL_REQUIRED",
+    "timerRegistered": false,
+    "evaluationPolicyVersion": "monitor-auto-observe-v1",
+    "lastCycle": null,
+    "trial": {
+      "state": "DISABLED",
+      "timerRegistered": false,
+      "nextAt": null,
+      "endsAt": null,
+      "cyclesStarted": 0,
+      "httpAttempts": 0,
+      "weatherHttpAttempts": 0,
+      "airHttpAttempts": 0,
+      "snapshotRowsReserved": 0,
+      "analysisRowsReserved": 0,
+      "logRowsReserved": 0,
+      "stopReason": null,
+      "active": false
+    }
+  },
+  "authChecks": [
+    {
+      "port": 18081,
+      "kind": "missing",
+      "http": 401
+    },
+    {
+      "port": 18081,
+      "kind": "wrong",
+      "http": 401
+    },
+    {
+      "port": 18081,
+      "kind": "shared",
+      "http": 404
+    },
+    {
+      "port": 18083,
+      "kind": "missing",
+      "http": 401
+    },
+    {
+      "port": 18083,
+      "kind": "wrong",
+      "http": 401
+    },
+    {
+      "port": 18083,
+      "kind": "shared",
+      "http": 404
+    }
+  ],
+  "shutdownReason": "STDIN_EOF",
+  "supervisorStatus": "VERIFIED",
+  "supervisorExitCode": 0,
+  "cleanup": [
+    {
+      "name": "Vite",
+      "stopped": true,
+      "treeStopped": true,
+      "jobHandleClosed": true,
+      "portReleased": true,
+      "errorCode": null
+    },
+    {
+      "name": "Spring",
+      "stopped": true,
+      "treeStopped": true,
+      "jobHandleClosed": true,
+      "portReleased": true,
+      "errorCode": null
+    },
+    {
+      "name": "FastAPI",
+      "stopped": true,
+      "treeStopped": true,
+      "jobHandleClosed": true,
+      "portReleased": true,
+      "errorCode": null
+    }
+  ],
+  "protectedFileCount": 8,
+  "protectedHashesUnchanged": true,
+  "parentEnvironmentUnchanged": true,
+  "logReadersStopped": true,
+  "providerKeyDetectedInLogs": false,
+  "internalTokenDetectedInLogs": false,
+  "chatClaimRetained": true,
+  "supplierCredentialsPassed": false,
+  "supplierHttpCount": "NOT_INDEPENDENTLY_METERED",
+  "productSourceChanged": false,
+  "continuousOperationVerified": false,
+  "googleDriveUpload": "HELD"
+}

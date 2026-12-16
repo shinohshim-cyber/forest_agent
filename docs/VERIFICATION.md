@@ -1,5 +1,13 @@
 # 수동 기능 확인 기록
 
+## 2026-12-16 — E3 노적봉공원 실제 실행·저장 확인
+
+[E3 결과](PERSONAL_DEMO_SELECTED_LIVE_RESULT.md)/[정제 증거](personal_demo_selected_live_verification.json) 기준이다. 기존 정식 실행기1회 시작10:24:49 KST·서비스3개/내부 인증6건·실제3곳/대상ID2/isSample=false·모니터링 비활성 사전 확인을 통과했다. 실제 플래너에서 노적봉공원을 선택해 준비 문장1회만 전송하고 SEARCH_FOREST/ANSWERED·실제ID2 근거·추천0·선택/추가전송 disabled를 확인했다.
+
+Spring 메시지 GET의 대화67/사용자130·답변131/2메시지, 요청ef337ca9-d721-421a-9983-e3ef28ca9947 한정 독립 readOnly SQL의 SUCCESS/groq/qwen/qwen3.8-27b/isSample=false·사용자1/답변1/실행로그1을 대조했다. 재전송/다른장소·샘플 요청은0이다. 모니터링 시작/종료 enabled/executionAllowed/timerRegistered=false·trial DISABLED/카운터0을 확인하고 EOF VERIFIED/exit0·소유3Job/핸들·포트18081/18083/5173·로그스레드/브라우저탭을 정리했다.
+
+보호8파일(환경/원본/사용자변경·연구/실행기·관측claim) SHA256 및 부모환경 불변·키/토큰 로그검출false·새chat.claim 보존이다. 제품 소스/설정/DB계정·DDL/연구·일정·모니터링 활성화·새 환경수집/관측 요청은 없다. 공급원 HTTP 총량·전체DB/ID12 전후지문·현재계정 쿼터·광교 실제문장/모든 자연어·지도/상시운영은 미확인이다. 빌드/의존성/자동테스트/스타일 검사는 이번 미실행이다. 문서/정제증거만 저장하고 원시보고서/도구/비밀값은 제외한다.
+
 ## 2026-12-16 — E3 실행 카드 정적 대조
 
 E2의 닫힌3문장/합계1회·로컬 확인 한계와 정식 실행기의 기존 실제 칠보산 저장 증거를 대조했다. run_personal_demo.py의 명시Provider/env·JPAvalidate/SQL-init never·비활성/인증/정리, Groq factory의 max_retries=0 및 기존 시간 설정·Agent 그래프/내부 읽기 경로를 소스에서 확인했다. E3의 노적봉공원 새1회·대화/로그 저장과 독립 읽기/종료 범위를 계획했다.
